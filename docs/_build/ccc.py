@@ -225,7 +225,7 @@ def header(current_section=None):
              f'<a class="c-icon-btn" href="@plan/virtual-tour" aria-label="Virtual tour">{icon("vr")}</a>'
              f'<a class="c-icon-btn" href="@contact#find-us" aria-label="Find us: location and map">{icon("map")}</a>')
     return (f'<header class="c-header" data-component="header"><div class="l-container c-header__inner">'
-            f'<a class="c-header__logo" href="@home"><img src="{{{{root}}}}assets/img/brand/ccc-logo-colour.png" alt="Cairns Convention Centre home" width="245" height="94"></a>'
+            f'<a class="c-header__logo" href="@home"><img src="{{{{root}}}}assets/img/brand/ccc-logo-colour.png" alt="Cairns Convention Centre home" width="600" height="272"></a>'
             f'<button class="c-header__burger" aria-expanded="false" aria-controls="site-nav">{icon("menu")}Menu</button>'
             f'<nav class="c-nav" id="site-nav" aria-label="Main"><ul class="c-nav__list">{"".join(items)}</ul>'
             f'<div class="c-nav__mobile-actions">{btn("Enquire Now", "@contact/sales-enquiry", "primary")}{btn("Virtual tour", "@plan/virtual-tour", "outline", arrow=False)}</div></nav>'
