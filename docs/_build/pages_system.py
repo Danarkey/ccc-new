@@ -31,7 +31,7 @@ def swatches():
     ty = ''.join(f'<div class="sg-type"><small>{n}<br><code>{s.replace("var(", "").replace(")", "")}</code> &middot; {w}</small><span style="font-size:{s};font-weight:{w};color:var(--e-global-color-primary);line-height:1.15">{x}</span></div>' for n, s, w, x in types)
     return (f'<section class="c-section-head" data-component="section-head" id="tokens"><div class="l-container"><h2 style="margin-bottom:6px">Design tokens</h2>'
             f'<p>All values live in <code>assets/css/tokens.css</code>, named the way Elementor names its globals. Paste them into Site Settings &gt; Global Colors and Global Fonts.</p>'
-            f'<h3 style="margin:24px 0 12px">Global Colors</h3><div class="sg-swatches">{sw}</div><h3 style="margin:28px 0 12px">Global Fonts: DM Sans</h3><div class="sg-types">{ty}</div>'
+            f'<h3 style="margin:24px 0 12px">Global Colors</h3><div class="sg-swatches">{sw}</div><h3 style="margin:28px 0 12px">Global Fonts: Source Sans 3</h3><div class="sg-types">{ty}</div>'
             f'<h3 style="margin:28px 0 12px">Buttons</h3><div class="c-btn-row">{btn("Primary", "#")}{btn("Dark", "#", "dark")}{btn("Deep teal", "#", "teal")}{btn("Outline", "#", "outline", False)}'
             f'<span style="background:var(--e-global-color-primary);padding:10px;border-radius:999px;display:inline-flex;gap:10px">{btn("Light", "#", "light")}{btn("Outline light", "#", "outline-light", False)}</span>{link("Text link", "#")}</div>'
             f'<h3 style="margin:28px 0 12px">Labels and pills</h3><div class="c-btn-row">{pill_label("Pill label")}{pill_label("Accent", "accent")}<span class="c-pill">Pill</span><span class="c-pill is-active">Active pill</span><span class="c-chip">Chip</span></div>'

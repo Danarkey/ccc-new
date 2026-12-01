@@ -5,10 +5,10 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 
 | # | Component | Class | Elementor | Pages | Notes |
 |---|---|---|---|---|---|
-| 1 | Header | `.c-header` | Theme Builder > Header. Nav Menu widget (dropdowns), Icon widgets, Button | 53 | Global. Search and map icons sit above the Enquire Now button. Burger menu below 1024px. |
-| 2 | Breadcrumb | `.c-breadcrumb` | Breadcrumbs widget (Yoast or Rank Math) | 52 | Home > Section > Page |
+| 1 | Header | `.c-header` | Theme Builder > Header. Nav Menu widget (dropdowns), Icon widgets, Button | 52 | Global. Search and map icons sit above the Enquire Now button. Burger menu below 1024px. |
+| 2 | Breadcrumb | `.c-breadcrumb` | Breadcrumbs widget (Yoast or Rank Math) | 51 | Home > Section > Page |
 | 3 | Homepage video hero | `.c-hero-home` | Container with background video + Heading + Buttons | 2 | Full-bleed. Video, captions and the petal brand graphic still to supply. |
-| 4 | Page hero | `.c-hero` | Container (background image + gradient overlay) + Heading + Buttons. Save as template | 46 | Pill label, two-line H1, intro, orange primary + white outline button. Variant: stats bar overlapping the bottom. |
+| 4 | Page hero | `.c-hero` | Container (background image + gradient overlay) + Heading + Buttons. Save as template | 45 | Pill label, two-line H1, intro, orange primary + white outline button. Variant: stats bar overlapping the bottom. |
 | 5 | Page title | `.c-page-title` | Container + Heading + Text Editor | 7 | For pages that open with a tool or listing instead of a photo hero. |
 | 6 | Jump / tab pills | `.c-jump-pills` | Buttons in a flex container linking to Menu Anchors | 25 | Active pill is solid navy. Scrolls sideways on mobile. |
 | 7 | Section heading | `.c-section-head` | Heading + Text Editor (+ Button as text link) | 6 | H2, one-line intro, optional "View all" link on the right. |
@@ -20,7 +20,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 13 | Navy CTA band | `.c-cta-band` | Saved section / global widget: Container (2 columns, navy background) | 27 | Image left, navy panel right, pill label, heading, copy, orange button + text link. |
 | 14 | Full-width navy band | `.c-band` | Full-width Container + Heading + Button | 4 | Short call to action across the full page width. |
 | 15 | Teal tip band | `.c-tip-band` | Saved section: Container (teal tint, radius 26) | 17 | Heading and copy left, navy button right. |
-| 16 | Newsletter band | `.c-newsletter` | Saved section: Form widget (email + submit) | 14 | "Stay up to date" sign-up. |
+| 16 | Newsletter band | `.c-newsletter` | Saved section: Form widget (email + submit) | 13 | "Stay up to date" sign-up. |
 | 17 | Numbered rows | `.c-steps` | Container rows: Heading (number) + Heading + Text Editor | 4 | 01 / 02 / 03 reasons or steps. |
 | 18 | Stat / fact tiles | `.c-stats` | Counter widgets in a Grid container | 21 | Variants: tiles, stacked, bar (overlaps the hero), navy. |
 | 19 | Video | `.c-video` | Video widget (YouTube / Vimeo / self-hosted) | 4 | Poster, play button, title, optional chapter pills. |
@@ -52,9 +52,9 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 45 | Eligibility checker | `.c-checker` | Form widget (Pro) with select fields; results need custom logic or a simple redirect | 2 | Event type, delegates and year with a call to action. |
 | 46 | Climate chart | `.c-climate-chart` | HTML widget with an inline SVG chart (or an image); data from the Bureau of Meteorology | 2 | Temperature and rainfall by month. |
 | 47 | 404 | `.c-not-found` | Theme Builder > 404 | 2 | Search and quick links. |
-| 48 | Acknowledgement of Country | `.c-ack` | Part of the Footer template | 53 | Fixed text. |
-| 49 | Partner strip | `.c-partners` | Part of the Footer template: Image widgets + Text Editor | 53 | Queensland Government, Legends Global, accreditations and the ticket-scam warning. |
-| 50 | Footer | `.c-footer` | Theme Builder > Footer | 53 | Logo, address, Subscribe, social, link columns, legal row. |
+| 48 | Acknowledgement of Country | `.c-ack` | Part of the Footer template | 52 | Fixed text. |
+| 49 | Partner strip | `.c-partners` | Part of the Footer template: Image widgets + Text Editor | 52 | Queensland Government, Legends Global, accreditations and the ticket-scam warning. |
+| 50 | Footer | `.c-footer` | Theme Builder > Footer | 52 | Logo, address, Subscribe, social, link columns, legal row. |
 
 ## Templates (one layout, many entries)
 

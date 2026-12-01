@@ -3,27 +3,8 @@ from ccc import *
 def crumbs(title, id):
     return [('Home', 'home'), ('About', 'about'), (title, id)]
 
-def about():
-    return page('about', 'About the Centre', 'about/index.html', 'about', 'CCC_about_concept_v2', nav='About overview', group='About', elementor='Page (section parent)', body=[
-        hero('A world-class venue between two World Heritage sites.', 'Learn about the Centre, our people, our commitments and our place in Cairns.', 'centre-exterior-dusk', 'About',
-             [('About us', '@about/about-us'), ('Contact the team', '@contact')],
-             stats_=[('2,500', 'delegates in our largest conferences'), ('1996', 'opened in Cairns'), ('2&times;', "AIPC World's Best Congress Centre"), ('450+', 'venues in the Legends Global network')]),
-        cards([dict(img='centre-exterior-dusk', badge='Our story', title='About us', text='Who we are, who manages the Centre and what we stand for.', link=('About us', '@about/about-us')),
-               dict(img='ph:Photo: sun blade facade', badge='Our expansion', title='Expansion', text='A major expansion completed in 2021, with new spaces and upgraded technology.', link=('Our expansion', '@about/expansion')),
-               dict(img='rainforest-fig-tree', badge='Sustainability', title='Sustainability', text='Designed for energy efficiency and a lighter footprint.', link=('Our commitment', '@about/sustainability')),
-               dict(img='ph:Photo: turtle', badge='Community', title='Community engagement', text='Partnerships supporting reef, turtle and rainforest conservation.', link=('Our community work', '@about/community')),
-               dict(img='ph:Reconciliation artwork', badge='First Nations', title='First Nations and Burii', text='Our reconciliation journey and the Burii dining experience.', link=('Learn more', '@about/reconciliation')),
-               dict(img='ph:Photo: awards', badge='Awards', title='Awards and accreditations', text='Recognised by industry and clients since 1996.', link=('Our awards', '@about/awards')),
-               dict(img='ph:Photo: partners', badge='Partners', title='Our partners', text='The organisations we work with and are proud to support.', link=('Our partners', '@about/partners')),
-               dict(img='ph:Photo: client event', badge='Clients', title='Our clients', text='Associations, governments and companies that choose Cairns.', link=('Our clients', '@about/clients')),
-               dict(img='ph:Photo: team', badge='Careers', title='Careers', text='Join a team that delivers major events.', link=('Careers', '@about/careers'))],
-              3, 'Explore the Centre', 'Choose a topic to get started.', variant='tall'),
-        newsletter(),
-        note('Concept only: content is from the current site; items in brackets and photos are to be confirmed.'),
-    ])
-
 def about_us():
-    return page('about/about-us', 'About us', 'about/about-us.html', 'about', 'CCC_about_us_concept_v1', group='About', body=[
+    return page('about', 'About us', 'about/index.html', 'about', 'CCC_about_us_concept_v1', nav='About', group='About', elementor='Page (section parent)', crumbs=[('Home', 'home'), ('About', 'about')], body=[
         hero('An international, purpose-built venue.', 'Set between the Great Barrier Reef and the Wet Tropics Rainforest, in the heart of Cairns.', 'cairns-esplanade-aerial', 'About us',
              [('Download our brochure', '#'), ('Contact the team', '@contact')]),
         stats([('2,500', 'delegate conferences'), ('7 km', 'from Cairns Airport'), ('EarthCheck', 'certified'), ('Qld Govt', 'owned, managed by Legends Global')], 'panel'),
@@ -34,13 +15,20 @@ def about_us():
                   ('2021', 'Expansion complete', 'A major expansion and refurbishment.'), ('2026', '30 years', 'Innovate RAP 2026 to 2028 launched.', True)], 'Our journey', horizontal=True),
         split('Part of a global network', 'Legends Global provides venue management, hospitality and sales services across more than 450 venues, hosting 20,000 events and 165 million guests a year.',
               'ph:Photo: team', 'Legends Global', bullets=['Over 450 venues', '20,000 events a year', '165 million guests a year'], btns=[('Visit Legends Global', '#', 'link')], tone='tint'),
+        cards([dict(img='ph:Photo: client event', badge='Testimonials', title='Testimonials', text='What associations, governments and companies say about hosting with us.', link=('Read testimonials', '@about/testimonials')),
+               dict(img='rainforest-fig-tree', badge='Sustainability', title='Sustainability', text='Designed for energy efficiency and a lighter footprint.', link=('Our commitment', '@about/sustainability')),
+               dict(img='ph:Photo: turtle', badge='Community', title='Community engagement', text='Partnerships supporting reef, turtle and rainforest conservation.', link=('Our community work', '@about/community')),
+               dict(img='ph:Reconciliation artwork', badge='First Nations', title='Reconciliation journey', text='Our reconciliation commitments and First Nations partnerships.', link=('Learn more', '@about/reconciliation')),
+               dict(img='ph:Photo: awards', badge='Awards', title='Awards and accreditations', text='Recognised by industry and clients since 1996.', link=('Our awards', '@about/awards')),
+               dict(img='ph:Photo: team', badge='Careers', title='Careers', text='Join a team that delivers major events.', link=('Careers', '@about/careers'))],
+              3, 'More about the Centre', 'Choose a topic to get started.', variant='tall'),
         cta_band('Take the Centre with you', 'Download our brochure for an overview of our spaces and services.', 'ph:Brochure cover', 'Our brochure', [('View the brochure', '#'), ('Explore rooms and spaces', '@plan/rooms-and-spaces', 'link-light')]),
         note('Concept only: content is from the current site; items in brackets and photos are to be confirmed.'),
     ])
 
 def clients():
-    return page('about/clients', 'Our clients', 'about/clients.html', 'about', 'CCC_clients_concept_v1', group='About', nav='Clients', crumbs=crumbs('Clients', 'about/clients'), body=[
-        hero('Trusted by leading organisations.', 'Associations, governments and companies choose Cairns for events that matter.', 'plenary-conference-screens', 'Clients',
+    return page('about/testimonials', 'Testimonials', 'about/testimonials.html', 'about', 'CCC_clients_concept_v1', group='About', nav='Testimonials', crumbs=crumbs('Testimonials', 'about/testimonials'), body=[
+        hero('Trusted by leading organisations.', 'Associations, governments and companies choose Cairns for events that matter.', 'plenary-conference-screens', 'Testimonials',
              [('Start your enquiry', '@contact/sales-enquiry'), ('Read client stories', '#client-stories')],
              stats_=[('[Number]', 'events hosted each year'), ('[Number]', 'delegates welcomed'), ('[%]', 'repeat clients'), ('2,500', 'largest conference capacity')]),
         logos(['[Client logo]'] * 10, 'Who hosts with us', '[Client logos to add, subject to client approval.]'),
@@ -196,4 +184,4 @@ def burii():
     ])
 
 def pages():
-    return [about(), about_us(), clients(), expansion(), partners(), sustainability(), community(), awards(), reconciliation(), careers(), burii()]
+    return [about_us(), clients(), expansion(), partners(), sustainability(), community(), awards(), reconciliation(), careers(), burii()]

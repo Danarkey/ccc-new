@@ -186,15 +186,23 @@ def note(text):
 # --------------------------------------------------------------------------
 NAV = [
   ('plan', 'Plan', [
-    ('Planning', ['plan', 'plan/why-cairns', 'plan/rooms-and-spaces', 'plan/virtual-tour', 'plan/menus', 'plan/audio-visual', 'plan/local-produce-map', 'plan/event-funding', 'plan/key-industries', 'plan/planner-resources', 'plan/exhibitor-resources']),
-    ('Event types', ['plan/conventions', 'plan/exhibitions', 'plan/meetings', 'plan/gala-dinners', 'plan/christmas-functions', 'plan/concerts']),
+    ('Planning', ['plan/why-cairns', 'plan/rooms-and-spaces', 'plan/menus', 'plan/audio-visual', 'plan/event-funding', 'plan/virtual-tour', 'plan/planner-resources', 'plan/exhibitor-resources']),
+    ('Events', ['plan/conventions', 'plan/exhibitions', 'plan/meetings', 'plan/gala-dinners', 'plan/concerts', 'plan/christmas-functions']),
   ]),
-  ('visit', 'Visit', [(None, ['visit', 'visit/discover-cairns', 'visit/accommodation', 'visit/things-to-do', 'visit/food-and-drink', 'visit/accessibility', 'visit/car-park'])]),
+  ('visit', 'Visit', [(None, ['visit/discover-cairns', 'visit/accommodation', 'visit/things-to-do', 'visit/food-and-drink', 'visit/accessibility', 'visit/car-park'])]),
   ('whats-on', "What's On", None),
-  ('about', 'About', [(None, ['about', 'about/about-us', 'about/clients', 'about/expansion', 'about/partners', 'about/sustainability', 'about/community', 'about/awards', 'about/reconciliation', 'about/burii', 'about/careers'])]),
+  ('about', 'About', [(None, ['about/testimonials', 'about/sustainability', 'about/community', 'about/awards', 'about/reconciliation', 'about/careers'])]),
   ('news-media', 'News &amp; Media', [(None, ['news-media', 'news-media/media-releases', 'news-media/case-studies', 'news-media/featured-blogs', 'news-media/newsletters', 'news-media/media-library'])]),
   ('contact', 'Contact', None),
 ]
+# Menu labels (override the page's own nav label in the header dropdowns only)
+NAV_MENU_LABELS = {
+  'plan/why-cairns': 'Why Cairns', 'plan/rooms-and-spaces': 'Rooms and Spaces', 'plan/menus': 'Menus', 'plan/audio-visual': 'Audio Visual',
+  'plan/event-funding': 'Event Funding Support', 'plan/virtual-tour': 'Virtual Tour', 'plan/planner-resources': 'Event Planner Resources',
+  'plan/exhibitor-resources': 'Exhibitor Resources', 'plan/conventions': 'Conventions and Conferences', 'plan/exhibitions': 'Exhibitions',
+  'plan/meetings': 'Meetings and Seminars', 'plan/gala-dinners': 'Functions and Gala Dinners', 'plan/concerts': 'Concerts and Entertainment',
+  'plan/christmas-functions': 'Christmas Functions',
+}
 NAV_LABELS = {}  # page id -> nav label, filled by build
 
 def header(current_section=None):
@@ -207,7 +215,7 @@ def header(current_section=None):
         cols = []
         for gtitle, ids in groups:
             gt = f'<div class="c-nav__col-title">{gtitle}</div>' if gtitle else ''
-            lis = ''.join(f'<li><a href="@{pid}">{NAV_LABELS.get(pid, pid)}</a></li>' for pid in ids)
+            lis = ''.join(f'<li><a href="@{pid}">{NAV_MENU_LABELS.get(pid, NAV_LABELS.get(pid, pid))}</a></li>' for pid in ids)
             cols.append(f'<div class="c-nav__col">{gt}<ul>{lis}</ul></div>')
         mega = ' c-nav__sub--mega' if len(groups) > 1 else ''
         items.append(f'<li class="c-nav__item has-sub{cur}"><a class="c-nav__link" href="@{sid}">{label}</a>'
@@ -215,7 +223,7 @@ def header(current_section=None):
                      f'<div class="c-nav__sub{mega}">{"".join(cols)}</div></li>')
     icons = (f'<a class="c-icon-btn" href="@search" aria-label="Search">{icon("search")}</a>'
              f'<a class="c-icon-btn" href="@plan/virtual-tour" aria-label="Virtual tour">{icon("vr")}</a>'
-             f'<a class="c-icon-btn" href="@visit/car-park" aria-label="Getting here and map">{icon("map")}</a>')
+             f'<a class="c-icon-btn" href="@contact#find-us" aria-label="Find us: location and map">{icon("map")}</a>')
     return (f'<header class="c-header" data-component="header"><div class="l-container c-header__inner">'
             f'<a class="c-header__logo" href="@home"><img src="{{{{root}}}}assets/img/brand/ccc-logo-colour.png" alt="Cairns Convention Centre home" width="245" height="94"></a>'
             f'<button class="c-header__burger" aria-expanded="false" aria-controls="site-nav">{icon("menu")}Menu</button>'
@@ -536,11 +544,11 @@ def calendar(month='January 2027', start_offset=3, days=31, events=(), status=No
             f'<div class="c-calendar__grid">{dows}{cells}</div>{st}</div>')
 
 def whats_on_home(events_):
-    rows = ''.join(f'<a class="c-event-row" href="{e.get("href", "@whats-on/event-show")}"><span class="c-event-row__img">{img(e["img"])}</span><span><span class="c-event-row__date">{t(e["date"])}</span><br>'
-                   f'<span class="c-event-row__title">{t(e["title"])}</span><br>{link("Get tickets", "#") .replace("<a ", "<span ").replace("</a>", "</span>").replace(" href=" + chr(34) + "#" + chr(34), "")}</span></a>' for e in events_)
+    rows = ''.join(f'<a class="c-event-row" href="{e.get("href", "@whats-on/event-show")}"' + (f' data-filter-item data-cats="{attr(e["cats"])}"' if e.get('cats') else '') + f'><span class="c-event-row__img">{img(e["img"])}</span><span><span class="c-event-row__date">{t(e["date"])}</span><br>'
+                   f'<span class="c-event-row__title">{t(e["title"])}</span><br>{link(e.get("cta", "Get tickets"), "#") .replace("<a ", "<span ").replace("</a>", "</span>").replace(" href=" + chr(34) + "#" + chr(34), "")}</span></a>' for e in events_)
     inner = (f'<div class="c-section-head"><div><h2>What\'s On</h2></div><div class="c-section-head__link">{link("View all events", "@whats-on")}</div></div>'
              f'<div class="c-whats-on-home__top"><div class="c-pills" data-filter="home-events"><button class="c-pill" aria-pressed="true" data-value="all" type="button">All events</button>'
-             f'<button class="c-pill" aria-pressed="false" data-value="music" type="button">Music</button><button class="c-pill" aria-pressed="false" data-value="family" type="button">Family</button></div>'
+             f'<button class="c-pill" aria-pressed="false" data-value="music" type="button">Music</button><button class="c-pill" aria-pressed="false" data-value="family" type="button">Family</button><button class="c-pill" aria-pressed="false" data-value="conferences" type="button">Conferences</button></div>'
              f'<span class="c-whats-on-home__eyebrow">Coming up next</span></div>'
              f'<div class="c-whats-on-home__grid">{calendar(status="No events in January &middot; Next: February")}'
              f'<div class="c-whats-on-home__list" id="home-events">{rows}<div>{btn("See February events", "@whats-on", "dark", size="lg")}</div></div></div>'

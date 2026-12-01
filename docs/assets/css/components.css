@@ -106,7 +106,7 @@ main > section.is-flush { padding-block: 0; }
 .c-nav { margin-left: auto; }
 .c-nav__list { list-style: none; display: flex; align-items: center; gap: 4px; padding: 0; }
 .c-nav__item { position: relative; display: flex; align-items: center; }
-.c-nav__link { display: flex; align-items: center; gap: 4px; padding: 10px 12px; color: var(--e-global-color-primary); font-weight: 650; font-size: 15.5px; letter-spacing: -0.01em; border-radius: 10px; }
+.c-nav__link { display: flex; align-items: center; gap: 4px; padding: 10px 12px; color: var(--e-global-color-primary); font-weight: 650; font-size: 15.5px; border-radius: 10px; }
 .c-nav__link:hover, .c-nav__item.is-current > .c-nav__link { background: var(--e-global-color-card-tint); text-decoration: none; }
 .c-nav__toggle { display: inline-flex; border: 0; background: none; padding: 4px; margin-left: -10px; cursor: pointer; color: var(--e-global-color-primary); }
 .c-nav__toggle svg { width: 16px; height: 16px; }
@@ -179,7 +179,7 @@ main > .c-hero-home { padding-block: 0; }
 .c-hero-home__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .c-hero-home::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(4,20,52,.6) 0%, rgba(4,20,52,.25) 55%, rgba(4,20,52,0) 80%), linear-gradient(0deg, rgba(4,20,52,.55) 0%, rgba(4,20,52,0) 30%); }
 .c-hero-home__eyebrow { display: inline-block; font-size: 15px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; padding-bottom: 12px; border-bottom: 3px solid #fff; margin-bottom: 34px; }
-.c-hero-home__title { color: #fff; font-size: calc(var(--ccc-fs-display) * 1.08); line-height: 1.0; letter-spacing: -0.03em; max-width: 10.5ch; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
+.c-hero-home__title { color: #fff; font-size: calc(var(--ccc-fs-display) * 1.08); line-height: 1.05; letter-spacing: -0.015em; max-width: 10.5ch; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
 .c-hero-home .c-btn-row { margin-top: 40px; }
 .c-hero-home__play { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); width: 72px; height: 72px; border-radius: 50%; border: 3px solid #fff; background: rgba(4,20,52,.35); display: grid; place-items: center; color: #fff; cursor: pointer; }
 .c-hero-home__play svg { width: 30px; height: 30px; margin-left: 4px; }
@@ -214,7 +214,7 @@ main > .c-hero-home { padding-block: 0; }
 
 /* Intro split: big heading left, copy right with a divider */
 .c-intro-split__grid { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; }
-.c-intro-split__title { font-size: var(--ccc-fs-display); line-height: 1.02; letter-spacing: -0.03em; }
+.c-intro-split__title { font-size: var(--ccc-fs-display); line-height: 1.02; letter-spacing: -0.015em; }
 .c-intro-split--h2 .c-intro-split__title { font-size: var(--ccc-fs-h2); }
 .c-intro-split__body { border-left: 2px solid var(--e-global-color-primary); padding-left: 48px; font-size: var(--ccc-fs-lead); }
 .c-intro-split--plain .c-intro-split__body { border-left: 0; padding-left: 0; font-size: var(--ccc-fs-body); }
@@ -410,8 +410,8 @@ main > .c-hero-home { padding-block: 0; }
 .c-tour-banner__box > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .c-tour-banner__box::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(6,31,86,.9) 0%, rgba(10,47,110,.55) 50%, rgba(10,47,110,.1) 100%); }
 .c-tour-banner__content { padding: 34px 36px; flex: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-.c-tour-banner h2 { color: #fff; font-size: 30px; margin: 10px 0 6px; }
-.c-tour-banner p { margin: 0; max-width: 520px; }
+.c-tour-banner__box h2 { color: #fff; font-size: 30px; margin: 10px 0 6px; }
+.c-tour-banner__box p { margin: 0; max-width: 520px; }
 .c-tour-banner .c-video__play { left: auto; right: 14%; top: 45%; }
 .c-tour-banner--compact .c-tour-banner__box { min-height: 200px; }
 @media (max-width: 767px) { .c-tour-banner .c-video__play { right: 20px; top: 20px; transform: none; width: 54px; height: 54px; } .c-tour-banner__content { padding: 26px 22px; } }
@@ -985,3 +985,9 @@ p.c-intro-split__title { font-size: 22px !important; line-height: 1.4 !important
 .c-map-ph__pin { width: 22px; height: 22px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--e-global-color-accent); box-shadow: 0 4px 10px rgba(0,0,0,.2); }
 .c-map-ph__label { position: absolute; bottom: 14px; left: 14px; right: 14px; text-align: center; font-size: 12.5px; color: var(--e-global-color-muted); }
 @media (max-width: 767px) { .c-split__card--find { grid-template-columns: 1fr; } }
+
+/* ---------- Fixes 1 Dec: Discover Cairns ---------- */
+section.c-prose { max-width: none; }
+.c-prose__grid .c-prose { max-width: 760px; }
+.c-card--overlay .c-card__meta { color: rgba(255,255,255,.92); }
+.c-card--overlay.c-card--top::after { background: linear-gradient(180deg, rgba(4,20,52,.82) 0%, rgba(4,20,52,.45) 45%, rgba(4,20,52,.15) 75%, rgba(4,20,52,.35) 100%); }

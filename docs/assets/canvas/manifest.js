@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "30 Nov 2026 20:46",
+ "built": "01 Dec 2026 13:01",
  "sections": [
   [
    "home",
@@ -110,7 +110,7 @@ window.CCC_MANIFEST = {
   },
   {
    "id": "plan",
-   "title": "Plan overview",
+   "title": "Plan",
    "path": "plan/index.html",
    "section": "plan",
    "group": "Plan",
@@ -2254,7 +2254,7 @@ window.CCC_MANIFEST = {
   },
   {
    "id": "visit",
-   "title": "Visit overview",
+   "title": "Visit",
    "path": "visit/index.html",
    "section": "visit",
    "group": "Visit",
@@ -2373,13 +2373,13 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "cta-band",
+     "c": "section-head",
      "v": "",
      "cid": 8,
      "id": ""
     },
     {
-     "c": "section-head",
+     "c": "cta-band",
      "v": "",
      "cid": 9,
      "id": ""
@@ -3140,74 +3140,13 @@ window.CCC_MANIFEST = {
   },
   {
    "id": "about",
-   "title": "About overview",
+   "title": "About",
    "path": "about/index.html",
-   "section": "about",
-   "group": "About",
-   "mockup": "CCC_about_concept_v2",
-   "template": "",
-   "elementor": "Page (section parent)",
-   "status": "Built",
-   "components": [
-    {
-     "c": "header",
-     "v": "",
-     "cid": 1,
-     "id": ""
-    },
-    {
-     "c": "breadcrumb",
-     "v": "",
-     "cid": 2,
-     "id": ""
-    },
-    {
-     "c": "hero",
-     "v": "stats",
-     "cid": 3,
-     "id": ""
-    },
-    {
-     "c": "cards",
-     "v": "tall",
-     "cid": 4,
-     "id": ""
-    },
-    {
-     "c": "newsletter",
-     "v": "",
-     "cid": 5,
-     "id": ""
-    },
-    {
-     "c": "ack",
-     "v": "",
-     "cid": 6,
-     "id": ""
-    },
-    {
-     "c": "partners",
-     "v": "",
-     "cid": 7,
-     "id": ""
-    },
-    {
-     "c": "footer",
-     "v": "",
-     "cid": 8,
-     "id": ""
-    }
-   ]
-  },
-  {
-   "id": "about/about-us",
-   "title": "About us",
-   "path": "about/about-us.html",
    "section": "about",
    "group": "About",
    "mockup": "CCC_about_us_concept_v1",
    "template": "",
-   "elementor": "Page",
+   "elementor": "Page (section parent)",
    "status": "Built",
    "components": [
     {
@@ -3253,35 +3192,41 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "cta-band",
-     "v": "",
+     "c": "cards",
+     "v": "tall",
      "cid": 8,
      "id": ""
     },
     {
-     "c": "ack",
+     "c": "cta-band",
      "v": "",
      "cid": 9,
      "id": ""
     },
     {
-     "c": "partners",
+     "c": "ack",
      "v": "",
      "cid": 10,
      "id": ""
     },
     {
-     "c": "footer",
+     "c": "partners",
      "v": "",
      "cid": 11,
+     "id": ""
+    },
+    {
+     "c": "footer",
+     "v": "",
+     "cid": 12,
      "id": ""
     }
    ]
   },
   {
-   "id": "about/clients",
-   "title": "Clients",
-   "path": "about/clients.html",
+   "id": "about/testimonials",
+   "title": "Testimonials",
+   "path": "about/testimonials.html",
    "section": "about",
    "group": "About",
    "mockup": "CCC_clients_concept_v1",

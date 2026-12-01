@@ -1,7 +1,7 @@
 from ccc import *
 
 def visit():
-    return page('visit', 'Plan your visit', 'visit/index.html', 'visit', 'CCC_visit_concept_v4', nav='Visit overview', group='Visit', elementor='Page (section parent)', body=[
+    return page('visit', 'Plan your visit', 'visit/index.html', 'visit', 'CCC_visit_concept_v4', nav='Visit', group='Visit', elementor='Page (section parent)', body=[
         hero('Plan your visit<br>to the Centre.', 'Everything you need before you arrive: where to stay, what to do, and how to get here and around.', 'esplanade-sunset-reflection', 'Visit',
              [('Getting here', '@visit/car-park'), ("What's on", '@whats-on')]),
         jump_pills([('Cairns', '@visit/discover-cairns'), ('Accommodation', '@visit/accommodation'), ('Things to do', '@visit/things-to-do'), ('Food &amp; Drink', '@visit/food-and-drink'), ('Accessibility', '@visit/accessibility'), ('Car park', '@visit/car-park')]),
@@ -38,10 +38,10 @@ def discover():
         climate_chart(intro='Average monthly temperature and rainfall at Cairns Airport. Source: Bureau of Meteorology.',
                       facts=[('26&ndash;32°C', 'Average daily maximum, in every month of the year'), ('27 mm', 'Average August rainfall, the driest month'), ('438 mm', 'Average February rainfall, the wettest month')]),
         cards(todo, 3, 'Things to do', "From the Reef to the rainforest, there's something for every kind of visitor."),
+        btn_row([('Explore all things to do', '@visit/things-to-do', 'dark'), ('Browse every experience, tour and activity in Tropical North Queensland.', '#', 'link')]),
         cta_band('Country, culture and connection.', '[Acknowledgement of Traditional Owners: wording to be confirmed with the relevant Traditional Owners.] Cairns sits on a living First Nations landscape. [Copy to confirm.]',
                  'ph:First Nations photo, with permission', 'Culture &amp; Country', [('Discover First Nations experiences', '#', 'link-light')], reverse=True),
-        btn_row([('Explore all things to do', '@visit/things-to-do', 'dark'), ('Browse every experience, tour and activity in Tropical North Queensland.', '#', 'link')]),
-        split('Taste the tropics.', 'From waterfront dining to tropical fruit markets, Cairns is built for long lunches and late dinners. [Copy to confirm.]', 'trinity-lounge', 'Food &amp; drink',
+        split('Taste the tropics.', 'From waterfront dining to tropical fruit markets, Cairns is built for long lunches and late dinners. [Copy to confirm.]', 'food-share-plates', 'Food &amp; drink',
               extra=deflist([('Waterfront dining', 'Seafood and sunsets on the Esplanade'), ('Markets &amp; local produce', 'Tropical fruit, coffee and bush foods'), ('Bars &amp; rooftops', 'Cocktails with a view'), ('Breakfast &amp; coffee', 'Where the locals start the day')]),
               btns=[('Explore food &amp; drink', '@visit/food-and-drink', 'link')], tone='flat'),
         tour_banner('[Number] rooms within walking distance of the Centre', None, 'esplanade-sunset-reflection', None, ('Explore accommodation', '@visit/accommodation'), play=False,

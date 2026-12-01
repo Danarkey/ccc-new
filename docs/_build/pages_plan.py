@@ -46,7 +46,7 @@ TAILOR = [
 ]
 
 def plan_page():
-    return page('plan', 'Plan your event', 'plan/index.html', 'plan', 'CCC_plan_concept_v6', nav='Plan overview', group='Plan', elementor='Page (section parent)', body=[
+    return page('plan', 'Plan your event', 'plan/index.html', 'plan', 'CCC_plan_concept_v6', nav='Plan', group='Plan', elementor='Page (section parent)', body=[
         hero('Exceptional events<br>begin in Cairns.', 'Smooth, flexible event planning with a team behind you, from conferences and galas to exhibitions and meetings.',
              'plenary-conference-screens', 'Plan', [('Start your enquiry', '@contact/sales-enquiry'), ('Explore spaces', '@plan/rooms-and-spaces')]),
         jump_pills(['Event types', ('The venue', '#explore-the-venue'), ('Tailor your event', '#tailor-your-event'), ('Beyond the venue', '#plan-beyond-the-venue'), ('Resources', '#planning-resources')]),

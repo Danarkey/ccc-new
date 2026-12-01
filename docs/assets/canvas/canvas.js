@@ -443,15 +443,15 @@
   function renderTokens() {
     var T = M.tokens || { colors: [], type: [], layout: [] };
     var sw = T.colors.map(function (c) { return '<div class="cv-swatch"><span style="background:' + esc(c.value) + '"></span><div><strong>' + esc(c.label || c.name) + '</strong><code>--' + esc(c.name) + '</code><small>' + esc(c.value) + (c.note ? ' · ' + esc(c.note) : '') + '</small></div></div>'; }).join('');
-    var ty = T.type.map(function (r) { return '<tr><td><code>--' + esc(r.name) + '</code></td><td>' + esc(r.d) + '</td><td>' + esc(r.t || r.d) + '</td><td>' + esc(r.m || r.t || r.d) + '</td><td><span style="font-family:DM Sans;font-weight:' + (r.name.indexOf('h') > 0 || r.name.indexOf('display') > 0 ? 700 : 430) + ';font-size:' + esc(r.d) + ';color:#0A2F6E;line-height:1.1">Aa</span></td></tr>'; }).join('');
+    var ty = T.type.map(function (r) { return '<tr><td><code>--' + esc(r.name) + '</code></td><td>' + esc(r.d) + '</td><td>' + esc(r.t || r.d) + '</td><td>' + esc(r.m || r.t || r.d) + '</td><td><span style="font-family:Source Sans 3;font-weight:' + (r.name.indexOf('h') > 0 || r.name.indexOf('display') > 0 ? 700 : 430) + ';font-size:' + esc(r.d) + ';color:#0A2F6E;line-height:1.1">Aa</span></td></tr>'; }).join('');
     var lay = T.layout.map(function (r) { return '<tr><td><code>--' + esc(r.name) + '</code></td><td>' + esc(r.d) + '</td><td>' + esc(r.t || r.d) + '</td><td>' + esc(r.m || r.t || r.d) + '</td><td>' + esc(r.note || '') + '</td></tr>'; }).join('');
     $('#cv-tokens').innerHTML = '<div class="cv-tok"><h2>Design tokens</h2><p>Every value on the site comes from <code>assets/css/tokens.css</code>. Names follow Elementor\'s globals, so each line maps straight into <b>Site Settings</b>. Change a value there and the whole site follows.</p>' +
       '<h3>Global Colors</h3><div class="cv-swatches">' + sw + '</div>' +
-      '<h3>Typography (DM Sans)</h3><table class="cv-table"><thead><tr><th>Token</th><th>Desktop</th><th>Tablet &le;1024</th><th>Mobile &le;767</th><th>Sample</th></tr></thead><tbody>' + ty + '</tbody></table>' +
+      '<h3>Typography (Source Sans 3)</h3><table class="cv-table"><thead><tr><th>Token</th><th>Desktop</th><th>Tablet &le;1024</th><th>Mobile &le;767</th><th>Sample</th></tr></thead><tbody>' + ty + '</tbody></table>' +
       '<h3>Layout, spacing and shape</h3><table class="cv-table"><thead><tr><th>Token</th><th>Desktop</th><th>Tablet</th><th>Mobile</th><th>Used for</th></tr></thead><tbody>' + lay + '</tbody></table>' +
       '<h3>Elementor set-up checklist</h3><ol class="cv-checklist">' +
       '<li><b>Site Settings &gt; Global Colors:</b> primary, secondary, text and accent as above, then add each custom colour with the same name.</li>' +
-      '<li><b>Site Settings &gt; Global Fonts:</b> DM Sans for Primary (700), Secondary (600), Text (430) and Accent (650), with the tablet and mobile sizes above.</li>' +
+      '<li><b>Site Settings &gt; Global Fonts:</b> Source Sans 3 for Primary (700), Secondary (600), Text (430) and Accent (650), with the tablet and mobile sizes above.</li>' +
       '<li><b>Site Settings &gt; Layout:</b> content width 1200px, widget space 20px, breakpoints tablet 1024px and mobile 767px.</li>' +
       '<li><b>Site Settings &gt; Buttons:</b> fully rounded, 15px / 650, orange primary; save navy, outline and light styles as global widgets or classes.</li>' +
       '<li><b>Custom CSS classes:</b> paste each component\'s <code>c-</code> class into the container\'s CSS Classes field so <code>components.css</code> rules carry across.</li></ol></div>';
