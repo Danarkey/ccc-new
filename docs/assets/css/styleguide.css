@@ -1,0 +1,19 @@
+/* Style guide page only (components.html). Not part of the site build for Elementor. */
+.sg-head { background: #F6FAFD; border-top: 1px solid var(--e-global-color-divider); border-bottom: 1px solid var(--e-global-color-divider); padding: 18px 0; margin-top: 36px; }
+.sg-head .l-container { display: flex; gap: 18px; align-items: flex-start; }
+.sg-num { font-size: 13px; font-weight: 800; color: #fff; background: var(--e-global-color-primary); border-radius: 8px; padding: 4px 8px; margin-top: 4px; }
+.sg-head h2 { font-size: 22px; }
+.sg-head p { margin: 4px 0 0; font-size: 14px; }
+.sg-head code { background: #fff; border: 1px solid var(--e-global-color-border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+.sg-notes { color: var(--e-global-color-muted); }
+.sg-swatches { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.sg-swatch { display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; }
+.sg-swatch span { height: 64px; border-radius: 12px; border: 1px solid var(--e-global-color-border); margin-bottom: 6px; }
+.sg-swatch code { font-size: 11px; color: var(--e-global-color-muted); word-break: break-all; }
+.sg-types { display: grid; gap: 10px; }
+.sg-type { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: baseline; border-bottom: 1px solid var(--e-global-color-divider); padding-bottom: 10px; }
+.sg-type small { font-size: 12px; color: var(--e-global-color-muted); }
+.sg-shapes { display: flex; gap: 14px; flex-wrap: wrap; }
+.sg-shapes div { width: 140px; height: 80px; background: var(--e-global-color-card-tint); border: 1.5px solid var(--e-global-color-border); display: grid; place-items: center; font-size: 13px; font-weight: 650; color: var(--e-global-color-primary); }
+@media (max-width: 1024px) { .sg-swatches { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 767px) { .sg-swatches { grid-template-columns: repeat(2, 1fr); } .sg-type { grid-template-columns: 1fr; gap: 4px; } }

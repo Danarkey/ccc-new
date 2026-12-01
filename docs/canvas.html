@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Website canvas | Cairns Convention Centre</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/canvas/canvas.css">
+</head>
+<body>
+<header class="cv-top">
+  <a class="cv-brand" href="index.html" title="Open the homepage">
+    <img src="assets/img/brand/ccc-logo-colour.png" alt="Cairns Convention Centre">
+    <span><strong>Website canvas</strong><small id="cv-built">Pages, components and tokens</small></span>
+  </a>
+  <nav class="cv-tabs" role="tablist" aria-label="Canvas pages">
+    <button role="tab" data-tab="site" aria-selected="true">Site map</button>
+    <button role="tab" data-tab="components" aria-selected="false">Components</button>
+    <button role="tab" data-tab="tokens" aria-selected="false">Tokens</button>
+  </nav>
+  <button class="cv-pages-btn" id="cv-pages-btn" aria-controls="cv-tree">&#9776; Pages</button>
+  <div class="cv-controls">
+    <div class="cv-seg" id="cv-device" role="group" aria-label="Device width">
+      <button data-device="d" title="Desktop, 1440px wide">Desktop</button>
+      <button data-device="x" title="The mockups' own width, 1086px">1086</button>
+      <button data-device="t" title="Tablet, 1024px wide">Tablet</button>
+      <button data-device="m" title="Mobile, 390px wide">Mobile</button>
+    </div>
+    <div class="cv-seg" id="cv-mode" role="group" aria-label="What to show">
+      <button data-mode="build" title="The built HTML pages">Build</button>
+      <button data-mode="mock" title="The approved PNG mockups">Mockups</button>
+      <button data-mode="side" title="Build and mockup next to each other">Side by side</button>
+      <button data-mode="overlay" title="Mockup laid over the build">Overlay</button>
+    </div>
+    <label class="cv-check" title="Outline every component (O)"><input type="checkbox" id="cv-outlines"> Components</label>
+    <div class="cv-zoom">
+      <button id="cv-zoom-out" aria-label="Zoom out">&minus;</button>
+      <button id="cv-zoom-label" title="Zoom to 100% (1)">10%</button>
+      <button id="cv-zoom-in" aria-label="Zoom in">+</button>
+      <button id="cv-fit" title="Fit everything (0)">Fit</button>
+    </div>
+  </div>
+</header>
+
+<aside class="cv-left" aria-label="Layers">
+  <div class="cv-left__head">
+    <strong id="cv-left-title">Pages</strong>
+    <input type="search" id="cv-search" placeholder="Filter pages or components">
+  </div>
+  <div class="cv-tree" id="cv-tree"></div>
+</aside>
+
+<main class="cv-stage" id="cv-stage" tabindex="0" aria-label="Canvas">
+  <div class="cv-world" id="cv-world"></div>
+  <div class="cv-tokens" id="cv-tokens" hidden></div>
+  <div class="cv-floating" id="cv-overlay-ui" hidden>
+    <label>Mockup opacity <input type="range" id="cv-opacity" min="0" max="100" value="50"></label>
+    <label class="cv-check"><input type="checkbox" id="cv-diff"> Difference</label>
+  </div>
+  <div class="cv-toast" id="cv-toast" hidden></div>
+  <div class="cv-help" id="cv-help">
+    <strong>Getting around</strong>
+    <span>Drag or scroll to pan &middot; <kbd>Ctrl</kbd>/<kbd>&#8984;</kbd> + scroll or pinch to zoom &middot; Double-click a page to zoom in &middot;
+    <kbd>&larr;</kbd><kbd>&rarr;</kbd> next page &middot; <kbd>0</kbd> fit &middot; <kbd>1</kbd> 100% &middot; <kbd>O</kbd> outlines</span>
+    <button id="cv-help-close" aria-label="Hide tips">&times;</button>
+  </div>
+</main>
+
+<aside class="cv-right" id="cv-inspector" aria-label="Inspector"></aside>
+
+<script src="assets/canvas/manifest.js"></script>
+<script src="assets/canvas/canvas.js"></script>
+</body>
+</html>

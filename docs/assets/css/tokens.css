@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Cairns Convention Centre: design tokens
+   --------------------------------------------------------------------------
+   Every colour, font, size, radius and shadow used on the site lives here.
+   Names follow Elementor's global naming so each one maps straight into
+   Site Settings > Global Colors / Global Fonts when the site moves to
+   WordPress. Change a value here and it updates everywhere.
+   Values measured from the approved mockups. Confirm against brand guidelines.
+   ========================================================================== */
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin-opsz-normal.woff2") format("woff2-variations");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin-opsz-italic.woff2") format("woff2-variations");
+  font-weight: 100 1000;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Global Colors: Elementor system colours ---- */
+  --e-global-color-primary: #0A2F6E;    /* Navy: headings, nav, dark buttons, CTA bands */
+  --e-global-color-secondary: #0080AA;  /* Accent teal-blue: pill labels, links, small accents */
+  --e-global-color-text: #282A64;       /* Body: body copy */
+  --e-global-color-accent: #FC4C02;     /* Orange: primary call-to-action buttons */
+
+  /* ---- Global Colors: custom ---- */
+  --e-global-color-muted: #5F7396;      /* Muted grey: breadcrumbs, captions, meta */
+  --e-global-color-footer: #061E52;     /* Footer navy: footer background */
+  --e-global-color-deep-teal: #014657;  /* Deep teal: header Enquire Now button */
+  --e-global-color-ack: #0662A0;        /* Acknowledgement blue: Acknowledgement of Country band */
+  --e-global-color-teal-tint: #C7F3F4;  /* Teal tint: tip bands, help cards, number circles */
+  --e-global-color-card-tint: #E7F3F9;  /* Card tint: soft cards, tinted sections, form fields */
+  --e-global-color-pill-tint: #D9F2F9;  /* Pill tint: pill label backgrounds on white */
+  --e-global-color-border: #D6E5F0;     /* Border: card and pill outlines */
+  --e-global-color-divider: #E4ECF3;    /* Divider: dividers, table rows */
+  --e-global-color-white: #FFFFFF;      /* White: page and card background */
+  --e-global-color-brand-blue: #00A1DE; /* Brand blue: CCC brand blue (test scheme, not adopted) */
+
+  /* ---- Global Fonts ---- */
+  --e-global-typography-primary-font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;   /* Headings */
+  --e-global-typography-primary-font-weight: 700;
+  --e-global-typography-secondary-font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; /* Sub-headings */
+  --e-global-typography-secondary-font-weight: 600;
+  --e-global-typography-text-font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;      /* Body */
+  --e-global-typography-text-font-weight: 430;
+  --e-global-typography-accent-font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;    /* Buttons, pills */
+  --e-global-typography-accent-font-weight: 650;
+
+  /* ---- Type scale (desktop > 1024px) ---- */
+  --ccc-fs-display: 64px;  /* Homepage hero */
+  --ccc-fs-h1: 46px;
+  --ccc-fs-h2: 36px;
+  --ccc-fs-h3: 22px;
+  --ccc-fs-h4: 17px;
+  --ccc-fs-lead: 18px;
+  --ccc-fs-body: 16px;
+  --ccc-fs-small: 14px;
+  --ccc-fs-button: 15px;
+  --ccc-fs-badge: 11.5px;
+  --ccc-fs-stat: 34px;
+  --ccc-lh-tight: 1.1;
+  --ccc-lh-heading: 1.18;
+  --ccc-lh-body: 1.55;
+
+  /* ---- Layout ---- */
+  --ccc-container: 1200px;         /* Elementor: Site Settings > Layout > Content width */
+  --ccc-gutter: 40px;              /* Side padding inside the container */
+  --ccc-section-space: 64px;       /* Vertical gap between sections */
+  --ccc-gap: 20px;                 /* Card grid gap */
+  --ccc-gap-lg: 32px;
+
+  /* ---- Shape ---- */
+  --ccc-radius-card: 20px;
+  --ccc-radius-hero: 24px;
+  --ccc-radius-band: 26px;
+  --ccc-radius-field: 12px;
+  --ccc-radius-pill: 999px;
+  --ccc-shadow-card: 0 5px 18px rgba(0, 50, 90, 0.13);
+  --ccc-shadow-lift: 0 12px 30px rgba(0, 50, 90, 0.18);
+  --ccc-hero-overlay: linear-gradient(90deg, rgba(6, 31, 86, 0.92) 0%, rgba(10, 47, 110, 0.72) 38%, rgba(10, 47, 110, 0.12) 72%, rgba(10, 47, 110, 0) 100%);
+  --ccc-placeholder: linear-gradient(160deg, #2C5C9C 0%, #0A2F6E 100%);
+}
+
+/* ---- Tablet (768px to 1024px) ---- */
+@media (max-width: 1024px) {
+  :root {
+    --ccc-fs-display: 52px;
+    --ccc-fs-h1: 40px;
+    --ccc-fs-h2: 31px;
+    --ccc-fs-h3: 20px;
+    --ccc-fs-stat: 30px;
+    --ccc-gutter: 32px;
+    --ccc-section-space: 56px;
+  }
+}
+
+/* ---- Mobile (767px and below) ---- */
+@media (max-width: 767px) {
+  :root {
+    --ccc-fs-display: 40px;
+    --ccc-fs-h1: 34px;
+    --ccc-fs-h2: 27px;
+    --ccc-fs-h3: 19px;
+    --ccc-fs-lead: 17px;
+    --ccc-fs-body: 16px;
+    --ccc-fs-stat: 28px;
+    --ccc-gutter: 20px;
+    --ccc-section-space: 44px;
+    --ccc-gap: 16px;
+    --ccc-radius-hero: 20px;
+    --ccc-radius-band: 22px;
+  }
+}

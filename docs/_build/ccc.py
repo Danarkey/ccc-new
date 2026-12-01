@@ -1,0 +1,915 @@
+"""
+Cairns Convention Centre: component library for the static build.
+
+Every function here renders ONE component as a top-level <section> with
+class "c-<name>" and data-component="<name>". Each one becomes one Elementor
+container (or saved template / global widget) in the WordPress rebuild.
+
+Conventions used in page content:
+  href="@plan/why-cairns"   link to another page by its id (resolved at build)
+  img="reef-turtle"         photo in assets/img/photos/reef-turtle.jpg
+  img="ph:Executive Chef"   photo still to come: renders a navy placeholder
+  [Square brackets]         placeholder copy: highlighted on the page as [TBC]
+"""
+import re, os
+from html import escape
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PHOTO_DIR = os.path.join(ROOT, 'assets', 'img', 'photos')
+
+# --------------------------------------------------------------------------
+# Component registry: names, Elementor equivalents, notes (feeds canvas + style guide)
+# --------------------------------------------------------------------------
+COMPONENTS = {
+  'header':        ('Header', 'Theme Builder > Header. Nav Menu widget (dropdowns), Icon widgets, Button', 'Global. Search and map icons sit above the Enquire Now button. Burger menu below 1024px.'),
+  'breadcrumb':    ('Breadcrumb', 'Breadcrumbs widget (Yoast or Rank Math)', 'Home > Section > Page'),
+  'hero-home':     ('Homepage video hero', 'Container with background video + Heading + Buttons', 'Full-bleed. Video, captions and the petal brand graphic still to supply.'),
+  'hero':          ('Page hero', 'Container (background image + gradient overlay) + Heading + Buttons. Save as template', 'Pill label, two-line H1, intro, orange primary + white outline button. Variant: stats bar overlapping the bottom.'),
+  'page-title':    ('Page title', 'Container + Heading + Text Editor', 'For pages that open with a tool or listing instead of a photo hero.'),
+  'jump-pills':    ('Jump / tab pills', 'Buttons in a flex container linking to Menu Anchors', 'Active pill is solid navy. Scrolls sideways on mobile.'),
+  'section-head':  ('Section heading', 'Heading + Text Editor (+ Button as text link)', 'H2, one-line intro, optional "View all" link on the right.'),
+  'intro-split':   ('Intro split', 'Container (2 columns) + Heading + Text Editor, left border on column 2', 'Large statement heading left, copy right.'),
+  'prose':         ('Rich text', 'Text Editor', 'Long-form copy.'),
+  'cards':         ('Photo cards grid', 'Loop Grid with a Loop Item template, or Image Box global widgets in a Grid container', 'Variants: default, feature, overlay, soft (tinted, no photo), plain, side, resource (PDF / ONLINE), help ("Can\'t find it?").'),
+  'docs':          ('Document rows', 'Icon Box widgets in a Grid container, or Loop Grid on Resources CPT', 'PDF icon, title, meta, Download link.'),
+  'split':         ('Split feature card', 'Container (2 columns): Image + Heading/Text/Button', 'Image one side, copy the other. Variants: reverse, tint, flat, wide.'),
+  'cta-band':      ('Navy CTA band', 'Saved section / global widget: Container (2 columns, navy background)', 'Image left, navy panel right, pill label, heading, copy, orange button + text link.'),
+  'band':          ('Full-width navy band', 'Full-width Container + Heading + Button', 'Short call to action across the full page width.'),
+  'tip-band':      ('Teal tip band', 'Saved section: Container (teal tint, radius 26)', 'Heading and copy left, navy button right.'),
+  'newsletter':    ('Newsletter band', 'Saved section: Form widget (email + submit)', '"Stay up to date" sign-up.'),
+  'steps':         ('Numbered rows', 'Container rows: Heading (number) + Heading + Text Editor', '01 / 02 / 03 reasons or steps.'),
+  'stats':         ('Stat / fact tiles', 'Counter widgets in a Grid container', 'Variants: tiles, stacked, bar (overlaps the hero), navy.'),
+  'video':         ('Video', 'Video widget (YouTube / Vimeo / self-hosted)', 'Poster, play button, title, optional chapter pills.'),
+  'tour-banner':   ('360 tour banner', 'Container (background image) + Heading + Button', 'Links to the VR tour.'),
+  'events':        ('Event listing', 'Loop Grid on the Events CPT + Taxonomy Filter; calendar needs a plugin (e.g. The Events Calendar)', 'Grid / List / Calendar toggle and category filters.'),
+  'alert':         ('Alert band', 'Icon Box widget in a bordered Container', 'Ticket-scam warning and other notices.'),
+  'whats-on-home': ("What's On (homepage)", 'Container: calendar (plugin) + Loop Grid (3 upcoming) + Form', 'Calendar, next three events and a newsletter line.'),
+  'enquiry':       ('Enquiry block', 'Saved section: Container (2 columns) + Form widget (Pro)', '"Plan your next event" + "Start your enquiry" form card.'),
+  'form':          ('Full form', 'Form widget (Pro), multi-step', 'Contact and sales enquiry pages.'),
+  'faq':           ('Accordion / FAQ', 'Accordion widget (uses <details>, FAQ schema on)', 'First item open.'),
+  'quote':         ('Quote', 'Testimonial widget or Blockquote', 'Client quote with attribution.'),
+  'table':         ('Table', 'TablePress shortcode or HTML widget', 'Capacity charts and the AV matrix.'),
+  'gallery':       ('Gallery', 'Gallery widget (Pro) with lightbox', 'One large image + four small.'),
+  'tiles':         ('Image tiles', 'Image Box widgets in a Grid container', 'Small linked image tiles (Jump to a space).'),
+  'logos':         ('Logo grid', 'Image Carousel or Gallery widget', 'Client and partner logos.'),
+  'list-feature':  ('List + feature card', 'Container (2 columns): Icon List + navy Container', 'Numbered list rows beside a case study card.'),
+  'bento':         ('News bento', 'Loop Grid (Posts) with a featured Loop Item', 'Homepage News & Media.'),
+  'map':           ('Interactive map', 'Embed (Google My Maps / Mapbox) or a map plugin. Decide later', 'Image with pins, popup card, filters and a legend.'),
+  'capacity':      ('Capacity selector', 'Tabs widget: one tab per layout (Single template for Rooms CPT, fields from ACF)', 'Layout list, seating diagram, guests and area.'),
+  'room-browser':  ('Room browser', 'Tabs widget with a Loop Item per room', 'Space pills, photo, specs, capacities.'),
+  'finder':        ('Space finder', 'Custom code (small JS) or a filter plugin. Flag for the build', 'Guest slider and layout pills rank rooms by capacity.'),
+  'panels':        ('Expanding panels', 'Container with custom CSS (flex-grow on hover), or an Image Accordion add-on', 'Events we host.'),
+  'prevnext':      ('Previous / next', 'Post Navigation widget', 'Room and case study templates.'),
+  'timeline':      ('Timeline', 'Icon List / Container rows (or a Timeline add-on)', 'Dated milestones.'),
+  'photo-band':    ('Full-width photo band', 'Full-width Container (background image + overlay) + Heading + Text + Button', 'Destination statement over a landscape photo.'),
+  'flight-map':    ('Flight routes', 'Counter widgets + embed or image for the route map', 'Airport facts beside a route map (interactive later).'),
+  'vr-viewer':     ('VR tour embed', 'HTML widget with the existing VR / Matterport iframe', 'Placeholder for the existing VR tool. Hotspots pull capacity data.'),
+  'season-chart':  ('Season chart', 'HTML widget (or an image) fed from a simple table', 'Month bars for what is in season.'),
+  'checker':       ('Eligibility checker', 'Form widget (Pro) with select fields; results need custom logic or a simple redirect', 'Event type, delegates and year with a call to action.'),
+  'climate-chart': ('Climate chart', 'HTML widget with an inline SVG chart (or an image); data from the Bureau of Meteorology', 'Temperature and rainfall by month.'),
+  'not-found':     ('404', 'Theme Builder > 404', 'Search and quick links.'),
+  'ack':           ('Acknowledgement of Country', 'Part of the Footer template', 'Fixed text.'),
+  'partners':      ('Partner strip', 'Part of the Footer template: Image widgets + Text Editor', 'Queensland Government, Legends Global, accreditations and the ticket-scam warning.'),
+  'footer':        ('Footer', 'Theme Builder > Footer', 'Logo, address, Subscribe, social, link columns, legal row.'),
+}
+
+# --------------------------------------------------------------------------
+# Small helpers
+# --------------------------------------------------------------------------
+ICONS = {
+  'arrow': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
+  'down': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>',
+  'chev': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+  'left': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>',
+  'right': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+  'search': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
+  'vr': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5C3 7.7 3.7 7 4.5 7h15c.8 0 1.5.7 1.5 1.5v7c0 .8-.7 1.5-1.5 1.5h-4l-2-2.5h-3L8.5 17h-4C3.7 17 3 16.3 3 15.5v-7Z"/><circle cx="8" cy="12" r="1.8"/><circle cx="16" cy="12" r="1.8"/></svg>',
+  'map': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z"/><path d="M9 4v13.5M15 6.5V20"/></svg>',
+  'play': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg>',
+  'pause': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+  'mail': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>',
+  'cal': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  'grid': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
+  'list': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+  'menu': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  'check': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>',
+  'volume': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h4l5-4v13l-5-4H4v-5Z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+  'cc': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/></svg>',
+  'full': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>',
+}
+def icon(n): return ICONS[n]
+A = ICONS['arrow']
+
+_TBC = re.compile(r'\[([^\]<>]{1,160})\]')
+def t(s):
+    """Text content: allows inline HTML we write ourselves, highlights [placeholders]."""
+    if s is None: return ''
+    return _TBC.sub(r'<span class="tbc">[\1]</span>', str(s))
+
+def attr(s): return escape(str(s), quote=True)
+
+_PHOTO_SIZES = {}
+def _size(name):
+    if name not in _PHOTO_SIZES:
+        try:
+            from PIL import Image
+            with Image.open(os.path.join(PHOTO_DIR, name + '.jpg')) as im: _PHOTO_SIZES[name] = im.size
+        except Exception:
+            _PHOTO_SIZES[name] = (1600, 1067)
+    return _PHOTO_SIZES[name]
+
+ALT = {}  # filled by photos.py
+
+def img(name, alt=None, cls='', eager=False):
+    """Photo or placeholder. name 'ph:Label' gives a placeholder block."""
+    if not name: return ''
+    if name.startswith('ph:'):
+        label = name[3:] or 'Photo'
+        return f'<div class="c-ph{(" " + cls) if cls else ""}" role="img" aria-label="Photo to come: {attr(label)}">[{escape(label)}]</div>'
+    w, h = _size(name)
+    alt = alt if alt is not None else ALT.get(name, '')
+    load = '' if eager else ' loading="lazy"'
+    c = f' class="{cls}"' if cls else ''
+    return f'<img{c} src="{{{{root}}}}assets/img/photos/{name}.jpg" alt="{attr(alt)}" width="{w}" height="{h}"{load} decoding="async">'
+
+def btn(label, href='#', style='primary', arrow=True, size='', extra=''):
+    cls = f'c-btn c-btn--{style}' + (f' c-btn--{size}' if size else '')
+    return f'<a class="{cls}" href="{attr(href)}"{extra}>{t(label)}{A if arrow else ""}</a>'
+
+def link(label, href='#', cls='', arrow='arrow'):
+    ic = ICONS[arrow] if arrow else ''
+    return f'<a class="c-link-arrow{(" " + cls) if cls else ""}" href="{attr(href)}">{t(label)}{ic}</a>'
+
+def buttons(items, default_styles=('primary', 'outline-light')):
+    """items: list of (label, href) or (label, href, style). Returns a btn-row."""
+    if not items: return ''
+    out = []
+    for i, b in enumerate(items):
+        style = b[2] if len(b) > 2 else default_styles[min(i, len(default_styles) - 1)]
+        if style == 'link':
+            out.append(link(b[0], b[1]))
+        elif style == 'link-light':
+            out.append(link(b[0], b[1], 'c-link-arrow--light'))
+        else:
+            out.append(btn(b[0], b[1], style, arrow=(style not in ('outline-light', 'outline')) or (len(b) > 3 and b[3])))
+    return '<div class="c-btn-row">' + ''.join(out) + '</div>'
+
+def pill_label(s, variant=''):
+    if not s: return ''
+    return f'<span class="c-pill-label{(" c-pill-label--" + variant) if variant else ""}">{t(s)}</span>'
+
+def slug(s): return re.sub(r'[^a-z0-9]+', '-', re.sub(r'<[^>]+>', '', s).lower()).strip('-')
+
+def section(name, inner, cls='', id=None, container=True, variant=None, tag='section', label=None):
+    c = f'c-{name}' + (f' {cls}' if cls else '')
+    i = f' id="{id}"' if id else ''
+    v = f' data-variant="{variant}"' if variant else ''
+    lab = f' aria-label="{attr(label)}"' if label else ''
+    body = f'<div class="l-container">{inner}</div>' if container else inner
+    return f'<{tag} class="{c}" data-component="{name}"{v}{i}{lab}>{body}</{tag}>'
+
+def head(title=None, intro=None, link_=None, label=None, h='h2', center=False, id=None):
+    """Section heading helper (H2 + intro + optional link). Lives inside a component."""
+    if not (title or intro or link_): return ''
+    lb = pill_label(label) if label else ''
+    tt = f'<{h}{(" id=" + chr(34) + id + chr(34)) if id else ""}>{t(title)}</{h}>' if title else ''
+    ii = f'<p>{t(intro)}</p>' if intro else ''
+    ll = f'<div class="c-section-head__link">{link(*link_)}</div>' if link_ else ''
+    return f'<div class="c-section-head{" c-section-head--center" if center else ""}"><div>{lb}{tt}{ii}</div>{ll}</div>'
+
+def note(text):
+    """Designer note from the mockup (placeholder status). Delete for Elementor."""
+    return f'<div class="l-container" data-note><p class="c-note">{t(text)}</p></div>'
+
+# --------------------------------------------------------------------------
+# Site navigation
+# --------------------------------------------------------------------------
+NAV = [
+  ('plan', 'Plan', [
+    ('Planning', ['plan', 'plan/why-cairns', 'plan/rooms-and-spaces', 'plan/virtual-tour', 'plan/menus', 'plan/audio-visual', 'plan/local-produce-map', 'plan/event-funding', 'plan/key-industries', 'plan/planner-resources', 'plan/exhibitor-resources']),
+    ('Event types', ['plan/conventions', 'plan/exhibitions', 'plan/meetings', 'plan/gala-dinners', 'plan/christmas-functions', 'plan/concerts']),
+  ]),
+  ('visit', 'Visit', [(None, ['visit', 'visit/discover-cairns', 'visit/accommodation', 'visit/things-to-do', 'visit/food-and-drink', 'visit/accessibility', 'visit/car-park'])]),
+  ('whats-on', "What's On", None),
+  ('about', 'About', [(None, ['about', 'about/about-us', 'about/clients', 'about/expansion', 'about/partners', 'about/sustainability', 'about/community', 'about/awards', 'about/reconciliation', 'about/burii', 'about/careers'])]),
+  ('news-media', 'News &amp; Media', [(None, ['news-media', 'news-media/media-releases', 'news-media/case-studies', 'news-media/featured-blogs', 'news-media/newsletters', 'news-media/media-library'])]),
+  ('contact', 'Contact', None),
+]
+NAV_LABELS = {}  # page id -> nav label, filled by build
+
+def header(current_section=None):
+    items = []
+    for sid, label, groups in NAV:
+        cur = ' is-current' if sid == current_section else ''
+        if not groups:
+            items.append(f'<li class="c-nav__item{cur}"><a class="c-nav__link" href="@{sid}">{label}</a></li>')
+            continue
+        cols = []
+        for gtitle, ids in groups:
+            gt = f'<div class="c-nav__col-title">{gtitle}</div>' if gtitle else ''
+            lis = ''.join(f'<li><a href="@{pid}">{NAV_LABELS.get(pid, pid)}</a></li>' for pid in ids)
+            cols.append(f'<div class="c-nav__col">{gt}<ul>{lis}</ul></div>')
+        mega = ' c-nav__sub--mega' if len(groups) > 1 else ''
+        items.append(f'<li class="c-nav__item has-sub{cur}"><a class="c-nav__link" href="@{sid}">{label}</a>'
+                     f'<button class="c-nav__toggle" aria-expanded="false" aria-label="Show {label} pages">{icon("chev")}</button>'
+                     f'<div class="c-nav__sub{mega}">{"".join(cols)}</div></li>')
+    icons = (f'<a class="c-icon-btn" href="@search" aria-label="Search">{icon("search")}</a>'
+             f'<a class="c-icon-btn" href="@plan/virtual-tour" aria-label="Virtual tour">{icon("vr")}</a>'
+             f'<a class="c-icon-btn" href="@visit/car-park" aria-label="Getting here and map">{icon("map")}</a>')
+    return (f'<header class="c-header" data-component="header"><div class="l-container c-header__inner">'
+            f'<a class="c-header__logo" href="@home"><img src="{{{{root}}}}assets/img/brand/ccc-logo-colour.png" alt="Cairns Convention Centre home" width="245" height="94"></a>'
+            f'<button class="c-header__burger" aria-expanded="false" aria-controls="site-nav">{icon("menu")}Menu</button>'
+            f'<nav class="c-nav" id="site-nav" aria-label="Main"><ul class="c-nav__list">{"".join(items)}</ul>'
+            f'<div class="c-nav__mobile-actions">{btn("Enquire Now", "@contact/sales-enquiry", "primary")}{btn("Virtual tour", "@plan/virtual-tour", "outline", arrow=False)}</div></nav>'
+            f'<div class="c-header__actions"><div class="c-header__icons">{icons}</div>{btn("Enquire Now", "@contact/sales-enquiry", "teal", size="sm")}</div>'
+            f'</div></header>')
+
+def breadcrumb(crumbs):
+    """crumbs: list of (label, id). Last item is the current page."""
+    lis = []
+    for i, (label, pid) in enumerate(crumbs):
+        if i == len(crumbs) - 1:
+            lis.append(f'<li aria-current="page">{label}</li>')
+        else:
+            lis.append(f'<li><a href="@{pid}">{label}</a></li>')
+    return f'<nav class="c-breadcrumb" data-component="breadcrumb" aria-label="Breadcrumb"><ol class="l-container">{"".join(lis)}</ol></nav>'
+
+def footer():
+    brand = '{{root}}assets/img/brand/'
+    logos1 = (f'<img src="{brand}qld-government.png" alt="Queensland Government" width="37" height="46">'
+              f'<img class="is-wide" src="{brand}legends-global.png" alt="Legends Global" width="60" height="21">')
+    logos2 = ''.join(f'<img src="{brand}{f}.png" alt="{a}" height="54">' for f, a in [
+        ('aipc-gold', 'AIPC Quality Standards Gold'), ('hidden-disabilities-sunflower', 'Hidden Disabilities Sunflower'),
+        ('accessibility', 'Accessible venue'), ('quality-tourism', 'Quality Tourism Accredited Business'),
+        ('australian-tourism-awards', 'Australian Tourism Awards 2025 Silver')])
+    ack = ('<section class="c-ack" data-component="ack"><div class="l-container"><h2>Acknowledgement of Country</h2>'
+           '<p>We acknowledge the Gimuy Walubara Yidinji people as the Traditional Custodians of the land on which the Cairns Convention Centre stands. '
+           'We pay our respects to Elders past and present, and to future leaders. We extend that respect to all First Nations peoples who visit our Centre.</p></div></section>')
+    partners = ('<section class="c-partners" data-component="partners"><div class="l-container c-partners__inner">'
+                f'<div class="c-partners__group">{logos1}<p class="c-partners__text">Cairns Convention Centre is a Queensland Government initiative proudly managed by Legends Global.</p></div>'
+                f'<div class="c-partners__group">{logos2}</div>'
+                f'<div class="c-partners__warning"><img src="{brand}fans-first.png" alt="Fans First" width="42" height="61"><div><strong>WARNING</strong><p>To avoid fraud, buy tickets ONLY from authorised sellers.</p></div></div>'
+                '</div></section>')
+    col = lambda ids: '<ul class="c-footer__links">' + ''.join(f'<li><a href="@{i}">{l}</a></li>' for l, i in ids) + '</ul>'
+    foot = ('<footer class="c-footer" data-component="footer"><div class="l-container"><div class="c-footer__grid">'
+            f'<div><a class="c-footer__logo" href="@home"><img src="{brand}ccc-logo-white-on-navy.png" alt="Cairns Convention Centre" width="234" height="93"></a>'
+            '<address>Cairns Convention Centre<br>Cnr Wharf &amp; Sheridan Streets<br>Cairns QLD 4870<br><span class="tbc">[Phone number]</span></address>'
+            f'<div class="c-footer__label">Newsletter</div>{btn("Subscribe", "@news-media/newsletters", "primary", arrow=False, size="sm")}'
+            '<div class="c-footer__label">Connect with us</div><div class="c-footer__social">'
+            '<a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="YouTube">yt</a></div></div>'
+            + col([('Plan', 'plan'), ('Visit', 'visit'), ('About', 'about'), ("What's On", 'whats-on'), ('Careers', 'about/careers')])
+            + col([('News &amp; Media', 'news-media'), ('Accessibility', 'visit/accessibility'), ('Car Parking', 'visit/car-park'), ('Taipans', '#taipans'), ('Contact', 'contact')])
+            + '</div><div class="c-footer__legal"><span>&copy; 2026 Cairns Convention Centre. Managed by Legends Global.</span>'
+            '<ul><li><a href="#">Privacy policy</a></li><li><a href="#">Terms</a></li><li><a href="#">Sitemap</a></li></ul></div>'
+            '<p class="c-note" data-note style="border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.6)">Illustrative layout: footer links, contact details and wording to be confirmed.</p>'
+            '</div></footer>')
+    return ack + partners + foot
+
+# --------------------------------------------------------------------------
+# Heroes
+# --------------------------------------------------------------------------
+def hero(title, intro=None, img_=None, label=None, btns=None, stats_=None, tall=False, alt=None):
+    stats_html = ''
+    if stats_:
+        stats_html = '<div class="c-hero__stats">' + _stats_inner(stats_, 'bar') + '</div>'
+    cls = ('c-hero--stats ' if stats_ else '') + ('c-hero--tall' if tall else '')
+    inner = (f'<div class="c-hero__card">{img(img_, alt, "c-hero__bg", eager=True) if img_ else ""}'
+             f'<div class="c-hero__content">{pill_label(label, "light")}<h1 class="c-hero__title">{t(title)}</h1>'
+             f'{("<p class=" + chr(34) + "c-hero__intro" + chr(34) + ">" + t(intro) + "</p>") if intro else ""}'
+             f'{buttons(btns)}</div></div>{stats_html}')
+    return section('hero', inner, cls=cls.strip(), variant='stats' if stats_ else None)
+
+def hero_home(eyebrow, title, img_, btns):
+    inner = (f'{img(img_, None, "c-hero-home__bg", eager=True)}'
+             f'<div class="l-container"><span class="c-hero-home__eyebrow">{eyebrow}</span><h1 class="c-hero-home__title">{t(title)}</h1>'
+             f'{buttons(btns, ("light", "outline-light"))}</div>'
+             f'<button class="c-hero-home__play" aria-label="Play the Cairns Convention Centre video">{icon("play")}</button>'
+             f'<div class="c-hero-home__controls"><div class="l-container">{icon("pause")}<span>0:00 / 1:20</span><span class="c-hero-home__bar"></span>'
+             f'<span style="margin-left:auto;display:flex;gap:18px">{icon("volume")}{icon("cc")}{icon("full")}</span></div></div>')
+    return section('hero-home', inner, container=False)
+
+def page_title(title, intro=None, label=None, btns=None, h1=True):
+    tag = 'h1' if h1 else 'h2'
+    inner = (f'{pill_label(label)}<{tag}>{t(title)}</{tag}>'
+             f'{("<p class=" + chr(34) + "c-page-title__intro" + chr(34) + ">" + t(intro) + "</p>") if intro else ""}'
+             f'{buttons(btns, ("primary", "outline")) if btns else ""}')
+    return section('page-title', inner)
+
+def jump_pills(items, active=0):
+    """items: list of labels (anchor made from label) or (label, href)."""
+    out = []
+    for i, it in enumerate(items):
+        lab, href = (it, '#' + slug(it)) if isinstance(it, str) else it
+        out.append(f'<a class="c-pill{" is-active" if i == active else ""}" href="{href}">{t(lab)}</a>')
+    return section('jump-pills', f'<nav class="c-pills" aria-label="On this page">{"".join(out)}</nav>', label='On this page')
+
+def section_head(title, intro=None, link_=None, label=None, id=None):
+    return section('section-head', head(title, intro, link_, label, id=id), id=None)
+
+def intro_split(title, body, variant='', label=None, h='h2'):
+    paras = body if isinstance(body, list) else [body]
+    lb = pill_label(label) if label else ''
+    inner = (f'<div class="c-intro-split__grid"><div>{lb}<{h} class="c-intro-split__title">{t(title)}</{h}></div>'
+             f'<div class="c-intro-split__body">{"".join("<p>" + t(p) + "</p>" for p in paras)}</div></div>')
+    return section('intro-split', inner, cls=' '.join('c-intro-split--' + v for v in variant.split()) if variant else '')
+
+def prose(html_, title=None, cols=False, id=None, aside=None, aside_title='At a glance'):
+    tt = f'<h2>{t(title)}</h2>' if title else ''
+    if isinstance(html_, list): html_ = ''.join('<p>' + p + '</p>' for p in html_)
+    body = f'<div class="c-prose{" c-prose--cols" if cols else ""}">{t(html_)}</div>'
+    if aside:
+        dl = ''.join(f'<div><dt>{t(a)}</dt><dd>{t(b)}</dd></div>' for a, b in aside)
+        body = f'<div class="c-prose__grid">{body}<aside class="c-glance"><h3>{t(aside_title)}</h3><dl>{dl}</dl></aside></div>'
+    return section('prose', (f'<h2 style="margin-bottom:16px">{t(title)}</h2>' if title else '') + body, id=id)
+
+# --------------------------------------------------------------------------
+# Cards
+# --------------------------------------------------------------------------
+def card(it, variant=''):
+    """it: dict(img, alt, badge, label, meta, title, text, link=(label, href), links=[...], chips=[...], href, type, cta)"""
+    v = it.get('variant', variant)
+    if it.get('help'):
+        return (f'<article class="c-card c-card--help"><div class="c-card__body"><h3 class="c-card__title">{t(it["title"])}</h3>'
+                f'<p class="c-card__text">{t(it.get("text", ""))}</p>{btn(it["link"][0], it["link"][1], "dark")}</div></article>')
+    classes = 'c-card' + ''.join(' c-card--' + x for x in v.split() if x)
+    media = ''
+    if it.get('img') and 'soft' not in v and 'plain' not in v:
+        badge = f'<span class="c-badge">{t(it["badge"])}</span>' if it.get('badge') and 'overlay' not in v else ''
+        typ = f'<span class="c-card__type">{it["type"]}</span>' if it.get('type') else ''
+        media = f'<div class="c-card__media">{badge}{typ}{img(it["img"], it.get("alt"))}</div>'
+    label = pill_label(it.get('label') or (it.get('badge') if 'overlay' in v else None))
+    meta = f'<div class="c-card__meta">{t(it["meta"])}</div>' if it.get('meta') else ''
+    title = it.get('title', '')
+    if 'feature' in v and it.get('link'):
+        title_html = f'<h3 class="c-card__title"><a href="{attr(it["link"][1])}">{t(title)}</a>{A}</h3>'
+    else:
+        title_html = f'<h3 class="c-card__title">{t(title)}</h3>' if title else ''
+    text = f'<p class="c-card__text">{t(it["text"])}</p>' if it.get('text') else ''
+    chips = ('<div class="c-card__chips">' + ''.join(f'<span class="c-chip">{t(c)}</span>' for c in it['chips']) + '</div>') if it.get('chips') else ''
+    if it.get('bullets'): chips += '<ul class="c-bullets">' + ''.join(f'<li>{t(b)}</li>' for b in it['bullets']) + '</ul>'
+    if it.get('price'): chips += f'<div class="c-card__price">{t(it["price"])}</div>'
+    if it.get('num'): label = f'<span class="c-numbered__n">{it["num"]}</span>' + label
+    links = it.get('links') or ([it['link']] if it.get('link') and 'feature' not in v else [])
+    foot = ''
+    if links or it.get('btn'):
+        parts = []
+        for l in links:
+            parts.append(link(l[0], l[1], arrow=(l[2] if len(l) > 2 else 'arrow')))
+        if it.get('btn'): parts.append(btn(it['btn'][0], it['btn'][1], it['btn'][2] if len(it['btn']) > 2 else 'dark', size='sm'))
+        foot = f'<div class="c-card__footer">{"".join(parts)}</div>'
+    cats = f' data-filter-item data-cats="{attr(it["cats"])}"' if it.get('cats') else ''
+    return f'<article class="{classes}"{cats}>{media}<div class="c-card__body">{label}{meta}{title_html}{text}{chips}{foot}</div></article>'
+
+def cards(items, cols=3, title=None, intro=None, link_=None, variant='', label=None, id=None, after='', tinted=False, grid_id=None, before='', keep2=False):
+    gid = f' id="{grid_id}"' if grid_id else ''
+    k2 = ' l-grid--keep2' if keep2 else ''
+    grid = f'<div class="l-grid l-grid--{cols}{k2}"{gid}>' + ''.join(card(it, variant) for it in items) + '</div>'
+    return section('cards', head(title, intro, link_, label, id=id) + before + grid + after,
+                   cls={'teal': 'is-teal', 'navy': 'is-navy'}.get(tinted, 'is-tinted') if tinted else '', variant=variant or None)
+
+def docs(items, title=None, intro=None, cols=1, id=None, link_=None, tint=False):
+    rows = []
+    for d in items:
+        typ = d.get('type', 'PDF')
+        act = d.get('action', 'Download')
+        rows.append(f'<a class="c-doc{" c-doc--tint" if tint else ""}" href="{attr(d.get("href", "#"))}"><span class="c-doc__icon">{typ}</span>'
+                    f'<span><span class="c-doc__title">{t(d["title"])}</span><br><span class="c-doc__meta">{t(d.get("meta", ""))}</span></span>'
+                    f'<span class="c-doc__action c-link-arrow">{act}{A}</span></a>')
+    return section('docs', head(title, intro, link_, id=id) + f'<div class="c-docs__list" style="--cols:{cols}">{"".join(rows)}</div>')
+
+def _split_body(title, text=None, label=None, sub=None, bullets_=None, numbered=None, btns=None, chips=None, extra='', h='h2', btn_styles=('primary', 'link')):
+    paras = text if isinstance(text, list) else ([text] if text else [])
+    b = ''
+    if bullets_: b = '<ul class="c-bullets">' + ''.join(f'<li>{t(x)}</li>' for x in bullets_) + '</ul>'
+    n = ''
+    if numbered:
+        n = '<ol class="c-numbered">' + ''.join(
+            f'<li><span class="c-numbered__n">{i + 1}</span><div><strong>{t(x[0])}</strong><p>{t(x[1])}</p>{(link(*x[2], cls="c-link-arrow--accent") if len(x) > 2 else "")}</div></li>'
+            for i, x in enumerate(numbered)) + '</ol>'
+    ch = ('<div class="c-chips-row">' + ''.join(f'<span class="c-chip">{t(c)}</span>' for c in chips) + '</div>') if chips else ''
+    return (f'{pill_label(label)}<{h}>{t(title)}</{h}>{("<p class=" + chr(34) + "c-split__sub" + chr(34) + ">" + t(sub) + "</p>") if sub else ""}'
+            f'{"".join("<p>" + t(p) + "</p>" for p in paras)}{b}{n}{ch}{extra}{buttons(btns, btn_styles) if btns else ""}')
+
+def split(title, text=None, img_=None, label=None, sub=None, bullets=None, numbered=None, btns=None, reverse=False, tone='', chips=None, alt=None, extra='', id=None, h='h2', pre='', badge=None):
+    mods = ' '.join(['c-split--reverse' if reverse else ''] + ['c-split--' + x for x in tone.split() if x]).strip()
+    body = pre + _split_body(title, text, label, sub, bullets, numbered, btns, chips, extra, h, ('primary', 'link'))
+    bd = f'<span class="c-badge" style="top:auto;bottom:14px">{t(badge)}</span>' if badge else ''
+    inner = f'<div class="c-split__card"><div class="c-split__media">{img(img_ or "ph:Photo", alt)}{bd}</div><div class="c-split__body">{body}</div></div>'
+    return section('split', inner, cls=mods, id=id, variant=tone or None)
+
+def cta_band(title, text=None, img_=None, label=None, btns=None, reverse=False, chips=None, stats_=None, alt=None, id=None, extra_html=''):
+    extra = extra_html
+    if stats_:
+        extra += '<div class="c-cta-band__stats">' + ''.join(f'<div><strong>{t(a)}</strong><span>{t(b)}</span></div>' for a, b in stats_) + '</div>'
+    body = _split_body(title, text, label, None, None, None, None, chips, extra, 'h2')
+    if btns: body += buttons(btns, ('primary', 'link-light'))
+    media = '' if img_ is False else f'<div class="c-split__media">{img(img_ or "ph:Photo", alt)}</div>'
+    inner = f'<div class="c-split__card{" c-split__card--solo" if img_ is False else ""}">{media}<div class="c-split__body">{body}</div></div>'
+    return section('cta-band', inner, cls='c-split' + (' c-split--reverse' if reverse else ''), id=id)
+
+def band(title, text=None, btns=None):
+    inner = (f'<div class="c-band__inner"><div><h2>{t(title)}</h2>{("<p>" + t(text) + "</p>") if text else ""}</div>'
+             f'{buttons(btns, ("primary", "link-light")) if btns else ""}</div>')
+    return section('band', inner)
+
+def tip_band(title, text=None, btns=None, tint=False, id=None, checks=None, icon_=None):
+    if checks:
+        ic = f'<span class="c-round-icon" aria-hidden="true">{icon_}</span>' if icon_ else ''
+        inner = (f'<div class="c-tip-band__box c-tip-band__box--checks">{ic}<div><h2>{t(title)}</h2>{("<p>" + t(text) + "</p>") if text else ""}<div style="margin-top:14px">{buttons(btns, ("dark", "link")) if btns else ""}</div></div>'
+                 f'<div class="c-tip-band__checks">{checklist(checks)}</div></div>')
+        return section('tip-band', inner, cls='c-tip-band--tint' if tint else '', id=id)
+    inner = (f'<div class="c-tip-band__box"><div><h2>{t(title)}</h2>{("<p>" + t(text) + "</p>") if text else ""}</div>'
+             f'<div class="c-tip-band__actions">{buttons(btns, ("dark", "link")) if btns else ""}</div></div>')
+    return section('tip-band', inner, cls='c-tip-band--tint' if tint else '', id=id)
+
+def newsletter(title='Stay up to date', text='Business event news and updates in your inbox.', label='Sign me up'):
+    inner = (f'<div class="c-newsletter__box"><div><h2>{t(title)}</h2><p>{t(text)}</p></div>'
+             f'<form class="c-newsletter__form" data-demo><label class="u-sr" for="nl-email">Email address</label>'
+             f'<input id="nl-email" type="email" placeholder="Email address" autocomplete="email">'
+             f'<button class="c-btn c-btn--dark" type="submit">{label}</button></form></div>')
+    return section('newsletter', inner)
+
+def steps(items, title=None, intro=None, id=None):
+    """items: (title, text, meta?)"""
+    rows = ''.join(
+        f'<li class="c-steps__row"><span class="c-steps__num">{i + 1:02d}</span><h3 class="c-steps__title">{t(it[0])}</h3>'
+        f'<div class="c-steps__text"><p>{t(it[1])}</p>{("<div class=" + chr(34) + "c-steps__meta" + chr(34) + ">" + t(it[2]) + "</div>") if len(it) > 2 and it[2] else ""}</div></li>'
+        for i, it in enumerate(items))
+    return section('steps', head(title, intro, id=id) + f'<ol class="c-steps__list">{rows}</ol>')
+
+def _stats_inner(items, variant='tiles', cols=None):
+    cols = cols or len(items)
+    cells = ''.join(f'<div class="c-stat"><span class="c-stat__num">{t(n)}</span><span class="c-stat__label">{t(l)}</span></div>' for n, l in items)
+    return f'<div class="c-stats c-stats--{variant}"><div class="c-stats__grid" style="--cols:{cols}">{cells}</div></div>'
+
+def stats(items, variant='tiles', cols=None, title=None, intro=None, id=None):
+    return section('stats', head(title, intro, id=id) + _stats_inner(items, variant, cols), variant=variant)
+
+def video(vtitle, poster, title=None, intro=None, caption=None, chapters=None, length='2:30', id=None, link_=None):
+    ch = ''
+    if chapters:
+        ch = '<div class="c-pills">' + ''.join(f'<button class="c-pill{" is-active" if i == 0 else ""}" type="button">{t(a)} <small>{b}</small></button>' for i, (a, b) in enumerate(chapters)) + '</div>'
+    frame = (f'<div class="c-video__frame">{img(poster)}<span class="c-video__title">{t(vtitle)}</span>'
+             f'<button class="c-video__play" aria-label="Play video: {attr(vtitle)}">{icon("play")}</button>'
+             f'<div class="c-video__bar"><span>0:00 / {length}</span><span>Full screen</span></div></div>')
+    cap = f'<p class="c-note" data-note>{t(caption)}</p>' if caption else ''
+    return section('video', head(title, intro, link_, id=id) + frame + cap + ch)
+
+def tour_banner(title, text=None, img_='trinity-lounge', label='360° tour', btn_=('Launch the tour', '@plan/virtual-tour'), play=True, title_above=None, intro_above=None, id=None, compact=False):
+    pl = f'<span class="c-video__play" aria-hidden="true">{icon("play")}</span>' if play else ''
+    inner = (head(title_above, intro_above, id=id) +
+             f'<div class="c-tour-banner__box">{img(img_)}{pl}<div class="c-tour-banner__content"><div>{pill_label(label, "light")}<h2>{t(title)}</h2>'
+             f'{("<p>" + t(text) + "</p>") if text else ""}</div>{btn(btn_[0], btn_[1], "primary")}</div></div>')
+    return section('tour-banner', inner, cls='c-tour-banner--compact' if compact else '')
+
+def quote(text, cite=None, link_=None, tint=False):
+    inner = (f'<figure class="c-quote__box"><span class="c-quote__mark" aria-hidden="true">&ldquo;</span><div><blockquote>{t(text)}</blockquote>'
+             f'{("<figcaption>" + t(cite) + "</figcaption>") if cite else ""}{link(*link_) if link_ else ""}</div></figure>')
+    return section('quote', inner, cls='c-quote--tint' if tint else '')
+
+def faq(items, title='Frequently asked questions', intro=None, id=None, white=False):
+    rows = ''.join(f'<details{" open" if i == 0 else ""}><summary>{t(q)}</summary><div class="c-faq__answer"><p>{t(a)}</p></div></details>' for i, (q, a) in enumerate(items))
+    return section('faq', head(title, intro, id=id) + f'<div class="c-faq__list">{rows}</div>', cls='c-faq--white' if white else '')
+
+def _cell(v):
+    if v == 'y': return '<span class="c-dot" role="img" aria-label="Available"></span>'
+    if v == 'o': return '<span class="c-dot c-dot--open" role="img" aria-label="To confirm"></span>'
+    if v == '-': return '<span aria-label="Not available">&ndash;</span>'
+    return t(v)
+
+def table(headings, rows, title=None, intro=None, legend=False, id=None, caption=None, left=False):
+    th = ''.join(f'<th scope="col">{t(h)}</th>' for h in headings)
+    trs = ''.join('<tr>' + ''.join((f'<th scope="row">{t(c)}</th>' if j == 0 else f'<td>{_cell(c)}</td>') for j, c in enumerate(r)) + '</tr>' for r in rows)
+    lg = ('<div class="c-table__legend"><span><span class="c-dot"></span>Available</span><span><span class="c-dot c-dot--open"></span>To confirm</span></div>') if legend else ''
+    cap = f'<caption class="u-sr">{t(caption or title or "")}</caption>'
+    return section('table', head(title, intro, id=id) + f'<div class="c-table__wrap"><table>{cap}<thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>{lg}', cls='c-table--left' if left else '')
+
+def gallery(items, title='Gallery', intro=None, more=None, id=None):
+    """items: list of img names (or ph:) / (img, caption). more: (label, href) for the last tile."""
+    cells = []
+    for i, it in enumerate(items):
+        name, cap = (it, None) if isinstance(it, str) else it
+        cells.append(f'<figure class="c-gallery__item" style="margin:0">{img(name)}{("<figcaption class=" + chr(34) + "c-gallery__caption" + chr(34) + ">" + t(cap) + "</figcaption>") if cap else ""}</figure>')
+    if more: cells.append(f'<a class="c-gallery__item c-gallery__more" href="{more[1]}">{t(more[0])}</a>')
+    return section('gallery', head(title, intro, id=id) + f'<div class="c-gallery__grid">{"".join(cells)}</div>')
+
+def tiles(items, title=None, intro=None, active=None, cols=7, id=None):
+    out = ''.join(f'<a class="c-tile{" is-active" if label == active else ""}" href="{href}">{img(im)}<span>{t(label)}</span></a>' for label, im, href in items)
+    return section('tiles', head(title, intro, id=id) + f'<div class="c-tiles__row" style="--cols:{cols}">{out}</div>')
+
+def logos(names, title=None, intro=None, cols=5, id=None, link_=None):
+    out = ''.join(f'<div class="c-logo">{t(n)}</div>' for n in names)
+    return section('logos', head(title, intro, link_, id=id) + f'<div class="c-logos__grid" style="--cols:{cols}">{out}</div>')
+
+def list_feature(rows, card_html, title=None, intro=None, id=None):
+    """rows: list of (title, href) or (title, href, text)."""
+    lis = ''
+    for i, r in enumerate(rows):
+        txt = f'<span class="c-rowlist__text">{t(r[2])}</span>' if len(r) > 2 else ''
+        lis += f'<li><a href="{r[1]}"><span class="c-rowlist__n">{i + 1:02d}</span><span>{t(r[0])}</span>{icon("right")}{txt}</a></li>'
+    return section('list-feature', head(title, intro, id=id) + f'<div class="c-list-feature__grid"><ol class="c-rowlist">{lis}</ol>{card_html}</div>')
+
+def feature_card(title, text=None, label=None, stats_=None, btn_=None):
+    st = ''
+    if stats_:
+        st = '<div class="c-cta-band__stats">' + ''.join(f'<div><strong>{t(a)}</strong><span>{t(b)}</span></div>' for a, b in stats_) + '</div>'
+    return (f'<div class="c-feature-card">{pill_label(label)}<h3>{t(title)}</h3>{("<p>" + t(text) + "</p>") if text else ""}{st}'
+            f'{btn(btn_[0], btn_[1], "light", size="sm") if btn_ else ""}</div>')
+
+def bento(items, feature, title='News &amp; Media', link_=('View all news', '@news-media'), note_=None):
+    f = feature
+    feat = (f'<article class="c-card c-card--navy"><div class="c-card__media">{pill_label(f.get("badge"), "light").replace("c-pill-label", "c-badge c-pill-label") if False else ("<span class=" + chr(34) + "c-badge" + chr(34) + ">" + t(f["badge"]) + "</span>")}{img(f["img"])}'
+            f'{("<span class=" + chr(34) + "c-card__credit" + chr(34) + ">" + t(f["credit"]) + "</span>") if f.get("credit") else ""}</div>'
+            f'<div class="c-card__body"><h3 class="c-card__title">{t(f["title"])}</h3><p class="c-card__text">{t(f["text"])}</p>{btn(f["link"][0], f["link"][1], "light")}</div></article>')
+    grid = '<div class="c-bento__grid">' + ''.join(card(it) for it in items) + feat + '</div>'
+    return section('bento', head(title, None, link_) + grid + (f'<p class="c-note" data-note>{t(note_)}</p>' if note_ else ''))
+
+# --------------------------------------------------------------------------
+# Events
+# --------------------------------------------------------------------------
+def calendar(month='January 2027', start_offset=3, days=31, events=(), status=None, prev_days=(28, 29, 30, 31)):
+    dows = ''.join(f'<span class="c-calendar__dow">{d}</span>' for d in ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'])
+    cells = ''.join(f'<span class="c-calendar__day is-out">{d}</span>' for d in prev_days[:start_offset + 1])
+    cells += ''.join(f'<span class="c-calendar__day{" has-event" if d in events else ""}">{d}</span>' for d in range(1, days + 1))
+    st = f'<div class="c-calendar__status">{t(status)}</div>' if status else ''
+    return (f'<div class="c-calendar"><div class="c-calendar__head"><h3>{month}</h3><div class="c-calendar__nav"><span>{icon("left")}</span><span class="is-next">{icon("right")}</span></div></div>'
+            f'<div class="c-calendar__grid">{dows}{cells}</div>{st}</div>')
+
+def whats_on_home(events_):
+    rows = ''.join(f'<a class="c-event-row" href="{e.get("href", "@whats-on/event-show")}"><span class="c-event-row__img">{img(e["img"])}</span><span><span class="c-event-row__date">{t(e["date"])}</span><br>'
+                   f'<span class="c-event-row__title">{t(e["title"])}</span><br>{link("Get tickets", "#") .replace("<a ", "<span ").replace("</a>", "</span>").replace(" href=" + chr(34) + "#" + chr(34), "")}</span></a>' for e in events_)
+    inner = (f'<div class="c-section-head"><div><h2>What\'s On</h2></div><div class="c-section-head__link">{link("View all events", "@whats-on")}</div></div>'
+             f'<div class="c-whats-on-home__top"><div class="c-pills" data-filter="home-events"><button class="c-pill" aria-pressed="true" data-value="all" type="button">All events</button>'
+             f'<button class="c-pill" aria-pressed="false" data-value="music" type="button">Music</button><button class="c-pill" aria-pressed="false" data-value="family" type="button">Family</button></div>'
+             f'<span class="c-whats-on-home__eyebrow">Coming up next</span></div>'
+             f'<div class="c-whats-on-home__grid">{calendar(status="No events in January &middot; Next: February")}'
+             f'<div class="c-whats-on-home__list" id="home-events">{rows}<div>{btn("See February events", "@whats-on", "dark", size="lg")}</div></div></div>'
+             f'<p class="c-note" data-note>Illustrative layout: dates are placeholders until the event calendar is confirmed.</p>'
+             f'<div class="c-whats-on-home__signup"><div class="c-whats-on-home__signup-text"><span class="c-round-icon">{icon("mail")}</span><div><strong>Never miss a show</strong>Get What\'s On updates in your inbox</div></div>'
+             f'<form class="c-newsletter__form" data-demo><label class="u-sr" for="wo-email">Email address</label><input id="wo-email" type="email" placeholder="Your email address"><button class="c-btn c-btn--primary c-btn--lg" type="submit">Subscribe</button></form></div>')
+    return section('whats-on-home', inner)
+
+def event_card(e):
+    cats = f' data-filter-item data-cats="{attr(e.get("cats", ""))}"'
+    day, mon = e.get('badge', ('', ''))
+    badge = f'<span class="c-date-badge"><strong>{day}</strong>{mon}</span>' if day else ''
+    feat = '<span class="c-event-card__flag">Featured</span>' if e.get('featured') else ''
+    tags = ''.join(f'<span class="c-chip{" c-chip--accent" if tg == "New" else ""}">{t(tg)}</span>' for tg in e.get('tags', []))
+    cta = btn(e.get('cta', 'Buy tickets'), e.get('href', '#'), 'primary', arrow=False, size='sm') if e.get('cta', 'Buy tickets') == 'Buy tickets' else btn(e['cta'], e.get('href', '@whats-on/event-conference'), 'outline', arrow=False, size='sm')
+    return (f'<article class="c-event-card"{cats}><div class="c-event-card__poster">{badge}{feat}{img(e["img"])}</div><div class="c-event-card__body">'
+            f'<div class="c-card__chips">{tags}</div><h3 class="c-event-card__title"><a href="{attr(e.get("detail", e.get("href", "#")))}">{t(e["title"])}</a></h3>'
+            f'<span class="c-event-card__venue">{t(e["date"])}</span><div class="c-event-card__actions">{cta}</div></div></article>')
+
+def events(items, filters, cal_html='', title='Upcoming events', id='event-list', more='Load more events'):
+    pills = ''.join(f'<button class="c-pill" type="button" data-value="{v}" aria-pressed="{"true" if i == 0 else "false"}">{t(l)}</button>' for i, (l, v) in enumerate(filters))
+    views = (f'<div class="c-toolbar__views" data-views="{id}" role="group" aria-label="View">'
+             f'<button type="button" data-view="grid" aria-pressed="true">Grid</button>'
+             f'<button type="button" data-view="list" aria-pressed="false">List</button>'
+             f'<button type="button" data-view="calendar" aria-pressed="false">Calendar</button></div>')
+    srch = f'<label class="c-search">{icon("search")}<span class="u-sr">Search events</span><input type="search" placeholder="Search events"></label>'
+    toolbar = f'<div class="c-toolbar"><div class="c-toolbar__filters c-pills" data-filter="{id}-grid">{pills}</div>{srch}</div>'
+    head_ = f'<div class="c-section-head" style="align-items:center"><div><h2>{t(title)} <small class="c-count">{len(items)} events</small></h2></div>{views}</div>'
+    grid = f'<div data-view-panel="cards"><div class="l-grid l-grid--4 c-events__grid" id="{id}-grid">' + ''.join(event_card(e) for e in items) + '</div>'
+    grid += f'<div style="text-align:center;margin-top:28px">{btn(more, "#", "outline", arrow=False, size="lg")}</div></div>'
+    cal = f'<div data-view-panel="calendar" hidden>{cal_html}</div>'
+    return section('events', toolbar + head_ + f'<div class="c-events" id="{id}" data-view="grid">{grid}{cal}</div>')
+
+# --------------------------------------------------------------------------
+# Enquiry and forms
+# --------------------------------------------------------------------------
+ENQ_LINKS = [('Explore planning resources', '@plan/planner-resources'), ('Take the virtual tour', '@plan/virtual-tour'), ('See event funding support', '@plan/event-funding')]
+
+def enquiry(links=None, title='Plan your<br>next event', text="Tell us about your event and we'll come back with a proposal built around your needs.", label='For event planners', uid='enq'):
+    links = links or ENQ_LINKS
+    ll = '<ul class="c-linklist">' + ''.join(f'<li><a href="{h}">{t(l)}{A}</a></li>' for l, h in links) + '</ul>'
+    form = (f'<form class="c-form-card" data-demo aria-labelledby="{uid}-title"><h3 id="{uid}-title">Start your enquiry</h3><p class="c-form-card__sub">Takes about a minute.</p>'
+            f'<div class="c-field"><label for="{uid}-type">Event type</label><select id="{uid}-type"><option>Conference, exhibition, gala...</option><option>Conference or convention</option><option>Exhibition or trade show</option><option>Meeting or seminar</option><option>Gala dinner or function</option><option>Concert or entertainment</option><option>Something else</option></select></div>'
+            f'<div class="c-field__row"><div class="c-field"><label for="{uid}-guests">Expected guests</label><input id="{uid}-guests" inputmode="numeric" placeholder="e.g. 500"></div>'
+            f'<div class="c-field"><label for="{uid}-dates">Preferred dates</label><input id="{uid}-dates" placeholder="Select dates"></div></div>'
+            f'<button class="c-btn c-btn--dark c-btn--block c-btn--lg" type="submit" style="margin-top:14px">Get a quote{A}</button>'
+            f'<p class="c-form-card__fine"><span class="tbc">[We\'ll respond within X business days.]</span></p></form>')
+    inner = (f'<div class="c-enquiry__top"><div class="c-enquiry__grid"><div>{pill_label(label)}<h2 class="c-enquiry__title">{title}</h2>'
+             f'<p class="c-enquiry__text">{t(text)}</p>{ll}</div>{form}</div>'
+             f'<p class="c-note" data-note>Illustrative layout: form fields and copy are placeholders until the enquiry flow is confirmed.</p></div>')
+    return section('enquiry', inner)
+
+def form(fields_html, aside_html='', title=None, intro=None, steps_=None, submit='Send enquiry', id=None, aside_first=False):
+    st = ''
+    if steps_:
+        st = '<div class="c-form-steps">' + ''.join(f'<span class="{"is-active" if i == 0 else ""}">{i + 1}. {t(s)}</span>' for i, s in enumerate(steps_)) + '</div>'
+    f = (f'<form class="c-form-card" data-demo>{st}{fields_html}<button class="c-btn c-btn--primary c-btn--lg" type="submit">{submit}{A}</button>'
+         f'<p class="c-form-card__fine" style="text-align:left">By sending this form you agree to our <a href="#">privacy policy</a>. <span class="tbc">[Confirm where submissions go: CRM or sales inbox.]</span></p></form>')
+    if aside_first:
+        return section('form', head(title, intro, id=id) + f'<div class="c-form-layout c-form-layout--aside-first"><div class="c-form-layout__aside">{aside_html}</div>{f}</div>')
+    return section('form', head(title, intro, id=id) + f'<div class="c-form-layout">{f}<aside class="c-form-layout__aside">{aside_html}</aside></div>')
+
+def field(label, kind='text', opts=None, ph='', fid=None, req=False):
+    fid = fid or 'f-' + slug(label)
+    star = ' <span aria-hidden="true">*</span>' if req else ''
+    r = ' required' if req else ''
+    if kind == 'select':
+        o = ''.join(f'<option>{escape(x)}</option>' for x in (opts or []))
+        ctl = f'<select id="{fid}"{r}>{o}</select>'
+    elif kind == 'textarea':
+        ctl = f'<textarea id="{fid}" placeholder="{attr(ph)}"{r}></textarea>'
+    elif kind == 'check':
+        return f'<label class="c-field c-field--check"><input type="checkbox" id="{fid}"> <span>{t(label)}</span></label>'
+    else:
+        ctl = f'<input id="{fid}" type="{kind}" placeholder="{attr(ph)}"{r}>'
+    return f'<div class="c-field"><label for="{fid}">{t(label)}{star}</label>{ctl}</div>'
+
+def row(*fields): return '<div class="c-field__row">' + ''.join(fields) + '</div>'
+
+def choices(label, opts, name):
+    o = ''.join(f'<label class="c-choice"><input type="radio" name="{name}"{" checked" if i == 0 else ""}> {t(x)}</label>' for i, x in enumerate(opts))
+    return f'<fieldset class="c-field" style="border:0;padding:0;margin:0 0 4px"><legend>{t(label)}</legend><div class="c-choice-grid">{o}</div></fieldset>'
+
+def contact_box(title, lines, navy=False, link_=None):
+    ps = ''.join(f'<p>{t(l)}</p>' for l in lines)
+    return f'<div class="c-contact-box{" c-contact-box--navy" if navy else ""}"><h3>{t(title)}</h3>{ps}{link(*link_, cls="c-link-arrow--light" if navy else "") if link_ else ""}</div>'
+
+# --------------------------------------------------------------------------
+# Maps and room tools
+# --------------------------------------------------------------------------
+def map_(image, pins=(), popup=None, filters=None, legend=None, title=None, intro=None, hint=None, id=None, contain=False, filter_id='map'):
+    """pins: (x%, y%, label, accent?) popup: dict(x, y, label, title, sub, rows, link)."""
+    ps = ''.join(f'<button class="c-map__pin{" c-map__pin--accent" if (len(p) > 3 and p[3]) else ""}" style="left:{p[0]}%;top:{p[1]}%" type="button"><span>{t(p[2])}</span></button>' for p in pins)
+    pop = ''
+    if popup:
+        rows_ = ''.join(f'<dt>{t(a)}</dt><dd>{t(b)}</dd>' for a, b in popup.get('rows', []))
+        pos = f'left:{popup["x"]}%;top:{popup["y"]}%' if 'x' in popup else 'right:18px;bottom:18px'
+        pop = (f'<div class="c-map__popup" style="{pos}">{pill_label(popup.get("label"))}<h3>{t(popup["title"])}</h3>'
+               f'{("<div class=" + chr(34) + "c-card__meta" + chr(34) + ">" + t(popup["sub"]) + "</div>") if popup.get("sub") else ""}'
+               f'{("<p style=" + chr(34) + "margin:6px 0 0" + chr(34) + ">" + t(popup["text"]) + "</p>") if popup.get("text") else ""}'
+               f'{("<dl>" + rows_ + "</dl>") if rows_ else ""}{link(*popup["link"]) if popup.get("link") else ""}</div>')
+    top = ''
+    if filters or hint:
+        fp = ''
+        if filters:
+            fp = '<div class="c-pills">' + ''.join(f'<button class="c-pill" type="button" aria-pressed="{"true" if i == 0 else "false"}">{t(f)}</button>' for i, f in enumerate(filters)) + '</div>'
+        top = f'<div class="c-map__top">{fp}<span class="c-map__hint">{t(hint or "")}</span></div>'
+    lg = ''
+    if legend:
+        lg = '<ol class="c-map__legend" style="list-style:none;padding:0;--cols:' + str(min(4, len(legend))) + '">' + ''.join(
+            f'<li><span class="c-numbered__n">{i + 1}</span><div><strong>{t(a)}</strong>{t(b)}</div></li>' for i, (a, b) in enumerate(legend)) + '</ol>'
+    frame = f'<div class="c-map__frame{" c-map__frame--contain" if contain else ""}">{img(image)}{ps}{pop}</div>'
+    return section('map', head(title, intro, id=id) + top + frame + lg)
+
+LAYOUT_ORDER = ['Theatre', 'Classroom', 'Banquet', 'Cabaret', 'Cocktail', 'Boardroom', 'Booths (3 x 2m)']
+
+def seating_svg(layout):
+    """Simple seating diagrams per layout (stand-ins for real floor plans)."""
+    s = []
+    teal, navy, tint = '#0080AA', '#0A2F6E', '#C9DDEB'
+    W, H = 420, 210
+    L = layout.lower()
+    if L.startswith('theatre'):
+        for r in range(8):
+            for c in range(22):
+                if c in (10, 11): continue
+                s.append(f'<rect x="{18 + c * 18}" y="{14 + r * 23}" width="12" height="11" rx="3" fill="{teal}"/>')
+    elif L.startswith('classroom'):
+        for r in range(6):
+            for side in (0, 1):
+                x0 = 20 + side * 205
+                s.append(f'<rect x="{x0}" y="{14 + r * 32}" width="175" height="9" rx="2" fill="{tint}"/>')
+                for c in range(7): s.append(f'<circle cx="{x0 + 13 + c * 25}" cy="{30 + r * 32}" r="5" fill="{teal}"/>')
+    elif L.startswith('banquet') or L.startswith('cabaret'):
+        cab = L.startswith('cabaret')
+        for r in range(3):
+            for c in range(6):
+                cx, cy = 45 + c * 66, 38 + r * 66
+                s.append(f'<circle cx="{cx}" cy="{cy}" r="15" fill="{tint}" stroke="{navy}" stroke-width="1.5"/>')
+                n = 10
+                for k in range(n):
+                    import math
+                    a = 2 * math.pi * k / n
+                    if cab and math.sin(a) < -0.3: continue
+                    s.append(f'<circle cx="{cx + 22 * math.cos(a):.1f}" cy="{cy + 22 * math.sin(a):.1f}" r="4" fill="{teal}"/>')
+    elif L.startswith('cocktail'):
+        import random
+        rnd = random.Random(4)
+        for k in range(26):
+            x, y = 30 + rnd.random() * 360, 20 + rnd.random() * 170
+            s.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="8" fill="{tint}" stroke="{navy}" stroke-width="1.5"/>')
+            for j in range(3): s.append(f'<circle cx="{x + 12 * (j - 1):.0f}" cy="{y + 14:.0f}" r="3.5" fill="{teal}"/>')
+    elif L.startswith('boardroom'):
+        s.append(f'<rect x="110" y="70" width="200" height="70" rx="10" fill="{tint}" stroke="{navy}" stroke-width="1.5"/>')
+        for c in range(6):
+            s.append(f'<circle cx="{130 + c * 32}" cy="58" r="6" fill="{teal}"/><circle cx="{130 + c * 32}" cy="152" r="6" fill="{teal}"/>')
+        s.append(f'<circle cx="96" cy="105" r="6" fill="{teal}"/><circle cx="324" cy="105" r="6" fill="{teal}"/>')
+    else:  # booths
+        for r in range(4):
+            for c in range(8):
+                s.append(f'<rect x="{20 + c * 48}" y="{14 + r * 48}" width="40" height="28" rx="3" fill="{tint}" stroke="{navy}" stroke-width="1.2"/>')
+    return f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{layout} layout diagram">{"".join(s)}</svg>'
+
+def capacity(rooms, area, title='Layouts and capacities', intro='Choose a layout to see how many guests fit.', default='Banquet', id='capacities'):
+    """rooms: dict(name -> dict(layout -> number)). Shows the first room."""
+    names = list(rooms)
+    first = rooms[names[0]]
+    uid = slug(names[0])
+    sub = '<div class="c-pills" role="presentation">' + ''.join(f'<span class="c-pill{" is-active" if i == 0 else ""}">{t(n)}</span>' for i, n in enumerate(names)) + '</div>' if len(names) > 1 else ''
+    layouts = [l for l in LAYOUT_ORDER if l in first and first[l] not in ('-', None)]
+    dflt = default if default in layouts else layouts[0]
+    tabs, panels = '', ''
+    for l in layouts:
+        pid = f'cap-{uid}-{slug(l)}'
+        sel = l == dflt
+        tabs += f'<button role="tab" id="tab-{pid}" aria-controls="{pid}" aria-selected="{"true" if sel else "false"}" tabindex="{0 if sel else -1}" type="button">{l}<strong>{first[l]}</strong></button>'
+        panels += (f'<div role="tabpanel" id="{pid}" aria-labelledby="tab-{pid}"{"" if sel else " hidden"}><div class="c-capacity__plan"><span class="c-capacity__front">Front of room</span>{seating_svg(l)}</div>'
+                   f'<div class="c-capacity__result"><div><strong>{first[l]}</strong>guests, {l.lower()} style</div><div class="c-capacity__area"><small>Area</small>{t(area)}</div></div></div>')
+    inner = head(title, intro, id=id) + sub + (f'<div class="c-capacity__box" data-tabs><div><div class="c-capacity__label">Layout</div>'
+                                              f'<div class="c-capacity__layouts" role="tablist" aria-label="Layouts">{tabs}</div></div><div>{panels}</div></div>')
+    return section('capacity', inner)
+
+def room_browser(rooms, active, title='Browse by space', intro='Choose a space to see its capacities, layouts and floorplan.', id='browse'):
+    tabs, panels = '', ''
+    for r in rooms:
+        pid = 'room-' + slug(r['name'])
+        sel = r['name'] == active
+        tabs += f'<button class="c-pill" role="tab" id="tab-{pid}" aria-controls="{pid}" aria-selected="{"true" if sel else "false"}" tabindex="{0 if sel else -1}" type="button">{t(r["name"])}</button>'
+        specs = ''.join(f'<div><dt>{a}</dt><dd>{t(b)}</dd></div>' for a, b in r.get('specs', []))
+        caps = ''.join(f'<li><span>{a}</span><strong>{t(b)}</strong></li>' for a, b in r.get('caps', []))
+        fit = f'<span class="c-pill-label">{t(r["fit"])}</span>' if r.get('fit') else ''
+        panels += (f'<div class="c-room-panel" role="tabpanel" id="{pid}" aria-labelledby="tab-{pid}"{"" if sel else " hidden"}>'
+                   f'<div class="c-room-panel__media">{img(r["img"])}<button class="c-carousel-btn c-carousel-btn--prev" type="button" aria-label="Previous photo">{icon("left")}</button>'
+                   f'<button class="c-carousel-btn c-carousel-btn--next" type="button" aria-label="Next photo">{icon("right")}</button><div class="c-carousel-dots"><span></span><span></span><span></span><span></span></div></div>'
+                   f'<div class="c-room-panel__body"><div class="c-room-panel__head"><h3>{t(r["name"])}</h3>{fit}</div>'
+                   f'<div class="c-room-panel__cap">{t(r["cap"])} <small>guests</small></div><p style="font-size:15px">{t(r["text"])}</p>'
+                   f'<dl class="c-specs">{specs}</dl><ul class="c-caplist">{caps}</ul><p class="c-note" data-note style="margin-top:8px">Maximum capacity by layout. Final numbers depend on staging and AV.</p>'
+                   f'{buttons([("Add to enquiry", "@contact/sales-enquiry"), ("View space", r.get("href", "#"), "link")])}</div></div>')
+    inner = head(title, intro, id=id) + f'<div data-tabs><div class="c-pills" role="tablist" aria-label="Spaces">{tabs}</div>{panels}</div>'
+    return section('room-browser', inner)
+
+def finder(rooms, title='Find your space', intro="Tell us about your event and we'll suggest spaces that fit.", id='find-your-space', guests=320, tinted=True, after=''):
+    """rooms: list of dict(name, img, href, banquet, theatre, cocktail, classroom, boardroom)."""
+    layouts = ['banquet', 'cocktail', 'theatre', 'classroom', 'boardroom']
+    lp = ''.join(f'<button class="c-pill" type="button" data-layout="{l}" aria-pressed="{"true" if l == "banquet" else "false"}">{l.capitalize()}</button>' for l in layouts)
+    rs = ''.join(f'<div class="c-finder__room" data-room {" ".join(f"data-{l}={chr(34)}{r.get(l, 0)}{chr(34)}" for l in layouts)}>{img(r["img"])}'
+                 f'<div><strong>{t(r["name"])}</strong><span data-cap>Up to {r.get("banquet", 0)} banquet</span><div class="c-finder__bar"><i></i></div>{link("View space", r.get("href", "#"))}</div>'
+                 f'<span class="c-finder__fit">Good fit</span></div>' for r in rooms)
+    inner = head(title, intro, id=id) + (
+        f'<div class="c-finder c-finder__box" data-finder><div class="c-finder__form"><h3>Your event</h3>'
+        f'{field("Event type", "select", ["Gala dinner", "Conference", "Exhibition", "Meeting", "Cocktail function", "Concert"], fid="finder-type")}'
+        f'<div class="c-finder__guests"><label class="c-capacity__label" for="finder-guests">Delegates / guests</label><output for="finder-guests">{guests}</output></div>'
+        f'<input id="finder-guests" type="range" min="10" max="2500" step="10" value="{guests}">'
+        f'<div class="c-finder__scale"><span>10</span><span>2,500</span></div><div class="c-capacity__label">Layout</div><div class="c-pills">{lp}</div></div>'
+        f'<div class="c-finder__results"><h3 data-finder-label>Suggested for {guests} guests &middot; banquet</h3>{rs}</div></div>'
+        f'{after}<p class="c-note" data-note>Capacities are placeholders to confirm. In Elementor this needs a small custom script or a filter plugin.</p>')
+    return section('finder', inner, cls='is-tinted' if tinted else '')
+
+def panels(items, title=None, intro=None, after=None, id=None):
+    ps = ''.join(f'<a class="c-panel" href="{it["href"]}">{img(it["img"])}<span class="c-panel__label">{t(it["label"])}</span>'
+                 f'<div class="c-panel__body"><h3>{t(it["title"])}</h3><p>{t(it["text"])}</p><span class="c-link-arrow">{t(it.get("cta", "Explore"))}{A}</span></div></a>' for it in items)
+    aft = f'<div class="c-also" style="justify-content:space-between">{after}</div>' if after else ''
+    return section('panels', head(title, intro, id=id) + f'<div class="c-panels__row">{ps}</div>{aft}')
+
+def prevnext(prev, nxt):
+    p = f'<a href="{prev[1]}"><span><small>{prev[2] if len(prev) > 2 else "Previous"}</small><strong>{t(prev[0])}</strong></span>{icon("left")}</a>' if prev else '<span></span>'
+    n = f'<a href="{nxt[1]}"><span><small>{nxt[2] if len(nxt) > 2 else "Next"}</small><strong>{t(nxt[0])}</strong></span>{A}</a>' if nxt else ''
+    return section('prevnext', f'<div class="c-prevnext__grid">{p}{n}</div>').replace('<svg', '<svg width="20" height="20"')
+
+def timeline(items, title=None, intro=None, id=None, horizontal=False):
+    """items: (when, title, text, current?)"""
+    lis = ''.join(f'<li class="c-timeline__item{" is-current" if len(it) > 3 and it[3] else ""}"><span class="c-timeline__dot"></span><span class="c-timeline__when">{t(it[0])}</span>'
+                  f'<div class="c-timeline__card"><h3>{t(it[1])}</h3><p>{t(it[2])}</p></div></li>' for it in items)
+    return section('timeline', head(title, intro, id=id) + f'<ol class="c-timeline__list">{lis}</ol>', cls='c-timeline--h' if horizontal else '', variant='horizontal' if horizontal else None)
+
+def not_found(links_):
+    pills = ''.join(f'<a class="c-pill" href="{h}">{t(l)}</a>' for l, h in links_)
+    inner = (f'<div class="c-not-found__box"><div class="c-not-found__code" aria-hidden="true">404</div><h1>We can\'t find that page.</h1>'
+             f'<p class="c-page-title__intro" style="margin-inline:auto">It may have moved when we updated the site. Try a search, or start with one of these.</p>'
+             f'<form class="c-search" role="search" data-demo>{icon("search")}<label class="u-sr" for="nf-q">Search the site</label><input id="nf-q" type="search" placeholder="Search the site"></form>'
+             f'<nav class="c-pills" aria-label="Popular pages">{pills}</nav>'
+             f'<div class="c-btn-row" style="justify-content:center;margin-top:26px">{btn("Back to home", "@home", "dark")}{btn("Contact us", "@contact", "outline", arrow=False)}</div></div>')
+    return section('not-found', inner)
+
+def checklist(items):
+    return '<ul class="c-checklist">' + ''.join(f'<li>{icon("check")}<span>{t(x)}</span></li>' for x in items) + '</ul>'
+
+def also(label, items):
+    return f'<p class="c-also"><strong>{t(label)}</strong>' + ''.join(f'<span>{t(x)}</span>' for x in items) + '</p>'
+
+# --------------------------------------------------------------------------
+# Page helper
+# --------------------------------------------------------------------------
+SECTION_NAMES = {'plan': 'Plan', 'visit': 'Visit', 'whats-on': "What's On", 'about': 'About', 'news-media': 'News &amp; Media', 'contact': 'Contact'}
+
+def page(id, title, path, section, mockup, body, crumbs='auto', nav=None, **kw):
+    if crumbs == 'auto':
+        crumbs = [('Home', 'home')]
+        if section in SECTION_NAMES and id != section:
+            crumbs.append((SECTION_NAMES[section], section))
+        crumbs.append((nav or title, id))
+    d = dict(id=id, title=title, path=path, section=section, mockup=mockup, body=body, crumbs=crumbs, nav=nav or title)
+    d.update(kw)
+    return d
+
+
+def photo_band(title, text, img_, label=None, link_=None, alt=None):
+    inner = (f'{img(img_, alt, "c-photo-band__bg")}<div class="l-container c-photo-band__inner"><div>{pill_label(label, "light")}<h2>{t(title)}</h2></div>'
+             f'<div><p>{t(text)}</p>{link(*link_, cls="c-link-arrow--light") if link_ else ""}</div></div>')
+    return section('photo-band', inner, container=False)
+
+def flight_map(stat_items, title=None, intro=None, popup=None, filters=('All routes', 'Domestic', 'International'), hint='Tap a destination for flight times', id=None, image='ph:Route map'):
+    st = ''.join(f'<div class="c-stat"><span class="c-stat__num">{t(n)}</span><span class="c-stat__label">{t(l)}</span></div>' for n, l in stat_items)
+    fp = '<div class="c-pills">' + ''.join(f'<button class="c-pill" type="button" aria-pressed="{"true" if i == 0 else "false"}">{t(f)}</button>' for i, f in enumerate(filters)) + '</div>'
+    pop = ''
+    if popup:
+        pop = f'<div class="c-map__popup" style="left:8%;top:30%"><h3>{t(popup[0])}</h3><div class="c-card__meta">{t(popup[1])}</div><p style="margin:4px 0 0;font-size:12.5px">{t(popup[2])}</p></div>'
+    inner = head(title, intro, id=id) + (f'<div class="c-flight"><div class="c-stats c-stats--tiles c-flight__stats">{st}</div>'
+             f'<div class="c-map__frame c-flight__map"><div class="c-map__top" style="padding:14px 16px 0">{fp}<span class="c-map__hint">{t(hint)}</span></div>'
+             f'<div class="c-flight__canvas">{img(image)}{pop}</div></div></div>')
+    return section('flight-map', inner)
+
+def vr_viewer(img_, room, rows, caption=None, levels=('L2', 'L1', 'G'), modes=('Walk', 'Dollhouse', 'Floorplan'), sub='Up to 500 guests', layouts=('Banquet', 'Cocktail', 'Theatre')):
+    lv = ''.join(f'<span class="{"is-active" if i == 0 else ""}">{l}</span>' for i, l in enumerate(levels))
+    md = ''.join(f'<span class="{"is-active" if i == 0 else ""}">{m}</span>' for i, m in enumerate(modes))
+    lp = ''.join(f'<span class="c-pill{" is-active" if i == 0 else ""}">{l}</span>' for i, l in enumerate(layouts))
+    rw = ''.join(f'<dt>{t(a)}</dt><dd>{t(b)}</dd>' for a, b in rows)
+    inner = (f'<div class="c-vr"><div class="c-vr__frame">{img(img_, eager=True)}<span class="c-vr__room">{t(room)}</span>'
+             f'<div class="c-vr__tools"><button class="c-pill" type="button">Full screen</button><button class="c-pill" type="button">Share</button></div>'
+             f'<div class="c-vr__levels" aria-label="Levels">{lv}</div><div class="c-vr__modes">{md}</div>'
+             f'<div class="c-map__popup c-vr__card"><h3>{t(room)}</h3><div class="c-card__meta">{t(sub)}</div><div class="c-pills" style="margin-top:8px;gap:6px">{lp}</div><dl>{rw}</dl>{link("View space", "@plan/rooms/trinity-rooms")}</div>'
+             f'</div>{("<p class=" + chr(34) + "c-note" + chr(34) + " data-note>" + t(caption) + "</p>") if caption else ""}</div>')
+    return section('vr-viewer', inner)
+
+def btn_row(items, styles=('dark', 'link', 'link')):
+    return section('section-head', buttons(items, styles), cls='c-btnrow-section')
+
+
+def step_cards(items, title=None, intro=None, id=None, cols=4):
+    """items: (title, text). Numbered cards in a row."""
+    cs = ''.join(f'<li class="c-card c-card--plain"><div class="c-card__body"><div class="c-step-card__head"><span class="c-numbered__n c-numbered__n--navy">{i + 1}</span><h3 class="c-card__title">{t(a)}</h3></div><p class="c-card__text">{t(b)}</p></div></li>'
+                 for i, (a, b) in enumerate(items))
+    return section('steps', head(title, intro, id=id) + f'<ol class="l-grid l-grid--{cols}" style="list-style:none;padding:0;margin:0">{cs}</ol>', variant='cards')
+
+def season_chart(rows, title='What is in season', intro=None, now=10, note_=None, id=None):
+    """rows: (label, colour, [(start, end, peak?)...]) months 0-11."""
+    months = 'JFMAMJJASOND'
+    head_ = ''.join(f'<span>{m}</span>' for m in months)
+    out = ''
+    for label, col, spans in rows:
+        bars = ''.join(f'<i style="left:{a / 12 * 100:.2f}%;width:{(b - a + 1) / 12 * 100:.2f}%;background:{col};opacity:{1 if pk else .35}"></i>' for a, b, pk in spans)
+        out += f'<div class="c-season__row"><span class="c-season__label"><b style="background:{col}"></b>{t(label)}</span><div class="c-season__track">{bars}</div></div>'
+    nowcol = f'<span class="c-season__now" style="left:calc(var(--lab) + (100% - var(--lab)) * {now / 12:.4f});width:calc((100% - var(--lab)) / 12)"><em>Now</em></span>'
+    inner = head(title, intro, id=id) + (f'<div class="c-season"><div class="c-season__months"><span></span><div>{head_}</div></div>{out}{nowcol}'
+                                        f'<p class="c-note" data-note>{t(note_ or "")}</p></div>')
+    return section('season-chart', inner)
+
+def checker(title, text, selects, btn_=('See what may apply', '#')):
+    fs = ''.join(f'<div class="c-field"><label for="chk-{slug(a)}">{t(a)}</label><select id="chk-{slug(a)}">' + ''.join(f'<option>{escape(o)}</option>' for o in opts) + '</select></div>' for a, opts in selects)
+    inner = (f'<div class="c-checker__box"><div><h2>{t(title)}</h2><p>{t(text)}</p></div>'
+             f'<form class="c-checker__form" data-demo><div class="c-checker__fields">{fs}</div><button class="c-btn c-btn--dark" type="submit">{t(btn_[0])}{A}</button></form></div>')
+    return section('checker', inner)
+
+def producer_map(producers, cats, title='Explore our producers', intro=None, id=None):
+    """Stylised distance-ring map with numbered pins and a producer list panel."""
+    pins = ''.join(f'<span class="c-pmap__pin" style="left:{x}%;top:{y}%;background:{cats[c]}">{i + 1}</span>' for i, (name, region, c, x, y, km) in enumerate(producers))
+    rings = ''.join(f'<circle cx="62" cy="48" r="{r}" fill="none" stroke="#0A2F6E" stroke-opacity=".45" stroke-dasharray="2 1.6" stroke-width=".35"/><text x="62" y="{48 - r + 3}" font-size="2.6" text-anchor="middle" fill="#0A2F6E">[{(i + 1) * 50} km]</text>' for i, r in enumerate((14, 27, 40)))
+    svg = (f'<svg class="c-pmap__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="100" fill="#EEF5E6"/>'
+           f'<path d="M66 0 C 64 20, 70 40, 64 55 S 72 85, 80 100 L100 100 L100 0Z" fill="#CFE8F5"/><circle cx="24" cy="57" r="13" fill="#DCEFD0"/>{rings}</svg>')
+    legend = '<div class="c-pmap__legend"><strong>Categories</strong>' + ''.join(f'<span><b style="background:{v}"></b>{t(k)}</span>' for k, v in cats.items()) + '</div>'
+    centre = '<span class="c-pmap__centre" style="left:62%;top:48%">&#9733; Cairns Convention Centre</span>'
+    tip = f'<div class="c-map__popup" style="left:24%;top:52%;width:190px;padding:10px 12px"><strong style="color:#0A2F6E">[Producer name]</strong><br><span style="font-size:12px">Atherton Tablelands &middot; Coffee &amp; tea</span><br><span class="c-card__meta">[48 km] from the Centre</span></div>'
+    filters = '<div class="c-pills" style="gap:6px">' + ''.join(f'<button class="c-pill" type="button" aria-pressed="{"true" if i == 0 else "false"}">{t(c)}</button>' for i, c in enumerate(['All'] + list(cats))) + '</div>'
+    rows = ''
+    for i, (name, region, c, x, y, km) in enumerate(producers[:4]):
+        sel = ' is-selected' if i == 0 else ''
+        extra = ('<div class="c-pmap__detail"><div class="c-ph" style="min-height:64px;width:72px;border-radius:10px">[Photo]</div><div><small>What we use</small><strong>[Ingredient]</strong><small>On our menu</small><strong>[Dish name, menu]</strong></div></div>' + link('View producer', '#')) if i == 0 else ''
+        rows += f'<div class="c-pmap__item{sel}"><span class="c-pmap__num" style="background:{cats[c]}">{i + 1}</span><div><strong>{t(name)}</strong><span>{t(region)} &middot; {t(c)}</span>{extra}</div><span class="c-card__meta">{t(km)}</span></div>'
+    panel = (f'<div class="c-pmap__panel"><div class="c-pmap__panel-head"><h3>{len(producers)} producers</h3>{link("Reset", "#")}</div>'
+             f'<label class="c-search">{icon("search")}<span class="u-sr">Search producers</span><input type="search" placeholder="Search producers or ingredients"></label>{filters}'
+             f'<div class="c-pmap__toggle"><span class="c-switch is-on"></span> In season now <span style="margin-left:auto;color:var(--e-global-color-muted)">Nearest first</span></div>{rows}</div>')
+    inner = head(title, intro, id=id) + f'<div class="c-pmap"><div class="c-pmap__map">{svg}{pins}{centre}{tip}{legend}<span class="c-pmap__miles"><span class="c-switch is-on"></span> Show food miles</span></div>{panel}</div>'
+    return section('map', inner, variant='producers')
+
+
+def deflist(rows):
+    return '<dl class="c-deflist">' + ''.join(f'<div><dt>{t(a)}</dt><dd>{t(b)}</dd></div>' for a, b in rows) + '</dl>'
+
+def climate_chart(title='Cairns through the year', intro=None, tmax=(32, 31, 31, 29, 28, 26, 26, 27, 28, 30, 31, 32), tmin=(24, 24, 23, 22, 20, 18, 17, 17, 18, 20, 22, 23),
+                  rain=(390, 438, 420, 200, 90, 45, 33, 27, 35, 45, 90, 180), sel=6, facts=None, id=None):
+    W, H, L, R, T, B = 760, 230, 20, 20, 34, 30
+    n = 12; cw = (W - L - R) / n
+    def ty(v): return T + (34 - v) / 20 * (H - T - B)
+    bars = ''.join(f'<rect x="{L + i * cw + cw * .3:.1f}" y="{H - B - r / 450 * (H - T - B) * .55:.1f}" width="{cw * .4:.1f}" height="{r / 450 * (H - T - B) * .55:.1f}" rx="3" fill="#1A9BD7"/>' for i, r in enumerate(rain))
+    hl = f'<rect x="{L + sel * cw + 4:.1f}" y="{T - 22}" width="{cw - 8:.1f}" height="{H - T - B + 26}" rx="8" fill="rgba(255,255,255,.12)"/>'
+    pmax = ' '.join(f'{L + i * cw + cw / 2:.1f},{ty(v):.1f}' for i, v in enumerate(tmax))
+    pmin = ' '.join(f'{L + i * cw + cw / 2:.1f},{ty(v):.1f}' for i, v in enumerate(tmin))
+    dots = ''.join(f'<circle cx="{L + i * cw + cw / 2:.1f}" cy="{ty(v):.1f}" r="3.5" fill="#FC4C02" stroke="#fff" stroke-width="1.5"/><text x="{L + i * cw + cw / 2:.1f}" y="{ty(v) - 9:.1f}" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">{v}°</text>' for i, v in enumerate(tmax))
+    months = ''.join(f'<text x="{L + i * cw + cw / 2:.1f}" y="{H - 10}" fill="{"#fff" if i == sel else "#AFC3E6"}" font-size="11" font-weight="{"700" if i == sel else "500"}" text-anchor="middle">{m}</text>' for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']))
+    svg = (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Average monthly temperature and rainfall in Cairns">{hl}{bars}'
+           f'<polyline points="{pmin}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><polyline points="{pmax}" fill="none" stroke="#FC4C02" stroke-width="2.5"/>{dots}{months}</svg>')
+    seasons = '<div class="c-climate__seasons"><span style="flex:3">Wet season</span><span class="is-dry" style="flex:8">Dry season</span><span style="flex:1">Wet</span></div>'
+    legend = '<div class="c-climate__legend"><span><b style="background:#FC4C02"></b>Daily max</span><span><b style="background:#fff"></b>Daily min</span><span><b style="background:#1A9BD7"></b>Rainfall</span></div>'
+    foot = f'<div class="c-climate__foot"><span><strong>JULY</strong> &nbsp; Max {tmax[sel]}°C &middot; Min {tmin[sel]}°C &middot; Rainfall {rain[sel]} mm &middot; Dry season</span><span>Select a month</span></div>'
+    fx = _stats_inner(facts, 'plain') if facts else ''
+    inner = head(title, intro, id=id) + f'<div class="c-climate"><div class="c-climate__top"><strong>Temperature and rainfall by month</strong>{legend}</div>{seasons}{svg}{foot}</div>{fx}'
+    return section('climate-chart', inner)
+
+
+def alert(title, text):
+    inner = f'<div class="c-alert__box"><span class="c-alert__icon" aria-hidden="true">!</span><div><h2>{t(title)}</h2><p>{t(text)}</p></div></div>'
+    return section('alert', inner)
