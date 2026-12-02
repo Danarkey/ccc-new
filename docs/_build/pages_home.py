@@ -23,7 +23,7 @@ def pages():
             dict(img='burii-terrace', badge='Feature', meta='[Publication] &middot; [Date]', title='[Recent feature article headline]', link=('Read the article', '@news-media/featured-blogs')),
             dict(img='news-franchise-expo', badge='News', meta='[Date]', title='Cairns Convention Centre attends National Franchise Conference', link=('Read more', '@news-media/media-releases')),
         ], dict(badge='Reconciliation', img='reef-connections', credit='<em>Reef Connections</em> by Elverina Johnson, a Gungganji Gurugulu and Gimuy Walubara Yidinji artist from Yarrabah', title='Innovate Reconciliation Action Plan 2026&ndash;28',
-                text='[One or two sentences on our reconciliation commitments and First Nations partnerships.]', link=('Read our RAP', '@about/reconciliation')),
+                link=('Read our RAP', '@about/reconciliation')),
            note_='Illustrative layout: photos, headlines, dates and copy are placeholders until content is confirmed.'),
         enquiry(),
     ])]

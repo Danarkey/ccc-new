@@ -17,9 +17,8 @@ def news():
                 [('Latest', 'all'), ('Media releases', 'releases'), ('Case studies', 'cases'), ('Featured blogs', 'blogs')]) + '</div>'
                 + '<div class="c-pills" style="margin-top:10px"><a class="c-pill" href="@news-media/newsletters">Newsletters</a><a class="c-pill" href="@news-media/media-library">Media library</a></div>', label='Filter stories'),
         cards(POSTS[:5], 3, 'Latest', grid_id='news-grid', after='<div style="text-align:center;margin-top:28px">' + btn('Load more stories', '#', 'outline', arrow=False, size='lg') + '</div>'),
-        MEDIA_TIP(),
         newsletter(),
-        note('Concept only: posts and dates are from the current site; categories, filters and media contact are to be confirmed.'),
+        note('Concept only: posts and dates are from the current site; categories and filters are to be confirmed.'),
     ])
 
 def releases():

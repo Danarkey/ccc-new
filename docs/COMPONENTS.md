@@ -19,8 +19,8 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 12 | Split feature card | `.c-split` | Container (2 columns): Image + Heading/Text/Button | 24 | Image one side, copy the other. Variants: reverse, tint, flat, wide. |
 | 13 | Navy CTA band | `.c-cta-band` | Saved section / global widget: Container (2 columns, navy background) | 27 | Image left, navy panel right, pill label, heading, copy, orange button + text link. |
 | 14 | Full-width navy band | `.c-band` | Full-width Container + Heading + Button | 4 | Short call to action across the full page width. |
-| 15 | Teal tip band | `.c-tip-band` | Saved section: Container (teal tint, radius 26) | 17 | Heading and copy left, navy button right. |
-| 16 | Newsletter band | `.c-newsletter` | Saved section: Form widget (email + submit) | 13 | "Stay up to date" sign-up. |
+| 15 | Teal tip band | `.c-tip-band` | Saved section: Container (teal tint, radius 26) | 16 | Heading and copy left, navy button right. |
+| 16 | Newsletter band | `.c-newsletter` | Saved section: Heading + Text + Button | 13 | "Stay up to date" band with a button to the Newsletters page. |
 | 17 | Numbered rows | `.c-steps` | Container rows: Heading (number) + Heading + Text Editor | 4 | 01 / 02 / 03 reasons or steps. |
 | 18 | Stat / fact tiles | `.c-stats` | Counter widgets in a Grid container | 21 | Variants: tiles, stacked, bar (overlaps the hero), navy. |
 | 19 | Video | `.c-video` | Video widget (YouTube / Vimeo / self-hosted) | 4 | Poster, play button, title, optional chapter pills. |
@@ -28,7 +28,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 21 | Event listing | `.c-events` | Loop Grid on the Events CPT + Taxonomy Filter; calendar needs a plugin (e.g. The Events Calendar) | 2 | Grid / List / Calendar toggle and category filters. |
 | 22 | Alert band | `.c-alert` | Icon Box widget in a bordered Container | 2 | Ticket-scam warning and other notices. |
 | 23 | What's On (homepage) | `.c-whats-on-home` | Container: calendar (plugin) + Loop Grid (4 upcoming) + Button | 2 | Category filters, calendar and event tiles at equal height, a Subscribe button (links to Newsletters) under the calendar and a View all events link under the tiles. |
-| 24 | Enquiry block | `.c-enquiry` | Saved section: Container (2 columns) + Form widget (Pro) | 22 | "Plan your next event" + "Start your enquiry" form card: Event type (required select), guests, dates and an Enquire now button. |
+| 24 | Enquiry block | `.c-enquiry` | Saved section: Container (2 columns) + Form widget (Pro) | 22 | "Plan your next event" + "Start your enquiry" form card: Event type (required select) and an Enquire now button. |
 | 25 | Full form | `.c-form` | Form widget (Pro), multi-step | 4 | Contact and sales enquiry pages. |
 | 26 | Accordion / FAQ | `.c-faq` | Accordion widget (uses <details>, FAQ schema on) | 12 | First item open. |
 | 27 | Quote | `.c-quote` | Testimonial widget or Blockquote | 5 | Client quote with attribution. |

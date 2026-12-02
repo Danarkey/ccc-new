@@ -36,7 +36,7 @@ COMPONENTS = {
   'cta-band':      ('Navy CTA band', 'Saved section / global widget: Container (2 columns, navy background)', 'Image left, navy panel right, pill label, heading, copy, orange button + text link.'),
   'band':          ('Full-width navy band', 'Full-width Container + Heading + Button', 'Short call to action across the full page width.'),
   'tip-band':      ('Teal tip band', 'Saved section: Container (teal tint, radius 26)', 'Heading and copy left, navy button right.'),
-  'newsletter':    ('Newsletter band', 'Saved section: Form widget (email + submit)', '"Stay up to date" sign-up.'),
+  'newsletter':    ('Newsletter band', 'Saved section: Heading + Text + Button', '"Stay up to date" band with a button to the Newsletters page.'),
   'steps':         ('Numbered rows', 'Container rows: Heading (number) + Heading + Text Editor', '01 / 02 / 03 reasons or steps.'),
   'stats':         ('Stat / fact tiles', 'Counter widgets in a Grid container', 'Variants: tiles, stacked, bar (overlaps the hero), navy.'),
   'video':         ('Video', 'Video widget (YouTube / Vimeo / self-hosted)', 'Poster, play button, title, optional chapter pills.'),
@@ -44,7 +44,7 @@ COMPONENTS = {
   'events':        ('Event listing', 'Loop Grid on the Events CPT + Taxonomy Filter; calendar needs a plugin (e.g. The Events Calendar)', 'Grid / List / Calendar toggle and category filters.'),
   'alert':         ('Alert band', 'Icon Box widget in a bordered Container', 'Ticket-scam warning and other notices.'),
   'whats-on-home': ("What's On (homepage)", 'Container: calendar (plugin) + Loop Grid (4 upcoming) + Button', 'Category filters, calendar and event tiles at equal height, a Subscribe button (links to Newsletters) under the calendar and a View all events link under the tiles.'),
-  'enquiry':       ('Enquiry block', 'Saved section: Container (2 columns) + Form widget (Pro)', '"Plan your next event" + "Start your enquiry" form card: Event type (required select), guests, dates and an Enquire now button.'),
+  'enquiry':       ('Enquiry block', 'Saved section: Container (2 columns) + Form widget (Pro)', '"Plan your next event" + "Start your enquiry" form card: Event type (required select) and an Enquire now button.'),
   'form':          ('Full form', 'Form widget (Pro), multi-step', 'Contact and sales enquiry pages.'),
   'faq':           ('Accordion / FAQ', 'Accordion widget (uses <details>, FAQ schema on)', 'First item open.'),
   'quote':         ('Quote', 'Testimonial widget or Blockquote', 'Client quote with attribution.'),
@@ -194,7 +194,7 @@ NAV = [
   ('visit', 'Visit', [(None, ['visit/discover-cairns', 'visit/accommodation', 'visit/things-to-do', 'visit/food-and-drink', 'visit/accessibility', 'visit/car-park'])]),
   ('whats-on', "What's On", None),
   ('about', 'About', [(None, ['about/testimonials', 'about/sustainability', 'about/community', 'about/awards', 'about/reconciliation', 'about/careers'])]),
-  ('news-media', 'News &amp; Media', [(None, ['news-media', 'news-media/media-releases', 'news-media/case-studies', 'news-media/featured-blogs', 'news-media/newsletters', 'news-media/media-library'])]),
+  ('news-media', 'News &amp; Media', [(None, ['news-media/media-releases', 'news-media/case-studies', 'news-media/featured-blogs', 'news-media/newsletters', 'news-media/media-library'])]),
   ('contact', 'Contact', None),
 ]
 # Menu labels (override the page's own nav label in the header dropdowns only)
@@ -437,9 +437,7 @@ def tip_band(title, text=None, btns=None, tint=False, id=None, checks=None, icon
 
 def newsletter(title='Stay up to date', text='Business event news and updates in your inbox.', label='Sign me up'):
     inner = (f'<div class="c-newsletter__box"><div><h2>{t(title)}</h2><p>{t(text)}</p></div>'
-             f'<form class="c-newsletter__form" data-demo><label class="u-sr" for="nl-email">Email address</label>'
-             f'<input id="nl-email" type="email" placeholder="Email address" autocomplete="email">'
-             f'<button class="c-btn c-btn--dark" type="submit">{label}</button></form></div>')
+             f'{btn(label, "@news-media/newsletters", "dark")}</div>')
     return section('newsletter', inner)
 
 def steps(items, title=None, intro=None, id=None):
@@ -534,7 +532,7 @@ def bento(items, feature, title='News &amp; Media', link_=('View all news', '@ne
     feat = (f'<article class="c-card c-card--navy"><div class="c-card__media">{pill_label(f.get("badge"), "light").replace("c-pill-label", "c-badge c-pill-label") if False else ("<span class=" + chr(34) + "c-badge" + chr(34) + ">" + t(f["badge"]) + "</span>")}{img(f["img"])}'
             f'</div>'
             f'<div class="c-card__body"><h3 class="c-card__title">{t(f["title"])}</h3>'
-            f'{("<p class=" + chr(34) + "c-card__caption" + chr(34) + ">" + t(f["credit"]) + "</p>") if f.get("credit") else ""}<p class="c-card__text">{t(f["text"])}</p>{btn(f["link"][0], f["link"][1], "light")}</div></article>')
+            f'{("<p class=" + chr(34) + "c-card__caption" + chr(34) + ">" + t(f["credit"]) + "</p>") if f.get("credit") else ""}{("<p class=" + chr(34) + "c-card__text" + chr(34) + ">" + t(f["text"]) + "</p>") if f.get("text") else ""}{btn(f["link"][0], f["link"][1], "light")}</div></article>')
     grid = '<div class="c-bento__grid">' + ''.join(card(it) for it in items) + feat + '</div>'
     return section('bento', head(title, None, link_) + grid + (f'<p class="c-note" data-note>{t(note_)}</p>' if note_ else ''))
 
@@ -602,8 +600,6 @@ def enquiry(links=None, title='Plan your<br>next event', text="Tell us about you
     ll = '<ul class="c-linklist">' + ''.join(f'<li><a href="{h}">{t(l)}{A}</a></li>' for l, h in links) + '</ul>'
     form = (f'<form class="c-form-card" data-demo aria-labelledby="{uid}-title"><h3 id="{uid}-title">Start your enquiry</h3><p class="c-form-card__sub">Takes about a minute.</p>'
             f'<div class="c-field"><label for="{uid}-type">Event type <span aria-hidden="true">*</span></label><select id="{uid}-type" required><option value="" disabled selected>Select an event type</option><option>Conventions and conferences</option><option>Exhibitions</option><option>Meetings and seminars</option><option>Functions and gala dinners</option><option>Concerts and entertainment</option><option>Christmas functions</option><option>Something else</option></select></div>'
-            f'<div class="c-field__row"><div class="c-field"><label for="{uid}-guests">Expected guests</label><input id="{uid}-guests" inputmode="numeric" placeholder="e.g. 500"></div>'
-            f'<div class="c-field"><label for="{uid}-dates">Preferred dates</label><input id="{uid}-dates" placeholder="Select dates"></div></div>'
             f'<button class="c-btn c-btn--dark c-btn--block c-btn--lg" type="submit" style="margin-top:14px">Enquire now{A}</button></form>')
     inner = (f'<div class="c-enquiry__top"><div class="c-enquiry__grid"><div>{pill_label(label)}<h2 class="c-enquiry__title">{title}</h2>'
              f'<p class="c-enquiry__text">{t(text)}</p>{ll}</div>{form}</div>'
