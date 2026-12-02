@@ -474,10 +474,13 @@ main > .c-hero-home { padding-block: 0; }
 /* Homepage What's On */
 .c-whats-on-home { background: var(--e-global-color-teal-tint); position: relative; margin-top: 60px; padding-top: 28px !important; padding-bottom: 36px !important; }
 .c-whats-on-home::before { content: ""; position: absolute; left: 0; right: 0; top: -59px; height: 60px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60V40C240 0 480 0 720 22S1200 50 1440 8V60Z' fill='%23C7F3F4'/%3E%3C/svg%3E") no-repeat center / 100% 100%; }
-/* Calendar | event tiles on one row (same height), then subscribe | View all events under them */
-.c-whats-on-home__grid { display: grid; grid-template-columns: 1fr 1.1fr; grid-template-areas: "cal list" "sign more"; column-gap: 24px; row-gap: 22px; align-items: stretch; }
+/* Calendar spans "Coming up next" + event tiles (same top and bottom), then subscribe | View all events under them */
+.c-whats-on-home__grid { display: grid; grid-template-columns: 1fr 1.1fr; grid-template-rows: auto 1fr auto; grid-template-areas: "cal head" "cal list" "sign more"; column-gap: 24px; row-gap: 0; align-items: stretch; }
 .c-whats-on-home__cal { grid-area: cal; display: flex; }
-.c-whats-on-home__cal .c-calendar { flex: 1; }
+.c-whats-on-home__cal .c-calendar { flex: 1; display: flex; flex-direction: column; }
+.c-whats-on-home__cal .c-calendar__grid { flex: 1; align-content: space-evenly; }
+.c-whats-on-home__eyebrow { grid-area: head; margin: 0 0 12px; line-height: 1.2; }
+.c-whats-on-home__signup, .c-whats-on-home__more { margin-top: 22px; }
 .c-whats-on-home__list { grid-area: list; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .c-whats-on-home__list .c-event-row__img { width: 150px; }
 .c-whats-on-home__empty { margin: 0; padding: 18px 20px; background: #fff; border-radius: 18px; color: var(--e-global-color-primary); font-weight: 600; }
@@ -487,15 +490,15 @@ main > .c-hero-home { padding-block: 0; }
 .c-whats-on-home .c-note { margin-top: 18px; }
 .c-whats-on-home__eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .05em; color: var(--e-global-color-secondary); text-transform: uppercase; }
 .c-whats-on-home__top { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin: 4px 0 18px; flex-wrap: wrap; }
-.c-whats-on-home__signup { grid-area: sign; display: flex; align-items: flex-start; gap: 16px; }
+.c-whats-on-home__signup { grid-area: sign; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .c-whats-on-home__signup-text { color: var(--e-global-color-text); }
 .c-whats-on-home__signup-text strong { display: block; color: var(--e-global-color-primary); font-size: 18px; }
-.c-whats-on-home__signup-text .c-btn { margin-top: 12px; }
 .c-round-icon { width: 46px; height: 46px; border-radius: 50%; background: var(--e-global-color-primary); color: #fff; display: grid; place-items: center; flex: none; }
 .c-round-icon svg { width: 22px; height: 22px; }
 @media (max-width: 1024px) {
-  .c-whats-on-home__grid { grid-template-columns: 1fr; grid-template-areas: "cal" "list" "more" "sign"; }
+  .c-whats-on-home__grid { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "cal" "head" "list" "more" "sign"; }
   .c-whats-on-home__list { grid-template-rows: none; }
+  .c-whats-on-home__eyebrow { margin-top: 24px; }
 }
 @media (max-width: 767px) { .c-whats-on-home__list .c-event-row__img { width: 110px; } }
 
@@ -645,7 +648,7 @@ main > .c-hero-home { padding-block: 0; }
 .c-card--navy .c-card__title { color: #fff; font-size: 30px; line-height: 1.15; }
 .c-card--navy .c-card__text { color: rgba(255,255,255,.9); font-size: 16px; }
 .c-card--navy .c-btn { align-self: flex-start; }
-.c-card__credit { position: absolute; left: 34px; bottom: 12px; z-index: 2; background: rgba(0,31,48,.75); color: #fff; font-size: 11.5px; border-radius: 999px; padding: 4px 10px; }
+.c-card--navy .c-card__caption { margin: -4px 0 0; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.78); }
 @media (max-width: 1024px) { .c-bento__grid { grid-template-columns: 1fr 1fr; } .c-bento__grid > .c-card--navy { grid-column: 1 / -1; grid-row: auto; } }
 @media (max-width: 767px) { .c-bento__grid { grid-template-columns: 1fr; } }
 

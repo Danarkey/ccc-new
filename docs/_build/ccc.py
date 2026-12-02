@@ -532,8 +532,9 @@ def feature_card(title, text=None, label=None, stats_=None, btn_=None):
 def bento(items, feature, title='News &amp; Media', link_=('View all news', '@news-media'), note_=None):
     f = feature
     feat = (f'<article class="c-card c-card--navy"><div class="c-card__media">{pill_label(f.get("badge"), "light").replace("c-pill-label", "c-badge c-pill-label") if False else ("<span class=" + chr(34) + "c-badge" + chr(34) + ">" + t(f["badge"]) + "</span>")}{img(f["img"])}'
-            f'{("<span class=" + chr(34) + "c-card__credit" + chr(34) + ">" + t(f["credit"]) + "</span>") if f.get("credit") else ""}</div>'
-            f'<div class="c-card__body"><h3 class="c-card__title">{t(f["title"])}</h3><p class="c-card__text">{t(f["text"])}</p>{btn(f["link"][0], f["link"][1], "light")}</div></article>')
+            f'</div>'
+            f'<div class="c-card__body"><h3 class="c-card__title">{t(f["title"])}</h3>'
+            f'{("<p class=" + chr(34) + "c-card__caption" + chr(34) + ">" + t(f["credit"]) + "</p>") if f.get("credit") else ""}<p class="c-card__text">{t(f["text"])}</p>{btn(f["link"][0], f["link"][1], "light")}</div></article>')
     grid = '<div class="c-bento__grid">' + ''.join(card(it) for it in items) + feat + '</div>'
     return section('bento', head(title, None, link_) + grid + (f'<p class="c-note" data-note>{t(note_)}</p>' if note_ else ''))
 
@@ -555,13 +556,13 @@ def whats_on_home(events_):
              ('conferences', 'Conferences and Conventions'), ('exhibitions', 'Exhibitions'), ('nbl', 'NBL')]
     pill_html = ''.join(f'<button class="c-pill" aria-pressed="{"true" if v == "all" else "false"}" data-value="{v}" type="button">{l}</button>' for v, l in pills)
     inner = (f'<div class="c-section-head"><div><h2>What\'s On</h2></div></div>'
-             f'<div class="c-whats-on-home__top"><div class="c-pills" data-filter="home-events">{pill_html}</div>'
-             f'<span class="c-whats-on-home__eyebrow">Coming up next</span></div>'
+             f'<div class="c-whats-on-home__top"><div class="c-pills" data-filter="home-events">{pill_html}</div></div>'
              f'<div class="c-whats-on-home__grid"><div class="c-whats-on-home__cal">{calendar(status="No events in January &middot; Next: February")}</div>'
+             f'<h3 class="c-whats-on-home__eyebrow">Coming up next</h3>'
              f'<div class="c-whats-on-home__list" id="home-events">{rows}'
              f'<p class="c-whats-on-home__empty" data-filter-empty hidden>No events in this category yet. Check back soon or view all events.</p></div>'
-             f'<div class="c-whats-on-home__signup"><span class="c-round-icon">{icon("mail")}</span><div class="c-whats-on-home__signup-text"><strong>Never miss a show</strong>Get What\'s On updates in your inbox'
-             f'<div>{btn("Subscribe", "@news-media/newsletters", "primary")}</div></div></div>'
+             f'<div class="c-whats-on-home__signup"><span class="c-round-icon">{icon("mail")}</span><div class="c-whats-on-home__signup-text"><strong>Never miss a show</strong>Get What\'s On updates in your inbox</div>'
+             f'{btn("Subscribe", "@news-media/newsletters", "primary", arrow=False)}</div>'
              f'<div class="c-whats-on-home__more">{link("View all events", "@whats-on")}</div></div>'
              f'<p class="c-note" data-note>Illustrative layout: dates are placeholders until the event calendar is confirmed.</p>')
     return section('whats-on-home', inner)
