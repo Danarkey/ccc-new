@@ -5,7 +5,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 
 | # | Component | Class | Elementor | Pages | Notes |
 |---|---|---|---|---|---|
-| 1 | Header | `.c-header` | Theme Builder > Header. Nav Menu widget (dropdowns), Icon widgets, Button | 52 | Global. Search and map icons sit above the Enquire Now button. Burger menu below 1024px. |
+| 1 | Header | `.c-header` | Theme Builder > Header. Nav Menu widget (dropdowns), Icon widgets, Button | 52 | Global. Search, 360 virtual tour and Google Maps icons sit in line with the menu, then the Contact button. Burger menu below 1024px. |
 | 2 | Breadcrumb | `.c-breadcrumb` | Breadcrumbs widget (Yoast or Rank Math) | 51 | Home > Section > Page |
 | 3 | Homepage video hero | `.c-hero-home` | Container with background video + Heading + Buttons | 2 | Full-bleed. Video, captions and the petal brand graphic still to supply. |
 | 4 | Page hero | `.c-hero` | Container (background image + gradient overlay) + Heading + Buttons. Save as template | 45 | Pill label, two-line H1, intro, orange primary + white outline button. Variant: stats bar overlapping the bottom. |
@@ -15,7 +15,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 8 | Intro split | `.c-intro-split` | Container (2 columns) + Heading + Text Editor, left border on column 2 | 7 | Large statement heading left, copy right. |
 | 9 | Rich text | `.c-prose` | Text Editor | 8 | Long-form copy. |
 | 10 | Photo cards grid | `.c-cards` | Loop Grid with a Loop Item template, or Image Box global widgets in a Grid container | 45 | Variants: default, feature, overlay, soft (tinted, no photo), plain, side, resource (PDF / ONLINE), help ("Can't find it?"). |
-| 11 | Document rows | `.c-docs` | Icon Box widgets in a Grid container, or Loop Grid on Resources CPT | 13 | PDF icon, title, meta, Download link. |
+| 11 | Document rows | `.c-docs` | Icon Box widgets in a Grid container, or Loop Grid on Resources CPT | 12 | PDF icon, title, meta, Download link. |
 | 12 | Split feature card | `.c-split` | Container (2 columns): Image + Heading/Text/Button | 24 | Image one side, copy the other. Variants: reverse, tint, flat, wide. |
 | 13 | Navy CTA band | `.c-cta-band` | Saved section / global widget: Container (2 columns, navy background) | 27 | Image left, navy panel right, pill label, heading, copy, orange button + text link. |
 | 14 | Full-width navy band | `.c-band` | Full-width Container + Heading + Button | 4 | Short call to action across the full page width. |
@@ -27,8 +27,8 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 20 | 360 tour banner | `.c-tour-banner` | Container (background image) + Heading + Button | 6 | Links to the VR tour. |
 | 21 | Event listing | `.c-events` | Loop Grid on the Events CPT + Taxonomy Filter; calendar needs a plugin (e.g. The Events Calendar) | 2 | Grid / List / Calendar toggle and category filters. |
 | 22 | Alert band | `.c-alert` | Icon Box widget in a bordered Container | 2 | Ticket-scam warning and other notices. |
-| 23 | What's On (homepage) | `.c-whats-on-home` | Container: calendar (plugin) + Loop Grid (3 upcoming) + Form | 2 | Calendar, next three events and a newsletter line. |
-| 24 | Enquiry block | `.c-enquiry` | Saved section: Container (2 columns) + Form widget (Pro) | 22 | "Plan your next event" + "Start your enquiry" form card. |
+| 23 | What's On (homepage) | `.c-whats-on-home` | Container: calendar (plugin) + Loop Grid (4 upcoming) + Button | 2 | Category filters, calendar and event tiles at equal height, a Subscribe button (links to Newsletters) under the calendar and a View all events link under the tiles. |
+| 24 | Enquiry block | `.c-enquiry` | Saved section: Container (2 columns) + Form widget (Pro) | 22 | "Plan your next event" + "Start your enquiry" form card: Event type (required select), guests, dates and an Enquire now button. |
 | 25 | Full form | `.c-form` | Form widget (Pro), multi-step | 4 | Contact and sales enquiry pages. |
 | 26 | Accordion / FAQ | `.c-faq` | Accordion widget (uses <details>, FAQ schema on) | 12 | First item open. |
 | 27 | Quote | `.c-quote` | Testimonial widget or Blockquote | 5 | Client quote with attribution. |
@@ -53,7 +53,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 46 | Climate chart | `.c-climate-chart` | HTML widget with an inline SVG chart (or an image); data from the Bureau of Meteorology | 2 | Temperature and rainfall by month. |
 | 47 | 404 | `.c-not-found` | Theme Builder > 404 | 2 | Search and quick links. |
 | 48 | Acknowledgement of Country | `.c-ack` | Part of the Footer template | 52 | Fixed text. |
-| 49 | Partner strip | `.c-partners` | Part of the Footer template: Image widgets + Text Editor | 52 | Queensland Government, Legends Global, accreditations and the ticket-scam warning. |
+| 49 | Partner strip | `.c-partners` | Part of the Footer template: Image widgets + Text Editor | 52 | Queensland Government and Legends Global on the left; accreditation logos on the right. |
 | 50 | Footer | `.c-footer` | Theme Builder > Footer | 52 | Logo, address, Subscribe, social, link columns, legal row. |
 
 ## Templates (one layout, many entries)

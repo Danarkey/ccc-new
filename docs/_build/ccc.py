@@ -21,7 +21,7 @@ PHOTO_DIR = os.path.join(ROOT, 'assets', 'img', 'photos')
 # Component registry: names, Elementor equivalents, notes (feeds canvas + style guide)
 # --------------------------------------------------------------------------
 COMPONENTS = {
-  'header':        ('Header', 'Theme Builder > Header. Nav Menu widget (dropdowns), Icon widgets, Button', 'Global. Search and map icons sit above the Enquire Now button. Burger menu below 1024px.'),
+  'header':        ('Header', 'Theme Builder > Header. Nav Menu widget (dropdowns), Icon widgets, Button', 'Global. Search, 360 virtual tour and Google Maps icons sit in line with the menu, then the Contact button. Burger menu below 1024px.'),
   'breadcrumb':    ('Breadcrumb', 'Breadcrumbs widget (Yoast or Rank Math)', 'Home > Section > Page'),
   'hero-home':     ('Homepage video hero', 'Container with background video + Heading + Buttons', 'Full-bleed. Video, captions and the petal brand graphic still to supply.'),
   'hero':          ('Page hero', 'Container (background image + gradient overlay) + Heading + Buttons. Save as template', 'Pill label, two-line H1, intro, orange primary + white outline button. Variant: stats bar overlapping the bottom.'),
@@ -43,8 +43,8 @@ COMPONENTS = {
   'tour-banner':   ('360 tour banner', 'Container (background image) + Heading + Button', 'Links to the VR tour.'),
   'events':        ('Event listing', 'Loop Grid on the Events CPT + Taxonomy Filter; calendar needs a plugin (e.g. The Events Calendar)', 'Grid / List / Calendar toggle and category filters.'),
   'alert':         ('Alert band', 'Icon Box widget in a bordered Container', 'Ticket-scam warning and other notices.'),
-  'whats-on-home': ("What's On (homepage)", 'Container: calendar (plugin) + Loop Grid (3 upcoming) + Form', 'Calendar, next three events and a newsletter line.'),
-  'enquiry':       ('Enquiry block', 'Saved section: Container (2 columns) + Form widget (Pro)', '"Plan your next event" + "Start your enquiry" form card.'),
+  'whats-on-home': ("What's On (homepage)", 'Container: calendar (plugin) + Loop Grid (4 upcoming) + Button', 'Category filters, calendar and event tiles at equal height, a Subscribe button (links to Newsletters) under the calendar and a View all events link under the tiles.'),
+  'enquiry':       ('Enquiry block', 'Saved section: Container (2 columns) + Form widget (Pro)', '"Plan your next event" + "Start your enquiry" form card: Event type (required select), guests, dates and an Enquire now button.'),
   'form':          ('Full form', 'Form widget (Pro), multi-step', 'Contact and sales enquiry pages.'),
   'faq':           ('Accordion / FAQ', 'Accordion widget (uses <details>, FAQ schema on)', 'First item open.'),
   'quote':         ('Quote', 'Testimonial widget or Blockquote', 'Client quote with attribution.'),
@@ -69,7 +69,7 @@ COMPONENTS = {
   'climate-chart': ('Climate chart', 'HTML widget with an inline SVG chart (or an image); data from the Bureau of Meteorology', 'Temperature and rainfall by month.'),
   'not-found':     ('404', 'Theme Builder > 404', 'Search and quick links.'),
   'ack':           ('Acknowledgement of Country', 'Part of the Footer template', 'Fixed text.'),
-  'partners':      ('Partner strip', 'Part of the Footer template: Image widgets + Text Editor', 'Queensland Government, Legends Global, accreditations and the ticket-scam warning.'),
+  'partners':      ('Partner strip', 'Part of the Footer template: Image widgets + Text Editor', 'Queensland Government and Legends Global on the left; accreditation logos on the right.'),
   'footer':        ('Footer', 'Theme Builder > Footer', 'Logo, address, Subscribe, social, link columns, legal row.'),
 }
 
@@ -85,6 +85,8 @@ ICONS = {
   'search': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
   'vr': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5C3 7.7 3.7 7 4.5 7h15c.8 0 1.5.7 1.5 1.5v7c0 .8-.7 1.5-1.5 1.5h-4l-2-2.5h-3L8.5 17h-4C3.7 17 3 16.3 3 15.5v-7Z"/><circle cx="8" cy="12" r="1.8"/><circle cx="16" cy="12" r="1.8"/></svg>',
   'map': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z"/><path d="M9 4v13.5M15 6.5V20"/></svg>',
+  'pin': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11.3a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11.3-6.5 11.3Z"/><circle cx="12" cy="10.2" r="2.4"/></svg>',
+  'tour360': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><text x="12" y="12.2" text-anchor="middle" font-size="8.6" font-weight="800" fill="currentColor" stroke="none" font-family="Arial, sans-serif">360&#176;</text><path d="M5.2 13.6C3.2 14.4 2 15.4 2 16.5c0 2.5 4.5 4.5 10 4.5 1.6 0 3.1-.2 4.4-.5"/><path d="M18.8 13.6c2 .8 3.2 1.8 3.2 2.9 0 1.3-1.2 2.4-3.2 3.2"/><path d="m14.8 18.6 1.8 1.5-1.6 1.7"/></svg>',
   'play': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg>',
   'pause': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
   'mail': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>',
@@ -204,10 +206,13 @@ NAV_MENU_LABELS = {
   'plan/christmas-functions': 'Christmas Functions',
 }
 NAV_LABELS = {}  # page id -> nav label, filled by build
+MAPS_URL = 'https://www.google.com/maps/search/?api=1&amp;query=Cairns+Convention+Centre'
 
 def header(current_section=None):
     items = []
     for sid, label, groups in NAV:
+        if sid == 'contact':
+            continue  # Contact is the header button, not a menu item
         cur = ' is-current' if sid == current_section else ''
         if not groups:
             items.append(f'<li class="c-nav__item{cur}"><a class="c-nav__link" href="@{sid}">{label}</a></li>')
@@ -222,14 +227,14 @@ def header(current_section=None):
                      f'<button class="c-nav__toggle" aria-expanded="false" aria-label="Show {label} pages">{icon("chev")}</button>'
                      f'<div class="c-nav__sub{mega}">{"".join(cols)}</div></li>')
     icons = (f'<a class="c-icon-btn" href="@search" aria-label="Search">{icon("search")}</a>'
-             f'<a class="c-icon-btn" href="@plan/virtual-tour" aria-label="Virtual tour">{icon("vr")}</a>'
-             f'<a class="c-icon-btn" href="@contact#find-us" aria-label="Find us: location and map">{icon("map")}</a>')
+             f'<a class="c-icon-btn" href="@plan/virtual-tour" aria-label="360 virtual tour">{icon("tour360")}</a>'
+             f'<a class="c-icon-btn" href="{MAPS_URL}" target="_blank" rel="noopener" aria-label="Find us on Google Maps (opens in a new tab)">{icon("pin")}</a>')
     return (f'<header class="c-header" data-component="header"><div class="l-container c-header__inner">'
             f'<a class="c-header__logo" href="@home"><img src="{{{{root}}}}assets/img/brand/ccc-logo-colour.png" alt="Cairns Convention Centre home" width="600" height="272"></a>'
             f'<button class="c-header__burger" aria-expanded="false" aria-controls="site-nav">{icon("menu")}Menu</button>'
             f'<nav class="c-nav" id="site-nav" aria-label="Main"><ul class="c-nav__list">{"".join(items)}</ul>'
-            f'<div class="c-nav__mobile-actions">{btn("Enquire Now", "@contact/sales-enquiry", "primary")}{btn("Virtual tour", "@plan/virtual-tour", "outline", arrow=False)}</div></nav>'
-            f'<div class="c-header__actions"><div class="c-header__icons">{icons}</div>{btn("Enquire Now", "@contact/sales-enquiry", "teal", size="sm")}</div>'
+            f'<div class="c-nav__mobile-actions">{btn("Contact", "@contact", "primary")}{btn("Virtual tour", "@plan/virtual-tour", "outline", arrow=False)}</div></nav>'
+            f'<div class="c-header__actions"><div class="c-header__icons">{icons}</div>{btn("Contact", "@contact", "teal", size="sm")}</div>'
             f'</div></header>')
 
 def breadcrumb(crumbs):
@@ -255,12 +260,11 @@ def footer():
            'We pay our respects to Elders past and present, and to future leaders. We extend that respect to all First Nations peoples who visit our Centre.</p></div></section>')
     partners = ('<section class="c-partners" data-component="partners"><div class="l-container c-partners__inner">'
                 f'<div class="c-partners__group">{logos1}<p class="c-partners__text">Cairns Convention Centre is a Queensland Government initiative proudly managed by Legends Global.</p></div>'
-                f'<div class="c-partners__group">{logos2}</div>'
-                f'<div class="c-partners__warning"><img src="{brand}fans-first.png" alt="Fans First" width="42" height="61"><div><strong>WARNING</strong><p>To avoid fraud, buy tickets ONLY from authorised sellers.</p></div></div>'
+                f'<div class="c-partners__group c-partners__group--end">{logos2}</div>'
                 '</div></section>')
     col = lambda ids: '<ul class="c-footer__links">' + ''.join(f'<li><a href="@{i}">{l}</a></li>' for l, i in ids) + '</ul>'
     foot = ('<footer class="c-footer" data-component="footer"><div class="l-container"><div class="c-footer__grid">'
-            f'<div><a class="c-footer__logo" href="@home"><img src="{brand}ccc-logo-white-on-navy.png" alt="Cairns Convention Centre" width="234" height="93"></a>'
+            f'<div><a class="c-footer__logo" href="@home"><img src="{brand}ccc-logo-white-on-navy.png" alt="Cairns Convention Centre" width="490" height="224"></a>'
             '<address>Cairns Convention Centre<br>Cnr Wharf &amp; Sheridan Streets<br>Cairns QLD 4870<br><span class="tbc">[Phone number]</span></address>'
             f'<div class="c-footer__label">Newsletter</div>{btn("Subscribe", "@news-media/newsletters", "primary", arrow=False, size="sm")}'
             '<div class="c-footer__label">Connect with us</div><div class="c-footer__social">'
@@ -268,7 +272,7 @@ def footer():
             + col([('Plan', 'plan'), ('Visit', 'visit'), ('About', 'about'), ("What's On", 'whats-on'), ('Careers', 'about/careers')])
             + col([('News &amp; Media', 'news-media'), ('Accessibility', 'visit/accessibility'), ('Car Parking', 'visit/car-park'), ('Taipans', '#taipans'), ('Contact', 'contact')])
             + '</div><div class="c-footer__legal"><span>&copy; 2026 Cairns Convention Centre. Managed by Legends Global.</span>'
-            '<ul><li><a href="#">Privacy policy</a></li><li><a href="#">Terms</a></li><li><a href="#">Sitemap</a></li></ul></div>'
+            '<ul><li><a href="#">Privacy policy</a></li><li><a href="#">Sitemap</a></li></ul></div>'
             '<p class="c-note" data-note style="border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.6)">Illustrative layout: footer links, contact details and wording to be confirmed.</p>'
             '</div></footer>')
     return ack + partners + foot
@@ -288,8 +292,9 @@ def hero(title, intro=None, img_=None, label=None, btns=None, stats_=None, tall=
     return section('hero', inner, cls=cls.strip(), variant='stats' if stats_ else None)
 
 def hero_home(eyebrow, title, img_, btns):
+    eyebrow_html = f'<span class="c-hero-home__eyebrow">{eyebrow}</span>' if eyebrow else ''
     inner = (f'{img(img_, None, "c-hero-home__bg", eager=True)}'
-             f'<div class="l-container"><span class="c-hero-home__eyebrow">{eyebrow}</span><h1 class="c-hero-home__title">{t(title)}</h1>'
+             f'<div class="l-container">{eyebrow_html}<h1 class="c-hero-home__title">{t(title)}</h1>'
              f'{buttons(btns, ("light", "outline-light"))}</div>'
              f'<button class="c-hero-home__play" aria-label="Play the Cairns Convention Centre video">{icon("play")}</button>'
              f'<div class="c-hero-home__controls"><div class="l-container">{icon("pause")}<span>0:00 / 1:20</span><span class="c-hero-home__bar"></span>'
@@ -546,15 +551,19 @@ def calendar(month='January 2027', start_offset=3, days=31, events=(), status=No
 def whats_on_home(events_):
     rows = ''.join(f'<a class="c-event-row" href="{e.get("href", "@whats-on/event-show")}"' + (f' data-filter-item data-cats="{attr(e["cats"])}"' if e.get('cats') else '') + f'><span class="c-event-row__img">{img(e["img"])}</span><span><span class="c-event-row__date">{t(e["date"])}</span><br>'
                    f'<span class="c-event-row__title">{t(e["title"])}</span><br>{link(e.get("cta", "Get tickets"), "#") .replace("<a ", "<span ").replace("</a>", "</span>").replace(" href=" + chr(34) + "#" + chr(34), "")}</span></a>' for e in events_)
-    inner = (f'<div class="c-section-head"><div><h2>What\'s On</h2></div><div class="c-section-head__link">{link("View all events", "@whats-on")}</div></div>'
-             f'<div class="c-whats-on-home__top"><div class="c-pills" data-filter="home-events"><button class="c-pill" aria-pressed="true" data-value="all" type="button">All events</button>'
-             f'<button class="c-pill" aria-pressed="false" data-value="music" type="button">Music</button><button class="c-pill" aria-pressed="false" data-value="family" type="button">Family</button><button class="c-pill" aria-pressed="false" data-value="conferences" type="button">Conferences</button></div>'
+    pills = [('all', 'All events'), ('concerts', 'Concerts'), ('live', 'Live Events'), ('family', 'Kids and Family'),
+             ('conferences', 'Conferences and Conventions'), ('exhibitions', 'Exhibitions'), ('nbl', 'NBL')]
+    pill_html = ''.join(f'<button class="c-pill" aria-pressed="{"true" if v == "all" else "false"}" data-value="{v}" type="button">{l}</button>' for v, l in pills)
+    inner = (f'<div class="c-section-head"><div><h2>What\'s On</h2></div></div>'
+             f'<div class="c-whats-on-home__top"><div class="c-pills" data-filter="home-events">{pill_html}</div>'
              f'<span class="c-whats-on-home__eyebrow">Coming up next</span></div>'
-             f'<div class="c-whats-on-home__grid">{calendar(status="No events in January &middot; Next: February")}'
-             f'<div class="c-whats-on-home__list" id="home-events">{rows}<div>{btn("See February events", "@whats-on", "dark", size="lg")}</div></div></div>'
-             f'<p class="c-note" data-note>Illustrative layout: dates are placeholders until the event calendar is confirmed.</p>'
-             f'<div class="c-whats-on-home__signup"><div class="c-whats-on-home__signup-text"><span class="c-round-icon">{icon("mail")}</span><div><strong>Never miss a show</strong>Get What\'s On updates in your inbox</div></div>'
-             f'<form class="c-newsletter__form" data-demo><label class="u-sr" for="wo-email">Email address</label><input id="wo-email" type="email" placeholder="Your email address"><button class="c-btn c-btn--primary c-btn--lg" type="submit">Subscribe</button></form></div>')
+             f'<div class="c-whats-on-home__grid"><div class="c-whats-on-home__cal">{calendar(status="No events in January &middot; Next: February")}</div>'
+             f'<div class="c-whats-on-home__list" id="home-events">{rows}'
+             f'<p class="c-whats-on-home__empty" data-filter-empty hidden>No events in this category yet. Check back soon or view all events.</p></div>'
+             f'<div class="c-whats-on-home__signup"><span class="c-round-icon">{icon("mail")}</span><div class="c-whats-on-home__signup-text"><strong>Never miss a show</strong>Get What\'s On updates in your inbox'
+             f'<div>{btn("Subscribe", "@news-media/newsletters", "primary")}</div></div></div>'
+             f'<div class="c-whats-on-home__more">{link("View all events", "@whats-on")}</div></div>'
+             f'<p class="c-note" data-note>Illustrative layout: dates are placeholders until the event calendar is confirmed.</p>')
     return section('whats-on-home', inner)
 
 def event_card(e):
@@ -591,11 +600,10 @@ def enquiry(links=None, title='Plan your<br>next event', text="Tell us about you
     links = links or ENQ_LINKS
     ll = '<ul class="c-linklist">' + ''.join(f'<li><a href="{h}">{t(l)}{A}</a></li>' for l, h in links) + '</ul>'
     form = (f'<form class="c-form-card" data-demo aria-labelledby="{uid}-title"><h3 id="{uid}-title">Start your enquiry</h3><p class="c-form-card__sub">Takes about a minute.</p>'
-            f'<div class="c-field"><label for="{uid}-type">Event type</label><select id="{uid}-type"><option>Conference, exhibition, gala...</option><option>Conference or convention</option><option>Exhibition or trade show</option><option>Meeting or seminar</option><option>Gala dinner or function</option><option>Concert or entertainment</option><option>Something else</option></select></div>'
+            f'<div class="c-field"><label for="{uid}-type">Event type <span aria-hidden="true">*</span></label><select id="{uid}-type" required><option value="" disabled selected>Select an event type</option><option>Conventions and conferences</option><option>Exhibitions</option><option>Meetings and seminars</option><option>Functions and gala dinners</option><option>Concerts and entertainment</option><option>Christmas functions</option><option>Something else</option></select></div>'
             f'<div class="c-field__row"><div class="c-field"><label for="{uid}-guests">Expected guests</label><input id="{uid}-guests" inputmode="numeric" placeholder="e.g. 500"></div>'
             f'<div class="c-field"><label for="{uid}-dates">Preferred dates</label><input id="{uid}-dates" placeholder="Select dates"></div></div>'
-            f'<button class="c-btn c-btn--dark c-btn--block c-btn--lg" type="submit" style="margin-top:14px">Get a quote{A}</button>'
-            f'<p class="c-form-card__fine"><span class="tbc">[We\'ll respond within X business days.]</span></p></form>')
+            f'<button class="c-btn c-btn--dark c-btn--block c-btn--lg" type="submit" style="margin-top:14px">Enquire now{A}</button></form>')
     inner = (f'<div class="c-enquiry__top"><div class="c-enquiry__grid"><div>{pill_label(label)}<h2 class="c-enquiry__title">{title}</h2>'
              f'<p class="c-enquiry__text">{t(text)}</p>{ll}</div>{form}</div>'
              f'<p class="c-note" data-note>Illustrative layout: form fields and copy are placeholders until the enquiry flow is confirmed.</p></div>')
@@ -668,7 +676,7 @@ LAYOUT_ORDER = ['Theatre', 'Classroom', 'Banquet', 'Cabaret', 'Cocktail', 'Board
 def seating_svg(layout):
     """Simple seating diagrams per layout (stand-ins for real floor plans)."""
     s = []
-    teal, navy, tint = '#0080AA', '#0A2F6E', '#C9DDEB'
+    teal, navy, tint = '#0077C8', '#003B5C', '#C9DDEB'
     W, H = 420, 210
     L = layout.lower()
     if L.startswith('theatre'):
@@ -875,12 +883,12 @@ def checker(title, text, selects, btn_=('See what may apply', '#')):
 def producer_map(producers, cats, title='Explore our producers', intro=None, id=None):
     """Stylised distance-ring map with numbered pins and a producer list panel."""
     pins = ''.join(f'<span class="c-pmap__pin" style="left:{x}%;top:{y}%;background:{cats[c]}">{i + 1}</span>' for i, (name, region, c, x, y, km) in enumerate(producers))
-    rings = ''.join(f'<circle cx="62" cy="48" r="{r}" fill="none" stroke="#0A2F6E" stroke-opacity=".45" stroke-dasharray="2 1.6" stroke-width=".35"/><text x="62" y="{48 - r + 3}" font-size="2.6" text-anchor="middle" fill="#0A2F6E">[{(i + 1) * 50} km]</text>' for i, r in enumerate((14, 27, 40)))
+    rings = ''.join(f'<circle cx="62" cy="48" r="{r}" fill="none" stroke="#003B5C" stroke-opacity=".45" stroke-dasharray="2 1.6" stroke-width=".35"/><text x="62" y="{48 - r + 3}" font-size="2.6" text-anchor="middle" fill="#003B5C">[{(i + 1) * 50} km]</text>' for i, r in enumerate((14, 27, 40)))
     svg = (f'<svg class="c-pmap__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="100" fill="#EEF5E6"/>'
            f'<path d="M66 0 C 64 20, 70 40, 64 55 S 72 85, 80 100 L100 100 L100 0Z" fill="#CFE8F5"/><circle cx="24" cy="57" r="13" fill="#DCEFD0"/>{rings}</svg>')
     legend = '<div class="c-pmap__legend"><strong>Categories</strong>' + ''.join(f'<span><b style="background:{v}"></b>{t(k)}</span>' for k, v in cats.items()) + '</div>'
     centre = '<span class="c-pmap__centre" style="left:62%;top:48%">&#9733; Cairns Convention Centre</span>'
-    tip = f'<div class="c-map__popup" style="left:24%;top:52%;width:190px;padding:10px 12px"><strong style="color:#0A2F6E">[Producer name]</strong><br><span style="font-size:12px">Atherton Tablelands &middot; Coffee &amp; tea</span><br><span class="c-card__meta">[48 km] from the Centre</span></div>'
+    tip = f'<div class="c-map__popup" style="left:24%;top:52%;width:190px;padding:10px 12px"><strong style="color:#003B5C">[Producer name]</strong><br><span style="font-size:12px">Atherton Tablelands &middot; Coffee &amp; tea</span><br><span class="c-card__meta">[48 km] from the Centre</span></div>'
     filters = '<div class="c-pills" style="gap:6px">' + ''.join(f'<button class="c-pill" type="button" aria-pressed="{"true" if i == 0 else "false"}">{t(c)}</button>' for i, c in enumerate(['All'] + list(cats))) + '</div>'
     rows = ''
     for i, (name, region, c, x, y, km) in enumerate(producers[:4]):

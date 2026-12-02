@@ -21,8 +21,8 @@ def sg(key, n, example, extra_note=''):
             f'<p><code>.c-{key}</code> &middot; <strong>Elementor:</strong> {el}</p><p class="sg-notes">{notes} {extra_note}</p></div></div></div>' + example)
 
 def swatches():
-    cols = [('primary', '#0A2F6E', 'Navy'), ('text', '#282A64', 'Body'), ('secondary', '#0080AA', 'Accent teal-blue'), ('accent', '#FC4C02', 'Orange'),
-            ('muted', '#5F7396', 'Muted grey'), ('footer', '#061E52', 'Footer navy'), ('deep-teal', '#014657', 'Header button'), ('ack', '#0662A0', 'Acknowledgement band'),
+    cols = [('primary', '#003B5C', 'Navy'), ('text', '#003B5C', 'Body'), ('secondary', '#0077C8', 'Accent teal-blue'), ('accent', '#FC4C02', 'Orange'),
+            ('muted', '#5F7396', 'Muted grey'), ('footer', '#003B5C', 'Footer navy'), ('deep-teal', '#00807E', 'Deep teal'), ('ack', '#0077C8', 'Acknowledgement band'),
             ('teal-tint', '#C7F3F4', 'Teal tint'), ('card-tint', '#E7F3F9', 'Card tint'), ('pill-tint', '#D9F2F9', 'Pill tint'), ('border', '#D6E5F0', 'Border'), ('divider', '#E4ECF3', 'Divider'), ('white', '#FFFFFF', 'White')]
     sw = ''.join(f'<div class="sg-swatch"><span style="background:var(--e-global-color-{k})"></span><strong>{label}</strong><code>--e-global-color-{k}</code><small>{hx}</small></div>' for k, hx, label in cols)
     types = [('Display', 'var(--ccc-fs-display)', 700, 'Where exceptional comes naturally.'), ('H1', 'var(--ccc-fs-h1)', 700, 'Exceptional events begin in Cairns.'), ('H2', 'var(--ccc-fs-h2)', 700, 'What are you planning?'),
@@ -31,7 +31,7 @@ def swatches():
     ty = ''.join(f'<div class="sg-type"><small>{n}<br><code>{s.replace("var(", "").replace(")", "")}</code> &middot; {w}</small><span style="font-size:{s};font-weight:{w};color:var(--e-global-color-primary);line-height:1.15">{x}</span></div>' for n, s, w, x in types)
     return (f'<section class="c-section-head" data-component="section-head" id="tokens"><div class="l-container"><h2 style="margin-bottom:6px">Design tokens</h2>'
             f'<p>All values live in <code>assets/css/tokens.css</code>, named the way Elementor names its globals. Paste them into Site Settings &gt; Global Colors and Global Fonts.</p>'
-            f'<h3 style="margin:24px 0 12px">Global Colors</h3><div class="sg-swatches">{sw}</div><h3 style="margin:28px 0 12px">Global Fonts: Source Sans 3</h3><div class="sg-types">{ty}</div>'
+            f'<h3 style="margin:24px 0 12px">Global Colors</h3><div class="sg-swatches">{sw}</div><h3 style="margin:28px 0 12px">Global Fonts: Source Sans 3 (Source Sans Pro)</h3><div class="sg-types">{ty}</div>'
             f'<h3 style="margin:28px 0 12px">Buttons</h3><div class="c-btn-row">{btn("Primary", "#")}{btn("Dark", "#", "dark")}{btn("Deep teal", "#", "teal")}{btn("Outline", "#", "outline", False)}'
             f'<span style="background:var(--e-global-color-primary);padding:10px;border-radius:999px;display:inline-flex;gap:10px">{btn("Light", "#", "light")}{btn("Outline light", "#", "outline-light", False)}</span>{link("Text link", "#")}</div>'
             f'<h3 style="margin:28px 0 12px">Labels and pills</h3><div class="c-btn-row">{pill_label("Pill label")}{pill_label("Accent", "accent")}<span class="c-pill">Pill</span><span class="c-pill is-active">Active pill</span><span class="c-chip">Chip</span></div>'

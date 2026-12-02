@@ -5,7 +5,9 @@
    Names follow Elementor's global naming so each one maps straight into
    Site Settings > Global Colors / Global Fonts when the site moves to
    WordPress. Change a value here and it updates everywhere.
-   Values measured from the approved mockups. Confirm against brand guidelines.
+   Colours updated to the brand palette on 2 Dec 2026 (navy #003B5C, accent #0077C8).
+   Font: Source Sans 3 is Source Sans Pro under its current name (Adobe renamed
+   it in 2021); in Elementor pick either "Source Sans 3" or "Source Sans Pro".
    ========================================================================== */
 
 @font-face {
@@ -25,16 +27,16 @@
 
 :root {
   /* ---- Global Colors: Elementor system colours ---- */
-  --e-global-color-primary: #0A2F6E;    /* Navy: headings, nav, dark buttons, CTA bands */
-  --e-global-color-secondary: #0080AA;  /* Accent teal-blue: pill labels, links, small accents */
-  --e-global-color-text: #282A64;       /* Body: body copy */
+  --e-global-color-primary: #003B5C;    /* Navy: headings, nav, dark buttons, CTA bands */
+  --e-global-color-secondary: #0077C8;  /* Accent teal-blue: pill labels, links, small accents */
+  --e-global-color-text: #003B5C;       /* Body: body copy */
   --e-global-color-accent: #FC4C02;     /* Orange: primary call-to-action buttons */
 
   /* ---- Global Colors: custom ---- */
   --e-global-color-muted: #5F7396;      /* Muted grey: breadcrumbs, captions, meta */
-  --e-global-color-footer: #061E52;     /* Footer navy: footer background */
-  --e-global-color-deep-teal: #014657;  /* Deep teal: header Enquire Now button */
-  --e-global-color-ack: #0662A0;        /* Acknowledgement blue: Acknowledgement of Country band */
+  --e-global-color-footer: #003B5C;     /* Footer navy: footer background */
+  --e-global-color-deep-teal: #00807E;  /* Deep teal: header Enquire Now button */
+  --e-global-color-ack: #0077C8;        /* Acknowledgement blue: Acknowledgement of Country band */
   --e-global-color-teal-tint: #C7F3F4;  /* Teal tint: tip bands, help cards, number circles */
   --e-global-color-card-tint: #E7F3F9;  /* Card tint: soft cards, tinted sections, form fields */
   --e-global-color-pill-tint: #D9F2F9;  /* Pill tint: pill label backgrounds on white */
@@ -84,8 +86,8 @@
   --ccc-radius-pill: 999px;
   --ccc-shadow-card: 0 5px 18px rgba(0, 50, 90, 0.13);
   --ccc-shadow-lift: 0 12px 30px rgba(0, 50, 90, 0.18);
-  --ccc-hero-overlay: linear-gradient(90deg, rgba(6, 31, 86, 0.92) 0%, rgba(10, 47, 110, 0.72) 38%, rgba(10, 47, 110, 0.12) 72%, rgba(10, 47, 110, 0) 100%);
-  --ccc-placeholder: linear-gradient(160deg, #2C5C9C 0%, #0A2F6E 100%);
+  --ccc-hero-overlay: linear-gradient(90deg, rgba(0, 44, 69, 0.92) 0%, rgba(0, 59, 92, 0.72) 38%, rgba(0, 59, 92, 0.12) 72%, rgba(0, 59, 92, 0) 100%);
+  --ccc-placeholder: linear-gradient(160deg, #2C6A8C 0%, #003B5C 100%);
 }
 
 /* ---- Tablet (768px to 1024px) ---- */

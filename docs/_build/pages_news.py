@@ -82,7 +82,7 @@ def blogs():
 
 def newsletters():
     f1 = (field('Name', req=True, fid='n1-name') + field('Email', 'email', req=True, fid='n1-email') + field('Post code', req=True, fid='n1-pc')
-          + '<fieldset class="c-field" style="border:0;padding:0"><legend>I\'m interested in</legend>' + field('Live events and performances', 'check', fid='n1-a') + field('Gala dinners and venue packages', 'check', fid='n1-b') + '</fieldset>')
+          + '<fieldset class="c-field" style="border:0;padding:0"><legend>I\'m interested in:</legend>' + field('Live events and performances', 'check', fid='n1-a') + field('Christmas, Gala Dinners &amp; Special Venue Packages', 'check', fid='n1-b') + field('Careers &amp; Opportunities', 'check', fid='n1-c') + '</fieldset>')
     f2 = (field('Name', req=True, fid='n2-name') + field('Email', 'email', req=True, fid='n2-email') + field('Company', req=True, fid='n2-co')
           + field('Organisation type', 'select', ['Select', 'Association', 'Corporate', 'Government', 'Professional conference organiser', 'Other'], fid='n2-type'))
     def nl_card(label, title, text, fields, archive):
@@ -92,8 +92,7 @@ def newsletters():
     return page('news-media/newsletters', 'Newsletters', 'news-media/newsletters.html', 'news-media', 'CCC_newsletters_concept_v1', group='News &amp; Media', body=[
         hero('Stay in the loop.', 'Choose the updates you want and we will send them straight to your inbox.', 'plenary-conference-screens', 'Newsletters', [('Choose your newsletter', '#choose')]),
         section('form', head('Choose your newsletter', id='choose') + grid),
-        docs([dict(title='[Newsletter issue title]', meta='[Month Year]', action='View') for _ in range(4)], 'Past issues', '[Archive of recent newsletters to add.]', cols=2),
-        note("Concept only: form fields match the current site's two newsletter forms; archive is to be confirmed."),
+        note("Concept only: form fields match the current site's two newsletter forms."),
     ])
 
 def media_library():

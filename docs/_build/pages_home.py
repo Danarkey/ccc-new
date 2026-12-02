@@ -2,7 +2,7 @@ from ccc import *
 
 def pages():
     return [page('home', 'Cairns Convention Centre', 'index.html', 'home', 'CCC_homepage_mockup_v26', crumbs=None, nav='Home', elementor='Page (Home)', body=[
-        hero_home('Cairns Convention Centre', 'Where exceptional comes naturally.', 'centre-exterior-dusk',
+        hero_home(None, 'Where exceptional comes naturally.', 'centre-exterior-dusk',
                   [('Explore the venue', '@plan/rooms-and-spaces'), ('Plan your event', '@plan', 'outline-light', True)]),
         intro_split('Passion is in our nature',
                     'A world-class convention centre in a tropical setting like no other. We bring people, ideas and industries together in Cairns, where the Great Barrier Reef meets the Wet Tropics Rainforest.'),
@@ -12,9 +12,9 @@ def pages():
             dict(img='show-dancers', title='Exceptional events', text='From global conferences to bespoke events, we make memorable experiences happen with ease.', link=('Exceptional events', '@plan')),
         ], cols=3, variant='feature'),
         whats_on_home([
-            dict(img='poster-ten-tenors', date='[FRI 5 FEB]', title='[Event name]', cats='music'),
-            dict(img='poster-toddler-rave', date='[SAT 13 FEB]', title='[Event name]', cats='family'),
-            dict(img='poster-big-little-show', date='[FRI 5 MAR]', title='[Event name]', cats='family'),
+            dict(img='poster-ten-tenors', date='[FRI 5 FEB]', title='[Event name]', cats='concerts live'),
+            dict(img='poster-toddler-rave', date='[SAT 13 FEB]', title='[Event name]', cats='family live'),
+            dict(img='poster-big-little-show', date='[FRI 5 MAR]', title='[Event name]', cats='family live'),
             dict(img='plenary-conference-screens', date='19&ndash;21 MAR', title='2027 ASA Cairns Sonography Summit', cats='conferences', cta='More details', href='@whats-on/event-conference'),
         ]),
         bento([

@@ -61,10 +61,15 @@
       btn.addEventListener('click', function () {
         bar.querySelectorAll('[data-value]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
         var v = btn.getAttribute('data-value');
+        var shown = 0;
         scope.querySelectorAll('[data-filter-item]').forEach(function (item) {
           var cats = (item.getAttribute('data-cats') || '').split(' ');
-          item.classList.toggle('is-hidden', v !== 'all' && cats.indexOf(v) === -1);
+          var hide = v !== 'all' && cats.indexOf(v) === -1;
+          item.classList.toggle('is-hidden', hide);
+          if (!hide) shown++;
         });
+        var empty = scope.querySelector('[data-filter-empty]');
+        if (empty) empty.hidden = shown > 0;
       });
     });
   });
