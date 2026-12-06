@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "02 Dec 2026 10:41",
+ "built": "07 Dec 2026 09:24",
  "sections": [
   [
    "home",
@@ -4978,7 +4978,7 @@ window.CCC_MANIFEST = {
   },
   "hero": {
    "name": "Page hero",
-   "elementor": "Container (background image + gradient overlay) + Heading + Buttons. Save as template",
+   "elementor": "Full-width container (background image + gradient overlay, content boxed) + Heading + Buttons. Save as template",
    "notes": "Pill label, two-line H1, intro, orange primary + white outline button. Variant: stats bar overlapping the bottom."
   },
   "page-title": {

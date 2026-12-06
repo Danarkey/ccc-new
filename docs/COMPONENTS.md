@@ -8,7 +8,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 1 | Header | `.c-header` | Theme Builder > Header. Nav Menu widget (dropdowns), Icon widgets, Button | 52 | Global. Search, 360 virtual tour and Google Maps icons sit in line with the menu, then the Contact button. Burger menu below 1024px. |
 | 2 | Breadcrumb | `.c-breadcrumb` | Breadcrumbs widget (Yoast or Rank Math) | 51 | Home > Section > Page |
 | 3 | Homepage video hero | `.c-hero-home` | Container with background video + Heading + Buttons | 2 | Full-bleed. Video, captions and the petal brand graphic still to supply. |
-| 4 | Page hero | `.c-hero` | Container (background image + gradient overlay) + Heading + Buttons. Save as template | 45 | Pill label, two-line H1, intro, orange primary + white outline button. Variant: stats bar overlapping the bottom. |
+| 4 | Page hero | `.c-hero` | Full-width container (background image + gradient overlay, content boxed) + Heading + Buttons. Save as template | 45 | Pill label, two-line H1, intro, orange primary + white outline button. Variant: stats bar overlapping the bottom. |
 | 5 | Page title | `.c-page-title` | Container + Heading + Text Editor | 7 | For pages that open with a tool or listing instead of a photo hero. |
 | 6 | Jump / tab pills | `.c-jump-pills` | Buttons in a flex container linking to Menu Anchors | 25 | Active pill is solid navy. Scrolls sideways on mobile. |
 | 7 | Section heading | `.c-section-head` | Heading + Text Editor (+ Button as text link) | 6 | H2, one-line intro, optional "View all" link on the right. |

@@ -157,21 +157,22 @@ main > .c-breadcrumb { padding-block: 0; }
 main > .c-breadcrumb + section { padding-top: 16px; }
 
 /* ---------- 3. Page hero (Elementor: Container with background image + overlay; saved template) ---------- */
-.c-hero__card { position: relative; border-radius: var(--ccc-radius-hero); overflow: hidden; min-height: 400px; display: flex; align-items: center; background: var(--e-global-color-primary); box-shadow: var(--ccc-shadow-card); isolation: isolate; }
+.c-hero__card { position: relative; overflow: hidden; min-height: 400px; display: flex; align-items: center; background: var(--e-global-color-primary); isolation: isolate; }
+.c-hero__card > .l-container { position: relative; }
 .c-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .c-hero__card::after { content: ""; position: absolute; inset: 0; background: var(--ccc-hero-overlay); z-index: -1; }
-.c-hero__content { position: relative; padding: 48px 52px; max-width: 700px; color: #fff; }
+.c-hero__content { position: relative; padding: 56px 0; max-width: 700px; color: #fff; }
 .c-hero__content .c-pill-label { margin-bottom: 14px; }
 .c-hero__title { color: #fff; font-size: calc(var(--ccc-fs-h1) * 0.92); }
 .c-hero__intro { font-size: var(--ccc-fs-lead); margin: 16px 0 26px; max-width: 470px; color: rgba(255,255,255,.95); }
 .c-hero--tall .c-hero__card { min-height: 470px; }
 .c-hero--stats .c-hero__card { padding-bottom: 52px; }
-.c-hero__stats { position: relative; z-index: 2; margin: -48px 28px 0; }
+.c-hero__stats { position: relative; z-index: 2; margin: -48px 0 0; }
 @media (max-width: 767px) {
   .c-hero__card { min-height: 520px; align-items: flex-end; }
   .c-hero__card::after { background: linear-gradient(0deg, rgba(0,44,69,.95) 0%, rgba(0,59,92,.75) 50%, rgba(0,59,92,.15) 100%); }
-  .c-hero__content { padding: 28px 24px; }
-  .c-hero__stats { margin: -40px 12px 0; }
+  .c-hero__content { padding: 32px 0; }
+  .c-hero__stats { margin: -40px 0 0; }
 }
 
 /* ---------- 3b. Homepage video hero (Elementor: Container with background video) ---------- */

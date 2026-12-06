@@ -24,7 +24,7 @@ COMPONENTS = {
   'header':        ('Header', 'Theme Builder > Header. Nav Menu widget (dropdowns), Icon widgets, Button', 'Global. Search, 360 virtual tour and Google Maps icons sit in line with the menu, then the Contact button. Burger menu below 1024px.'),
   'breadcrumb':    ('Breadcrumb', 'Breadcrumbs widget (Yoast or Rank Math)', 'Home > Section > Page'),
   'hero-home':     ('Homepage video hero', 'Container with background video + Heading + Buttons', 'Full-bleed. Video, captions and the petal brand graphic still to supply.'),
-  'hero':          ('Page hero', 'Container (background image + gradient overlay) + Heading + Buttons. Save as template', 'Pill label, two-line H1, intro, orange primary + white outline button. Variant: stats bar overlapping the bottom.'),
+  'hero':          ('Page hero', 'Full-width container (background image + gradient overlay, content boxed) + Heading + Buttons. Save as template', 'Pill label, two-line H1, intro, orange primary + white outline button. Variant: stats bar overlapping the bottom.'),
   'page-title':    ('Page title', 'Container + Heading + Text Editor', 'For pages that open with a tool or listing instead of a photo hero.'),
   'jump-pills':    ('Jump / tab pills', 'Buttons in a flex container linking to Menu Anchors', 'Active pill is solid navy. Scrolls sideways on mobile.'),
   'section-head':  ('Section heading', 'Heading + Text Editor (+ Button as text link)', 'H2, one-line intro, optional "View all" link on the right.'),
@@ -283,13 +283,13 @@ def footer():
 def hero(title, intro=None, img_=None, label=None, btns=None, stats_=None, tall=False, alt=None):
     stats_html = ''
     if stats_:
-        stats_html = '<div class="c-hero__stats">' + _stats_inner(stats_, 'bar') + '</div>'
+        stats_html = '<div class="l-container"><div class="c-hero__stats">' + _stats_inner(stats_, 'bar') + '</div></div>'
     cls = ('c-hero--stats ' if stats_ else '') + ('c-hero--tall' if tall else '')
     inner = (f'<div class="c-hero__card">{img(img_, alt, "c-hero__bg", eager=True) if img_ else ""}'
-             f'<div class="c-hero__content">{pill_label(label, "light")}<h1 class="c-hero__title">{t(title)}</h1>'
+             f'<div class="l-container"><div class="c-hero__content">{pill_label(label, "light")}<h1 class="c-hero__title">{t(title)}</h1>'
              f'{("<p class=" + chr(34) + "c-hero__intro" + chr(34) + ">" + t(intro) + "</p>") if intro else ""}'
-             f'{buttons(btns)}</div></div>{stats_html}')
-    return section('hero', inner, cls=cls.strip(), variant='stats' if stats_ else None)
+             f'{buttons(btns)}</div></div></div>{stats_html}')
+    return section('hero', inner, cls=cls.strip(), container=False, variant='stats' if stats_ else None)
 
 def hero_home(eyebrow, title, img_, btns):
     eyebrow_html = f'<span class="c-hero-home__eyebrow">{eyebrow}</span>' if eyebrow else ''
