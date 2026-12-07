@@ -294,7 +294,7 @@ def hero(title, intro=None, img_=None, label=None, btns=None, stats_=None, tall=
         stats_html = '<div class="c-hero__stats">' + _stats_inner(stats_, 'bar') + '</div>'
     cls = ('c-hero--stats ' if stats_ else '') + ('c-hero--tall' if tall else '')
     inner = (f'<div class="c-hero__card">{img(img_, alt, "c-hero__bg", eager=True) if img_ else ""}'
-             f'<div class="c-hero__content">{pill_label(label, "light")}<h1 class="c-hero__title">{t(title)}</h1>'
+             f'<div class="c-hero__content"><h1 class="c-hero__title">{t(title)}</h1>'
              f'{("<p class=" + chr(34) + "c-hero__intro" + chr(34) + ">" + t(intro) + "</p>") if intro else ""}'
              f'{buttons(btns)}</div></div>{stats_html}')
     return section('hero', inner, cls=cls.strip(), variant='stats' if stats_ else None)
