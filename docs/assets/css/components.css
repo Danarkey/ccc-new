@@ -504,7 +504,8 @@ main > .c-hero-home { padding-block: 0; }
 
 /* ---------- 17. Enquiry block (Elementor: Form widget in a saved section) ---------- */
 .c-enquiry { position: relative; isolation: isolate; overflow: hidden; background: var(--e-global-color-primary); color: #fff; }
-main > .c-enquiry { padding-block: calc(var(--ccc-section-space) * 0.9); }
+main > .c-enquiry { padding-block: calc(var(--ccc-section-space) * 1.6); }
+.c-enquiry__bg { object-position: center 40%; }
 .c-enquiry__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .c-enquiry::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,44,69,.85) 0%, rgba(0,59,92,.55) 45%, rgba(0,59,92,.15) 100%); }
 .c-enquiry__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; max-width: 1120px; margin-inline: auto; }
