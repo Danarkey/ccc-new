@@ -517,6 +517,8 @@ main > .c-enquiry { padding-block: calc(var(--ccc-section-space) * 1.6); }
 .c-linklist a { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1.5px solid var(--e-global-color-border); font-weight: 650; color: var(--e-global-color-primary); }
 .c-linklist a:hover { text-decoration: none; padding-left: 4px; }
 .c-linklist svg { width: 20px; height: 20px; }
+.c-linklist--light { border-top-color: rgba(255,255,255,.35); }
+.c-linklist--light a { color: #fff; border-bottom-color: rgba(255,255,255,.35); }
 .c-form-card { background: #fff; border: 1.5px solid var(--e-global-color-border); border-radius: var(--ccc-radius-card); box-shadow: var(--ccc-shadow-lift); padding: 30px 30px 18px; }
 .c-form-card h3 { font-size: 24px; }
 .c-form-card__sub { font-size: 14px; color: var(--e-global-color-muted); margin: 2px 0 18px; }

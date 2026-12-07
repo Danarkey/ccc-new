@@ -28,7 +28,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 21 | Event listing | `.c-events` | Loop Grid on the Events CPT + Taxonomy Filter; calendar needs a plugin (e.g. The Events Calendar) | 2 | Grid / List / Calendar toggle and category filters. |
 | 22 | Alert band | `.c-alert` | Icon Box widget in a bordered Container | 2 | Ticket-scam warning and other notices. |
 | 23 | What's On (homepage) | `.c-whats-on-home` | Container: calendar (plugin) + Loop Grid (4 upcoming) + Button | 2 | Category filters, calendar and event tiles at equal height, a Subscribe button (links to Newsletters) under the calendar and a View all events link under the tiles. |
-| 24 | Enquiry block | `.c-enquiry` | Saved section: full-width Container (background image + overlay, 2 columns) + Form widget (Pro) | 22 | "Bring your event to Cairns." on a darkened Esplanade Lagoon photo + "Start your enquiry" form card: Event type (required select) and an Enquire now button. |
+| 24 | Enquiry block | `.c-enquiry` | Saved section: full-width Container (background image + overlay, 2 columns) + Form widget (Pro) | 22 | "Bring your event to Cairns." on a darkened Esplanade Lagoon photo , three quick links + "Start your enquiry" form card: Event type (required select) and an Enquire now button. |
 | 25 | Full form | `.c-form` | Form widget (Pro), multi-step | 4 | Contact and sales enquiry pages. |
 | 26 | Accordion / FAQ | `.c-faq` | Accordion widget (uses <details>, FAQ schema on) | 12 | First item open. |
 | 27 | Quote | `.c-quote` | Testimonial widget or Blockquote | 5 | Client quote with attribution. |
