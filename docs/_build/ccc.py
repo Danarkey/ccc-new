@@ -606,7 +606,7 @@ ENQ_LINKS = [('Explore planning resources', '@plan/planner-resources'), ('Take t
 def enquiry(links=None, title='Bring your<br>event to Cairns.', text="Tell us about your event and we'll be in touch to assist you with your enquiry.", uid='enq', bg='esplanade-lagoon'):
     links = links or ENQ_LINKS
     ll = '<ul class="c-linklist c-linklist--light">' + ''.join(f'<li><a href="{h}">{t(l)}{A}</a></li>' for l, h in links) + '</ul>'
-    form = (f'<form class="c-form-card" data-demo aria-labelledby="{uid}-title"><h3 id="{uid}-title">Start your enquiry</h3><p class="c-form-card__sub">Takes about a minute.</p>'
+    form = (f'<form class="c-form-card" data-demo aria-labelledby="{uid}-title"><h3 id="{uid}-title">Start your enquiry</h3>'
             f'<div class="c-field"><label for="{uid}-type">Event type <span aria-hidden="true">*</span></label><select id="{uid}-type" required><option value="" disabled selected>Select an event type</option><option>Conventions and conferences</option><option>Exhibitions</option><option>Meetings and seminars</option><option>Functions and gala dinners</option><option>Concerts and entertainment</option><option>Christmas functions</option><option>Something else</option></select></div>'
             f'<button class="c-btn c-btn--dark c-btn--block c-btn--lg" type="submit" style="margin-top:14px">Enquire now{A}</button></form>')
     inner = (f'{img(bg, "", "c-enquiry__bg")}'

@@ -514,6 +514,7 @@ main > .c-enquiry { padding-block: calc(var(--ccc-section-space) * 1.6); }
 .c-enquiry__text { font-size: var(--ccc-fs-lead); max-width: 420px; color: rgba(255,255,255,.95); }
 .c-enquiry .c-form-card { border-color: transparent; max-width: 440px; justify-self: end; width: 100%; }
 .c-enquiry .c-note { color: rgba(255,255,255,.85); }
+.c-enquiry .c-form-card h3 { margin-bottom: 18px; }
 .c-linklist { list-style: none; padding: 0; margin: 22px 0 0; border-top: 1.5px solid var(--e-global-color-border); max-width: 440px; }
 .c-linklist a { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1.5px solid var(--e-global-color-border); font-weight: 650; color: var(--e-global-color-primary); }
 .c-linklist a:hover { text-decoration: none; padding-left: 4px; }
