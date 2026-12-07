@@ -85,6 +85,7 @@ ICONS = {
   'search': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
   'vr': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5C3 7.7 3.7 7 4.5 7h15c.8 0 1.5.7 1.5 1.5v7c0 .8-.7 1.5-1.5 1.5h-4l-2-2.5h-3L8.5 17h-4C3.7 17 3 16.3 3 15.5v-7Z"/><circle cx="8" cy="12" r="1.8"/><circle cx="16" cy="12" r="1.8"/></svg>',
   'map': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z"/><path d="M9 4v13.5M15 6.5V20"/></svg>',
+  'phone': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
   'pin': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11.3a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11.3-6.5 11.3Z"/><circle cx="12" cy="10.2" r="2.4"/></svg>',
   'tour360': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><text x="12" y="12.2" text-anchor="middle" font-size="8.6" font-weight="800" fill="currentColor" stroke="none" font-family="Arial, sans-serif">360&#176;</text><path d="M5.2 13.6C3.2 14.4 2 15.4 2 16.5c0 2.5 4.5 4.5 10 4.5 1.6 0 3.1-.2 4.4-.5"/><path d="M18.8 13.6c2 .8 3.2 1.8 3.2 2.9 0 1.3-1.2 2.4-3.2 3.2"/><path d="m14.8 18.6 1.8 1.5-1.6 1.7"/></svg>',
   'play': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg>',
@@ -247,6 +248,13 @@ def breadcrumb(crumbs):
             lis.append(f'<li><a href="@{pid}">{label}</a></li>')
     return f'<nav class="c-breadcrumb" data-component="breadcrumb" aria-label="Breadcrumb"><ol class="l-container">{"".join(lis)}</ol></nav>'
 
+SOCIAL_ICONS = {
+    'Facebook': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.56-.14-2.86-.14C11.93 2 10 3.66 10 6.7v2.8H7v4h3V22h4z"/></svg>',
+    'Instagram': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
+    'LinkedIn': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91z"/></svg>',
+    'YouTube': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.54 6.5C22 8.28 22 12 22 12s0 3.72-.46 5.5a2.78 2.78 0 0 1-1.94 2.02C17.9 20 12 20 12 20s-5.89 0-7.6-.48a2.78 2.78 0 0 1-1.94-2.02C2 15.72 2 12 2 12s0-3.72.46-5.5A2.78 2.78 0 0 1 4.4 4.48C6.1 4 12 4 12 4s5.9 0 7.6.48a2.78 2.78 0 0 1 1.94 2.02zM10 15.5l6-3.5-6-3.5z"/></svg>',
+}
+
 def footer():
     brand = '{{root}}assets/img/brand/'
     logos1 = (f'<img src="{brand}qld-government.png" alt="Queensland Government" width="37" height="46">'
@@ -265,13 +273,13 @@ def footer():
     col = lambda ids: '<ul class="c-footer__links">' + ''.join(f'<li><a href="@{i}">{l}</a></li>' for l, i in ids) + '</ul>'
     foot = ('<footer class="c-footer" data-component="footer"><div class="l-container"><div class="c-footer__grid">'
             f'<div><a class="c-footer__logo" href="@home"><img src="{brand}ccc-logo-white-on-navy.png" alt="Cairns Convention Centre" width="490" height="224"></a>'
-            '<address>Cairns Convention Centre<br>Cnr Wharf &amp; Sheridan Streets<br>Cairns QLD 4870<br><span class="tbc">[Phone number]</span></address>'
+            '<address>Cairns Convention Centre<br>Cnr Wharf &amp; Sheridan Streets<br>Cairns QLD 4870<br><a class="c-footer__phone" href="tel:+61740424200">' + ICONS['phone'] + '(07) 4042 4200</a></address>'
             f'<div class="c-footer__label">Newsletter</div>{btn("Subscribe", "@news-media/newsletters", "primary", arrow=False, size="sm")}'
             '<div class="c-footer__label">Connect with us</div><div class="c-footer__social">'
-            '<a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="YouTube">yt</a></div></div>'
+            + ''.join(f'<a href="#" aria-label="{n}">{SOCIAL_ICONS[n]}</a>' for n in ('Facebook', 'Instagram', 'LinkedIn', 'YouTube')) + '</div></div>'
             + col([('Plan', 'plan'), ('Visit', 'visit'), ('About', 'about'), ("What's On", 'whats-on'), ('Careers', 'about/careers')])
             + col([('News &amp; Media', 'news-media'), ('Accessibility', 'visit/accessibility'), ('Car Parking', 'visit/car-park'), ('Taipans', '#taipans'), ('Contact', 'contact')])
-            + '</div><div class="c-footer__legal"><span>&copy; 2026 Cairns Convention Centre. Managed by Legends Global.</span>'
+            + '</div><div class="c-footer__legal"><span>&copy; 2026 Cairns Convention Centre. All rights reserved. Managed by Legends Global.</span>'
             '<ul><li><a href="#">Privacy policy</a></li><li><a href="#">Sitemap</a></li></ul></div>'
             '<p class="c-note" data-note style="border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.6)">Illustrative layout: footer links, contact details and wording to be confirmed.</p>'
             '</div></footer>')
