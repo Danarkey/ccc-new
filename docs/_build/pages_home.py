@@ -2,7 +2,7 @@ from ccc import *
 
 def pages():
     return [page('home', 'Cairns Convention Centre', 'index.html', 'home', 'CCC_homepage_mockup_v26', crumbs=None, nav='Home', elementor='Page (Home)', body=[
-        hero_home(None, 'Where exceptional comes naturally.', 'centre-exterior-dusk',
+        hero_home(None, 'Where exceptional comes <span class="c-hero-home__accent">naturally</span>.', 'centre-exterior-dusk',
                   [('Explore the venue', '@plan/rooms-and-spaces'), ('Plan your event', '@plan', 'outline-light', True)]),
         intro_split('Passion is in our nature',
                     'A world-class convention centre in a tropical setting like no other. We bring people, ideas and industries together in Cairns, where the Great Barrier Reef meets the Wet Tropics Rainforest.'),

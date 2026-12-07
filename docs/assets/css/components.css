@@ -181,6 +181,7 @@ main > .c-hero-home { padding-block: 0; }
 .c-hero-home::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,31,48,.6) 0%, rgba(0,31,48,.25) 55%, rgba(0,31,48,0) 80%), linear-gradient(0deg, rgba(0,31,48,.55) 0%, rgba(0,31,48,0) 30%); }
 .c-hero-home__eyebrow { display: inline-block; font-size: 15px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; padding-bottom: 12px; border-bottom: 3px solid #fff; margin-bottom: 34px; }
 .c-hero-home__title { color: #fff; font-size: calc(var(--ccc-fs-display) * 1.08); line-height: 1.05; letter-spacing: -0.015em; max-width: 10.5ch; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
+.c-hero-home__accent { color: #7FE3EF; }
 .c-hero-home .c-btn-row { margin-top: 40px; }
 .c-hero-home__play { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); width: 72px; height: 72px; border-radius: 50%; border: 3px solid #fff; background: rgba(0,31,48,.35); display: grid; place-items: center; color: #fff; cursor: pointer; }
 .c-hero-home__play svg { width: 30px; height: 30px; margin-left: 4px; }
