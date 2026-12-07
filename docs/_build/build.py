@@ -27,6 +27,15 @@ def load_pages():
         pages.extend(mod.pages() if callable(getattr(mod, 'pages', None)) else mod.PAGES)
     return pages
 
+import hashlib
+_VER = {}
+def ver(path):
+    """Short content hash for cache-busting asset URLs (path relative to docs/)."""
+    if path not in _VER:
+        with open(os.path.join(ROOT, *path.split('/')), 'rb') as f:
+            _VER[path] = hashlib.md5(f.read()).hexdigest()[:8]
+    return path + '?v=' + _VER[path]
+
 def rel(from_path, to_path):
     d = os.path.dirname(from_path)
     r = os.path.relpath(to_path, d or '.')
@@ -46,9 +55,9 @@ def render(p, by_id):
 <meta name="robots" content="noindex, nofollow">
 <title>{p['title'] if p['id'] == 'home' else p['title'] + ' | Cairns Convention Centre'}</title>
 <meta name="description" content="{ccc.attr(desc)}">
-<link rel="stylesheet" href="{{{{root}}}}assets/css/tokens.css">
-<link rel="stylesheet" href="{{{{root}}}}assets/css/components.css">
-{''.join(f'<link rel="stylesheet" href="{{{{root}}}}assets/css/{c}">' for c in p.get('css', []))}
+<link rel="stylesheet" href="{{{{root}}}}{ver('assets/css/tokens.css')}">
+<link rel="stylesheet" href="{{{{root}}}}{ver('assets/css/components.css')}">
+{''.join(f'<link rel="stylesheet" href="{{{{root}}}}{ver('assets/css/' + c)}">' for c in p.get('css', []))}
 </head>
 <body class="page-{ccc.slug(p['id']) or 'home'}" data-page="{p['id']}" data-mockup="{p.get('mockup') or ''}">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -58,7 +67,7 @@ def render(p, by_id):
 {body}
 </main>
 {ccc.footer() if not p.get('no_footer') else ''}
-<script src="{{{{root}}}}assets/js/site.js" defer></script>
+<script src="{{{{root}}}}{ver('assets/js/site.js')}" defer></script>
 </body>
 </html>
 '''
