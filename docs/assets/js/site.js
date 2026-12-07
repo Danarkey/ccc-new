@@ -135,3 +135,48 @@
     });
   });
 })();
+
+/* Homepage: subtle fade-up of page elements as they scroll into view.
+   Skipped for reduced-motion users and automated screenshots (canvas thumbnails). */
+(function () {
+  if (!document.body.classList.contains('page-home') || navigator.webdriver) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var groups = [
+    '.c-hero-home__title, .c-hero-home .c-btn-row',
+    '.c-intro-split__grid > *',
+    '.c-cards .l-grid > *',
+    '.c-whats-on-home .c-section-head, .c-whats-on-home__top',
+    '.c-whats-on-home__cal, .c-whats-on-home__eyebrow, .c-whats-on-home__list > :not(.c-whats-on-home__empty), .c-whats-on-home__signup, .c-whats-on-home__more',
+    '.c-bento .c-section-head',
+    '.c-bento__grid > *',
+    '.c-enquiry__grid > *',
+    '.c-ack .l-container > *',
+    '.c-partners .l-container > *'
+  ];
+  var pending = [];
+  groups.forEach(function (sel) {
+    var n = 0;
+    document.querySelectorAll('main ' + sel).forEach(function (el) {
+      el.setAttribute('data-reveal', '');
+      el.style.setProperty('--reveal-delay', Math.min(n++, 6) * 90 + 'ms');
+      pending.push(el);
+    });
+  });
+  document.documentElement.classList.add('has-reveal');
+  var queued = false;
+  function check() {
+    queued = false;
+    var limit = window.innerHeight * 0.92;
+    pending = pending.filter(function (el) {
+      if (!el.offsetParent && !el.offsetHeight) return true;   // hidden (e.g. filtered out): try later
+      if (el.getBoundingClientRect().top < limit) { el.classList.add('is-revealed'); return false; }
+      return true;
+    });
+    if (!pending.length) { window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); document.removeEventListener('click', queue); }
+  }
+  function queue() { if (!queued) { queued = true; setTimeout(check, 30); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  document.addEventListener('click', function () { setTimeout(queue, 0); });
+  setTimeout(check, 60);
+})();
