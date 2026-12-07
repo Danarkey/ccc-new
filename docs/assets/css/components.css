@@ -101,7 +101,7 @@ main > section.is-flush { padding-block: 0; }
 
 /* ---------- 1. Header (Elementor: Theme Builder > Header, Nav Menu widget) ---------- */
 .c-header { position: relative; z-index: 50; background: #fff; border-bottom: 1px solid var(--e-global-color-divider); }
-.c-header__inner { display: flex; align-items: center; gap: 28px; min-height: 92px; }
+.c-header__inner { display: flex; align-items: center; gap: 28px; min-height: 92px; padding-block: 14px 20px; }
 .c-header__logo img { width: 232px; height: auto; }
 .c-nav { margin-left: auto; }
 .c-nav__list { list-style: none; display: flex; align-items: center; gap: 4px; padding: 0; }
@@ -129,7 +129,7 @@ main > section.is-flush { padding-block: 0; }
 .c-nav__mobile-actions { display: none; }
 @media (max-width: 1140px) and (min-width: 1025px) { .c-nav__link { padding-inline: 9px; } .c-header__logo img { width: 210px; } .c-header__inner { gap: 18px; } }
 @media (max-width: 1024px) {
-  .c-header__inner { min-height: 76px; }
+  .c-header__inner { min-height: 76px; padding-block: 10px 14px; }
   .c-header__logo img { width: 176px; }
   .c-header__burger { display: inline-flex; }
   .c-header__actions { display: none; }
