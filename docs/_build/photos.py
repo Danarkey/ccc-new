@@ -1,6 +1,7 @@
 """Working alt text for the pack photos. Final images and alt text come from the CCC media library."""
 import ccc
 ccc.ALT.update({
+ 'esplanade-lagoon': 'Fish sculptures and fountains at the Cairns Esplanade Lagoon at sunset, with hills behind',
  'reef-connections': 'Detail of Reef Connections, a painting by Elverina Johnson of fish, a sea turtle and two figures among reef shapes',
  'food-greens-plate': 'Plated entree of greens on roasted potato', 'delegates-buffet': 'Delegates serving themselves at a conference buffet',
  'drinks-cocktails': 'Row of colourful cocktails', 'exhibition-visitors': 'Visitors at an exhibition stand',

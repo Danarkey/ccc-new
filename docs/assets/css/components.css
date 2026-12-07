@@ -503,10 +503,15 @@ main > .c-hero-home { padding-block: 0; }
 @media (max-width: 767px) { .c-whats-on-home__list .c-event-row__img { width: 110px; } }
 
 /* ---------- 17. Enquiry block (Elementor: Form widget in a saved section) ---------- */
-.c-enquiry__top { border-top: 1.5px solid var(--e-global-color-border); padding-top: var(--ccc-section-space); }
-.c-enquiry__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-.c-enquiry__title { font-size: calc(var(--ccc-fs-h1) * 1.04); margin: 14px 0 18px; }
-.c-enquiry__text { font-size: var(--ccc-fs-lead); max-width: 380px; }
+.c-enquiry { position: relative; isolation: isolate; overflow: hidden; background: var(--e-global-color-primary); color: #fff; }
+main > .c-enquiry { padding-block: calc(var(--ccc-section-space) * 0.9); }
+.c-enquiry__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.c-enquiry::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,44,69,.85) 0%, rgba(0,59,92,.55) 45%, rgba(0,59,92,.15) 100%); }
+.c-enquiry__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; max-width: 1120px; margin-inline: auto; }
+.c-enquiry__title { color: #fff; font-size: calc(var(--ccc-fs-h1) * 1.04); margin: 0 0 18px; }
+.c-enquiry__text { font-size: var(--ccc-fs-lead); max-width: 420px; color: rgba(255,255,255,.95); }
+.c-enquiry .c-form-card { border-color: transparent; max-width: 440px; justify-self: end; width: 100%; }
+.c-enquiry .c-note { color: rgba(255,255,255,.85); }
 .c-linklist { list-style: none; padding: 0; margin: 22px 0 0; border-top: 1.5px solid var(--e-global-color-border); max-width: 440px; }
 .c-linklist a { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1.5px solid var(--e-global-color-border); font-weight: 650; color: var(--e-global-color-primary); }
 .c-linklist a:hover { text-decoration: none; padding-left: 4px; }
@@ -524,7 +529,7 @@ main > .c-hero-home { padding-block: 0; }
 .c-field--check { flex-direction: row; align-items: flex-start; gap: 10px; font-size: 14px; }
 .c-field--check input { width: 18px; height: 18px; margin-top: 2px; flex: none; }
 @media (max-width: 1024px) { .c-enquiry__grid { gap: 36px; } }
-@media (max-width: 767px) { .c-enquiry__grid { grid-template-columns: 1fr; } .c-field__row { grid-template-columns: 1fr; gap: 0; } .c-form-card { padding: 24px 20px 14px; } }
+@media (max-width: 767px) { .c-enquiry__grid { grid-template-columns: 1fr; } .c-enquiry .c-form-card { justify-self: stretch; max-width: none; } .c-enquiry::after { background: rgba(0,44,69,.78); } .c-field__row { grid-template-columns: 1fr; gap: 0; } .c-form-card { padding: 24px 20px 14px; } }
 
 /* Full form page layout */
 .c-form-layout { display: grid; grid-template-columns: 7fr 4fr; gap: 40px; align-items: start; }

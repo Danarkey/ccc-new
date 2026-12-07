@@ -44,7 +44,7 @@ COMPONENTS = {
   'events':        ('Event listing', 'Loop Grid on the Events CPT + Taxonomy Filter; calendar needs a plugin (e.g. The Events Calendar)', 'Grid / List / Calendar toggle and category filters.'),
   'alert':         ('Alert band', 'Icon Box widget in a bordered Container', 'Ticket-scam warning and other notices.'),
   'whats-on-home': ("What's On (homepage)", 'Container: calendar (plugin) + Loop Grid (4 upcoming) + Button', 'Category filters, calendar and event tiles at equal height, a Subscribe button (links to Newsletters) under the calendar and a View all events link under the tiles.'),
-  'enquiry':       ('Enquiry block', 'Saved section: Container (2 columns) + Form widget (Pro)', '"Plan your next event" + "Start your enquiry" form card: Event type (required select) and an Enquire now button.'),
+  'enquiry':       ('Enquiry block', 'Saved section: full-width Container (background image + overlay, 2 columns) + Form widget (Pro)', '"Bring your event to Cairns." on a darkened Esplanade Lagoon photo + "Start your enquiry" form card: Event type (required select) and an Enquire now button.'),
   'form':          ('Full form', 'Form widget (Pro), multi-step', 'Contact and sales enquiry pages.'),
   'faq':           ('Accordion / FAQ', 'Accordion widget (uses <details>, FAQ schema on)', 'First item open.'),
   'quote':         ('Quote', 'Testimonial widget or Blockquote', 'Client quote with attribution.'),
@@ -595,16 +595,15 @@ def events(items, filters, cal_html='', title='Upcoming events', id='event-list'
 # --------------------------------------------------------------------------
 ENQ_LINKS = [('Explore planning resources', '@plan/planner-resources'), ('Take the virtual tour', '@plan/virtual-tour'), ('See event funding support', '@plan/event-funding')]
 
-def enquiry(links=None, title='Plan your<br>next event', text="Tell us about your event and we'll come back with a proposal built around your needs.", label='For event planners', uid='enq'):
-    links = links or ENQ_LINKS
-    ll = '<ul class="c-linklist">' + ''.join(f'<li><a href="{h}">{t(l)}{A}</a></li>' for l, h in links) + '</ul>'
+def enquiry(title='Bring your<br>event to Cairns.', text="Tell us about your event and we'll be in touch to assist you with your enquiry.", uid='enq', bg='esplanade-lagoon'):
     form = (f'<form class="c-form-card" data-demo aria-labelledby="{uid}-title"><h3 id="{uid}-title">Start your enquiry</h3><p class="c-form-card__sub">Takes about a minute.</p>'
             f'<div class="c-field"><label for="{uid}-type">Event type <span aria-hidden="true">*</span></label><select id="{uid}-type" required><option value="" disabled selected>Select an event type</option><option>Conventions and conferences</option><option>Exhibitions</option><option>Meetings and seminars</option><option>Functions and gala dinners</option><option>Concerts and entertainment</option><option>Christmas functions</option><option>Something else</option></select></div>'
             f'<button class="c-btn c-btn--dark c-btn--block c-btn--lg" type="submit" style="margin-top:14px">Enquire now{A}</button></form>')
-    inner = (f'<div class="c-enquiry__top"><div class="c-enquiry__grid"><div>{pill_label(label)}<h2 class="c-enquiry__title">{title}</h2>'
-             f'<p class="c-enquiry__text">{t(text)}</p>{ll}</div>{form}</div>'
+    inner = (f'{img(bg, "", "c-enquiry__bg")}'
+             f'<div class="l-container"><div class="c-enquiry__grid"><div><h2 class="c-enquiry__title">{title}</h2>'
+             f'<p class="c-enquiry__text">{t(text)}</p></div>{form}</div>'
              f'<p class="c-note" data-note>Illustrative layout: form fields and copy are placeholders until the enquiry flow is confirmed.</p></div>')
-    return section('enquiry', inner)
+    return section('enquiry', inner, container=False)
 
 def form(fields_html, aside_html='', title=None, intro=None, steps_=None, submit='Send enquiry', id=None, aside_first=False):
     st = ''

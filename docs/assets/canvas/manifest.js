@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "02 Dec 2026 10:41",
+ "built": "07 Dec 2026 16:13",
  "sections": [
   [
    "home",
@@ -5078,8 +5078,8 @@ window.CCC_MANIFEST = {
   },
   "enquiry": {
    "name": "Enquiry block",
-   "elementor": "Saved section: Container (2 columns) + Form widget (Pro)",
-   "notes": "\"Plan your next event\" + \"Start your enquiry\" form card: Event type (required select) and an Enquire now button."
+   "elementor": "Saved section: full-width Container (background image + overlay, 2 columns) + Form widget (Pro)",
+   "notes": "\"Bring your event to Cairns.\" on a darkened Esplanade Lagoon photo + \"Start your enquiry\" form card: Event type (required select) and an Enquire now button."
   },
   "form": {
    "name": "Full form",
