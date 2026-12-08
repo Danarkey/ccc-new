@@ -935,3 +935,76 @@ def climate_chart(title='Cairns through the year', intro=None, tmax=(32, 31, 31,
 def alert(title, text):
     inner = f'<div class="c-alert__box"><span class="c-alert__icon" aria-hidden="true">!</span><div><h2>{t(title)}</h2><p>{t(text)}</p></div></div>'
     return section('alert', inner)
+
+
+# ==========================================================================
+# Experiential Plan components (added Dec 2026)
+# hero-layered, type-picker, tall-cards, parallax-band, chapter-bar
+# Motion lives in assets/js/site.js block 7 and is switched off under
+# prefers-reduced-motion. Every component renders complete, readable
+# content with no JavaScript.
+# ==========================================================================
+COMPONENTS.update({
+  'hero-layered':  ('Layered hero', 'Container (background image, Motion Effects > Scrolling > Vertical) + Image widgets (absolute, Motion Effects at different speeds) + Heading + Buttons + numbered jump pills',
+                    'Big display H1 with an aqua second line, three floating photos that drift at different speeds, numbered chapter pills. Floating photos hide on mobile.'),
+  'type-picker':   ('Event-type picker', 'Container (2 columns): Accordion or Icon List on the left, sticky Container (Sticky: top, offset 120) with stacked Images on the right. Small custom JS swaps the image',
+                    'Scrolling through the list highlights each type and swaps the photo. Click also works. Mobile: photo on top, every item open.'),
+  'tall-cards':    ('Tall parallax cards', 'Loop Grid or 3 Containers (background image + overlay), middle card offset 60px, Motion Effects > Vertical on the image',
+                    'Three tall photo cards with the copy at the bottom. Middle card sits lower. Stacks on mobile.'),
+  'parallax-band': ('Parallax photo band', 'Full-width Container (background image, Motion Effects > Scrolling > Vertical) + Heading + Text + tag chips + Button',
+                    'Full-bleed band with a slow-moving photo, statement heading, chips and one white button.'),
+  'chapter-bar':   ('Chapter bar', 'Floating Container (Sticky: bottom) with Buttons linking to Menu Anchors, or a small custom JS widget',
+                    'Appears after the hero, highlights the chapter you are in, hides near the footer. Numbers only on mobile.'),
+})
+
+def _num_label(n, text, light=False):
+    return pill_label(f'{n} &middot; {text}', 'light' if light else '')
+
+def hero_layered(title, accent, intro, img_, floaties, label, btns, jumps):
+    """title + accent: H1 lines (accent shows in aqua). floaties: 3 photo names. jumps: [(label, '#anchor')]."""
+    fl = ''.join(f'<div class="c-hero-layered__float c-hero-layered__float--{i + 1}" data-speed="{s}">{img(n, "")}</div>'
+                 for i, (n, s) in enumerate(zip(floaties, (0.35, 0.6, 0.85))))
+    pills = ''.join(f'<a href="{attr(h)}"><b>{i + 1:02d}</b>{t(l)}</a>' for i, (l, h) in enumerate(jumps))
+    inner = (f'{img(img_, None, "c-hero-layered__bg", eager=True)}<div class="c-hero-layered__shade"></div>{fl}'
+             f'<div class="l-container c-hero-layered__copy">{pill_label(label)}'
+             f'<h1 class="c-hero-layered__title">{t(title)}<br><em>{t(accent)}</em></h1>'
+             f'<p class="c-hero-layered__intro">{t(intro)}</p>{buttons(btns)}</div>'
+             f'<nav class="c-hero-layered__jump" aria-label="On this page"><div class="l-container">{pills}</div></nav>')
+    return section('hero-layered', inner, container=False)
+
+def type_picker(items, title, intro, help_, label=None, id=None):
+    """items: dict(img, title, text, tags=[...], link=(label, href)). help_: (title, text, (label, href))."""
+    rows, pics = [], []
+    for i, it in enumerate(items):
+        on = ' is-active' if i == 0 else ''
+        tags = ''.join(f'<span>{t(x)}</span>' for x in it.get('tags', []))
+        rows.append(f'<div class="c-type-picker__item{on}" data-index="{i}"><span class="c-type-picker__num">{i + 1:02d}</span>'
+                    f'<h3 class="c-type-picker__title">{t(it["title"])}</h3><div class="c-type-picker__more"><p>{t(it["text"])}</p>'
+                    f'<div class="c-type-picker__tags">{tags}</div>{link(*it["link"])}</div></div>')
+        pics.append(img(it['img'], '', ('is-active' if i == 0 else ''), eager=(i == 0)))
+    h = help_
+    helpcard = (f'<div class="c-type-picker__help"><div><h4>{t(h[0])}</h4><p>{t(h[1])}</p></div>{btn(h[2][0], h[2][1], "dark")}</div>')
+    inner = (head(title, intro, label=label) +
+             f'<div class="c-type-picker__grid"><div><div class="c-type-picker__list">{"".join(rows)}</div>{helpcard}</div>'
+             f'<div class="c-type-picker__visual">{"".join(pics)}<span class="c-type-picker__cap">{t(items[0]["title"])}</span></div></div>')
+    return section('type-picker', inner, id=id)
+
+def tall_cards(items, title, intro, label=None, id=None):
+    """items: dict(img, kicker, title, text, link=(label, href)). Best with 3."""
+    cards_ = ''.join(f'<article class="c-tall-cards__card">{img(it["img"], "")}<div class="c-tall-cards__body">'
+                     f'<span class="c-tall-cards__kicker">{t(it["kicker"])}</span><h3>{t(it["title"])}</h3><p>{t(it["text"])}</p>'
+                     f'{link(it["link"][0], it["link"][1], "c-link-arrow--light")}</div></article>' for it in items)
+    return section('tall-cards', head(title, intro, label=label) + f'<div class="c-tall-cards__grid">{cards_}</div>', id=id)
+
+def parallax_band(title, text, img_, chips=None, btn_=None, label=None, id=None):
+    ch = ('<div class="c-parallax-band__chips">' + ''.join(f'<span>{t(c)}</span>' for c in chips) + '</div>') if chips else ''
+    b = btn(btn_[0], btn_[1], 'light') if btn_ else ''
+    inner = (f'<div class="c-parallax-band__bg">{img(img_, "")}</div>'
+             f'<div class="l-container c-parallax-band__copy">{pill_label(label, "light")}<h2>{t(title)}</h2>'
+             f'<p class="c-parallax-band__lead">{t(text)}</p>{ch}{b}</div>')
+    return section('parallax-band', inner, container=False, id=id)
+
+def chapter_bar(chapters, end='.c-enquiry'):
+    """chapters: [(short label, '#anchor')]. Hides once the `end` selector scrolls into view."""
+    a = ''.join(f'<a href="{attr(h)}"><b>{i + 1:02d}</b><span>{t(l)}</span></a>' for i, (l, h) in enumerate(chapters))
+    return f'<nav class="c-chapter-bar" data-component="chapter-bar" data-end="{attr(end)}" aria-label="Page chapters">{a}</nav>'

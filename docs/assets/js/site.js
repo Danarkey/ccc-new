@@ -5,6 +5,8 @@
    3. Filter pills             -> Loop Grid + Taxonomy Filter
    4. View toggle              -> Loop Grid layout switch (or two Loop Grids in tabs)
    5. Space finder slider      -> custom code or a filter plugin (flagged for the build)
+   6. Homepage scroll reveal   -> Motion Effects > Entrance animation
+   7. Experiential components (Plan) -> Motion Effects + small HTML widget (picker, chapter bar)
    Accordions use native <details>, so they need no script. */
 (function () {
   'use strict';
@@ -179,4 +181,79 @@
   window.addEventListener('resize', queue);
   document.addEventListener('click', function () { setTimeout(queue, 0); });
   setTimeout(check, 60);
+})();
+
+// 7. Experiential Plan components: layered hero, type picker, tall cards,
+//    parallax band, chapter bar. Elementor: Motion Effects covers the
+//    parallax; the picker and chapter bar need this as a small HTML widget.
+(function () {
+  'use strict';
+  var D = document;
+  if (!D.querySelector('.c-hero-layered, .c-type-picker, .c-tall-cards, .c-parallax-band, .c-chapter-bar')) return;
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.webdriver;  // no motion in automated screenshots (canvas thumbnails)
+  var mob = window.matchMedia('(max-width: 767px)');
+  function $$(s, c) { return Array.prototype.slice.call((c || D).querySelectorAll(s)); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function prog(el) { var r = el.getBoundingClientRect(), vh = window.innerHeight; return (vh - r.top) / (vh + r.height); }
+  if (!RM) D.documentElement.classList.add('has-motion');
+
+  // Reveal on scroll
+  var rv = $$('.c-hero-layered__copy > *, .c-hero-layered__jump a, .c-type-picker .c-section-head > div, .c-type-picker__help, .c-tall-cards .c-section-head > div, .c-tall-cards__card, .c-parallax-band__copy > *');
+  if (!RM && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+    rv.forEach(function (el) {
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.classList.add('u-reveal'); el.style.transitionDelay = (Math.min(i, 6) * 90) + 'ms'; io.observe(el);
+    });
+  }
+
+  // Event-type picker: click, or scroll to set the active type
+  var pickers = $$('.c-type-picker').map(function (p) {
+    var items = $$('.c-type-picker__item', p), imgs = $$('.c-type-picker__visual img', p), cap = p.querySelector('.c-type-picker__cap'), cur = 0;
+    function set(i) {
+      if (i === cur && items[i].classList.contains('is-active')) return; cur = i;
+      items.forEach(function (t, k) { t.classList.toggle('is-active', k === i); });
+      imgs.forEach(function (m, k) { m.classList.toggle('is-active', k === i); });
+      if (cap) cap.textContent = items[i].querySelector('.c-type-picker__title').textContent;
+    }
+    items.forEach(function (t, i) { t.addEventListener('click', function () { set(i); }); });
+    return function () {
+      if (mob.matches) return;
+      var best = 0, bd = 1e9, vh = window.innerHeight;
+      items.forEach(function (t, i) { var d = Math.abs(t.getBoundingClientRect().top + 60 - vh * 0.38); if (d < bd) { bd = d; best = i; } });
+      set(best);
+    };
+  });
+
+  // Chapter bar
+  if (navigator.webdriver) $$('.c-chapter-bar').forEach(function (b) { b.style.display = 'none'; });  // keep it out of full-page canvas screenshots
+  var bar = navigator.webdriver ? null : D.querySelector('.c-chapter-bar'), links = bar ? $$('a', bar) : [], targets = links.map(function (a) { return D.querySelector(a.getAttribute('href')); });
+  var end = bar ? D.querySelector(bar.getAttribute('data-end') || '.c-enquiry') : null;
+
+  var hero = D.querySelector('.c-hero-layered'), hbg = hero && hero.querySelector('.c-hero-layered__bg'), hcopy = hero && hero.querySelector('.c-hero-layered__copy'), fl = hero ? $$('.c-hero-layered__float', hero) : [];
+  var rot = [-3, 2, 4];
+
+  function frame() {
+    var y = window.scrollY, vh = window.innerHeight;
+    pickers.forEach(function (f) { f(); });
+    if (bar) {
+      var endTop = end ? end.getBoundingClientRect().top : 1e9;
+      bar.classList.toggle('is-visible', y > vh * 0.8 && endTop > vh * 0.6);
+      var act = -1; targets.forEach(function (el, i) { if (el && el.getBoundingClientRect().top < vh * 0.5) act = i; });
+      links.forEach(function (a, i) { a.classList.toggle('is-active', i === act); });
+    }
+    if (RM) return;
+    if (hero && y < vh * 1.5) {
+      hbg.style.transform = 'translate3d(0,' + (y * 0.4) + 'px,0) scale(1.08)';
+      hcopy.style.transform = 'translate3d(0,' + (-y * 0.12) + 'px,0)';
+      hcopy.style.opacity = clamp(1 - y / (vh * 0.8), 0, 1);
+      fl.forEach(function (f, i) { var s = parseFloat(f.getAttribute('data-speed')) || 0.5; f.style.transform = 'translate3d(0,' + (-y * s) + 'px,0) rotate(' + (rot[i] * (1 - y / vh)) + 'deg)'; });
+    }
+    $$('.c-tall-cards__card img').forEach(function (im) { im.style.transform = 'translate3d(0,' + ((prog(im.parentNode) - 0.5) * -70) + 'px,0)'; });
+    $$('.c-parallax-band__bg').forEach(function (b) { b.style.transform = 'translate3d(0,' + ((prog(b.parentNode) - 0.5) * -140) + 'px,0)'; });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { frame(); ticking = false; }); } }, { passive: true });
+  window.addEventListener('resize', frame);
+  frame();
 })();

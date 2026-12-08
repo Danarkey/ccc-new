@@ -46,41 +46,48 @@ TAILOR = [
 ]
 
 def plan_page():
-    return page('plan', 'Plan your event', 'plan/index.html', 'plan', 'CCC_plan_concept_v6', nav='Plan', group='Plan', elementor='Page (section parent)', body=[
-        hero('Exceptional events<br>begin in Cairns.', 'Smooth, flexible event planning with a team behind you, from conferences and galas to exhibitions and meetings.',
-             'plenary-conference-screens', 'Plan', [('Start your enquiry', '@contact/sales-enquiry'), ('Explore spaces', '@plan/rooms-and-spaces')]),
-        jump_pills(['Event types', ('The venue', '#explore-the-venue'), ('Tailor your event', '#tailor-your-event'), ('Beyond the venue', '#plan-beyond-the-venue'), ('Resources', '#planning-resources')]),
-        cards([
-            dict(img='conference-speaker', title='Conferences and Conventions', text='Purpose-built for conferences and conventions in Tropical North Queensland.', link=('More info', '@plan/conventions')),
-            dict(img='exhibition-hall', title='Exhibitions', text='A flexible, full-service venue for exhibitions and trade shows, including the Arena.', link=('More info', '@plan/exhibitions')),
-            dict(img='conference-panel', title='Meetings and seminars', text='Multi-functional rooms in a range of sizes for meetings and sessions.', link=('More info', '@plan/meetings')),
-            dict(img='gala-table-portrait', title='Functions and gala dinners', text='Black-tie galas, corporate functions, awards nights and fundraisers.', link=('More info', '@plan/gala-dinners')),
-            dict(img='concert-stage', title='Concerts and entertainment', text='Concerts and sporting events, from intimate shows to large crowds.', link=('More info', '@plan/concerts')),
-            dict(help=True, title='Not sure where to start?', text='Tell us about your event and our team will help shape it.', link=('Get in touch', '@contact/sales-enquiry')),
-        ], 3, 'What are you planning?', 'Start with your event type to see spaces, support and examples.', id='event-types'),
+    return page('plan', 'Plan your event', 'plan/index.html', 'plan', 'CCC_plan_concept_v7', nav='Plan', group='Plan', elementor='Page (section parent)', body=[
+        hero_layered('Exceptional events', 'begin in Cairns.',
+                     'Smooth, flexible event planning with a team behind you, from conferences and galas to exhibitions and meetings.',
+                     'plenary-conference-screens', ['gala-dinner', 'food-canapes', 'exhibition-visitors'], None,
+                     [('Start your enquiry', '@contact/sales-enquiry'), ('Explore spaces', '@plan/rooms-and-spaces', 'outline-light')],
+                     [('Event types', '#event-types'), ('The venue', '#explore-the-venue'), ('Tailor your event', '#tailor-your-event'),
+                      ('Beyond the venue', '#plan-beyond-the-venue'), ('Resources', '#planning-resources')]),
+        type_picker([
+            dict(img='auditorium-audience', title='Conferences and conventions', text='Purpose-built for conferences and conventions in Tropical North Queensland.', tags=['Plenary halls', 'Breakout rooms', 'Up to [2,500] delegates'], link=('More info', '@plan/conventions')),
+            dict(img='exhibition-hall', title='Exhibitions', text='A flexible, full-service venue for exhibitions and trade shows, including the Arena.', tags=['The Arena', 'Loading dock access', '[0,000] m&sup2; of space'], link=('More info', '@plan/exhibitions')),
+            dict(img='conference-panel', title='Meetings and seminars', text='Multi-functional rooms in a range of sizes for meetings and sessions.', tags=['Boardrooms', 'Trinity Rooms', 'Terrace breakouts'], link=('More info', '@plan/meetings')),
+            dict(img='gala-table-portrait', title='Functions and gala dinners', text='Black-tie galas, corporate functions, awards nights and fundraisers.', tags=['Gala dinners', 'Awards nights', 'Burii menus'], link=('More info', '@plan/gala-dinners')),
+            dict(img='concert-stage', title='Concerts and entertainment', text='Concerts and sporting events, from intimate shows to large crowds.', tags=['Arena concerts', 'Sporting events', 'Ticketing support'], link=('More info', '@plan/concerts')),
+        ], 'What are you planning?', 'Start with your event type to see spaces, support and examples.',
+           ('Not sure where to start?', 'Tell us about your event and our team will help shape it.', ('Get in touch', '@contact/sales-enquiry')),
+           label='01 &middot; Event types', id='event-types'),
         cards([
             dict(img='centre-3d-model', badge='3D model', title='Rooms and spaces', text='Capacity charts, floor plans and an interactive 3D model of the building.', link=('Explore rooms and spaces', '@plan/rooms-and-spaces')),
             dict(img='room-pre-function', badge='360°', title='VR tours', text='Walk through our flexible spaces online, from the dollhouse view to room level.', link=('Take the virtual tour', '@plan/virtual-tour')),
-        ], 2, 'Explore the venue', 'See how our spaces work for your event before you visit.', id='explore-the-venue'),
-        cards([
-            dict(img='food-canapes', title='Menus', text='Fresh, local, seasonal food from Executive Chef David Hart and the team.', link=('See the menus', '@plan/menus')),
-            dict(img='auditorium-stage', title='Audio visual, technology and IT', text='In-house audio, visual production and technology for any size of event.', link=('Explore audio visual', '@plan/audio-visual')),
-            dict(img='esplanade-lagoon', title='Event funding support', text='State and federal funding programs may be available for your event.', link=('Find out about funding', '@plan/event-funding')),
-        ], 3, 'Tailor your event', 'The details that make your event your own.', id='tailor-your-event'),
-        section_head('Plan beyond the venue', 'Connect your event with the industries and expertise of Cairns.', id='plan-beyond-the-venue'),
-        split('Key industries', 'Tourism, health, marine, education, agriculture and more: local strengths and expertise to build your program around.', 'industry-aviation',
-              label='Key industries', btns=[('Explore key industries', '@plan/key-industries', 'link')], tone='wide', h='h3'),
+        ], 2, 'Explore the venue', 'See how our spaces work for your event before you visit.', label='02 &middot; The venue', id='explore-the-venue'),
+        tall_cards([
+            dict(img='food-canapes', kicker='Menus', title='Fresh, local, seasonal.', text='Food from Executive Chef David Hart and the team.', link=('See the menus', '@plan/menus')),
+            dict(img='auditorium-stage', kicker='Audio visual', title='Technology and IT.', text='In-house audio, visual production and technology for any size of event.', link=('Explore audio visual', '@plan/audio-visual')),
+            dict(img='esplanade-lagoon', kicker='Funding', title='Event funding support.', text='State and federal funding programs may be available for your event.', link=('Find out about funding', '@plan/event-funding')),
+        ], 'Tailor your event', 'The details that make your event your own.', label='03 &middot; Tailor your event', id='tailor-your-event'),
+        parallax_band('Plan beyond the venue.', 'Connect your event with the industries and expertise of Cairns: local strengths to build your program around.',
+                      'industry-aviation', chips=['Tourism', 'Health', 'Marine', 'Education', 'Agriculture', 'Aviation', '+ more'],
+                      btn_=('Explore key industries', '@plan/key-industries'), label='04 &middot; Beyond the venue', id='plan-beyond-the-venue'),
+        # ---- unchanged from here down ----
         cta_band('Give back during your event', 'Add community impact to your event with reef, turtle and rainforest programs.', 'ph:Reconciliation artwork', 'Make an impact',
                  [('Community engagement', '@about/community'), ('Contact the team', '@contact', 'link-light')]),
         cards([
             dict(variant='side span2', img='ph:Spec sheets and floor plans', label='For planners', title='Event planner resources', text='Fact sheets, floor plans, specifications and forms in one place. [Confirm contents.]', link=('Go to planner resources', '@plan/planner-resources')),
             dict(variant='side', img='car-park-driver', label='Visit', title='Getting here and getting around', text='Parking, drop-off zones and accessibility information for you and your delegates.', link=('Getting here', '@visit/car-park')),
             dict(variant='side', img='cairns-esplanade-aerial', label='Destination', title='Why Cairns', text='Two World Heritage sites, a compact walkable city and 30 years of business events.', link=('Explore Why Cairns', '@plan/why-cairns')),
-        ], 2, 'Planning resources and visitor information', id='planning-resources'),
+        ], 2, 'Planning resources and visitor information', label='05 &middot; Resources', id='planning-resources'),
         cta_band('Visit the Centre', 'Book a site visit and walk your spaces with our team.', 'centre-exterior-dusk', None, [('Book a site visit', '@contact/sales-enquiry')], reverse=True),
         note('Concept only: Plan page content is from the current site; items in brackets and photos are to be confirmed.'),
         NEWS(),
         enquiry(),
+        chapter_bar([('Event types', '#event-types'), ('The venue', '#explore-the-venue'), ('Tailor', '#tailor-your-event'),
+                     ('Beyond', '#plan-beyond-the-venue'), ('Resources', '#planning-resources')]),
     ])
 
 def why_cairns():

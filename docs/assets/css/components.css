@@ -181,7 +181,7 @@ main > .c-hero-home { padding-block: 0; }
 .c-hero-home::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,31,48,.6) 0%, rgba(0,31,48,.25) 55%, rgba(0,31,48,0) 80%), linear-gradient(0deg, rgba(0,31,48,.55) 0%, rgba(0,31,48,0) 30%); }
 .c-hero-home__eyebrow { display: inline-block; font-size: 15px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; padding-bottom: 12px; border-bottom: 3px solid #fff; margin-bottom: 34px; }
 .c-hero-home__title { color: #fff; font-size: calc(var(--ccc-fs-display) * 1.08); line-height: 1.05; letter-spacing: -0.015em; max-width: 10.5ch; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
-.c-hero-home__accent { color: #7FE3EF; }
+.c-hero-home__accent { color: var(--ccc-aqua); }
 .c-hero-home .c-btn-row { margin-top: 40px; }
 .c-hero-home__play { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); width: 72px; height: 72px; border-radius: 50%; border: 3px solid #fff; background: rgba(0,31,48,.35); display: grid; place-items: center; color: #fff; cursor: pointer; }
 .c-hero-home__play svg { width: 30px; height: 30px; margin-left: 4px; }
@@ -1026,3 +1026,123 @@ section.c-prose { max-width: none; }
 /* ---------- Scroll reveal (homepage; added by site.js, so content stays visible without JS) ---------- */
 .has-reveal [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0ms); }
 .has-reveal [data-reveal].is-revealed { opacity: 1; transform: none; }
+
+/* ==========================================================================
+   Experiential Plan components (Dec 2026)
+   hero-layered, type-picker, tall-cards, parallax-band, chapter-bar
+   Colours and type come from tokens.css. New tokens (--ccc-aqua, --ccc-deep, --ccc-fs-hero-xl) live in tokens.css.
+   ========================================================================== */
+
+/* Shared: scroll reveal (added by site.js block 7; nothing hides without JS) */
+.has-motion .u-reveal { opacity: 0; transform: translateY(34px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.has-motion .u-reveal.is-in { opacity: 1; transform: none; }
+
+/* Layered hero ------------------------------------------------------------ */
+.c-hero-layered { position: relative; height: clamp(720px, calc(100svh - 120px), 880px); overflow: hidden; color: #fff; background: var(--ccc-deep); }
+.c-hero-layered__bg { position: absolute; inset: -40px 0; width: 100%; height: calc(100% + 80px); object-fit: cover; transform: scale(1.08); will-change: transform; }
+.c-hero-layered__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,31,48,.9) 0%, rgba(0,31,48,.55) 50%, rgba(0,31,48,.15) 100%), linear-gradient(0deg, rgba(0,31,48,.7), rgba(0,31,48,0) 40%); }
+.c-hero-layered__copy { position: absolute; left: 0; right: 0; top: 210px; z-index: 3; will-change: transform, opacity; }
+.c-hero-layered__title { color: #fff; font-size: var(--ccc-fs-hero-xl); font-weight: 800; line-height: .92; letter-spacing: -.025em; margin: 22px 0 0; }
+.c-hero-layered__title em { font-style: normal; color: var(--ccc-aqua); }
+.c-hero-layered__intro { font-size: 21px; max-width: 560px; margin: 24px 0 30px; opacity: .92; }
+.c-hero-layered__float { position: absolute; z-index: 2; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.45); border: 4px solid rgba(255,255,255,.85); will-change: transform; }
+.c-hero-layered__float img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.c-hero-layered__float--1 { right: 6%; top: 160px; width: 260px; height: 190px; transform: rotate(-3deg); }
+.c-hero-layered__float--2 { right: 22%; top: 430px; width: 220px; height: 160px; transform: rotate(2deg); }
+.c-hero-layered__float--3 { right: 4%; top: 520px; width: 200px; height: 250px; transform: rotate(4deg); }
+.c-hero-layered__jump { position: absolute; left: 0; right: 0; bottom: 36px; z-index: 3; }
+.c-hero-layered__jump .l-container { display: flex; gap: 10px; flex-wrap: wrap; }
+.c-hero-layered__jump a { background: rgba(255,255,255,.13); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.3); color: #fff; text-decoration: none; padding: 10px 18px; border-radius: var(--ccc-radius-pill); font-weight: 700; font-size: 15px; transition: background .3s; }
+.c-hero-layered__jump a:hover { background: rgba(255,255,255,.25); }
+.c-hero-layered__jump b { color: var(--ccc-aqua); margin-right: 6px; }
+
+/* Event-type picker -------------------------------------------------------- */
+.c-type-picker { padding: var(--ccc-section-space) 0; }
+.c-type-picker__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; margin-top: 40px; align-items: start; }
+.c-type-picker__item { border-top: 1px solid var(--e-global-color-divider); padding: 26px 0; cursor: pointer; }
+.c-type-picker__item:last-child { border-bottom: 1px solid var(--e-global-color-divider); }
+.c-type-picker__num { font-size: 14px; font-weight: 800; color: #B7C3D6; letter-spacing: .1em; transition: color .4s; }
+.c-type-picker__title { font-size: var(--ccc-fs-h2); font-weight: 800; color: #B7C3D6; line-height: 1.05; margin: 4px 0 0; transition: color .4s; }
+.c-type-picker__more { max-height: 0; overflow: hidden; opacity: 0; transition: max-height .5s, opacity .5s; }
+.c-type-picker__more p { color: var(--e-global-color-text); font-size: 17px; margin: 12px 0; }
+.c-type-picker__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.c-type-picker__tags span { background: var(--e-global-color-card-tint); color: var(--e-global-color-primary); border-radius: var(--ccc-radius-pill); padding: 6px 12px; font-weight: 700; font-size: 13.5px; }
+.c-type-picker__item.is-active .c-type-picker__title { color: var(--e-global-color-primary); }
+.c-type-picker__item.is-active .c-type-picker__num { color: var(--e-global-color-accent); }
+.c-type-picker__item.is-active .c-type-picker__more { max-height: 260px; opacity: 1; }
+.c-type-picker__visual { position: sticky; top: 120px; height: 620px; border-radius: 30px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,59,92,.2); background: var(--e-global-color-card-tint); }
+.c-type-picker__visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity .7s, transform 1.2s; }
+.c-type-picker__visual img.is-active { opacity: 1; transform: scale(1); }
+.c-type-picker__cap { position: absolute; left: 24px; bottom: 24px; z-index: 3; background: #fff; border-radius: var(--ccc-radius-pill); padding: 10px 18px; font-weight: 800; color: var(--e-global-color-primary); }
+.c-type-picker__help { margin-top: 30px; background: var(--e-global-color-teal-tint); border-radius: 24px; padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.c-type-picker__help h4 { font-size: var(--ccc-fs-h3); font-weight: 800; color: var(--e-global-color-primary); margin: 0; }
+.c-type-picker__help p { margin: 4px 0 0; color: var(--e-global-color-text); }
+.has-motion .c-type-picker__item { min-height: 48vh; padding-top: 34px; }
+.has-motion .c-type-picker__item:last-child { min-height: 30vh; }
+
+/* Tall parallax cards ------------------------------------------------------ */
+.c-tall-cards { background: #F3F7FB; }
+main > .c-tall-cards { padding-block: var(--ccc-section-space); }  /* tinted band: full spacing (beats the default half-spacing on main > section) */
+.c-tall-cards__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+.c-tall-cards__card { position: relative; height: 540px; border-radius: 30px; overflow: hidden; color: #fff; transition: box-shadow .35s; }
+.c-tall-cards__card:nth-child(2) { margin-top: 60px; }  /* margin, not transform: the scroll reveal animates transform */
+.c-tall-cards__card img { position: absolute; inset: -50px 0; width: 100%; height: calc(100% + 100px); object-fit: cover; will-change: transform; }
+.c-tall-cards__card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,31,48,0) 35%, rgba(0,31,48,.9)); }
+.c-tall-cards__body { position: absolute; z-index: 2; left: 26px; right: 26px; bottom: 26px; }
+.c-tall-cards__kicker { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ccc-aqua); }
+.c-tall-cards__body h3 { color: #fff; font-size: 32px; font-weight: 800; line-height: 1.02; margin: 8px 0; }
+.c-tall-cards__body p { opacity: .9; margin: 0 0 14px; }
+.c-tall-cards__card:hover { box-shadow: 0 24px 50px rgba(0,59,92,.25); }
+
+/* Parallax photo band ------------------------------------------------------ */
+.c-parallax-band { position: relative; min-height: 640px; overflow: hidden; color: #fff; background: var(--ccc-deep); display: flex; align-items: center; }
+.c-parallax-band__bg { position: absolute; inset: -80px 0; will-change: transform; }
+.c-parallax-band__bg img { width: 100%; height: 100%; object-fit: cover; }
+.c-parallax-band::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(0,31,48,.92) 0%, rgba(0,31,48,.55) 55%, rgba(0,31,48,.2) 100%); }
+.c-parallax-band__copy { position: relative; z-index: 2; padding-top: 110px; padding-bottom: 110px; }
+.c-parallax-band h2 { color: #fff; font-size: 64px; font-weight: 800; line-height: .98; margin: 16px 0 0; max-width: 640px; }
+.c-parallax-band__lead { font-size: 19px; max-width: 520px; opacity: .9; margin: 18px 0 26px; }
+.c-parallax-band__chips { display: flex; flex-wrap: wrap; gap: 10px; max-width: 600px; margin-bottom: 30px; }
+.c-parallax-band__chips span { border: 1px solid rgba(255,255,255,.4); border-radius: var(--ccc-radius-pill); padding: 8px 16px; font-weight: 700; font-size: 15px; backdrop-filter: blur(6px); background: rgba(255,255,255,.08); }
+
+/* Chapter bar -------------------------------------------------------------- */
+.c-chapter-bar { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 140px); z-index: 60; display: flex; gap: 6px; padding: 6px; border-radius: var(--ccc-radius-pill); background: rgba(0,59,92,.92); backdrop-filter: blur(10px); box-shadow: 0 14px 34px rgba(0,0,0,.25); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.c-chapter-bar.is-visible { transform: translate(-50%, 0); }
+.c-chapter-bar a { color: rgba(255,255,255,.75); text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: var(--ccc-radius-pill); transition: background .3s, color .3s; white-space: nowrap; }
+.c-chapter-bar b { color: var(--ccc-aqua); margin-right: 6px; }
+.c-chapter-bar a.is-active { background: #fff; color: var(--e-global-color-primary); }
+.c-chapter-bar a.is-active b { color: var(--e-global-color-accent); }
+.c-chapter-bar a:focus-visible { outline: 2px solid var(--ccc-aqua); outline-offset: 2px; }
+
+@media (max-width: 1024px) {
+  .c-hero-layered__title { font-size: 76px; }
+  .c-hero-layered__float--2 { display: none; }
+  .c-type-picker__grid { gap: 36px; }
+  .c-tall-cards__card { height: 460px; }
+  .c-tall-cards__body h3 { font-size: 26px; }
+}
+@media (max-width: 767px) {
+  .c-hero-layered { height: clamp(700px, calc(100svh - 90px), 820px); }
+  .c-hero-layered__copy { top: 120px; }
+  .c-hero-layered__title { font-size: 52px; }
+  .c-hero-layered__intro { font-size: 17px; }
+  .c-hero-layered__float { display: none; }
+  .c-hero-layered__jump a { font-size: 12px; padding: 7px 11px; }
+  .c-type-picker__grid { grid-template-columns: 1fr; }
+  .c-type-picker__visual { position: relative; top: 0; height: 300px; order: -1; }
+  .c-type-picker__title { font-size: 26px; color: var(--e-global-color-primary); }
+  .c-type-picker__more { max-height: none; opacity: 1; }
+  .has-motion .c-type-picker__item, .has-motion .c-type-picker__item:last-child { min-height: 0; padding-top: 26px; }
+  .c-type-picker__help { display: block; } .c-type-picker__help .c-btn { margin-top: 14px; }
+  .c-tall-cards__grid { grid-template-columns: 1fr; }
+  .c-tall-cards__card { height: 420px; }
+  .c-tall-cards__card:nth-child(2) { margin-top: 0; }
+  .c-parallax-band { min-height: 0; }
+  .c-parallax-band__copy { padding-top: 80px; padding-bottom: 80px; }
+  .c-parallax-band h2 { font-size: 40px; }
+  .c-chapter-bar a span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-hero-layered__bg { transform: none; }
+  .c-chapter-bar, .c-type-picker__visual img, .c-type-picker__more { transition: none; }
+}

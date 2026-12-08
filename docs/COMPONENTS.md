@@ -8,15 +8,15 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 1 | Header | `.c-header` | Theme Builder > Header. Nav Menu widget (dropdowns), Icon widgets, Button | 52 | Global. Search, 360 virtual tour and Google Maps icons sit in line with the menu, then the Contact button. Burger menu below 1024px. |
 | 2 | Breadcrumb | `.c-breadcrumb` | Breadcrumbs widget (Yoast or Rank Math) | 51 | Home > Section > Page |
 | 3 | Homepage video hero | `.c-hero-home` | Container with background video + Heading + Buttons | 2 | Full-bleed. Video, captions and the petal brand graphic still to supply. |
-| 4 | Page hero | `.c-hero` | Container (background image + gradient overlay) + Heading + Buttons. Save as template | 45 | Pill label, two-line H1, intro, orange primary + white outline button. Variant: stats bar overlapping the bottom. |
+| 4 | Page hero | `.c-hero` | Container (background image + gradient overlay) + Heading + Buttons. Save as template | 44 | Pill label, two-line H1, intro, orange primary + white outline button. Variant: stats bar overlapping the bottom. |
 | 5 | Page title | `.c-page-title` | Container + Heading + Text Editor | 7 | For pages that open with a tool or listing instead of a photo hero. |
-| 6 | Jump / tab pills | `.c-jump-pills` | Buttons in a flex container linking to Menu Anchors | 25 | Active pill is solid navy. Scrolls sideways on mobile. |
-| 7 | Section heading | `.c-section-head` | Heading + Text Editor (+ Button as text link) | 6 | H2, one-line intro, optional "View all" link on the right. |
+| 6 | Jump / tab pills | `.c-jump-pills` | Buttons in a flex container linking to Menu Anchors | 24 | Active pill is solid navy. Scrolls sideways on mobile. |
+| 7 | Section heading | `.c-section-head` | Heading + Text Editor (+ Button as text link) | 5 | H2, one-line intro, optional "View all" link on the right. |
 | 8 | Intro split | `.c-intro-split` | Container (2 columns) + Heading + Text Editor, left border on column 2 | 7 | Large statement heading left, copy right. |
 | 9 | Rich text | `.c-prose` | Text Editor | 8 | Long-form copy. |
 | 10 | Photo cards grid | `.c-cards` | Loop Grid with a Loop Item template, or Image Box global widgets in a Grid container | 45 | Variants: default, feature, overlay, soft (tinted, no photo), plain, side, resource (PDF / ONLINE), help ("Can't find it?"). |
 | 11 | Document rows | `.c-docs` | Icon Box widgets in a Grid container, or Loop Grid on Resources CPT | 12 | PDF icon, title, meta, Download link. |
-| 12 | Split feature card | `.c-split` | Container (2 columns): Image + Heading/Text/Button | 24 | Image one side, copy the other. Variants: reverse, tint, flat, wide. |
+| 12 | Split feature card | `.c-split` | Container (2 columns): Image + Heading/Text/Button | 23 | Image one side, copy the other. Variants: reverse, tint, flat, wide. |
 | 13 | Navy CTA band | `.c-cta-band` | Saved section / global widget: Container (2 columns, navy background) | 27 | Image left, navy panel right, pill label, heading, copy, orange button + text link. |
 | 14 | Full-width navy band | `.c-band` | Full-width Container + Heading + Button | 4 | Short call to action across the full page width. |
 | 15 | Teal tip band | `.c-tip-band` | Saved section: Container (teal tint, radius 26) | 16 | Heading and copy left, navy button right. |
@@ -55,6 +55,11 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 48 | Acknowledgement of Country | `.c-ack` | Part of the Footer template | 52 | Fixed text. |
 | 49 | Partner strip | `.c-partners` | Part of the Footer template: Image widgets + Text Editor | 52 | Queensland Government and Legends Global on the left; accreditation logos on the right. |
 | 50 | Footer | `.c-footer` | Theme Builder > Footer | 52 | Logo, address, Subscribe, social, link columns, legal row. |
+| 51 | Layered hero | `.c-hero-layered` | Container (background image, Motion Effects > Scrolling > Vertical) + Image widgets (absolute, Motion Effects at different speeds) + Heading + Buttons + numbered jump pills | 1 | Big display H1 with an aqua second line, three floating photos that drift at different speeds, numbered chapter pills. Floating photos hide on mobile. |
+| 52 | Event-type picker | `.c-type-picker` | Container (2 columns): Accordion or Icon List on the left, sticky Container (Sticky: top, offset 120) with stacked Images on the right. Small custom JS swaps the image | 1 | Scrolling through the list highlights each type and swaps the photo. Click also works. Mobile: photo on top, every item open. |
+| 53 | Tall parallax cards | `.c-tall-cards` | Loop Grid or 3 Containers (background image + overlay), middle card offset 60px, Motion Effects > Vertical on the image | 1 | Three tall photo cards with the copy at the bottom. Middle card sits lower. Stacks on mobile. |
+| 54 | Parallax photo band | `.c-parallax-band` | Full-width Container (background image, Motion Effects > Scrolling > Vertical) + Heading + Text + tag chips + Button | 1 | Full-bleed band with a slow-moving photo, statement heading, chips and one white button. |
+| 55 | Chapter bar | `.c-chapter-bar` | Floating Container (Sticky: bottom) with Buttons linking to Menu Anchors, or a small custom JS widget | 1 | Appears after the hero, highlights the chapter you are in, hides near the footer. Numbers only on mobile. |
 
 ## Templates (one layout, many entries)
 

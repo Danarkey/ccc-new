@@ -88,6 +88,9 @@
   --ccc-shadow-lift: 0 12px 30px rgba(0, 50, 90, 0.18);
   --ccc-hero-overlay: linear-gradient(90deg, rgba(0, 44, 69, 0.92) 0%, rgba(0, 59, 92, 0.72) 38%, rgba(0, 59, 92, 0.12) 72%, rgba(0, 59, 92, 0) 100%);
   --ccc-placeholder: linear-gradient(160deg, #2C6A8C 0%, #003B5C 100%);
+  --ccc-aqua: #7FE3EF;               /* Aqua accent: display-type highlights, chapter numbers */
+  --ccc-deep: #001F30;               /* Deepest navy: behind full-bleed photos (kit had #041434, mapped to the new navy) */
+  --ccc-fs-hero-xl: 100px;           /* Layered hero display H1 */
 }
 
 /* ---- Tablet (768px to 1024px) ---- */
