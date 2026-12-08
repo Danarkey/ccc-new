@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "08 Dec 2026 11:28",
+ "built": "08 Dec 2026 11:33",
  "sections": [
   [
    "home",
@@ -162,10 +162,10 @@ window.CCC_MANIFEST = {
      "id": "tailor-your-event"
     },
     {
-     "c": "parallax-band",
+     "c": "cards",
      "v": "",
      "cid": 8,
-     "id": "plan-beyond-the-venue"
+     "id": ""
     },
     {
      "c": "cards",
@@ -174,39 +174,45 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "newsletter",
+     "c": "faq",
      "v": "",
      "cid": 10,
      "id": ""
     },
     {
-     "c": "enquiry",
+     "c": "newsletter",
      "v": "",
      "cid": 11,
      "id": ""
     },
     {
-     "c": "chapter-bar",
+     "c": "enquiry",
      "v": "",
      "cid": 12,
      "id": ""
     },
     {
-     "c": "ack",
+     "c": "chapter-bar",
      "v": "",
      "cid": 13,
      "id": ""
     },
     {
-     "c": "partners",
+     "c": "ack",
      "v": "",
      "cid": 14,
      "id": ""
     },
     {
-     "c": "footer",
+     "c": "partners",
      "v": "",
      "cid": 15,
+     "id": ""
+    },
+    {
+     "c": "footer",
+     "v": "",
+     "cid": 16,
      "id": ""
     }
    ]
@@ -5796,7 +5802,7 @@ window.CCC_MANIFEST = {
    },
    "plan": {
     "d": {
-     "h": 6557,
+     "h": 6634,
      "boxes": [
       {
        "cid": 1,
@@ -5836,50 +5842,56 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 8,
-       "c": "parallax-band",
+       "c": "cards",
        "y": 3609,
-       "h": 640
+       "h": 417
       },
       {
        "cid": 9,
        "c": "cards",
-       "y": 4249,
-       "h": 648
+       "y": 4026,
+       "h": 474
       },
       {
        "cid": 10,
-       "c": "newsletter",
-       "y": 4930,
-       "h": 175
+       "c": "faq",
+       "y": 4500,
+       "h": 474
       },
       {
        "cid": 11,
+       "c": "newsletter",
+       "y": 5007,
+       "h": 175
+      },
+      {
+       "cid": 12,
        "c": "enquiry",
-       "y": 5105,
+       "y": 5182,
        "h": 585
       },
       {
-       "cid": 13,
+       "cid": 14,
        "c": "ack",
-       "y": 5690,
+       "y": 5767,
        "h": 162
       },
       {
-       "cid": 14,
+       "cid": 15,
        "c": "partners",
-       "y": 5852,
+       "y": 5929,
        "h": 112
       },
       {
-       "cid": 15,
+       "cid": 16,
        "c": "footer",
-       "y": 5964,
+       "y": 6042,
        "h": 593
       }
      ]
     },
     "x": {
-     "h": 6581,
+     "h": 6679,
      "boxes": [
       {
        "cid": 1,
@@ -5919,50 +5931,56 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 8,
-       "c": "parallax-band",
+       "c": "cards",
        "y": 3633,
-       "h": 640
+       "h": 417
       },
       {
        "cid": 9,
        "c": "cards",
-       "y": 4273,
-       "h": 648
+       "y": 4050,
+       "h": 495
       },
       {
        "cid": 10,
-       "c": "newsletter",
-       "y": 4954,
-       "h": 175
+       "c": "faq",
+       "y": 4545,
+       "h": 474
       },
       {
        "cid": 11,
+       "c": "newsletter",
+       "y": 5052,
+       "h": 175
+      },
+      {
+       "cid": 12,
        "c": "enquiry",
-       "y": 5128,
+       "y": 5227,
        "h": 585
       },
       {
-       "cid": 13,
+       "cid": 14,
        "c": "ack",
-       "y": 5714,
+       "y": 5812,
        "h": 162
       },
       {
-       "cid": 14,
+       "cid": 15,
        "c": "partners",
-       "y": 5876,
+       "y": 5974,
        "h": 112
       },
       {
-       "cid": 15,
+       "cid": 16,
        "c": "footer",
-       "y": 5988,
+       "y": 6086,
        "h": 593
       }
      ]
     },
     "t": {
-     "h": 6329,
+     "h": 6379,
      "boxes": [
       {
        "cid": 1,
@@ -6002,50 +6020,56 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 8,
-       "c": "parallax-band",
+       "c": "cards",
        "y": 3422,
-       "h": 640
+       "h": 403
       },
       {
        "cid": 9,
        "c": "cards",
-       "y": 4062,
-       "h": 655
+       "y": 3826,
+       "h": 481
       },
       {
        "cid": 10,
-       "c": "newsletter",
-       "y": 4750,
-       "h": 167
+       "c": "faq",
+       "y": 4307,
+       "h": 460
       },
       {
        "cid": 11,
+       "c": "newsletter",
+       "y": 4800,
+       "h": 167
+      },
+      {
+       "cid": 12,
        "c": "enquiry",
-       "y": 4917,
+       "y": 4967,
        "h": 545
       },
       {
-       "cid": 13,
+       "cid": 14,
        "c": "ack",
-       "y": 5462,
+       "y": 5512,
        "h": 162
       },
       {
-       "cid": 14,
+       "cid": 15,
        "c": "partners",
-       "y": 5624,
+       "y": 5674,
        "h": 112
       },
       {
-       "cid": 15,
+       "cid": 16,
        "c": "footer",
-       "y": 5737,
+       "y": 5786,
        "h": 593
       }
      ]
     },
     "m": {
-     "h": 10394,
+     "h": 10895,
      "boxes": [
       {
        "cid": 1,
@@ -6085,44 +6109,50 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 8,
-       "c": "parallax-band",
+       "c": "cards",
        "y": 5350,
-       "h": 504
+       "h": 975
       },
       {
        "cid": 9,
        "c": "cards",
-       "y": 5854,
-       "h": 1682
+       "y": 6325,
+       "h": 1221
       },
       {
        "cid": 10,
-       "c": "newsletter",
-       "y": 7589,
-       "h": 225
+       "c": "faq",
+       "y": 7545,
+       "h": 491
       },
       {
        "cid": 11,
+       "c": "newsletter",
+       "y": 8089,
+       "h": 225
+      },
+      {
+       "cid": 12,
        "c": "enquiry",
-       "y": 7813,
+       "y": 8314,
        "h": 790
       },
       {
-       "cid": 13,
+       "cid": 14,
        "c": "ack",
-       "y": 8603,
+       "y": 9104,
        "h": 232
       },
       {
-       "cid": 14,
+       "cid": 15,
        "c": "partners",
-       "y": 8835,
+       "y": 9336,
        "h": 256
       },
       {
-       "cid": 15,
+       "cid": 16,
        "c": "footer",
-       "y": 9091,
+       "y": 9592,
        "h": 1303
       }
      ]

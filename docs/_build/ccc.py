@@ -486,9 +486,9 @@ def quote(text, cite=None, link_=None, tint=False):
              f'{("<figcaption>" + t(cite) + "</figcaption>") if cite else ""}{link(*link_) if link_ else ""}</div></figure>')
     return section('quote', inner, cls='c-quote--tint' if tint else '')
 
-def faq(items, title='Frequently asked questions', intro=None, id=None, white=False):
+def faq(items, title='Frequently asked questions', intro=None, id=None, white=False, label=None):
     rows = ''.join(f'<details{" open" if i == 0 else ""}><summary>{t(q)}</summary><div class="c-faq__answer"><p>{t(a)}</p></div></details>' for i, (q, a) in enumerate(items))
-    return section('faq', head(title, intro, id=id) + f'<div class="c-faq__list">{rows}</div>', cls='c-faq--white' if white else '')
+    return section('faq', head(title, intro, label=label, id=id) + f'<div class="c-faq__list">{rows}</div>', cls='c-faq--white' if white else '')
 
 def _cell(v):
     if v == 'y': return '<span class="c-dot" role="img" aria-label="Available"></span>'

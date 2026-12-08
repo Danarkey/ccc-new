@@ -30,7 +30,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 23 | What's On (homepage) | `.c-whats-on-home` | Container: calendar (plugin) + Loop Grid (4 upcoming) + Button | 2 | Category filters, calendar and event tiles at equal height, a Subscribe button (links to Newsletters) under the calendar and a View all events link under the tiles. |
 | 24 | Enquiry block | `.c-enquiry` | Saved section: full-width Container (background image + overlay, 2 columns) + Form widget (Pro) | 22 | "Bring your event to Cairns." on a darkened Esplanade Lagoon photo , three quick links + "Start your enquiry" form card: Event type (required select) and an Enquire now button. |
 | 25 | Full form | `.c-form` | Form widget (Pro), multi-step | 4 | Contact and sales enquiry pages. |
-| 26 | Accordion / FAQ | `.c-faq` | Accordion widget (uses <details>, FAQ schema on) | 12 | First item open. |
+| 26 | Accordion / FAQ | `.c-faq` | Accordion widget (uses <details>, FAQ schema on) | 13 | First item open. |
 | 27 | Quote | `.c-quote` | Testimonial widget or Blockquote | 5 | Client quote with attribution. |
 | 28 | Table | `.c-table` | TablePress shortcode or HTML widget | 5 | Capacity charts and the AV matrix. |
 | 29 | Gallery | `.c-gallery` | Gallery widget (Pro) with lightbox | 5 | One large image + four small. |
@@ -58,7 +58,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 51 | Layered hero | `.c-hero-layered` | Container (background image, Motion Effects > Scrolling > Vertical) + Image widgets (absolute, Motion Effects at different speeds) + Heading + Buttons + numbered jump pills | 1 | Big display H1 with an aqua second line, three floating photos that drift at different speeds, numbered chapter pills. Floating photos hide on mobile. |
 | 52 | Event-type picker | `.c-type-picker` | Container (2 columns): Accordion or Icon List on the left, sticky Container (Sticky: top, offset 120) with stacked Images on the right. Small custom JS swaps the image | 0 | Scrolling through the list highlights each type and swaps the photo. Click also works. Mobile: photo on top, every item open. |
 | 53 | Tall parallax cards | `.c-tall-cards` | Loop Grid or 3 Containers (background image + overlay), Motion Effects > Vertical on the image | 1 | Three tall photo cards, level, with an aqua kicker, large title, text and link at the bottom. Stacks on mobile. |
-| 54 | Parallax photo band | `.c-parallax-band` | Full-width Container (background image, Motion Effects > Scrolling > Vertical) + Heading + Text + tag chips + Button | 1 | Full-bleed band with a slow-moving photo, statement heading, chips and one white button. |
+| 54 | Parallax photo band | `.c-parallax-band` | Full-width Container (background image, Motion Effects > Scrolling > Vertical) + Heading + Text + tag chips + Button | 0 | Full-bleed band with a slow-moving photo, statement heading, chips and one white button. |
 | 55 | Chapter bar | `.c-chapter-bar` | Floating Container (Sticky: bottom) with Buttons linking to Menu Anchors, or a small custom JS widget | 1 | Appears after the hero, highlights the chapter you are in, hides near the footer. Numbers only on mobile. |
 | 56 | Ready-to-plan card | `.c-ready-card` | Container (navy background, radius 30) with Heading + Text Editor + 2 Buttons; save as a global widget | 1 | Navy call-to-action card that closes the event-types section. Heading and copy left, buttons right; stacks on mobile. |
 

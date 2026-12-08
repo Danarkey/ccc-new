@@ -52,7 +52,7 @@ def plan_page():
                      'plenary-conference-screens', ['gala-dinner', 'food-canapes', 'exhibition-visitors'], None,
                      [('Start your enquiry', '@contact/sales-enquiry'), ('Explore spaces', '@plan/rooms-and-spaces', 'outline-light')],
                      [('Events', '#event-types'), ('Venue', '#explore-the-venue'), ('Tailor your event', '#tailor-your-event'),
-                      ('Industries', '#plan-beyond-the-venue'), ('Resources', '#planning-resources')]),
+                      ('Support', '#support-services'), ('Resources', '#planning-resources'), ('FAQs', '#plan-faqs')]),
         events_under_one_roof([
             dict(img='conference-speaker', label='Conferences and conventions', title='Conferences and conventions', text='Purpose-built for conferences and conventions in Tropical North Queensland.', href='@plan/conventions', cta='More info'),
             dict(img='exhibition-hall', label='Exhibitions', title='Exhibitions', text='A flexible, full-service venue for exhibitions and trade shows, including the Arena.', href='@plan/exhibitions', cta='More info'),
@@ -69,20 +69,24 @@ def plan_page():
             dict(img='auditorium-stage', kicker='Audio visual', title='Technology and IT.', text='In-house audio, visual production and technology for any size of event.', link=('Explore audio visual', '@plan/audio-visual')),
             dict(img='reef-turtle', kicker='Make an impact', title='Give back during your event.', text='Add community impact to your event with reef, turtle and rainforest programs.', link=('Community engagement', '@about/community')),
         ], 'Tailor your event', 'The details that make your event your own.', label='03 &middot; Tailor your event', id='tailor-your-event'),
-        parallax_band('Plan beyond the venue.', 'Connect your event with the industries and expertise of Cairns: local strengths to build your program around.',
-                      'industry-aviation',
-                      btn_=('Explore key industries', '@plan/key-industries'), label='04 &middot; Industries', id='plan-beyond-the-venue'),
+        cards([
+            dict(variant='side', img='esplanade-lagoon', title='Event funding support', text='State and federal funding programs may be available for your event.', link=('Find out about funding', '@plan/event-funding')),
+            dict(variant='side', img='delegates-esplanade', title='Planning support from Business Events Cairns &amp; Great Barrier Reef', text="The region's convention bureau offers free, impartial support for planners: bid help, site visits, supplier introductions and delegate promotion. [Confirm services and link.]", link=('Get planning support', '#')),
+        ], 2, 'Support services', 'Funding and free planning support to help bring your event to Cairns.', label='04 &middot; Support', id='support-services'),
         cards([
             dict(variant='side span2', img='ph:Spec sheets and floor plans', title='Event planner resources', text='Fact sheets, floor plans, specifications and forms in one place. [Confirm contents.]', link=('Go to planner resources', '@plan/planner-resources')),
-            dict(variant='side', img='esplanade-lagoon', title='Event funding support', text='State and federal funding programs may be available for your event.', link=('Find out about funding', '@plan/event-funding')),
             dict(variant='side', img='cairns-esplanade-aerial', title='Why Cairns', text='Two World Heritage sites, a compact walkable city and 30 years of business events.', link=('Discover', '@plan/why-cairns')),
-            dict(variant='side span2', img='delegates-esplanade', title='Planning support from Business Events Cairns &amp; Great Barrier Reef', text="The region's convention bureau offers free, impartial support for planners: bid help, site visits, supplier introductions and delegate promotion. [Confirm services and link.]", link=('Get planning support', '#')),
-        ], 2, 'Planning resources and visitor information', label='05 &middot; Resources', id='planning-resources'),
+            dict(variant='side', img='foyer-event-setup', title='Accessibility', text='Getting in, getting around and the support available for guests at the Centre. [Confirm photo.]', link=('Plan an accessible event', '@visit/accessibility')),
+        ], 2, 'Planning resources', label='05 &middot; Resources', id='planning-resources'),
+        faq([('How many delegates can the Centre host?', 'The Centre is designed to host conferences of up to 2,500 delegates. [Confirm by layout.]'),
+             ('How far is the airport from the Centre?', 'Cairns Airport is about 10 minutes from the city centre. [Add transfer options.]'),
+             ('What accommodation is nearby?', '[Answer to confirm.]'), ('Is the venue accessible?', '[Answer to confirm. Link to the Accessibility page.]')],
+            label='06 &middot; FAQs', id='plan-faqs'),
         note('Concept only: Plan page content is from the current site; items in brackets and photos are to be confirmed.'),
         NEWS(),
         enquiry(),
         chapter_bar([('Events', '#event-types'), ('Venue', '#explore-the-venue'), ('Tailor', '#tailor-your-event'),
-                     ('Industries', '#plan-beyond-the-venue'), ('Resources', '#planning-resources')]),
+                     ('Support', '#support-services'), ('Resources', '#planning-resources'), ('FAQs', '#plan-faqs')]),
     ])
 
 def why_cairns():
