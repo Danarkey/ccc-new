@@ -437,7 +437,9 @@
       var w = stage.clientWidth; cv.width = Math.round(w * dpr); cv.height = Math.round(w * dpr);
       if (!raf) draw(performance.now());
     }
-    function show(r) { return filter === 'all' || (filter === 'dom' ? r.type === 'dom' : r.type !== 'dom'); }
+    routes.forEach(function (r) { if (r.type === 'conn' && r.via >= 0) routes[r.via].hub = true; });
+    // International also shows a domestic leg when it feeds an onward connection (Cairns > Sydney > Santiago)
+    function show(r) { return filter === 'all' || (filter === 'dom' ? r.type === 'dom' : (r.type !== 'dom' || r.hub)); }
     function setFilter(f) {
       filter = f; sel = -1; var now = performance.now(), k = 0;
       routes.forEach(function (r) { var s = show(r); if (s && !r.show) r.start = now + (k++) * 60; r.show = s; });
@@ -534,7 +536,7 @@
         if (r.p < 0.95) return;
         var q = P(r.v); if (q[2] < 0.12) return;
         var on = i === hi;
-        if (r.type === 'dom' && view.s < 1.35 && !on) { ctx.fillStyle = '#7FE3EF'; ctx.beginPath(); ctx.arc(q[0], q[1], 2.4 * dpr, 0, Math.PI * 2); ctx.fill(); return; }
+        if (r.type === 'dom' && view.s < 1.35 && !on && !(r.hub && filter === 'intl')) { ctx.fillStyle = '#7FE3EF'; ctx.beginPath(); ctx.arc(q[0], q[1], 2.4 * dpr, 0, Math.PI * 2); ctx.fill(); return; }
         ctx.globalAlpha = Math.min(1, (q[2] - 0.12) * 5);
         ctx.fillStyle = on ? '#FC4C02' : r.type === 'dom' ? '#7FE3EF' : '#fff';
         ctx.beginPath(); ctx.arc(q[0], q[1], (on ? 4.5 : r.type === 'conn' ? 2.2 : 3.2) * dpr, 0, Math.PI * 2); ctx.fill();

@@ -11,7 +11,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 4 | Page hero | `.c-hero` | Container (background image + gradient overlay) + Heading + Buttons. Save as template | 43 | Pill label, two-line H1, intro, orange primary + white outline button. Variant: stats bar overlapping the bottom. |
 | 5 | Page title | `.c-page-title` | Container + Heading + Text Editor | 7 | For pages that open with a tool or listing instead of a photo hero. |
 | 6 | Jump / tab pills | `.c-jump-pills` | Buttons in a flex container linking to Menu Anchors | 24 | Active pill is solid navy. Scrolls sideways on mobile. |
-| 7 | Section heading | `.c-section-head` | Heading + Text Editor (+ Button as text link) | 5 | H2, one-line intro, optional "View all" link on the right. |
+| 7 | Section heading | `.c-section-head` | Heading + Text Editor (+ Button as text link) | 4 | H2, one-line intro, optional "View all" link on the right. |
 | 8 | Intro split | `.c-intro-split` | Container (2 columns) + Heading + Text Editor, left border on column 2 | 7 | Large statement heading left, copy right. |
 | 9 | Rich text | `.c-prose` | Text Editor | 8 | Long-form copy. |
 | 10 | Photo cards grid | `.c-cards` | Loop Grid with a Loop Item template, or Image Box global widgets in a Grid container | 45 | Variants: default, feature, overlay, soft (tinted, no photo), plain, side, resource (PDF / ONLINE), help ("Can't find it?"). |

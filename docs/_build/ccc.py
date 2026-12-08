@@ -1255,7 +1255,7 @@ def burii_band(title, text, img_, dishes, chips=None, btns=None, label=None, id=
                  for i, (d, sp) in enumerate(zip(dishes, (0.12, 0.22, 0.32))))
     inner = (f'<div class="c-burii-band__bg">{img(img_, "")}</div><div class="c-burii-band__glow" aria-hidden="true"></div><div class="c-burii-band__embers" data-count="70" aria-hidden="true"></div>'
              f'<div class="l-container c-burii-band__inner"><div class="c-burii-band__copy">'
-             f'<span class="c-burii-band__label">{t(label)}</span><h2>{t(title)}</h2><p>{t(text)}</p>{ch}'
+             + (f'<span class="c-burii-band__label">{t(label)}</span>' if label else '') + f'<h2>{t(title)}</h2><p>{t(text)}</p>{ch}'
              f'{buttons(btns, ("primary", "link-light")) if btns else ""}</div><div class="c-burii-band__dishes" aria-hidden="true">{fl}</div></div>')
     return section('burii-band', inner, container=False, id=id)
 
