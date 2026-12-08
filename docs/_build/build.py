@@ -46,6 +46,12 @@ def render(p, by_id):
     crumbs = p.get('crumbs')
     body = ''.join(p['body'])
     bc = ccc.breadcrumb(crumbs) if crumbs else ''
+    # Breadcrumb over a photo hero: white, laid over the top of the hero, hero runs up to the nav
+    first = body.lstrip()
+    if bc and first.startswith('<section class="c-hero-layered'):
+        bc = bc.replace('class="c-breadcrumb"', 'class="c-breadcrumb c-breadcrumb--overlay c-breadcrumb--overlay-full"', 1)
+    elif bc and first.startswith('<section class="c-hero'):
+        bc = bc.replace('class="c-breadcrumb"', 'class="c-breadcrumb c-breadcrumb--overlay"', 1)
     desc = p.get('desc') or f"{p['title']} at the Cairns Convention Centre, Tropical North Queensland."
     html = f'''<!doctype html>
 <html lang="en-AU">

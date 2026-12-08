@@ -155,6 +155,18 @@ main > section.is-flush { padding-block: 0; }
 .c-breadcrumb [aria-current] { color: var(--e-global-color-primary); font-weight: 650; }
 main > .c-breadcrumb { padding-block: 0; }
 main > .c-breadcrumb + section { padding-top: 16px; }
+/* Overlay variant: sits over the top of a photo hero in white (set by build.py when the page opens with a hero) */
+main { position: relative; }
+main > .c-breadcrumb--overlay { position: absolute; top: 0; left: 0; right: 0; z-index: 5; pointer-events: none; }
+.c-breadcrumb--overlay ol { padding-top: 22px; padding-left: calc(var(--ccc-gutter) + 52px); color: rgba(255,255,255,.85); text-shadow: 0 1px 8px rgba(0,31,48,.45); }
+.c-breadcrumb--overlay-full ol { padding-left: var(--ccc-gutter); }
+.c-breadcrumb--overlay a, .c-breadcrumb--overlay [aria-current] { color: #fff; pointer-events: auto; }
+.c-breadcrumb--overlay a { color: rgba(255,255,255,.85); }
+.c-breadcrumb--overlay li + li::before { color: rgba(255,255,255,.6); }
+main > .c-breadcrumb--overlay + section { padding-top: 0; }
+.c-breadcrumb--overlay + .c-hero .c-hero__card { border-top-left-radius: 0; border-top-right-radius: 0; }
+.c-breadcrumb--overlay + .c-hero .c-hero__card::before { content: ""; position: absolute; inset: 0 0 auto; height: 120px; z-index: -1; background: linear-gradient(180deg, rgba(0,31,48,.5), rgba(0,31,48,0)); }
+@media (max-width: 767px) { .c-breadcrumb--overlay ol { padding-left: calc(var(--ccc-gutter) + 24px); padding-top: 18px; } .c-breadcrumb--overlay-full ol { padding-left: var(--ccc-gutter); } }
 
 /* ---------- 3. Page hero (Elementor: Container with background image + overlay; saved template) ---------- */
 .c-hero__card { position: relative; border-radius: var(--ccc-radius-hero); overflow: hidden; min-height: 400px; display: flex; align-items: center; background: var(--e-global-color-primary); box-shadow: var(--ccc-shadow-card); isolation: isolate; }

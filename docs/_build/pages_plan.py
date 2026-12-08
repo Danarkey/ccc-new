@@ -51,7 +51,7 @@ def plan_page():
                      'Smooth, flexible event planning with a team behind you, from conferences and galas to exhibitions and meetings.',
                      'plenary-conference-screens', ['gala-dinner', 'food-canapes', 'exhibition-visitors'], None,
                      [('Start your enquiry', '@contact/sales-enquiry'), ('Explore spaces', '@plan/rooms-and-spaces', 'outline-light')],
-                     [('Event types', '#event-types'), ('The venue', '#explore-the-venue'), ('Tailor your event', '#tailor-your-event'),
+                     [('Events', '#event-types'), ('Venue', '#explore-the-venue'), ('Tailor your event', '#tailor-your-event'),
                       ('Industries', '#plan-beyond-the-venue'), ('Resources', '#planning-resources')]),
         cards([
             dict(img='conference-speaker', title='Conferences and Conventions', text='Purpose-built for conferences and conventions in Tropical North Queensland.', link=('More info', '@plan/conventions')),
@@ -60,11 +60,11 @@ def plan_page():
             dict(img='gala-table-portrait', title='Functions and gala dinners', text='Black-tie galas, corporate functions, awards nights and fundraisers.', link=('More info', '@plan/gala-dinners')),
             dict(img='concert-stage', title='Concerts and entertainment', text='Concerts and sporting events, from intimate shows to large crowds.', link=('More info', '@plan/concerts')),
             dict(help=True, title='Ready to start planning your event?', text='Tell us about your event and our team will help shape it.', link=('Get in touch', '@contact/sales-enquiry')),
-        ], 3, 'What are you planning?', 'Start with your event type to see spaces, support and examples.', label='01 &middot; Event types', id='event-types'),
+        ], 3, 'What are you planning?', 'Start with your event type to see spaces, support and examples.', label='01 &middot; Events', id='event-types'),
         cards([
             dict(img='centre-3d-model', badge='3D model', title='Rooms and spaces', text='Capacity charts, floor plans and an interactive 3D model of the building.', link=('Explore rooms and spaces', '@plan/rooms-and-spaces')),
             dict(img='room-pre-function', badge='360°', title='VR tours', text='Walk through our flexible spaces online, from the dollhouse view to room level.', link=('Take the virtual tour', '@plan/virtual-tour')),
-        ], 2, 'Explore the venue', 'See how our spaces work for your event before you visit.', label='02 &middot; The venue', id='explore-the-venue'),
+        ], 2, 'Explore the venue', 'See how our spaces work for your event before you visit.', label='02 &middot; Venue', id='explore-the-venue'),
         tall_cards([
             dict(img='food-canapes', kicker='Menus', title='Fresh, local, seasonal.', text='Food from Executive Chef David Hart and the team.', link=('See the menus', '@plan/menus')),
             dict(img='auditorium-stage', kicker='Audio visual', title='Technology and IT.', text='In-house audio, visual production and technology for any size of event.', link=('Explore audio visual', '@plan/audio-visual')),
@@ -84,7 +84,7 @@ def plan_page():
         note('Concept only: Plan page content is from the current site; items in brackets and photos are to be confirmed.'),
         NEWS(),
         enquiry(),
-        chapter_bar([('Event types', '#event-types'), ('The venue', '#explore-the-venue'), ('Tailor', '#tailor-your-event'),
+        chapter_bar([('Events', '#event-types'), ('Venue', '#explore-the-venue'), ('Tailor', '#tailor-your-event'),
                      ('Industries', '#plan-beyond-the-venue'), ('Resources', '#planning-resources')]),
     ])
 
