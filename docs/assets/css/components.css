@@ -1754,3 +1754,22 @@ main > .c-blue-tile { padding-block: var(--ccc-section-space); }
 @media (max-width: 767px) {
   .c-blue-tile__box { grid-template-columns: 1fr; padding: 36px 28px; gap: 22px; }
 }
+
+/* Give back: white version (no sky or sea background) ------------------------- */
+.c-give-back--light { background: #fff; color: var(--e-global-color-text); }
+.c-give-back--light .c-give-back__pin { background: #fff; }
+.c-give-back--light .c-give-back__sun, .c-give-back--light .c-give-back__cloud, .c-give-back--light .c-give-back__water { display: none; }
+.c-give-back--light h2 { color: var(--e-global-color-primary); }
+.c-give-back--light .c-give-back__lead { opacity: 1; color: var(--e-global-color-text); }
+.c-give-back--light .c-give-back__waterline { stroke: rgba(0,119,200,.35); stroke-dasharray: 6 8; }
+.c-give-back--light .c-give-back__trail { stroke: rgba(0,59,92,.28); }
+.c-give-back--light .c-give-back__swum { stroke: var(--e-global-color-secondary); }
+.c-give-back--light .c-give-back__mark circle:last-child { fill: rgba(0,59,92,.25); }
+.c-give-back--light .c-give-back__shadow { fill: rgba(0,59,92,.12); }
+.c-give-back--light .c-give-back__stop, .c-give-back--light .c-give-back__stop--land { background: #F3F8FB; border-color: #DCEAF2; backdrop-filter: none; -webkit-backdrop-filter: none; opacity: .6; }
+.c-give-back--light .c-give-back__stop h3 { color: var(--e-global-color-primary); }
+.c-give-back--light .c-give-back__stop p { color: var(--e-global-color-text); opacity: .85; }
+.c-give-back--light .c-give-back__stop b { color: var(--e-global-color-secondary); }
+.c-give-back--light .c-give-back__stop.is-lit { opacity: 1; background: #fff; border-color: #CFE3EE; box-shadow: 0 16px 40px rgba(0,59,92,.12); }
+.c-give-back--light .c-give-back__stop.is-lit b { color: var(--e-global-color-accent); }
+@media (max-width: 1024px) { .c-give-back--light .c-give-back__list .c-give-back__stop { opacity: 1; } }

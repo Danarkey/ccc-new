@@ -1293,7 +1293,7 @@ def _tree(x, y, s, cls=''):
             '<circle cx="-24" cy="-72" r="22" fill="#2F8F57"/><circle cx="24" cy="-80" r="24" fill="#2F8F57"/><circle cx="0" cy="-96" r="30" fill="#3FA66A"/>'
             '<circle cx="-12" cy="-104" r="16" fill="#57BF7E"/><circle cx="16" cy="-94" r="12" fill="#57BF7E"/></g></g>')
 
-def give_back(title, text, stops, label=None, btns=None, id=None):
+def give_back(title, text, stops, label=None, btns=None, id=None, light=False):
     """stops: 3 x (title, text): sea (turtle care), reef, land (rainforest).
     One scene SVG (viewBox 640 x 760): land and sky above y=190, sea below. On desktop the band pins
     while you scroll: the turtle swims up past the reef to the shore, then the rainforest grows."""
@@ -1320,11 +1320,11 @@ def give_back(title, text, stops, label=None, btns=None, id=None):
              f'<div class="c-give-back__water"><div class="c-give-back__rays"></div><div class="c-give-back__bubbles">{bubbles}</div></div>'
              f'<div class="l-container c-give-back__inner">'
              f'<div class="c-give-back__scene">{scene}{card(0)}{card(1)}{card(2, " c-give-back__stop--land")}</div>'
-             f'<div class="c-give-back__copy">{pill_label(label, "light")}<h2>{t(title)}</h2>'
-             f'<p class="c-give-back__lead">{t(text)}</p>{buttons(btns, ("primary", "link-light"))}</div>'
+             f'<div class="c-give-back__copy">{pill_label(label, None if light else "light")}<h2>{t(title)}</h2>'
+             f'<p class="c-give-back__lead">{t(text)}</p>{buttons(btns, ("primary", "link" if light else "link-light"))}</div>'
              f'<div class="c-give-back__list">{card(0)}{card(1)}{card(2)}</div>'
              f'</div></div>')
-    return section('give-back', inner, container=False, id=id)
+    return section('give-back', inner, cls='c-give-back--light' if light else '', container=False, id=id)
 
 
 COMPONENTS['venue-hero'] = ('Venue hero', 'Full-width Container (background image, min height ~80vh, bottom gradient) + Heading + Text bottom left, outline Button box bottom right',
