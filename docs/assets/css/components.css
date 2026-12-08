@@ -1715,3 +1715,42 @@ main > .c-cuisine-feature, main > .c-more-to-discover, main > .c-event-support {
   .c-venue-hero__bg img { object-position: 40% 30%; }
   .c-venue-hero::after { background: linear-gradient(0deg, rgba(0,26,40,.96) 0%, rgba(0,26,40,.82) 55%, rgba(0,26,40,.35) 78%, rgba(0,26,40,0) 95%); }
 }
+
+/* Venue hero with rooms overlay ------------------------------------------------ */
+.c-venue-hero__inner--aside { grid-template-columns: minmax(0, 1fr) 440px; align-items: end; padding-top: 140px; }
+.c-venue-hero__inner--aside .c-venue-hero__cta { margin-top: 28px; }
+.c-venue-hero:has(.c-venue-hero__inner--aside) { min-height: clamp(780px, 94vh, 980px); }
+.c-rooms-overlay { background: rgba(0,31,48,.62); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 26px; padding: 24px; color: #fff; }
+.c-rooms-overlay h3 { color: #fff; font-size: 24px; margin: 0; }
+.c-rooms-overlay > p { font-size: 14px; opacity: .85; margin: 4px 0 0; }
+.c-rooms-overlay__tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+.c-rooms-overlay__tabs button { font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 6px 12px; cursor: pointer; transition: background .2s, color .2s; }
+.c-rooms-overlay__tabs button:hover { background: rgba(255,255,255,.18); }
+.c-rooms-overlay__tabs button[aria-selected="true"] { background: #fff; color: var(--e-global-color-primary); border-color: #fff; }
+.c-rooms-overlay__tabs button:focus-visible { outline: 2px solid var(--ccc-aqua); outline-offset: 2px; }
+.c-rooms-overlay__media { border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; }
+.c-rooms-overlay__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.c-rooms-overlay__row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 14px 0 6px; }
+.c-rooms-overlay__row h4 { color: #fff; font-size: 20px; margin: 0; }
+.c-rooms-overlay__row span { color: var(--ccc-aqua); font-weight: 800; font-size: 15px; white-space: nowrap; }
+.c-rooms-overlay__caps { list-style: none; margin: 0 0 12px; padding: 0; }
+.c-rooms-overlay__caps li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.15); font-size: 14px; }
+.c-rooms-overlay .c-link-arrow { color: #fff; }
+.c-rooms-overlay__all { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.22); }
+.c-rooms-overlay .tbc { background: rgba(255,255,255,.14); color: #fff; }
+@media (max-width: 1024px) {
+  .c-venue-hero__inner--aside { grid-template-columns: 1fr; gap: 32px; }
+  .c-venue-hero .c-rooms-overlay { max-width: 560px; }
+}
+@media (max-width: 767px) { .c-rooms-overlay { padding: 18px; } }
+
+/* Blue tile --------------------------------------------------------------------- */
+main > .c-blue-tile { padding-block: var(--ccc-section-space); }
+.c-blue-tile__box { background: var(--e-global-color-secondary); color: #fff; border-radius: 30px; padding: 56px 64px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; }
+.c-blue-tile h2 { color: #fff; margin: 0 0 14px; }
+.c-blue-tile p { font-size: var(--ccc-fs-lead); margin: 0; max-width: 720px; opacity: .95; }
+.c-blue-tile .c-link-arrow { color: #fff; font-size: 17px; white-space: nowrap; }
+.c-blue-tile .tbc { background: rgba(255,255,255,.18); color: #fff; }
+@media (max-width: 767px) {
+  .c-blue-tile__box { grid-template-columns: 1fr; padding: 36px 28px; gap: 22px; }
+}

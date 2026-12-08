@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "08 Dec 2026 15:18",
+ "built": "08 Dec 2026 15:26",
  "sections": [
   [
    "home",
@@ -289,81 +289,69 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "burii-band",
+     "c": "blue-tile",
      "v": "",
      "cid": 11,
-     "id": "burii"
-    },
-    {
-     "c": "list-feature",
-     "v": "",
-     "cid": 12,
      "id": ""
     },
     {
      "c": "venue-hero",
      "v": "",
-     "cid": 13,
-     "id": ""
-    },
-    {
-     "c": "room-browser",
-     "v": "",
-     "cid": 14,
+     "cid": 12,
      "id": ""
     },
     {
      "c": "give-back",
      "v": "",
-     "cid": 15,
+     "cid": 13,
      "id": "give-back"
     },
     {
      "c": "event-support",
      "v": "",
-     "cid": 16,
+     "cid": 14,
      "id": ""
     },
     {
      "c": "planner-support",
      "v": "",
-     "cid": 17,
+     "cid": 15,
      "id": "planning-support"
     },
     {
      "c": "cards",
      "v": "",
-     "cid": 18,
+     "cid": 16,
      "id": ""
     },
     {
      "c": "newsletter",
      "v": "",
-     "cid": 19,
+     "cid": 17,
      "id": ""
     },
     {
      "c": "enquiry",
      "v": "",
-     "cid": 20,
+     "cid": 18,
      "id": ""
     },
     {
      "c": "ack",
      "v": "",
-     "cid": 21,
+     "cid": 19,
      "id": ""
     },
     {
      "c": "partners",
      "v": "",
-     "cid": 22,
+     "cid": 20,
      "id": ""
     },
     {
      "c": "footer",
      "v": "",
-     "cid": 23,
+     "cid": 21,
      "id": ""
     }
    ]
@@ -5292,6 +5280,11 @@ window.CCC_MANIFEST = {
    "name": "Venue hero",
    "elementor": "Full-width Container (background image, min height ~80vh, bottom gradient) + Heading + Text bottom left, outline Button box bottom right",
    "notes": "Full-bleed photo of the Centre with the heading and copy along the bottom and a boxed link on the right."
+  },
+  "blue-tile": {
+   "name": "Blue tile",
+   "elementor": "Container (blue background, rounded) + Heading + Text + text link",
+   "notes": "A single blue tile with a heading, one line of copy and a link."
   }
  },
  "tokens": {
@@ -6218,7 +6211,7 @@ window.CCC_MANIFEST = {
    },
    "plan/why-cairns": {
     "d": {
-     "h": 17654,
+     "h": 15998,
      "boxes": [
       {
        "cid": 1,
@@ -6282,86 +6275,74 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 11,
-       "c": "burii-band",
+       "c": "blue-tile",
        "y": 8206,
-       "h": 844
+       "h": 352
       },
       {
        "cid": 12,
-       "c": "list-feature",
-       "y": 9050,
-       "h": 689
+       "c": "venue-hero",
+       "y": 8558,
+       "h": 979
       },
       {
        "cid": 13,
-       "c": "venue-hero",
-       "y": 9739,
-       "h": 738
-      },
-      {
-       "cid": 14,
-       "c": "room-browser",
-       "y": 10477,
-       "h": 716
-      },
-      {
-       "cid": 15,
        "c": "give-back",
-       "y": 11193,
+       "y": 9536,
        "h": 2700
       },
       {
-       "cid": 16,
+       "cid": 14,
        "c": "event-support",
-       "y": 13893,
+       "y": 12236,
        "h": 1060
       },
       {
-       "cid": 17,
+       "cid": 15,
        "c": "planner-support",
-       "y": 14953,
+       "y": 13297,
        "h": 771
       },
       {
-       "cid": 18,
+       "cid": 16,
        "c": "cards",
-       "y": 15724,
+       "y": 14068,
        "h": 270
       },
       {
-       "cid": 19,
+       "cid": 17,
        "c": "newsletter",
-       "y": 16027,
+       "y": 14371,
        "h": 175
       },
       {
-       "cid": 20,
+       "cid": 18,
        "c": "enquiry",
-       "y": 16202,
+       "y": 14546,
        "h": 585
       },
       {
-       "cid": 21,
+       "cid": 19,
        "c": "ack",
-       "y": 16787,
+       "y": 15131,
        "h": 162
       },
       {
-       "cid": 22,
+       "cid": 20,
        "c": "partners",
-       "y": 16949,
+       "y": 15293,
        "h": 112
       },
       {
-       "cid": 23,
+       "cid": 21,
        "c": "footer",
-       "y": 17062,
+       "y": 15406,
        "h": 593
       }
      ]
     },
     "x": {
-     "h": 18044,
+     "h": 16355,
      "boxes": [
       {
        "cid": 1,
@@ -6425,86 +6406,74 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 11,
-       "c": "burii-band",
+       "c": "blue-tile",
        "y": 8470,
-       "h": 844
+       "h": 352
       },
       {
        "cid": 12,
-       "c": "list-feature",
-       "y": 9314,
-       "h": 679
+       "c": "venue-hero",
+       "y": 8822,
+       "h": 979
       },
       {
        "cid": 13,
-       "c": "venue-hero",
-       "y": 9993,
-       "h": 738
-      },
-      {
-       "cid": 14,
-       "c": "room-browser",
-       "y": 10731,
-       "h": 759
-      },
-      {
-       "cid": 15,
        "c": "give-back",
-       "y": 11490,
+       "y": 9801,
        "h": 2700
       },
       {
-       "cid": 16,
+       "cid": 14,
        "c": "event-support",
-       "y": 14190,
+       "y": 12501,
        "h": 1088
       },
       {
-       "cid": 17,
+       "cid": 15,
        "c": "planner-support",
-       "y": 15278,
+       "y": 13589,
        "h": 771
       },
       {
-       "cid": 18,
+       "cid": 16,
        "c": "cards",
-       "y": 16049,
+       "y": 14360,
        "h": 334
       },
       {
-       "cid": 19,
+       "cid": 17,
        "c": "newsletter",
-       "y": 16417,
+       "y": 14728,
        "h": 175
       },
       {
-       "cid": 20,
+       "cid": 18,
        "c": "enquiry",
-       "y": 16592,
+       "y": 14903,
        "h": 585
       },
       {
-       "cid": 21,
+       "cid": 19,
        "c": "ack",
-       "y": 17177,
+       "y": 15488,
        "h": 162
       },
       {
-       "cid": 22,
+       "cid": 20,
        "c": "partners",
-       "y": 17339,
+       "y": 15650,
        "h": 112
       },
       {
-       "cid": 23,
+       "cid": 21,
        "c": "footer",
-       "y": 17452,
+       "y": 15763,
        "h": 593
       }
      ]
     },
     "t": {
-     "h": 19012,
+     "h": 17158,
      "boxes": [
       {
        "cid": 1,
@@ -6568,86 +6537,74 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 11,
-       "c": "burii-band",
+       "c": "blue-tile",
        "y": 9795,
-       "h": 836
+       "h": 330
       },
       {
        "cid": 12,
-       "c": "list-feature",
-       "y": 10631,
-       "h": 1217
+       "c": "venue-hero",
+       "y": 10126,
+       "h": 1375
       },
       {
        "cid": 13,
-       "c": "venue-hero",
-       "y": 11849,
-       "h": 738
-      },
-      {
-       "cid": 14,
-       "c": "room-browser",
-       "y": 12587,
-       "h": 768
-      },
-      {
-       "cid": 15,
        "c": "give-back",
-       "y": 13355,
+       "y": 11500,
        "h": 1458
       },
       {
-       "cid": 16,
+       "cid": 14,
        "c": "event-support",
-       "y": 14813,
+       "y": 12958,
        "h": 1506
       },
       {
-       "cid": 17,
+       "cid": 15,
        "c": "planner-support",
-       "y": 16318,
+       "y": 14464,
        "h": 755
       },
       {
-       "cid": 18,
+       "cid": 16,
        "c": "cards",
-       "y": 17074,
+       "y": 15219,
        "h": 326
       },
       {
-       "cid": 19,
+       "cid": 17,
        "c": "newsletter",
-       "y": 17433,
+       "y": 15579,
        "h": 167
       },
       {
-       "cid": 20,
+       "cid": 18,
        "c": "enquiry",
-       "y": 17600,
+       "y": 15746,
        "h": 545
       },
       {
-       "cid": 21,
+       "cid": 19,
        "c": "ack",
-       "y": 18145,
+       "y": 16291,
        "h": 162
       },
       {
-       "cid": 22,
+       "cid": 20,
        "c": "partners",
-       "y": 18307,
+       "y": 16453,
        "h": 112
       },
       {
-       "cid": 23,
+       "cid": 21,
        "c": "footer",
-       "y": 18420,
+       "y": 16565,
        "h": 593
       }
      ]
     },
     "m": {
-     "h": 21017,
+     "h": 19041,
      "boxes": [
       {
        "cid": 1,
@@ -6711,80 +6668,68 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 11,
-       "c": "burii-band",
+       "c": "blue-tile",
        "y": 10145,
-       "h": 808
+       "h": 391
       },
       {
        "cid": 12,
-       "c": "list-feature",
-       "y": 10952,
-       "h": 1064
+       "c": "venue-hero",
+       "y": 10536,
+       "h": 1414
       },
       {
        "cid": 13,
-       "c": "venue-hero",
-       "y": 12017,
-       "h": 671
-      },
-      {
-       "cid": 14,
-       "c": "room-browser",
-       "y": 12687,
-       "h": 1238
-      },
-      {
-       "cid": 15,
        "c": "give-back",
-       "y": 13926,
+       "y": 11950,
        "h": 1313
       },
       {
-       "cid": 16,
+       "cid": 14,
        "c": "event-support",
-       "y": 15239,
+       "y": 13263,
        "h": 1778
       },
       {
-       "cid": 17,
+       "cid": 15,
        "c": "planner-support",
-       "y": 17017,
+       "y": 15041,
        "h": 717
       },
       {
-       "cid": 18,
+       "cid": 16,
        "c": "cards",
-       "y": 17733,
+       "y": 15758,
        "h": 426
       },
       {
-       "cid": 19,
+       "cid": 17,
        "c": "newsletter",
-       "y": 18212,
+       "y": 16236,
        "h": 225
       },
       {
-       "cid": 20,
+       "cid": 18,
        "c": "enquiry",
-       "y": 18437,
+       "y": 16461,
        "h": 790
       },
       {
-       "cid": 21,
+       "cid": 19,
        "c": "ack",
-       "y": 19226,
+       "y": 17250,
        "h": 232
       },
       {
-       "cid": 22,
+       "cid": 20,
        "c": "partners",
-       "y": 19458,
+       "y": 17482,
        "h": 256
       },
       {
-       "cid": 23,
+       "cid": 21,
        "c": "footer",
-       "y": 19715,
+       "y": 17739,
        "h": 1303
       }
      ]

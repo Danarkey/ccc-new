@@ -1330,9 +1330,34 @@ def give_back(title, text, stops, label=None, btns=None, id=None):
 COMPONENTS['venue-hero'] = ('Venue hero', 'Full-width Container (background image, min height ~80vh, bottom gradient) + Heading + Text bottom left, outline Button box bottom right',
                             'Full-bleed photo of the Centre with the heading and copy along the bottom and a boxed link on the right.')
 
-def venue_hero(title, text, img_, btn_=None, label=None, id=None):
-    """btn_: (label, href) shown as an outlined box on the right."""
+def venue_hero(title, text, img_, btn_=None, label=None, id=None, aside=''):
+    """btn_: (label, href) shown as an outlined box. aside: html overlaid on the right (e.g. rooms_overlay)."""
     cta = f'<a class="c-venue-hero__cta" href="{btn_[1]}">{t(btn_[0])}{A}</a>' if btn_ else ''
-    inner = (f'<div class="c-venue-hero__bg">{img(img_)}</div><div class="l-container c-venue-hero__inner"><div class="c-venue-hero__copy">'
-             f'{pill_label(label, "light")}<h2{(" id=" + chr(34) + id + chr(34)) if id else ""}>{t(title)}</h2><p>{t(text)}</p></div>{cta}</div>')
+    inner = (f'<div class="c-venue-hero__bg">{img(img_)}</div><div class="l-container c-venue-hero__inner{" c-venue-hero__inner--aside" if aside else ""}">'
+             f'<div class="c-venue-hero__copy">{pill_label(label, "light")}<h2{(" id=" + chr(34) + id + chr(34)) if id else ""}>{t(title)}</h2><p>{t(text)}</p>'
+             f'{cta if aside else ""}</div>{"" if aside else cta}{aside}</div>')
     return section('venue-hero', inner, container=False)
+
+def rooms_overlay(rooms, active, title='Rooms and spaces', intro=None, all_link=None, id=None):
+    """Compact glass room browser for a hero overlay. Uses the shared [data-tabs] script (site.js block 2)."""
+    tabs = panels = ''
+    for r in rooms:
+        pid = 'ov-room-' + slug(r['name']); sel = r['name'] == active
+        tabs += (f'<button role="tab" id="tab-{pid}" aria-controls="{pid}" aria-selected="{"true" if sel else "false"}" tabindex="{0 if sel else -1}" '
+                 f'type="button">{t(r["name"])}</button>')
+        caps = ''.join(f'<li><span>{a}</span><strong>{t(b)}</strong></li>' for a, b in r.get('caps', []))
+        panels += (f'<div class="c-rooms-overlay__panel" role="tabpanel" id="{pid}" aria-labelledby="tab-{pid}"{"" if sel else " hidden"}>'
+                   f'<div class="c-rooms-overlay__media">{img(r["img"])}</div><div class="c-rooms-overlay__row"><h4>{t(r["name"])}</h4>'
+                   f'<span>{t(r["cap"])} guests</span></div><ul class="c-rooms-overlay__caps">{caps}</ul>{link("View space", r.get("href", "#"))}</div>')
+    ft = f'<div class="c-rooms-overlay__all">{link(*all_link)}</div>' if all_link else ''
+    return (f'<div class="c-rooms-overlay"{(" id=" + chr(34) + id + chr(34)) if id else ""}><h3>{t(title)}</h3>{("<p>" + t(intro) + "</p>") if intro else ""}'
+            f'<div data-tabs><div class="c-rooms-overlay__tabs" role="tablist" aria-label="Spaces">{tabs}</div>{panels}</div>{ft}</div>')
+
+
+COMPONENTS['blue-tile'] = ('Blue tile', 'Container (blue background, rounded) + Heading + Text + text link',
+                           'A single blue tile with a heading, one line of copy and a link.')
+
+def blue_tile(title, text, link_, id=None):
+    inner = (f'<div class="c-blue-tile__box"><div><h2{(" id=" + chr(34) + id + chr(34)) if id else ""}>{t(title)}</h2><p>{t(text)}</p></div>'
+             f'{link(*link_)}</div>')
+    return section('blue-tile', inner)

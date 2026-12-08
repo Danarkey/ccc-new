@@ -36,11 +36,11 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 29 | Gallery | `.c-gallery` | Gallery widget (Pro) with lightbox | 5 | One large image + four small. |
 | 30 | Image tiles | `.c-tiles` | Image Box widgets in a Grid container | 7 | Small linked image tiles (Jump to a space). |
 | 31 | Logo grid | `.c-logos` | Image Carousel or Gallery widget | 5 | Client and partner logos. |
-| 32 | List + feature card | `.c-list-feature` | Container (2 columns): Icon List + navy Container | 2 | Numbered list rows beside a case study card. |
+| 32 | List + feature card | `.c-list-feature` | Container (2 columns): Icon List + navy Container | 1 | Numbered list rows beside a case study card. |
 | 33 | News bento | `.c-bento` | Loop Grid (Posts) with a featured Loop Item | 2 | Homepage News & Media. |
 | 34 | Interactive map | `.c-map` | Embed (Google My Maps / Mapbox) or a map plugin. Decide later | 3 | Image with pins, popup card, filters and a legend. |
 | 35 | Capacity selector | `.c-capacity` | Tabs widget: one tab per layout (Single template for Rooms CPT, fields from ACF) | 3 | Layout list, seating diagram, guests and area. |
-| 36 | Room browser | `.c-room-browser` | Tabs widget with a Loop Item per room | 3 | Space pills, photo, specs, capacities. |
+| 36 | Room browser | `.c-room-browser` | Tabs widget with a Loop Item per room | 2 | Space pills, photo, specs, capacities. |
 | 37 | Space finder | `.c-finder` | Custom code (small JS) or a filter plugin. Flag for the build | 2 | Guest slider and layout pills rank rooms by capacity. |
 | 38 | Expanding panels | `.c-panels` | Container with custom CSS (flex-grow on hover), or an Image Accordion add-on | 2 | Events we host. |
 | 39 | Previous / next | `.c-prevnext` | Post Navigation widget | 3 | Room and case study templates. |
@@ -72,9 +72,10 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 65 | More to discover | `.c-more-to-discover` | Container: Text Editor column + Grid of 4 image boxes with captions | 0 | Investment story: text column beside a 2 x 2 grid of captioned photos. |
 | 66 | Event support | `.c-event-support` | Container: Heading + Icon List + video Image Box, then 2 Icon Box cards | 1 | What the Centre does to help promote an event, a destination video tile, and funding and planning support cards. |
 | 67 | Flight globe | `.c-flight-globe` | HTML widget (canvas globe + script) + Heading + Text + filter Buttons + Icon List; 3 Icon Box columns; Counter widgets | 1 | Interactive globe of routes from Cairns, filtered All / Domestic / International, with connection regions and airport stats. |
-| 68 | Burii band (experiential) | `.c-burii-band` | Full-width Container (dark background, background image with Motion Effects > Vertical) + Heading + Text + chips + Buttons; 3 Image widgets with Motion Effects at different speeds; the cinders are a small canvas script in an HTML widget | 1 | Firelit Burii band: the fire-table photo moves slowly behind the copy, glowing cinders (the same canvas animation as the Burii page) drift up from a warm glow and three dish photos float at different speeds. Photos stack in a row on mobile; nothing moves with reduced motion. |
+| 68 | Burii band (experiential) | `.c-burii-band` | Full-width Container (dark background, background image with Motion Effects > Vertical) + Heading + Text + chips + Buttons; 3 Image widgets with Motion Effects at different speeds; the cinders are a small canvas script in an HTML widget | 0 | Firelit Burii band: the fire-table photo moves slowly behind the copy, glowing cinders (the same canvas animation as the Burii page) drift up from a warm glow and three dish photos float at different speeds. Photos stack in a row on mobile; nothing moves with reduced motion. |
 | 69 | Give back (turtle, reef, rainforest) | `.c-give-back` | Full-width Container: a sky strip (HTML widget with the land SVG) above an ocean Container (Heading + Text + Buttons, and an HTML widget with the path SVG and script) | 1 | Land-and-sea cross-section. A sea turtle swims up as you scroll, the reef comes back to colour as it arrives, and a rainforest tree grows on the shore at the end. Reduced motion shows the finished scene. |
 | 70 | Venue hero | `.c-venue-hero` | Full-width Container (background image, min height ~80vh, bottom gradient) + Heading + Text bottom left, outline Button box bottom right | 1 | Full-bleed photo of the Centre with the heading and copy along the bottom and a boxed link on the right. |
+| 71 | Blue tile | `.c-blue-tile` | Container (blue background, rounded) + Heading + Text + text link | 1 | A single blue tile with a heading, one line of copy and a link. |
 
 ## Templates (one layout, many entries)
 
