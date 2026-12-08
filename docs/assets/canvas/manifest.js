@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "08 Dec 2026 15:46",
+ "built": "08 Dec 2026 15:52",
  "sections": [
   [
    "home",
@@ -6586,7 +6586,7 @@ window.CCC_MANIFEST = {
      ]
     },
     "m": {
-     "h": 18269,
+     "h": 18293,
      "boxes": [
       {
        "cid": 1,
@@ -6658,54 +6658,54 @@ window.CCC_MANIFEST = {
        "cid": 12,
        "c": "give-back",
        "y": 11062,
-       "h": 1429
+       "h": 1453
       },
       {
        "cid": 13,
        "c": "event-support",
-       "y": 12491,
+       "y": 12515,
        "h": 1778
       },
       {
        "cid": 14,
        "c": "planner-support",
-       "y": 14269,
+       "y": 14293,
        "h": 717
       },
       {
        "cid": 15,
        "c": "cards",
-       "y": 14985,
+       "y": 15009,
        "h": 426
       },
       {
        "cid": 16,
        "c": "newsletter",
-       "y": 15463,
+       "y": 15488,
        "h": 225
       },
       {
        "cid": 17,
        "c": "enquiry",
-       "y": 15688,
+       "y": 15712,
        "h": 790
       },
       {
        "cid": 18,
        "c": "ack",
-       "y": 16478,
+       "y": 16502,
        "h": 232
       },
       {
        "cid": 19,
        "c": "partners",
-       "y": 16710,
+       "y": 16734,
        "h": 256
       },
       {
        "cid": 20,
        "c": "footer",
-       "y": 16966,
+       "y": 16991,
        "h": 1303
       }
      ]
