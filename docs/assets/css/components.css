@@ -1968,3 +1968,4 @@ main > .c-blue-tile { padding-block: var(--ccc-section-space); }
 @media (prefers-reduced-motion: reduce) {
   .c-building-tour__model, .c-building-tour__card, .c-space-finder__room, .c-space-finder__bar b, .c-space-finder__bar i { transition: none; }
 }
+main > .c-hero--full { padding-bottom: 0; }

@@ -39,10 +39,24 @@ ROOMS = [  # shared sample data for the room browser and space finder. Capacitie
 ]
 FINDER_ROOMS = [r for r in ROOMS if r['name'] in ('Trinity Room', 'Auditorium', 'Arena', 'Plenary', 'Trinity Terrace', 'Meeting Rooms')]
 
-TAILOR = [
-    dict(img='food-canapes', title='Menus', text='Built around local, seasonal produce.', link=('Explore menus', '@plan/menus')),
-    dict(img='plenary-conference-screens', title='Audio Visual', text='Staging, lighting and streaming.', link=('Explore AV', '@plan/audio-visual')),
-    dict(img='esplanade-lagoon', title='Event Funding Support', text='See how the Centre can help bring your event to Cairns.', link=('Explore funding', '@plan/event-funding')),
+
+PLAN_TAILOR = [
+            dict(img='food-canapes', kicker='Menus', title='Fresh, local, seasonal.', text='Our menu is more than just food, it is about giving guests a taste of Tropical North Queensland.', link=('See the menus', '@plan/menus')),
+            dict(img='auditorium-stage', kicker='Audio visual', title='Technology and IT.', text='In-house audio, visual production and technology for events of every size.', link=('Explore audio visual', '@plan/audio-visual')),
+            dict(img='reef-turtle', kicker='Make an impact', title='Give back during your event.', text='Add community impact to your event with reef, turtle and rainforest programs.', link=('Community engagement', '@about/community')),
+]
+
+PLAN_RESOURCES = [
+            ('Support', 2, [
+                dict(icon='users', feature=True, title='Planning support', text='Business Events Cairns &amp; Great Barrier Reef offers a complimentary service for planners considering the region. [Confirm services and link.]', link=('Learn more', '#')),
+                dict(icon='funding', feature=True, title='Event funding support', text='State and federal funding programs may be available for your event. See how the Centre can help bring it to Cairns.', link=('Explore funding', '@plan/event-funding')),
+            ]),
+            ('Guides and information', 4, [
+                dict(icon='doc', title='Event planner resources', text='Fact sheets, floor plans, specifications and forms in one place.', link=('Go to planner resources', '@plan/planner-resources')),
+                dict(icon='pin', title='Why Cairns', text='Two World Heritage sites, a compact walkable city and 30 years of business events.', link=('Discover', '@plan/why-cairns')),
+                dict(icon='access', title='Accessibility', text='Getting in, getting around and the support available for guests at the Centre.', link=('Plan an accessible event', '@visit/accessibility')),
+                dict(icon='leaf', title='Sustainability', text='Designed for energy efficiency and a lighter footprint.', link=('Our commitment', '@about/sustainability')),
+            ]),
 ]
 
 def plan_page():
@@ -64,27 +78,12 @@ def plan_page():
             dict(img='centre-3d-model', badge='3D model', title='Rooms and spaces', text='Capacity charts, floor plans and an interactive 3D model of the building.', link=('Explore rooms and spaces', '@plan/rooms-and-spaces')),
             dict(img='room-pre-function', badge='360°', title='VR tours', text='Walk through our flexible spaces online, from the dollhouse view to room level.', link=('Take the virtual tour', '@plan/virtual-tour')),
         ], 2, 'Explore the venue', 'See how our spaces work for your event before you visit.', label='02 &middot; Venue', id='explore-the-venue'),
-        tall_cards([
-            dict(img='food-canapes', kicker='Menus', title='Fresh, local, seasonal.', text='Our menu is more than just food, it is about giving guests a taste of Tropical North Queensland.', link=('See the menus', '@plan/menus')),
-            dict(img='auditorium-stage', kicker='Audio visual', title='Technology and IT.', text='In-house audio, visual production and technology for events of every size.', link=('Explore audio visual', '@plan/audio-visual')),
-            dict(img='reef-turtle', kicker='Make an impact', title='Give back during your event.', text='Add community impact to your event with reef, turtle and rainforest programs.', link=('Community engagement', '@about/community')),
-        ], 'Tailor your event', 'Explore the options that bring your event to life.', label='03 &middot; Tailor your event', id='tailor-your-event'),
+        tall_cards(PLAN_TAILOR, 'Tailor your event', 'Explore the options that bring your event to life.', label='03 &middot; Tailor your event', id='tailor-your-event'),
         parallax_band('Plan beyond the venue.', 'Connect your event with the industries and expertise of Cairns, local strengths to build your program around.',
                       'industry-aviation', btn_=('Explore key industries', '@plan/key-industries'), label='04 &middot; Industries', id='key-industries',
                       aside=feature_card('[How an industry event thrived in Cairns]', None, 'Case study', [('[000]', 'delegates'), ('[00]%', 'from interstate'), ('[$0m]', 'economic impact')],
                                          ('Read the story', '@news-media/case-study'), img_='delegates-buffet')),
-        resource_tiles([
-            ('Support', 2, [
-                dict(icon='users', feature=True, title='Planning support', text='Business Events Cairns &amp; Great Barrier Reef offers a complimentary service for planners considering the region. [Confirm services and link.]', link=('Learn more', '#')),
-                dict(icon='funding', feature=True, title='Event funding support', text='State and federal funding programs may be available for your event. See how the Centre can help bring it to Cairns.', link=('Explore funding', '@plan/event-funding')),
-            ]),
-            ('Guides and information', 4, [
-                dict(icon='doc', title='Event planner resources', text='Fact sheets, floor plans, specifications and forms in one place.', link=('Go to planner resources', '@plan/planner-resources')),
-                dict(icon='pin', title='Why Cairns', text='Two World Heritage sites, a compact walkable city and 30 years of business events.', link=('Discover', '@plan/why-cairns')),
-                dict(icon='access', title='Accessibility', text='Getting in, getting around and the support available for guests at the Centre.', link=('Plan an accessible event', '@visit/accessibility')),
-                dict(icon='leaf', title='Sustainability', text='Designed for energy efficiency and a lighter footprint.', link=('Our commitment', '@about/sustainability')),
-            ]),
-        ], 'Planning resources', 'Support, guides and information to help you plan your event.', label='05 &middot; Resources', id='planning-resources'),
+        resource_tiles(PLAN_RESOURCES, 'Planning resources', 'Support, guides and information to help you plan your event.', label='05 &middot; Resources', id='planning-resources'),
         faq([('How many delegates can the Centre host?', 'The Centre is designed to host conferences of up to 2,500 delegates. [Confirm by layout.]'),
              ('How far is the airport from the Centre?', 'Cairns Airport is about 10 minutes from the city centre. [Add transfer options.]'),
              ('What accommodation is nearby?', '[Answer to confirm.]'), ('Is the venue accessible?', '[Answer to confirm. Link to the Accessibility page.]')],
@@ -208,14 +207,14 @@ def spaces():
         hero('Find the right space for your event.', 'From a 2,500-delegate plenary to intimate boardrooms, all under one roof.', 'burii-terrace', 'Spaces',
              [('Start your enquiry', '@contact/sales-enquiry'), ('Virtual tour', '@plan/virtual-tour')], full=True),
         building_tour(tour, 'centre-3d-model', 'Take the tour<br>from above.', 'Scroll through the spaces and the model zooms to each one, with its photo and capacities.'),
+        download_cards([('Capacity chart', 'Every space, every layout [PDF to add]', '#', 'PDF'), ('Floorplans', 'Ground, level 1 and terraces [PDF to add]', '#', 'PDF'),
+                        ('Venue fact sheet', 'Specs, AV and access [PDF to add]', '#', 'PDF')], 'Floorplans and capacities.'),
         space_finder(FINDER_ROOMS, 'How many guests?'),
         space_rail(ROOMS, 'All our spaces.'),
         vr_portal('Step inside<br>before you visit.', 'Walk the Plenary, Arena and Trinity Room in 360&deg; and share the view with your committee. [Link to the existing VR tour to confirm.]',
                   'room-pre-function', None, ('Launch the VR tour', '@plan/virtual-tour')),
-        download_cards([('Capacity chart', 'Every space, every layout [PDF to add]', '#', 'PDF'), ('Floorplans', 'Ground, level 1 and terraces [PDF to add]', '#', 'PDF'),
-                        ('Venue fact sheet', 'Specs, AV and access [PDF to add]', '#', 'PDF')], 'Floorplans and capacities.'),
-        band('Visit the Centre', 'Book a site visit and walk your spaces with our team.', [('Book a site visit', '@contact/sales-enquiry')]),
-        cards(TAILOR, 3, 'Tailor your event', "Menus, audio visual and funding support, shaped around who's in the room."),
+        tall_cards(PLAN_TAILOR, 'Tailor your event', 'Explore the options that bring your event to life.', id='tailor-your-event'),
+        resource_tiles(PLAN_RESOURCES, 'Planning resources', 'Support, guides and information to help you plan your event.', id='planning-resources'),
         note('Concept only: room names, capacities, layouts, photos and copy are placeholders to be confirmed. Trinity Room description from venue copy.'),
         enquiry(),
     ])
