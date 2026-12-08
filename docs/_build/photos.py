@@ -34,4 +34,13 @@ ccc.ALT.update({
  'gala-banquet-lights': 'Banquet tables under coloured lighting', 'food-breakfast': 'Breakfast plate with juice',
  'food-opera-cake': 'Layered chocolate opera cake', 'av-control-desk': 'AV technician at the control desk during a panel',
  'food-share-plates': 'Share plates of local food', 'foyer-event-setup': 'Foyer set for an event with a red carpet',
+ 'menu-hero-spread': 'Overhead view of a shared banquet spread of salads, seafood and sliced meats',
+ 'menu-breakfast-tart': 'Savoury tart on a white board', 'menu-canape-tartlets': 'Rows of chicken canapé tartlets',
+ 'menu-barramundi': 'Plated barramundi with asparagus', 'menu-pork-belly-wine': 'Plated pork belly with a glass of red wine',
+ 'chef-growing-rows': 'Executive Chef David Hart among rows of bok choy in a greenhouse',
+ 'chef-david-hart': 'Executive Chef David Hart in a white chef jacket, arms crossed, among green crops',
+ 'kitchen-plating': 'Chefs plating dishes in the Centre kitchen', 'menu-pork-share': 'Sliced pork on a blue patterned share plate',
+ 'menu-prawn-plate': 'Plated prawn entree', 'menu-dessert-peach': 'Plated dessert with berries', 'menu-chicken-plate': 'Plated chicken entree on a teal plate',
+ 'menu-tuna': 'Seared tuna with mango salsa', 'menu-terrine': 'Plated terrine entree', 'menu-chicken-roast': 'Roast chicken on a blue patterned plate',
+ 'menu-canape-square': 'Single canapé on a square plate',
 })

@@ -1456,3 +1456,58 @@ def download_cards(items, title, intro=None, label=None, id='floorplans-and-capa
     """items: (title, text, href, badge)."""
     cs = ''.join(f'<a class="c-download-cards__card" href="{attr(h)}"><span class="c-download-cards__badge">{t(b)}</span><div><h3>{t(a)}</h3><p>{t(x)}</p></div></a>' for a, x, h, b in items)
     return section('download-cards', head(title, intro, label=label) + f'<div class="c-download-cards__grid">{cs}</div>', id=id)
+
+
+# ==========================================================================
+# Experiential Menus components (Dec 2026)
+# hero-immersive, intro-points, provenance, chef-statement, drift-gallery
+# The page also uses existing panels, parallax-band (Plan kit), burii-band
+# (Burii kit), faq, tip-band and enquiry. Motion: site.js block 12.
+# ==========================================================================
+COMPONENTS.update({
+  'hero-immersive': ('Immersive photo hero', 'Full-height Container with background image (Motion Effects > Vertical, slow), navy gradient overlay, eyebrow, H1, intro and a CSS scroll cue',
+                     'Full-bleed food photography with slow parallax under a navy wash; headline bottom-left and an animated scroll cue.'),
+  'intro-points':   ('Intro with three points', 'Container (2 columns: Heading / Text) + 3 columns with an orange top border, bold title and text',
+                     'Confident intro line beside a lead paragraph, then three provenance points with orange top rules.'),
+  'provenance':     ('Provenance (photo proof)', 'Container (2 columns): Heading, Text, Button / Image with caption; 3 sand tiles below',
+                     'Sourcing story beside a real photo of the chef in the growing rows (with caption), then three tiles.'),
+  'chef-statement': ('Chef statement', 'Teal Container (2 columns): 4:5 portrait Image / eyebrow, very large Heading with one word in orange, Text and quote',
+                     'Big typographic moment: "Simple. Fresh. Local." beside the Executive Chef portrait.'),
+  'drift-gallery':  ('Drifting gallery', 'Two image rows (Image Carousel or HTML widget) moved horizontally in opposite directions on scroll',
+                     'Two rows of food photography that drift in opposite directions as you scroll. Swipeable on mobile, still with reduced motion.'),
+})
+
+def hero_immersive(title, intro, img_, label=None, cue='Scroll'):
+    inner = (f'<div class="c-hero-immersive__bg">{img(img_, None, eager=True)}</div><div class="c-hero-immersive__shade"></div>'
+             f'<div class="l-container c-hero-immersive__copy">{(chr(60) + "span class=" + chr(34) + "c-hero-immersive__label" + chr(34) + ">" + t(label) + "</span>") if label else ""}<h1>{t(title)}</h1><p>{t(intro)}</p></div>'
+             f'<span class="c-hero-immersive__cue" aria-hidden="true"><i></i>{t(cue)}</span>')
+    return section('hero-immersive', inner, container=False)
+
+def intro_points(title, text, points, label=None, id=None):
+    """points: [(title, text)]."""
+    pts = ''.join(f'<div><b>{t(a)}</b>{t(b)}</div>' for a, b in points)
+    inner = (f'<div class="c-intro-points__top"><div>{pill_label(label) if label else ""}<h2>{t(title)}</h2></div><p class="c-intro-points__lead">{t(text)}</p></div>'
+             f'<div class="c-intro-points__grid">{pts}</div>')
+    return section('intro-points', inner, id=id)
+
+def provenance(title, text, btn_, img_, caption, tiles, label=None, id=None):
+    """tiles: [(title, text)]."""
+    tl = ''.join(f'<div class="c-provenance__tile"><b>{t(a)}</b>{t(b)}</div>' for a, b in tiles)
+    inner = (f'<div class="c-provenance__grid"><div>{pill_label(label) if label else ""}<h2>{t(title)}</h2><p class="c-provenance__lead">{t(text)}</p>'
+             f'{btn(btn_[0], btn_[1]) if btn_ else ""}</div><figure class="c-provenance__photo">{img(img_)}<figcaption>{t(caption)}</figcaption></figure></div>'
+             f'<div class="c-provenance__tiles">{tl}</div>')
+    return section('provenance', inner, id=id)
+
+def chef_statement(words, text, quote, img_, label=None, id=None):
+    """words: e.g. ['Simple.', 'Fresh.', 'Local.']; the middle word shows in orange."""
+    h = ' '.join(f'<span>{t(w)}</span>' if i == 1 else t(w) for i, w in enumerate(words))
+    inner = (f'<div class="c-chef-statement__grid"><div class="c-chef-statement__photo">{img(img_)}</div>'
+             f'<div>{pill_label(label) if label else ""}<h2>{h}</h2><p class="c-chef-statement__lead">{t(text)}</p>'
+             f'{f"<blockquote>{t(quote)}</blockquote>" if quote else ""}</div></div>')
+    return section('chef-statement', inner, id=id)
+
+def drift_gallery(row_a, row_b, title, label=None, id=None):
+    ra = ''.join(img(p, '') for p in row_a); rb = ''.join(img(p, '') for p in row_b)
+    inner = (f'<div class="l-container c-drift-gallery__head">{pill_label(label) if label else ""}<h2>{t(title)}</h2></div>'
+             f'<div class="c-drift-gallery__row c-drift-gallery__row--a">{ra}</div><div class="c-drift-gallery__row c-drift-gallery__row--b">{rb}</div>')
+    return section('drift-gallery', inner, container=False, id=id)

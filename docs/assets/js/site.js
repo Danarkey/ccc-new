@@ -12,6 +12,7 @@
   10. Burii band (cinders)      -> Motion Effects + HTML widget (cinders canvas)
   11. Give back (turtle, reef)  -> HTML widgets (scene SVGs + script)
   12. Experiential components (Rooms and spaces) -> HTML widgets + Motion Effects (building tour, space finder, rail, VR portal)
+  13. Experiential Menus (hero parallax, drifting gallery) -> Motion Effects + HTML widget for the gallery rows
    Accordions use native <details>, so they need no script. */
 (function () {
   'use strict';
@@ -799,6 +800,40 @@
       var k = clamp((prog(sec) - 0.15) / 0.6, 0, 1);
       sec.querySelector('.c-vr-portal__window').style.transform = 'scale(' + (0.55 + k * (mob.matches ? 2.2 : 2.6)) + ')';
       sec.querySelector('.c-vr-portal__ring').style.opacity = 1 - k * 1.4;
+    });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { frame(); ticking = false; }); } }, { passive: true });
+  window.addEventListener('resize', frame); frame();
+})();
+
+// 13. Experiential Menus: hero parallax, drifting gallery, reveals.
+//     Elementor: Motion Effects covers the hero; the gallery rows need this as an HTML widget.
+(function () {
+  'use strict';
+  var D = document;
+  if (!D.querySelector('.c-hero-immersive, .c-intro-points, .c-provenance, .c-chef-statement, .c-drift-gallery')) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var mob = window.matchMedia('(max-width: 767px)');
+  function $$(s) { return Array.prototype.slice.call(D.querySelectorAll(s)); }
+  D.documentElement.classList.add('has-motion');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: 0.15 });
+    $$('.c-hero-immersive__copy > *, .c-intro-points__top > *, .c-intro-points__grid > div, .c-provenance__grid > *, .c-provenance__tile, .c-chef-statement__grid > *, .c-drift-gallery__head > *').forEach(function (el) {
+      if (el.classList.contains('u-reveal')) return;
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el); el.classList.add('u-reveal'); el.style.transitionDelay = Math.min(i, 4) * 120 + 'ms'; io.observe(el);
+    });
+  }
+  var heroBg = D.querySelector('.c-hero-immersive__bg'), gals = $$('.c-drift-gallery');
+  function frame() {
+    var vh = window.innerHeight;
+    if (heroBg) { var r = heroBg.parentNode.getBoundingClientRect(); if (r.bottom > 0) heroBg.style.transform = 'translate3d(0,' + (-r.top * 0.08).toFixed(1) + 'px,0)'; }
+    if (mob.matches) return;
+    gals.forEach(function (g) {
+      var r = g.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+      var p = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);
+      g.querySelector('.c-drift-gallery__row--a').style.transform = 'translateX(' + (-p * 420) + 'px)';
+      g.querySelector('.c-drift-gallery__row--b').style.transform = 'translateX(' + ((p - 1) * 420) + 'px)';
     });
   }
   var ticking = false;

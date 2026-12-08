@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "08 Dec 2026 17:12",
+ "built": "08 Dec 2026 17:41",
  "sections": [
   [
    "home",
@@ -792,7 +792,7 @@ window.CCC_MANIFEST = {
    "path": "plan/menus.html",
    "section": "plan",
    "group": "Plan",
-   "mockup": "CCC_menus_concept_v10",
+   "mockup": "CCC_menus_concept_v11",
    "template": "",
    "elementor": "Page",
    "status": "Built",
@@ -810,81 +810,87 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "hero",
+     "c": "hero-immersive",
      "v": "",
      "cid": 3,
      "id": ""
     },
     {
-     "c": "split",
-     "v": "tint",
+     "c": "intro-points",
+     "v": "",
      "cid": 4,
      "id": ""
     },
     {
-     "c": "cards",
-     "v": "tall",
+     "c": "panels",
+     "v": "",
      "cid": 5,
      "id": ""
     },
     {
-     "c": "video",
+     "c": "provenance",
      "v": "",
      "cid": 6,
-     "id": ""
+     "id": "sustainable-food-service"
     },
     {
-     "c": "split",
+     "c": "chef-statement",
      "v": "",
      "cid": 7,
-     "id": ""
+     "id": "executive-chef"
     },
     {
-     "c": "split",
-     "v": "tint",
+     "c": "parallax-band",
+     "v": "",
      "cid": 8,
      "id": ""
     },
     {
-     "c": "cards",
+     "c": "drift-gallery",
      "v": "",
      "cid": 9,
      "id": ""
     },
     {
-     "c": "faq",
+     "c": "burii-band",
      "v": "",
      "cid": 10,
-     "id": ""
+     "id": "burii"
     },
     {
-     "c": "tip-band",
+     "c": "faq",
      "v": "",
      "cid": 11,
      "id": ""
     },
     {
-     "c": "enquiry",
+     "c": "tip-band",
      "v": "",
      "cid": 12,
      "id": ""
     },
     {
-     "c": "ack",
+     "c": "enquiry",
      "v": "",
      "cid": 13,
      "id": ""
     },
     {
-     "c": "partners",
+     "c": "ack",
      "v": "",
      "cid": 14,
      "id": ""
     },
     {
-     "c": "footer",
+     "c": "partners",
      "v": "",
      "cid": 15,
+     "id": ""
+    },
+    {
+     "c": "footer",
+     "v": "",
+     "cid": 16,
      "id": ""
     }
    ]
@@ -5310,6 +5316,31 @@ window.CCC_MANIFEST = {
    "name": "Download cards",
    "elementor": "Container with 3 Icon Box widgets linking to files (Media Library PDFs)",
    "notes": "Three bordered download cards with a PDF badge, title and description."
+  },
+  "hero-immersive": {
+   "name": "Immersive photo hero",
+   "elementor": "Full-height Container with background image (Motion Effects > Vertical, slow), navy gradient overlay, eyebrow, H1, intro and a CSS scroll cue",
+   "notes": "Full-bleed food photography with slow parallax under a navy wash; headline bottom-left and an animated scroll cue."
+  },
+  "intro-points": {
+   "name": "Intro with three points",
+   "elementor": "Container (2 columns: Heading / Text) + 3 columns with an orange top border, bold title and text",
+   "notes": "Confident intro line beside a lead paragraph, then three provenance points with orange top rules."
+  },
+  "provenance": {
+   "name": "Provenance (photo proof)",
+   "elementor": "Container (2 columns): Heading, Text, Button / Image with caption; 3 sand tiles below",
+   "notes": "Sourcing story beside a real photo of the chef in the growing rows (with caption), then three tiles."
+  },
+  "chef-statement": {
+   "name": "Chef statement",
+   "elementor": "Teal Container (2 columns): 4:5 portrait Image / eyebrow, very large Heading with one word in orange, Text and quote",
+   "notes": "Big typographic moment: \"Simple. Fresh. Local.\" beside the Executive Chef portrait."
+  },
+  "drift-gallery": {
+   "name": "Drifting gallery",
+   "elementor": "Two image rows (Image Carousel or HTML widget) moved horizontally in opposite directions on scroll",
+   "notes": "Two rows of food photography that drift in opposite directions as you scroll. Swipeable on mobile, still with reduced motion."
   }
  },
  "tokens": {
@@ -8362,382 +8393,406 @@ window.CCC_MANIFEST = {
    },
    "plan/menus": {
     "d": {
-     "h": 6204,
+     "h": 7842,
      "boxes": [
       {
        "cid": 1,
        "c": "header",
        "y": 0,
-       "h": 106
+       "h": 140
       },
       {
        "cid": 2,
        "c": "breadcrumb",
-       "y": 106,
-       "h": 34
+       "y": 140,
+       "h": 42
       },
       {
        "cid": 3,
-       "c": "hero",
+       "c": "hero-immersive",
        "y": 140,
-       "h": 448
+       "h": 780
       },
       {
        "cid": 4,
-       "c": "split",
-       "y": 588,
-       "h": 613
+       "c": "intro-points",
+       "y": 920,
+       "h": 429
       },
       {
        "cid": 5,
-       "c": "cards",
-       "y": 1201,
-       "h": 902
+       "c": "panels",
+       "y": 1349,
+       "h": 503
       },
       {
        "cid": 6,
-       "c": "video",
-       "y": 2103,
-       "h": 778
+       "c": "provenance",
+       "y": 1853,
+       "h": 811
       },
       {
        "cid": 7,
-       "c": "split",
-       "y": 2881,
-       "h": 405
+       "c": "chef-statement",
+       "y": 2663,
+       "h": 764
       },
       {
        "cid": 8,
-       "c": "split",
-       "y": 3286,
-       "h": 558
+       "c": "parallax-band",
+       "y": 3427,
+       "h": 640
       },
       {
        "cid": 9,
-       "c": "cards",
-       "y": 3845,
-       "h": 298
+       "c": "drift-gallery",
+       "y": 4067,
+       "h": 828
       },
       {
        "cid": 10,
-       "c": "faq",
-       "y": 4143,
-       "h": 437
+       "c": "burii-band",
+       "y": 4895,
+       "h": 844
       },
       {
        "cid": 11,
-       "c": "tip-band",
-       "y": 4580,
-       "h": 180
+       "c": "faq",
+       "y": 5739,
+       "h": 437
       },
       {
        "cid": 12,
-       "c": "enquiry",
-       "y": 4792,
-       "h": 550
+       "c": "tip-band",
+       "y": 6176,
+       "h": 180
       },
       {
        "cid": 13,
-       "c": "ack",
-       "y": 5343,
-       "h": 162
+       "c": "enquiry",
+       "y": 6389,
+       "h": 585
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 5505,
-       "h": 112
+       "c": "ack",
+       "y": 6974,
+       "h": 162
       },
       {
        "cid": 15,
+       "c": "partners",
+       "y": 7137,
+       "h": 112
+      },
+      {
+       "cid": 16,
        "c": "footer",
-       "y": 5617,
-       "h": 587
+       "y": 7249,
+       "h": 593
       }
      ]
     },
     "x": {
-     "h": 6209,
+     "h": 7642,
      "boxes": [
       {
        "cid": 1,
        "c": "header",
        "y": 0,
-       "h": 96
+       "h": 130
       },
       {
        "cid": 2,
        "c": "breadcrumb",
-       "y": 96,
-       "h": 34
+       "y": 130,
+       "h": 42
       },
       {
        "cid": 3,
-       "c": "hero",
+       "c": "hero-immersive",
        "y": 130,
-       "h": 448
+       "h": 780
       },
       {
        "cid": 4,
-       "c": "split",
-       "y": 578,
-       "h": 662
+       "c": "intro-points",
+       "y": 910,
+       "h": 416
       },
       {
        "cid": 5,
-       "c": "cards",
-       "y": 1241,
-       "h": 825
+       "c": "panels",
+       "y": 1327,
+       "h": 503
       },
       {
        "cid": 6,
-       "c": "video",
-       "y": 2066,
-       "h": 679
+       "c": "provenance",
+       "y": 1830,
+       "h": 755
       },
       {
        "cid": 7,
-       "c": "split",
-       "y": 2745,
-       "h": 455
+       "c": "chef-statement",
+       "y": 2585,
+       "h": 654
       },
       {
        "cid": 8,
-       "c": "split",
-       "y": 3199,
-       "h": 650
+       "c": "parallax-band",
+       "y": 3239,
+       "h": 640
       },
       {
        "cid": 9,
-       "c": "cards",
-       "y": 3850,
-       "h": 298
+       "c": "drift-gallery",
+       "y": 3879,
+       "h": 816
       },
       {
        "cid": 10,
-       "c": "faq",
-       "y": 4148,
-       "h": 437
+       "c": "burii-band",
+       "y": 4696,
+       "h": 844
       },
       {
        "cid": 11,
-       "c": "tip-band",
-       "y": 4585,
-       "h": 180
+       "c": "faq",
+       "y": 5540,
+       "h": 437
       },
       {
        "cid": 12,
-       "c": "enquiry",
-       "y": 4798,
-       "h": 550
+       "c": "tip-band",
+       "y": 5977,
+       "h": 180
       },
       {
        "cid": 13,
-       "c": "ack",
-       "y": 5348,
-       "h": 162
+       "c": "enquiry",
+       "y": 6190,
+       "h": 585
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 5510,
-       "h": 112
+       "c": "ack",
+       "y": 6775,
+       "h": 162
       },
       {
        "cid": 15,
+       "c": "partners",
+       "y": 6937,
+       "h": 112
+      },
+      {
+       "cid": 16,
        "c": "footer",
-       "y": 5623,
-       "h": 587
+       "y": 7049,
+       "h": 593
       }
      ]
     },
     "t": {
-     "h": 6015,
+     "h": 7463,
      "boxes": [
       {
        "cid": 1,
        "c": "header",
        "y": 0,
-       "h": 81
+       "h": 105
       },
       {
        "cid": 2,
        "c": "breadcrumb",
-       "y": 81,
-       "h": 34
+       "y": 105,
+       "h": 42
       },
       {
        "cid": 3,
-       "c": "hero",
-       "y": 115,
-       "h": 444
+       "c": "hero-immersive",
+       "y": 105,
+       "h": 780
       },
       {
        "cid": 4,
-       "c": "split",
-       "y": 559,
-       "h": 649
+       "c": "intro-points",
+       "y": 885,
+       "h": 418
       },
       {
        "cid": 5,
-       "c": "cards",
-       "y": 1208,
-       "h": 793
+       "c": "panels",
+       "y": 1303,
+       "h": 489
       },
       {
        "cid": 6,
-       "c": "video",
-       "y": 2001,
-       "h": 641
+       "c": "provenance",
+       "y": 1792,
+       "h": 728
       },
       {
        "cid": 7,
-       "c": "split",
-       "y": 2643,
-       "h": 442
+       "c": "chef-statement",
+       "y": 2521,
+       "h": 630
       },
       {
        "cid": 8,
-       "c": "split",
-       "y": 3084,
-       "h": 637
+       "c": "parallax-band",
+       "y": 3150,
+       "h": 640
       },
       {
        "cid": 9,
-       "c": "cards",
-       "y": 3722,
-       "h": 284
+       "c": "drift-gallery",
+       "y": 3790,
+       "h": 797
       },
       {
        "cid": 10,
-       "c": "faq",
-       "y": 4006,
-       "h": 423
+       "c": "burii-band",
+       "y": 4587,
+       "h": 836
       },
       {
        "cid": 11,
-       "c": "tip-band",
-       "y": 4429,
-       "h": 172
+       "c": "faq",
+       "y": 5423,
+       "h": 423
       },
       {
        "cid": 12,
-       "c": "enquiry",
-       "y": 4634,
-       "h": 520
+       "c": "tip-band",
+       "y": 5846,
+       "h": 172
       },
       {
        "cid": 13,
-       "c": "ack",
-       "y": 5154,
-       "h": 162
+       "c": "enquiry",
+       "y": 6051,
+       "h": 545
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 5316,
-       "h": 112
+       "c": "ack",
+       "y": 6596,
+       "h": 162
       },
       {
        "cid": 15,
+       "c": "partners",
+       "y": 6758,
+       "h": 112
+      },
+      {
+       "cid": 16,
        "c": "footer",
-       "y": 5428,
-       "h": 587
+       "y": 6871,
+       "h": 593
       }
      ]
     },
     "m": {
-     "h": 9504,
+     "h": 9761,
      "boxes": [
       {
        "cid": 1,
        "c": "header",
        "y": 0,
-       "h": 81
+       "h": 105
       },
       {
        "cid": 2,
        "c": "breadcrumb",
-       "y": 81,
-       "h": 34
+       "y": 105,
+       "h": 38
       },
       {
        "cid": 3,
-       "c": "hero",
-       "y": 115,
-       "h": 558
+       "c": "hero-immersive",
+       "y": 105,
+       "h": 780
       },
       {
        "cid": 4,
-       "c": "split",
-       "y": 673,
-       "h": 955
+       "c": "intro-points",
+       "y": 885,
+       "h": 717
       },
       {
        "cid": 5,
-       "c": "cards",
-       "y": 1628,
-       "h": 2161
+       "c": "panels",
+       "y": 1601,
+       "h": 893
       },
       {
        "cid": 6,
-       "c": "video",
-       "y": 3789,
-       "h": 312
+       "c": "provenance",
+       "y": 2494,
+       "h": 1234
       },
       {
        "cid": 7,
-       "c": "split",
-       "y": 4101,
-       "h": 674
+       "c": "chef-statement",
+       "y": 3728,
+       "h": 848
       },
       {
        "cid": 8,
-       "c": "split",
-       "y": 4775,
-       "h": 889
+       "c": "parallax-band",
+       "y": 4576,
+       "h": 375
       },
       {
        "cid": 9,
-       "c": "cards",
-       "y": 5664,
-       "h": 472
+       "c": "drift-gallery",
+       "y": 4951,
+       "h": 600
       },
       {
        "cid": 10,
-       "c": "faq",
-       "y": 6136,
-       "h": 479
+       "c": "burii-band",
+       "y": 5551,
+       "h": 849
       },
       {
        "cid": 11,
-       "c": "tip-band",
-       "y": 6615,
-       "h": 249
+       "c": "faq",
+       "y": 6400,
+       "h": 479
       },
       {
        "cid": 12,
-       "c": "enquiry",
-       "y": 6917,
-       "h": 803
+       "c": "tip-band",
+       "y": 6879,
+       "h": 249
       },
       {
        "cid": 13,
-       "c": "ack",
-       "y": 7719,
-       "h": 232
+       "c": "enquiry",
+       "y": 7181,
+       "h": 790
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 7951,
-       "h": 256
+       "c": "ack",
+       "y": 7970,
+       "h": 232
       },
       {
        "cid": 15,
+       "c": "partners",
+       "y": 8202,
+       "h": 256
+      },
+      {
+       "cid": 16,
        "c": "footer",
-       "y": 8208,
-       "h": 1297
+       "y": 8459,
+       "h": 1303
       }
      ]
     }
@@ -24405,6 +24460,10 @@ window.CCC_MANIFEST = {
    "CCC_spaces_concept_v25": [
     1086,
     7183
+   ],
+   "CCC_menus_concept_v11": [
+    1086,
+    7646
    ]
   }
  }

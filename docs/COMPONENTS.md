@@ -8,22 +8,22 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 1 | Header | `.c-header` | Theme Builder > Header. Nav Menu widget (dropdowns), Icon widgets, Button | 52 | Global. Search, 360 virtual tour and Google Maps icons sit in line with the menu, then the Contact button. Burger menu below 1024px. |
 | 2 | Breadcrumb | `.c-breadcrumb` | Breadcrumbs widget (Yoast or Rank Math) | 51 | Home > Section > Page |
 | 3 | Homepage video hero | `.c-hero-home` | Container with background video + Heading + Buttons | 2 | Full-bleed. Video, captions and the petal brand graphic still to supply. |
-| 4 | Page hero | `.c-hero` | Container (background image + gradient overlay) + Heading + Buttons. Save as template | 43 | Pill label, two-line H1, intro, orange primary + white outline button. Variant: stats bar overlapping the bottom. |
+| 4 | Page hero | `.c-hero` | Container (background image + gradient overlay) + Heading + Buttons. Save as template | 42 | Pill label, two-line H1, intro, orange primary + white outline button. Variant: stats bar overlapping the bottom. |
 | 5 | Page title | `.c-page-title` | Container + Heading + Text Editor | 7 | For pages that open with a tool or listing instead of a photo hero. |
 | 6 | Jump / tab pills | `.c-jump-pills` | Buttons in a flex container linking to Menu Anchors | 24 | Active pill is solid navy. Scrolls sideways on mobile. |
 | 7 | Section heading | `.c-section-head` | Heading + Text Editor (+ Button as text link) | 4 | H2, one-line intro, optional "View all" link on the right. |
 | 8 | Intro split | `.c-intro-split` | Container (2 columns) + Heading + Text Editor, left border on column 2 | 7 | Large statement heading left, copy right. |
 | 9 | Rich text | `.c-prose` | Text Editor | 8 | Long-form copy. |
-| 10 | Photo cards grid | `.c-cards` | Loop Grid with a Loop Item template, or Image Box global widgets in a Grid container | 43 | Variants: default, feature, overlay, soft (tinted, no photo), plain, side, resource (PDF / ONLINE), help ("Can't find it?"). |
+| 10 | Photo cards grid | `.c-cards` | Loop Grid with a Loop Item template, or Image Box global widgets in a Grid container | 42 | Variants: default, feature, overlay, soft (tinted, no photo), plain, side, resource (PDF / ONLINE), help ("Can't find it?"). |
 | 11 | Document rows | `.c-docs` | Icon Box widgets in a Grid container, or Loop Grid on Resources CPT | 12 | PDF icon, title, meta, Download link. |
-| 12 | Split feature card | `.c-split` | Container (2 columns): Image + Heading/Text/Button | 22 | Image one side, copy the other. Variants: reverse, tint, flat, wide. |
+| 12 | Split feature card | `.c-split` | Container (2 columns): Image + Heading/Text/Button | 21 | Image one side, copy the other. Variants: reverse, tint, flat, wide. |
 | 13 | Navy CTA band | `.c-cta-band` | Saved section / global widget: Container (2 columns, navy background) | 25 | Image left, navy panel right, pill label, heading, copy, orange button + text link. |
 | 14 | Full-width navy band | `.c-band` | Full-width Container + Heading + Button | 3 | Short call to action across the full page width. |
 | 15 | Teal tip band | `.c-tip-band` | Saved section: Container (teal tint, radius 26) | 16 | Heading and copy left, navy button right. |
 | 16 | Newsletter band | `.c-newsletter` | Saved section: Heading + Text + Button | 13 | "Stay up to date" band with a button to the Newsletters page. |
 | 17 | Numbered rows | `.c-steps` | Container rows: Heading (number) + Heading + Text Editor | 3 | 01 / 02 / 03 reasons or steps. |
 | 18 | Stat / fact tiles | `.c-stats` | Counter widgets in a Grid container | 20 | Variants: tiles, stacked, bar (overlaps the hero), navy. |
-| 19 | Video | `.c-video` | Video widget (YouTube / Vimeo / self-hosted) | 4 | Poster, play button, title, optional chapter pills. |
+| 19 | Video | `.c-video` | Video widget (YouTube / Vimeo / self-hosted) | 3 | Poster, play button, title, optional chapter pills. |
 | 20 | 360 tour banner | `.c-tour-banner` | Container (background image) + Heading + Button | 5 | Links to the VR tour. |
 | 21 | Event listing | `.c-events` | Loop Grid on the Events CPT + Taxonomy Filter; calendar needs a plugin (e.g. The Events Calendar) | 2 | Grid / List / Calendar toggle and category filters. |
 | 22 | Alert band | `.c-alert` | Icon Box widget in a bordered Container | 2 | Ticket-scam warning and other notices. |
@@ -42,7 +42,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 35 | Capacity selector | `.c-capacity` | Tabs widget: one tab per layout (Single template for Rooms CPT, fields from ACF) | 3 | Layout list, seating diagram, guests and area. |
 | 36 | Room browser | `.c-room-browser` | Tabs widget with a Loop Item per room | 1 | Space pills, photo, specs, capacities. |
 | 37 | Space finder | `.c-finder` | Custom code (small JS) or a filter plugin. Flag for the build | 1 | Guest slider and layout pills rank rooms by capacity. |
-| 38 | Expanding panels | `.c-panels` | Container with custom CSS (flex-grow on hover), or an Image Accordion add-on | 2 | Events we host. |
+| 38 | Expanding panels | `.c-panels` | Container with custom CSS (flex-grow on hover), or an Image Accordion add-on | 3 | Events we host. |
 | 39 | Previous / next | `.c-prevnext` | Post Navigation widget | 3 | Room and case study templates. |
 | 40 | Timeline | `.c-timeline` | Icon List / Container rows (or a Timeline add-on) | 3 | Dated milestones. |
 | 41 | Full-width photo band | `.c-photo-band` | Full-width Container (background image + overlay) + Heading + Text + Button | 1 | Destination statement over a landscape photo. |
@@ -58,7 +58,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 51 | Layered hero | `.c-hero-layered` | Container (background image, Motion Effects > Scrolling > Vertical) + Image widgets (absolute, Motion Effects at different speeds) + Heading + Buttons + numbered jump pills | 1 | Big display H1 with an aqua second line, three floating photos that drift at different speeds, numbered chapter pills. Floating photos hide on mobile. |
 | 52 | Event-type picker | `.c-type-picker` | Container (2 columns): Accordion or Icon List on the left, sticky Container (Sticky: top, offset 120) with stacked Images on the right. Small custom JS swaps the image | 0 | Scrolling through the list highlights each type and swaps the photo. Click also works. Mobile: photo on top, every item open. |
 | 53 | Tall parallax cards | `.c-tall-cards` | Loop Grid or 3 Containers (background image + overlay), Motion Effects > Vertical on the image | 2 | Three tall photo cards, level, with an aqua kicker, large title, text and link at the bottom. Stacks on mobile. |
-| 54 | Parallax photo band | `.c-parallax-band` | Full-width Container (background image, Motion Effects > Scrolling > Vertical) + Heading + Text + tag chips + Button | 2 | Full-bleed band with a slow-moving photo, statement heading, chips and one white button. |
+| 54 | Parallax photo band | `.c-parallax-band` | Full-width Container (background image, Motion Effects > Scrolling > Vertical) + Heading + Text + tag chips + Button | 3 | Full-bleed band with a slow-moving photo, statement heading, chips and one white button. |
 | 55 | Chapter bar | `.c-chapter-bar` | Floating Container (Sticky: bottom) with Buttons linking to Menu Anchors, or a small custom JS widget | 1 | Appears after the hero, highlights the chapter you are in, hides near the footer. Numbers only on mobile. |
 | 56 | Ready-to-plan card | `.c-ready-card` | Container (navy background, radius 30) with Heading + Text Editor + 2 Buttons; save as a global widget | 1 | Navy call-to-action card that closes the event-types section. Heading and copy left, buttons right; stacks on mobile. |
 | 57 | Resource tiles | `.c-resource-tiles` | Container with grouped Icon Box widgets (whole box linked); feature tiles on navy | 2 | Grouped icon tiles: a small group heading, then linked tiles with icon, title, text and arrow link. Feature tiles are navy. |
@@ -72,7 +72,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 65 | More to discover | `.c-more-to-discover` | Container: Text Editor column + Grid of 4 image boxes with captions | 0 | Investment story: text column beside a 2 x 2 grid of captioned photos. |
 | 66 | Event support | `.c-event-support` | Container: Heading + Icon List + video Image Box, then 2 Icon Box cards | 1 | What the Centre does to help promote an event, a destination video tile, and funding and planning support cards. |
 | 67 | Flight globe | `.c-flight-globe` | HTML widget (canvas globe + script) + Heading + Text + filter Buttons + Icon List; 3 Icon Box columns; Counter widgets | 1 | Interactive globe of routes from Cairns, filtered All / Domestic / International, with connection regions and airport stats. |
-| 68 | Burii band (experiential) | `.c-burii-band` | Full-width Container (dark background, background image with Motion Effects > Vertical) + Heading + Text + chips + Buttons; 3 Image widgets with Motion Effects at different speeds; the cinders are a small canvas script in an HTML widget | 0 | Firelit Burii band: the fire-table photo moves slowly behind the copy, glowing cinders (the same canvas animation as the Burii page) drift up from a warm glow and three dish photos float at different speeds. Photos stack in a row on mobile; nothing moves with reduced motion. |
+| 68 | Burii band (experiential) | `.c-burii-band` | Full-width Container (dark background, background image with Motion Effects > Vertical) + Heading + Text + chips + Buttons; 3 Image widgets with Motion Effects at different speeds; the cinders are a small canvas script in an HTML widget | 1 | Firelit Burii band: the fire-table photo moves slowly behind the copy, glowing cinders (the same canvas animation as the Burii page) drift up from a warm glow and three dish photos float at different speeds. Photos stack in a row on mobile; nothing moves with reduced motion. |
 | 69 | Give back (turtle, reef, rainforest) | `.c-give-back` | Full-width Container: a sky strip (HTML widget with the land SVG) above an ocean Container (Heading + Text + Buttons, and an HTML widget with the path SVG and script) | 1 | Land-and-sea cross-section. A sea turtle swims up as you scroll, the reef comes back to colour as it arrives, and a rainforest tree grows on the shore at the end. Reduced motion shows the finished scene. |
 | 70 | Venue hero | `.c-venue-hero` | Full-width Container (background image, min height ~80vh, bottom gradient) + Heading + Text bottom left, outline Button box bottom right | 1 | Full-bleed photo of the Centre with the heading and copy along the bottom and a boxed link on the right. |
 | 71 | Blue tile | `.c-blue-tile` | Container (blue background, rounded) + Heading + Text + text link | 1 | A single blue tile with a heading, one line of copy and a link. |
@@ -81,6 +81,11 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 74 | Space rail | `.c-space-rail` | Loop Carousel of Rooms CPT (photo, name, capacity), staggered heights, arrows and a progress bar | 1 | A drag/swipe row of every space with staggered cards, arrows and a progress line. |
 | 75 | VR portal | `.c-vr-portal` | Full-width dark Container, circular masked Image with Motion Effects > Scale on scroll, centred Heading, Text and Button | 1 | A circular window into the 360 tour that opens out to fill the screen as you scroll, then launches the tour. |
 | 76 | Download cards | `.c-download-cards` | Container with 3 Icon Box widgets linking to files (Media Library PDFs) | 1 | Three bordered download cards with a PDF badge, title and description. |
+| 77 | Immersive photo hero | `.c-hero-immersive` | Full-height Container with background image (Motion Effects > Vertical, slow), navy gradient overlay, eyebrow, H1, intro and a CSS scroll cue | 1 | Full-bleed food photography with slow parallax under a navy wash; headline bottom-left and an animated scroll cue. |
+| 78 | Intro with three points | `.c-intro-points` | Container (2 columns: Heading / Text) + 3 columns with an orange top border, bold title and text | 1 | Confident intro line beside a lead paragraph, then three provenance points with orange top rules. |
+| 79 | Provenance (photo proof) | `.c-provenance` | Container (2 columns): Heading, Text, Button / Image with caption; 3 sand tiles below | 1 | Sourcing story beside a real photo of the chef in the growing rows (with caption), then three tiles. |
+| 80 | Chef statement | `.c-chef-statement` | Teal Container (2 columns): 4:5 portrait Image / eyebrow, very large Heading with one word in orange, Text and quote | 1 | Big typographic moment: "Simple. Fresh. Local." beside the Executive Chef portrait. |
+| 81 | Drifting gallery | `.c-drift-gallery` | Two image rows (Image Carousel or HTML widget) moved horizontally in opposite directions on scroll | 1 | Two rows of food photography that drift in opposite directions as you scroll. Swipeable on mobile, still with reduced motion. |
 
 ## Templates (one layout, many entries)
 
