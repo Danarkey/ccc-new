@@ -46,4 +46,5 @@ ccc.ALT.update({
  'airport-qantas-tail': 'Tail and wing of a Qantas jet on the apron at Cairns Airport, rainforest-covered hills behind',
  'rainforest-falls-lookout': 'Visitors on a rainforest boardwalk lookout above a powerful waterfall',
  'cultural-fire-hands': 'Hands tending a smouldering campfire of split timber on a sandy riverbank',
+ 'rainforest-dome-photographer': 'Visitor photographing lush tropical plants inside a glass-roofed rainforest dome',
 })
