@@ -781,9 +781,12 @@ def finder(rooms, title='Find your space', intro="Tell us about your event and w
         f'{after}<p class="c-note" data-note>Capacities are placeholders to confirm. In Elementor this needs a small custom script or a filter plugin.</p>')
     return section('finder', inner, cls='is-tinted' if tinted else '')
 
-def panels(items, title=None, intro=None, after=None, id=None):
-    ps = ''.join(f'<a class="c-panel" href="{it["href"]}">{img(it["img"])}<span class="c-panel__label">{t(it["label"])}</span>'
+def _panels_row(items):
+    return ''.join(f'<a class="c-panel" href="{it["href"]}">{img(it["img"])}<span class="c-panel__label">{t(it["label"])}</span>'
                  f'<div class="c-panel__body"><h3>{t(it["title"])}</h3><p>{t(it["text"])}</p><span class="c-link-arrow">{t(it.get("cta", "Explore"))}{A}</span></div></a>' for it in items)
+
+def panels(items, title=None, intro=None, after=None, id=None):
+    ps = _panels_row(items)
     aft = f'<div class="c-also" style="justify-content:space-between">{after}</div>' if after else ''
     return section('panels', head(title, intro, id=id) + f'<div class="c-panels__row">{ps}</div>{aft}')
 
@@ -1008,3 +1011,25 @@ def chapter_bar(chapters, end='.c-enquiry'):
     """chapters: [(short label, '#anchor')]. Hides once the `end` selector scrolls into view."""
     a = ''.join(f'<a href="{attr(h)}"><b>{i + 1:02d}</b><span>{t(l)}</span></a>' for i, (l, h) in enumerate(chapters))
     return f'<nav class="c-chapter-bar" data-component="chapter-bar" data-end="{attr(end)}" aria-label="Page chapters">{a}</nav>'
+
+
+# Blue "Ready to start planning your event?" card. Append to _build/ccc.py.
+COMPONENTS['ready-card'] = ('Ready-to-plan card', 'Container (navy background, radius 30) with Heading + Text Editor + 2 Buttons; save as a global widget',
+                            'Navy call-to-action card that closes the event-types section. Heading and copy left, buttons right; stacks on mobile.')
+
+def ready_card(title='Ready to start planning your event?', text='Tell us about your event and our team will help shape it, from the first idea to the final session.',
+               btns=(('Start your enquiry', '@contact/sales-enquiry'), ('Talk to our team', '@contact', 'outline-light'))):
+    return (f'<div class="c-ready-card" data-component="ready-card"><div class="c-ready-card__copy"><h3>{t(title)}</h3><p>{t(text)}</p></div>'
+            f'{buttons(list(btns))}</div>')
+
+
+def events_under_one_roof(items, title='Conferences to concerts,<br>under one roof.',
+                          intro='35 event, conference, exhibition and meeting spaces for 4 to 5,000 guests, across three levels.',
+                          stats_=(('35', 'individual event spaces'), ('4&ndash;5,000', 'guests, from small meetings to large plenaries'), ('3', 'levels with spacious, light-filled foyers')),
+                          id=None, label=None, after=''):
+    """Big split heading + ruled stats + tall expanding panels (reuses panels/stats). `after` sits inside the same container."""
+    lb = pill_label(label) if label else ''
+    hid = f' id="{id}"' if id else ''
+    hd = f'<div class="c-section-head c-section-head--split"><div>{lb}<h2{hid}>{t(title)}</h2></div><p>{t(intro)}</p></div>'
+    return section('panels', hd + _stats_inner(list(stats_), 'ruled') + f'<div class="c-panels__row">{_panels_row(items)}</div>' + after,
+                   cls='c-panels--roof', variant='roof')

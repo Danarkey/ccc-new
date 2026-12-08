@@ -42,7 +42,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 35 | Capacity selector | `.c-capacity` | Tabs widget: one tab per layout (Single template for Rooms CPT, fields from ACF) | 3 | Layout list, seating diagram, guests and area. |
 | 36 | Room browser | `.c-room-browser` | Tabs widget with a Loop Item per room | 2 | Space pills, photo, specs, capacities. |
 | 37 | Space finder | `.c-finder` | Custom code (small JS) or a filter plugin. Flag for the build | 3 | Guest slider and layout pills rank rooms by capacity. |
-| 38 | Expanding panels | `.c-panels` | Container with custom CSS (flex-grow on hover), or an Image Accordion add-on | 2 | Events we host. |
+| 38 | Expanding panels | `.c-panels` | Container with custom CSS (flex-grow on hover), or an Image Accordion add-on | 3 | Events we host. |
 | 39 | Previous / next | `.c-prevnext` | Post Navigation widget | 3 | Room and case study templates. |
 | 40 | Timeline | `.c-timeline` | Icon List / Container rows (or a Timeline add-on) | 3 | Dated milestones. |
 | 41 | Full-width photo band | `.c-photo-band` | Full-width Container (background image + overlay) + Heading + Text + Button | 2 | Destination statement over a landscape photo. |
@@ -60,6 +60,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 53 | Tall parallax cards | `.c-tall-cards` | Loop Grid or 3 Containers (background image + overlay), Motion Effects > Vertical on the image | 1 | Three tall photo cards, level, with an aqua kicker, large title, text and link at the bottom. Stacks on mobile. |
 | 54 | Parallax photo band | `.c-parallax-band` | Full-width Container (background image, Motion Effects > Scrolling > Vertical) + Heading + Text + tag chips + Button | 1 | Full-bleed band with a slow-moving photo, statement heading, chips and one white button. |
 | 55 | Chapter bar | `.c-chapter-bar` | Floating Container (Sticky: bottom) with Buttons linking to Menu Anchors, or a small custom JS widget | 1 | Appears after the hero, highlights the chapter you are in, hides near the footer. Numbers only on mobile. |
+| 56 | Ready-to-plan card | `.c-ready-card` | Container (navy background, radius 30) with Heading + Text Editor + 2 Buttons; save as a global widget | 1 | Navy call-to-action card that closes the event-types section. Heading and copy left, buttons right; stacks on mobile. |
 
 ## Templates (one layout, many entries)
 
