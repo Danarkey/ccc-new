@@ -161,7 +161,7 @@ def why_cairns():
         ], [('Europe and the United Kingdom', '19 hrs+', 'Connections through Singapore, Dubai or Hong Kong.'),
             ('South and North East Asia', '7 hrs+', 'Direct, or connect through Tokyo, Osaka and Bali.'),
             ('North America and Canada', '16 hrs+', 'Connections through Fiji (Nadi).')],
-           [('7', 'international cities with direct flights'), ('9', 'major domestic cities and regions with direct flights'), ('7 km', 'from the airport to the CBD'),
+           [('7', 'international cities with direct flights'), ('27', 'domestic destinations with direct flights'), ('7 km', 'from the airport to the CBD'),
             ('3&times;', 'Airport of the Year: 2023, 2024 and 2025 Australian Aviation Awards')],
            'Cairns: closer than you think.', 'Cairns Airport is just 7 km from the city centre, with direct flights to major domestic and international cities. Choose a filter or drag the globe to explore.',
            label='Getting here', id='closer-than-you-think', footnote='*Times vary depending on the flight path and stopover durations. [Route list and times to confirm.]'),
