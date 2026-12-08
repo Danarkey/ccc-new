@@ -1017,7 +1017,7 @@ def chapter_bar(chapters, end='.c-enquiry'):
 COMPONENTS['ready-card'] = ('Ready-to-plan card', 'Container (navy background, radius 30) with Heading + Text Editor + 2 Buttons; save as a global widget',
                             'Navy call-to-action card that closes the event-types section. Heading and copy left, buttons right; stacks on mobile.')
 
-def ready_card(title='Ready to start planning your event?', text='Tell us about your event and our team will help shape it, from the first idea to the final session.',
+def ready_card(title='Ready to start planning your event?', text='Tell us about your event and our team will help you shape it, from the first idea to the final session.',
                btns=(('Start your enquiry', '@contact/sales-enquiry'), ('Talk to our team', '@contact', 'outline-light'))):
     return (f'<div class="c-ready-card" data-component="ready-card"><div class="c-ready-card__copy"><h3>{t(title)}</h3><p>{t(text)}</p></div>'
             f'{buttons(list(btns))}</div>')
