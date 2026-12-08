@@ -53,7 +53,7 @@ PLAN_RESOURCES = [
             ]),
             ('Guides and information', 4, [
                 dict(icon='doc', title='Event planner resources', text='Fact sheets, floor plans, specifications and forms in one place.', link=('Go to planner resources', '@plan/planner-resources')),
-                dict(icon='pin', title='Why Cairns', text='Two World Heritage sites, a compact walkable city and 30 years of business events.', link=('Discover', '@plan/why-cairns')),
+                dict(icon='pin', title='Why Cairns', text='Two World Heritage sites, a compact walkable city and 30+ years of business events.', link=('Discover', '@plan/why-cairns')),
                 dict(icon='access', title='Accessibility', text='Getting in, getting around and the support available for guests at the Centre.', link=('Plan an accessible event', '@visit/accessibility')),
                 dict(icon='leaf', title='Sustainability', text='Designed for energy efficiency and a lighter footprint.', link=('Our commitment', '@about/sustainability')),
             ]),
