@@ -66,7 +66,7 @@ def plan_page():
             dict(img='room-pre-function', badge='360°', title='VR tours', text='Walk through our flexible spaces online, from the dollhouse view to room level.', link=('Take the virtual tour', '@plan/virtual-tour')),
         ], 2, 'Explore the venue', 'See how our spaces work for your event before you visit.', label='02 &middot; Venue', id='explore-the-venue'),
         tall_cards([
-            dict(img='food-canapes', kicker='Menus', title='Fresh, local, seasonal.', text='Food from Executive Chef David Hart and the team.', link=('See the menus', '@plan/menus')),
+            dict(img='food-canapes', kicker='Menus', title='Fresh, local, seasonal.', text='Our menu is more than just food, it is about giving guests a taste of our region, Tropical North Queensland.', link=('See the menus', '@plan/menus')),
             dict(img='auditorium-stage', kicker='Audio visual', title='Technology and IT.', text='In-house audio, visual production and technology for any size of event.', link=('Explore audio visual', '@plan/audio-visual')),
             dict(img='esplanade-lagoon', kicker='Funding', title='Event funding support.', text='State and federal funding programs may be available for your event.', link=('Find out about funding', '@plan/event-funding')),
         ], 'Tailor your event', 'The details that make your event your own.', label='03 &middot; Tailor your event', id='tailor-your-event'),
