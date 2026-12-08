@@ -31,12 +31,12 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 24 | Enquiry block | `.c-enquiry` | Saved section: full-width Container (background image + overlay, 2 columns) + Form widget (Pro) | 22 | "Bring your event to Cairns." on a darkened Esplanade Lagoon photo , three quick links + "Start your enquiry" form card: Event type (required select) and an Enquire now button. |
 | 25 | Full form | `.c-form` | Form widget (Pro), multi-step | 4 | Contact and sales enquiry pages. |
 | 26 | Accordion / FAQ | `.c-faq` | Accordion widget (uses <details>, FAQ schema on) | 13 | First item open. |
-| 27 | Quote | `.c-quote` | Testimonial widget or Blockquote | 5 | Client quote with attribution. |
+| 27 | Quote | `.c-quote` | Testimonial widget or Blockquote | 6 | Client quote with attribution. |
 | 28 | Table | `.c-table` | TablePress shortcode or HTML widget | 5 | Capacity charts and the AV matrix. |
 | 29 | Gallery | `.c-gallery` | Gallery widget (Pro) with lightbox | 5 | One large image + four small. |
 | 30 | Image tiles | `.c-tiles` | Image Box widgets in a Grid container | 7 | Small linked image tiles (Jump to a space). |
 | 31 | Logo grid | `.c-logos` | Image Carousel or Gallery widget | 5 | Client and partner logos. |
-| 32 | List + feature card | `.c-list-feature` | Container (2 columns): Icon List + navy Container | 2 | Numbered list rows beside a case study card. |
+| 32 | List + feature card | `.c-list-feature` | Container (2 columns): Icon List + navy Container | 3 | Numbered list rows beside a case study card. |
 | 33 | News bento | `.c-bento` | Loop Grid (Posts) with a featured Loop Item | 2 | Homepage News & Media. |
 | 34 | Interactive map | `.c-map` | Embed (Google My Maps / Mapbox) or a map plugin. Decide later | 4 | Image with pins, popup card, filters and a legend. |
 | 35 | Capacity selector | `.c-capacity` | Tabs widget: one tab per layout (Single template for Rooms CPT, fields from ACF) | 3 | Layout list, seating diagram, guests and area. |

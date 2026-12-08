@@ -1192,7 +1192,49 @@ main > .c-tall-cards { padding-block: var(--ccc-section-space); }  /* tinted ban
 .c-panels--roof .c-panel__body h3 { font-size: 28px; }
 @media (max-width: 767px) {
   .c-section-head--split { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 28px; }
+  .c-section-head--split > p { flex: none; }
   .c-stats--ruled .c-stats__grid { --cols: 1 !important; gap: 20px; }
   .c-stats--ruled .c-stat { padding-top: 16px; }
   .c-panels--roof .c-panels__row { height: auto; }
 }
+
+/* Plan page editorial variants: industries list, support tiles, big quote, line FAQs */
+.c-list-feature--editorial .c-list-feature__grid { grid-template-columns: 1fr 1fr; gap: 50px; }
+.c-list-feature--editorial .c-rowlist { border-top: 0; }
+.c-list-feature--editorial .c-rowlist a { grid-template-columns: 1fr auto; padding: 24px 4px; font-size: 24px; font-weight: 800; letter-spacing: -.01em; color: var(--e-global-color-primary); }
+.c-list-feature--editorial .c-rowlist a:hover { background: none; color: var(--e-global-color-secondary); }
+.c-list-feature--editorial .c-rowlist__n { display: none; }
+.c-list-feature--editorial .c-rowlist svg { width: 22px; height: 22px; }
+.c-feature-card--photo { padding: 0; gap: 0; overflow: hidden; border-radius: 30px; }
+.c-feature-card__media { aspect-ratio: 16 / 7.2; overflow: hidden; }
+.c-feature-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.c-feature-card__body { padding: 30px 28px; display: flex; flex-direction: column; gap: 12px; }
+.c-feature-card__kicker { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ccc-aqua); }
+.c-feature-card--photo h3 { font-size: 28px; line-height: 1.15; margin: 0; }
+.c-feature-card--photo .c-cta-band__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 10px 0 6px; }
+.c-feature-card--photo .c-cta-band__stats strong { display: block; font-size: 30px; font-weight: 800; line-height: 1.1; color: #FFB547; }
+.c-feature-card--photo .c-cta-band__stats > div > span { display: block; font-size: 13px; color: rgba(255,255,255,.85); margin-top: 6px; }
+.c-cards[data-variant="plain aqua"] .c-section-head h2 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; letter-spacing: -.02em; }
+.c-card--aqua { background: var(--e-global-color-teal-tint); box-shadow: none; border-radius: 30px; }
+.c-card--aqua .c-card__body { display: flex; flex-direction: column; padding: 34px 30px; }
+.c-card--aqua .c-card__title { order: -1; font-size: 28px; margin-bottom: 6px; }
+.c-card--aqua .c-card__meta { color: var(--e-global-color-secondary); font-weight: 700; font-size: 14px; margin-bottom: 14px; }
+.c-quote--big .c-quote__box { display: block; max-width: 960px; margin-inline: auto; text-align: center; }
+.c-quote--big .c-quote__mark { display: none; }
+.c-quote--big blockquote { font-size: clamp(28px, 3.6vw, 44px); font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.c-quote--big blockquote::before { content: "\201C"; }
+.c-quote--big blockquote::after { content: "\201D"; }
+.c-quote--big figcaption { color: #5B7186; font-size: 16px; margin-top: 22px; }
+.c-faq--lines .c-faq__list { gap: 0; max-width: 900px; }
+.c-faq--lines details { background: none; border: 0; border-bottom: 1px solid var(--e-global-color-divider); border-radius: 0; }
+.c-faq--lines summary { padding: 24px 0; font-size: 21px; font-weight: 800; }
+.c-faq--lines summary::after { content: "+"; background: none; width: auto; height: auto; color: var(--e-global-color-accent); font-size: 30px; font-weight: 500; line-height: 1; transform: none; }
+.c-faq--lines details[open] summary::after { content: "\2212"; transform: none; }
+.c-faq--lines .c-faq__answer { padding: 0 0 24px; font-size: 16px; }
+@media (max-width: 1024px) { .c-list-feature--editorial .c-list-feature__grid { grid-template-columns: 1fr; } }
+@media (max-width: 767px) {
+  .c-list-feature--editorial .c-rowlist a { font-size: 20px; padding: 18px 2px; }
+  .c-card--aqua .c-card__title { font-size: 24px; }
+  .c-faq--lines summary { font-size: 18px; }
+}
+.c-feature-card--photo .c-cta-band__stats strong .tbc { font-size: inherit; font-weight: inherit; color: inherit; background: none; padding: 0; }

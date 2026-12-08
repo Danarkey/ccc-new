@@ -481,14 +481,14 @@ def tour_banner(title, text=None, img_='trinity-lounge', label='360° tour', btn
              f'{("<p>" + t(text) + "</p>") if text else ""}</div>{btn(btn_[0], btn_[1], "primary")}</div></div>')
     return section('tour-banner', inner, cls='c-tour-banner--compact' if compact else '')
 
-def quote(text, cite=None, link_=None, tint=False):
+def quote(text, cite=None, link_=None, tint=False, big=False):
     inner = (f'<figure class="c-quote__box"><span class="c-quote__mark" aria-hidden="true">&ldquo;</span><div><blockquote>{t(text)}</blockquote>'
              f'{("<figcaption>" + t(cite) + "</figcaption>") if cite else ""}{link(*link_) if link_ else ""}</div></figure>')
-    return section('quote', inner, cls='c-quote--tint' if tint else '')
+    return section('quote', inner, cls=' '.join(x for x in ('c-quote--tint' if tint else '', 'c-quote--big' if big else '') if x))
 
-def faq(items, title='Frequently asked questions', intro=None, id=None, white=False, label=None):
+def faq(items, title='Frequently asked questions', intro=None, id=None, white=False, label=None, lines=False):
     rows = ''.join(f'<details{" open" if i == 0 else ""}><summary>{t(q)}</summary><div class="c-faq__answer"><p>{t(a)}</p></div></details>' for i, (q, a) in enumerate(items))
-    return section('faq', head(title, intro, label=label, id=id) + f'<div class="c-faq__list">{rows}</div>', cls='c-faq--white' if white else '')
+    return section('faq', head(title, intro, label=label, id=id) + f'<div class="c-faq__list">{rows}</div>', cls=' '.join(x for x in ('c-faq--white' if white else '', 'c-faq--lines' if lines else '') if x))
 
 def _cell(v):
     if v == 'y': return '<span class="c-dot" role="img" aria-label="Available"></span>'
@@ -520,18 +520,23 @@ def logos(names, title=None, intro=None, cols=5, id=None, link_=None):
     out = ''.join(f'<div class="c-logo">{t(n)}</div>' for n in names)
     return section('logos', head(title, intro, link_, id=id) + f'<div class="c-logos__grid" style="--cols:{cols}">{out}</div>')
 
-def list_feature(rows, card_html, title=None, intro=None, id=None):
+def list_feature(rows, card_html, title=None, intro=None, id=None, label=None, editorial=False):
     """rows: list of (title, href) or (title, href, text)."""
     lis = ''
     for i, r in enumerate(rows):
         txt = f'<span class="c-rowlist__text">{t(r[2])}</span>' if len(r) > 2 else ''
-        lis += f'<li><a href="{r[1]}"><span class="c-rowlist__n">{i + 1:02d}</span><span>{t(r[0])}</span>{icon("right")}{txt}</a></li>'
-    return section('list-feature', head(title, intro, id=id) + f'<div class="c-list-feature__grid"><ol class="c-rowlist">{lis}</ol>{card_html}</div>')
+        lis += f'<li><a href="{r[1]}"><span class="c-rowlist__n">{i + 1:02d}</span><span>{t(r[0])}</span>{A if editorial else icon("right")}{txt}</a></li>'
+    hd = head_split(title, intro, label, id) if editorial else head(title, intro, id=id)
+    return section('list-feature', hd + f'<div class="c-list-feature__grid"><ol class="c-rowlist">{lis}</ol>{card_html}</div>', cls='c-list-feature--editorial' if editorial else '', variant='editorial' if editorial else None)
 
-def feature_card(title, text=None, label=None, stats_=None, btn_=None):
+def feature_card(title, text=None, label=None, stats_=None, btn_=None, img_=None):
     st = ''
     if stats_:
         st = '<div class="c-cta-band__stats">' + ''.join(f'<div><strong>{t(a)}</strong><span>{t(b)}</span></div>' for a, b in stats_) + '</div>'
+    if img_:
+        kick = f'<span class="c-feature-card__kicker">{t(label)}</span>' if label else ''
+        return (f'<div class="c-feature-card c-feature-card--photo"><div class="c-feature-card__media">{img(img_)}</div><div class="c-feature-card__body">{kick}<h3>{t(title)}</h3>'
+                f'{("<p>" + t(text) + "</p>") if text else ""}{st}{btn(btn_[0], btn_[1], "light", size="sm") if btn_ else ""}</div></div>')
     return (f'<div class="c-feature-card">{pill_label(label)}<h3>{t(title)}</h3>{("<p>" + t(text) + "</p>") if text else ""}{st}'
             f'{btn(btn_[0], btn_[1], "light", size="sm") if btn_ else ""}</div>')
 
@@ -992,12 +997,12 @@ def type_picker(items, title, intro, help_, label=None, id=None):
              f'<div class="c-type-picker__visual">{"".join(pics)}<span class="c-type-picker__cap">{t(items[0]["title"])}</span></div></div>')
     return section('type-picker', inner, id=id)
 
-def tall_cards(items, title, intro, label=None, id=None):
+def tall_cards(items, title, intro, label=None, id=None, after=''):
     """items: dict(img, kicker, title, text, link=(label, href)). Best with 3."""
     cards_ = ''.join(f'<article class="c-tall-cards__card">{img(it["img"], "")}<div class="c-tall-cards__body">'
                      f'<span class="c-tall-cards__kicker">{t(it["kicker"])}</span><h3>{t(it["title"])}</h3><p>{t(it["text"])}</p>'
                      f'{link(it["link"][0], it["link"][1], "c-link-arrow--light")}</div></article>' for it in items)
-    return section('tall-cards', head(title, intro, label=label) + f'<div class="c-tall-cards__grid">{cards_}</div>', id=id)
+    return section('tall-cards', head(title, intro, label=label) + f'<div class="c-tall-cards__grid">{cards_}</div>' + after, id=id)
 
 def parallax_band(title, text, img_, chips=None, btn_=None, label=None, id=None):
     ch = ('<div class="c-parallax-band__chips">' + ''.join(f'<span>{t(c)}</span>' for c in chips) + '</div>') if chips else ''
@@ -1023,13 +1028,18 @@ def ready_card(title='Ready to start planning your event?', text='Tell us about 
             f'{buttons(list(btns))}</div>')
 
 
+def head_split(title, intro=None, label=None, id=None):
+    """Large heading left, intro right (Plan page editorial sections)."""
+    lb = pill_label(label) if label else ''
+    hid = f' id="{id}"' if id else ''
+    ii = f'<p>{t(intro)}</p>' if intro else ''
+    return f'<div class="c-section-head c-section-head--split"><div>{lb}<h2{hid}>{t(title)}</h2></div>{ii}</div>'
+
 def events_under_one_roof(items, title='Conferences to concerts,<br>under one roof.',
                           intro='Event, conference, exhibition and meeting spaces for up to 5,000 guests.',
                           stats_=(('35', 'individual event spaces'), ('4&ndash;5,000', 'guests, from small meetings to large plenaries'), ('3', 'levels with spacious, light-filled foyers')),
                           id=None, label=None, after=''):
     """Big split heading + ruled stats + tall expanding panels (reuses panels/stats). `after` sits inside the same container."""
-    lb = pill_label(label) if label else ''
-    hid = f' id="{id}"' if id else ''
-    hd = f'<div class="c-section-head c-section-head--split"><div>{lb}<h2{hid}>{t(title)}</h2></div><p>{t(intro)}</p></div>'
+    hd = head_split(title, intro, label, id)
     return section('panels', hd + _stats_inner(list(stats_), 'ruled') + f'<div class="c-panels__row">{_panels_row(items)}</div>' + after,
                    cls='c-panels--roof', variant='roof')
