@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "08 Dec 2026 12:18",
+ "built": "08 Dec 2026 12:50",
  "sections": [
   [
    "home",
@@ -223,7 +223,7 @@ window.CCC_MANIFEST = {
    "path": "plan/why-cairns.html",
    "section": "plan",
    "group": "Plan",
-   "mockup": "CCC_why_cairns_concept_v25",
+   "mockup": "CCC_why_cairns_concept_v26",
    "template": "",
    "elementor": "Page",
    "status": "Built",
@@ -241,88 +241,88 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "hero",
-     "v": "stats",
+     "c": "hero-statement",
+     "v": "",
      "cid": 3,
      "id": ""
     },
     {
-     "c": "steps",
+     "c": "reasons",
      "v": "",
      "cid": 4,
      "id": ""
     },
     {
-     "c": "photo-band",
+     "c": "split-reveal",
      "v": "",
      "cid": 5,
      "id": ""
     },
     {
-     "c": "stats",
-     "v": "tiles",
+     "c": "experience-bento",
+     "v": "",
      "cid": 6,
      "id": ""
     },
     {
-     "c": "cards",
+     "c": "section-head",
      "v": "",
      "cid": 7,
      "id": ""
     },
     {
-     "c": "section-head",
+     "c": "cta-band",
      "v": "",
      "cid": 8,
      "id": ""
     },
     {
-     "c": "cta-band",
+     "c": "compact-map",
      "v": "",
      "cid": 9,
-     "id": ""
+     "id": "compact-city"
     },
     {
-     "c": "map",
+     "c": "flight-map",
      "v": "",
      "cid": 10,
      "id": ""
     },
     {
-     "c": "flight-map",
+     "c": "section-head",
      "v": "",
      "cid": 11,
      "id": ""
     },
     {
-     "c": "section-head",
-     "v": "",
-     "cid": 12,
-     "id": ""
-    },
-    {
      "c": "split",
      "v": "flat",
-     "cid": 13,
+     "cid": 12,
      "id": ""
     },
     {
      "c": "finder",
      "v": "",
-     "cid": 14,
+     "cid": 13,
      "id": ""
     },
     {
      "c": "panels",
      "v": "",
-     "cid": 15,
+     "cid": 14,
      "id": ""
     },
     {
      "c": "list-feature",
      "v": "",
-     "cid": 16,
+     "cid": 15,
      "id": ""
+    },
+    {
+     "c": "planner-support",
+     "v": "",
+     "cid": 16,
+     "id": "planning-support"
     },
     {
      "c": "cards",
@@ -331,51 +331,33 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "quote",
+     "c": "newsletter",
      "v": "",
      "cid": 18,
      "id": ""
     },
     {
-     "c": "cards",
+     "c": "enquiry",
      "v": "",
      "cid": 19,
      "id": ""
     },
     {
-     "c": "faq",
+     "c": "ack",
      "v": "",
      "cid": 20,
      "id": ""
     },
     {
-     "c": "newsletter",
+     "c": "partners",
      "v": "",
      "cid": 21,
      "id": ""
     },
     {
-     "c": "enquiry",
-     "v": "",
-     "cid": 22,
-     "id": ""
-    },
-    {
-     "c": "ack",
-     "v": "",
-     "cid": 23,
-     "id": ""
-    },
-    {
-     "c": "partners",
-     "v": "",
-     "cid": 24,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 25,
+     "cid": 22,
      "id": ""
     }
    ]
@@ -5239,6 +5221,36 @@ window.CCC_MANIFEST = {
    "name": "Resource tiles",
    "elementor": "Container with grouped Icon Box widgets (whole box linked); feature tiles on navy",
    "notes": "Grouped icon tiles: a small group heading, then linked tiles with icon, title, text and arrow link. Feature tiles are navy."
+  },
+  "hero-statement": {
+   "name": "Statement hero",
+   "elementor": "Container (background image, Motion Effects > Vertical) + centred Heading + Text + Buttons + 4 Counter widgets in glass Containers",
+   "notes": "Centred two-line H1 with an aqua second line over a slow-moving aerial, with a glass stat strip that counts up."
+  },
+  "reasons": {
+   "name": "Reasons with counter",
+   "elementor": "Container (2 columns): left column Sticky (top, offset 130) with a big number; right column 4 Containers (Image + Heading + Text + badge). Small JS updates the number",
+   "notes": "Four reasons. A large 01 to 04 counter and progress bar stay in view and tick over as each reason card lifts into focus."
+  },
+  "split-reveal": {
+   "name": "Split reveal",
+   "elementor": "Two half-width Containers with background images inside a full-width Container; Motion Effects > Horizontal on each half; centred glass Container with Heading, Counters and Button",
+   "notes": "Rainforest and Reef photos sit together, then part as you scroll to reveal a glass card with the destination story and stats. Stacks on mobile."
+  },
+  "experience-bento": {
+   "name": "Experience bento",
+   "elementor": "Grid Container (3 columns, 2 rows) of background-image Containers with Motion Effects > Vertical; chips row below",
+   "notes": "Large and small photo tiles whose photos drift inside their frames, with an \"Also on the doorstep\" chip row."
+  },
+  "compact-map": {
+   "name": "Compact city map",
+   "elementor": "HTML widget (image, hotspots, popup card and script). Data per place lives in data- attributes so it can come from a CPT later",
+   "notes": "Aerial map of central Cairns. Click a place: the map zooms in, a dashed route runs from the Centre and a card shows the photo and travel time. Category filters. Mobile: card shows under the map."
+  },
+  "planner-support": {
+   "name": "Planner support, quote and FAQ",
+   "elementor": "Container: 2 teal Icon Box cards + Testimonial/Blockquote + Accordion (FAQ schema on)",
+   "notes": "Two support cards, a large centred client quote and a planner FAQ. Outputs FAQPage structured data."
   }
  },
  "tokens": {
@@ -6165,622 +6177,550 @@ window.CCC_MANIFEST = {
    },
    "plan/why-cairns": {
     "d": {
-     "h": 10418,
+     "h": 11877,
      "boxes": [
       {
        "cid": 1,
        "c": "header",
        "y": 0,
-       "h": 106
+       "h": 140
       },
       {
        "cid": 2,
        "c": "breadcrumb",
-       "y": 106,
-       "h": 34
+       "y": 140,
+       "h": 42
       },
       {
        "cid": 3,
-       "c": "hero",
+       "c": "hero-statement",
        "y": 140,
-       "h": 514
+       "h": 920
       },
       {
        "cid": 4,
-       "c": "steps",
-       "y": 654,
-       "h": 618
+       "c": "reasons",
+       "y": 1060,
+       "h": 1362
       },
       {
        "cid": 5,
-       "c": "photo-band",
-       "y": 1304,
-       "h": 480
+       "c": "split-reveal",
+       "y": 2422,
+       "h": 900
       },
       {
        "cid": 6,
-       "c": "stats",
-       "y": 1816,
-       "h": 236
+       "c": "experience-bento",
+       "y": 3322,
+       "h": 922
       },
       {
        "cid": 7,
-       "c": "cards",
-       "y": 2052,
-       "h": 739
+       "c": "section-head",
+       "y": 4244,
+       "h": 163
       },
       {
        "cid": 8,
-       "c": "section-head",
-       "y": 2791,
-       "h": 163
-      },
-      {
-       "cid": 9,
        "c": "cta-band",
-       "y": 2978,
+       "y": 4432,
        "h": 442
       },
       {
-       "cid": 10,
-       "c": "map",
-       "y": 3421,
-       "h": 1189
+       "cid": 9,
+       "c": "compact-map",
+       "y": 4874,
+       "h": 1122
       },
       {
-       "cid": 11,
+       "cid": 10,
        "c": "flight-map",
-       "y": 4610,
+       "y": 5996,
        "h": 552
       },
       {
-       "cid": 12,
+       "cid": 11,
        "c": "section-head",
-       "y": 5162,
+       "y": 6548,
        "h": 163
       },
       {
-       "cid": 13,
+       "cid": 12,
        "c": "split",
-       "y": 5349,
+       "y": 6735,
        "h": 404
       },
       {
-       "cid": 14,
+       "cid": 13,
        "c": "finder",
-       "y": 5753,
+       "y": 7139,
        "h": 679
       },
       {
-       "cid": 15,
+       "cid": 14,
        "c": "panels",
-       "y": 6432,
+       "y": 7818,
        "h": 542
       },
       {
-       "cid": 16,
+       "cid": 15,
        "c": "list-feature",
-       "y": 6974,
+       "y": 8359,
        "h": 508
+      },
+      {
+       "cid": 16,
+       "c": "planner-support",
+       "y": 8868,
+       "h": 1079
       },
       {
        "cid": 17,
        "c": "cards",
-       "y": 7514,
-       "h": 349
-      },
-      {
-       "cid": 18,
-       "c": "quote",
-       "y": 7896,
-       "h": 196
-      },
-      {
-       "cid": 19,
-       "c": "cards",
-       "y": 8092,
+       "y": 9947,
        "h": 270
       },
       {
-       "cid": 20,
-       "c": "faq",
-       "y": 8361,
-       "h": 437
-      },
-      {
-       "cid": 21,
+       "cid": 18,
        "c": "newsletter",
-       "y": 8832,
+       "y": 10250,
        "h": 175
       },
       {
-       "cid": 22,
+       "cid": 19,
        "c": "enquiry",
-       "y": 9006,
-       "h": 550
+       "y": 10424,
+       "h": 585
       },
       {
-       "cid": 23,
+       "cid": 20,
        "c": "ack",
-       "y": 9557,
+       "y": 11010,
        "h": 162
       },
       {
-       "cid": 24,
+       "cid": 21,
        "c": "partners",
-       "y": 9719,
+       "y": 11172,
        "h": 112
       },
       {
-       "cid": 25,
+       "cid": 22,
        "c": "footer",
-       "y": 9831,
-       "h": 587
+       "y": 11284,
+       "h": 593
       }
      ]
     },
     "x": {
-     "h": 10442,
+     "h": 11999,
      "boxes": [
       {
        "cid": 1,
        "c": "header",
        "y": 0,
-       "h": 96
+       "h": 130
       },
       {
        "cid": 2,
        "c": "breadcrumb",
-       "y": 96,
-       "h": 34
+       "y": 130,
+       "h": 42
       },
       {
        "cid": 3,
-       "c": "hero",
+       "c": "hero-statement",
        "y": 130,
-       "h": 514
+       "h": 920
       },
       {
        "cid": 4,
-       "c": "steps",
-       "y": 644,
-       "h": 643
+       "c": "reasons",
+       "y": 1050,
+       "h": 1444
       },
       {
        "cid": 5,
-       "c": "photo-band",
-       "y": 1319,
-       "h": 480
+       "c": "split-reveal",
+       "y": 2494,
+       "h": 900
       },
       {
        "cid": 6,
-       "c": "stats",
-       "y": 1831,
-       "h": 236
+       "c": "experience-bento",
+       "y": 3394,
+       "h": 922
       },
       {
        "cid": 7,
-       "c": "cards",
-       "y": 2067,
-       "h": 739
+       "c": "section-head",
+       "y": 4316,
+       "h": 163
       },
       {
        "cid": 8,
-       "c": "section-head",
-       "y": 2806,
-       "h": 163
-      },
-      {
-       "cid": 9,
        "c": "cta-band",
-       "y": 2993,
+       "y": 4504,
        "h": 503
       },
       {
-       "cid": 10,
-       "c": "map",
-       "y": 3496,
-       "h": 1065
+       "cid": 9,
+       "c": "compact-map",
+       "y": 5007,
+       "h": 1037
       },
       {
-       "cid": 11,
+       "cid": 10,
        "c": "flight-map",
-       "y": 4561,
+       "y": 6044,
        "h": 552
       },
       {
-       "cid": 12,
+       "cid": 11,
        "c": "section-head",
-       "y": 5113,
+       "y": 6596,
        "h": 163
       },
       {
-       "cid": 13,
+       "cid": 12,
        "c": "split",
-       "y": 5301,
+       "y": 6784,
        "h": 413
       },
       {
-       "cid": 14,
+       "cid": 13,
        "c": "finder",
-       "y": 5713,
+       "y": 7196,
        "h": 679
       },
       {
-       "cid": 15,
+       "cid": 14,
        "c": "panels",
-       "y": 6392,
+       "y": 7875,
        "h": 542
       },
       {
-       "cid": 16,
+       "cid": 15,
        "c": "list-feature",
-       "y": 6934,
+       "y": 8417,
        "h": 508
+      },
+      {
+       "cid": 16,
+       "c": "planner-support",
+       "y": 8925,
+       "h": 1079
       },
       {
        "cid": 17,
        "c": "cards",
-       "y": 7474,
-       "h": 349
-      },
-      {
-       "cid": 18,
-       "c": "quote",
-       "y": 7855,
-       "h": 196
-      },
-      {
-       "cid": 19,
-       "c": "cards",
-       "y": 8051,
+       "y": 10004,
        "h": 334
       },
       {
-       "cid": 20,
-       "c": "faq",
-       "y": 8386,
-       "h": 437
-      },
-      {
-       "cid": 21,
+       "cid": 18,
        "c": "newsletter",
-       "y": 8856,
+       "y": 10372,
        "h": 175
       },
       {
-       "cid": 22,
+       "cid": 19,
        "c": "enquiry",
-       "y": 9031,
-       "h": 550
+       "y": 10546,
+       "h": 585
       },
       {
-       "cid": 23,
+       "cid": 20,
        "c": "ack",
-       "y": 9581,
+       "y": 11132,
        "h": 162
       },
       {
-       "cid": 24,
+       "cid": 21,
        "c": "partners",
-       "y": 9743,
+       "y": 11294,
        "h": 112
       },
       {
-       "cid": 25,
+       "cid": 22,
        "c": "footer",
-       "y": 9856,
-       "h": 587
+       "y": 11406,
+       "h": 593
       }
      ]
     },
     "t": {
-     "h": 10551,
+     "h": 12913,
      "boxes": [
       {
        "cid": 1,
        "c": "header",
        "y": 0,
-       "h": 81
+       "h": 105
       },
       {
        "cid": 2,
        "c": "breadcrumb",
-       "y": 81,
-       "h": 34
+       "y": 105,
+       "h": 42
       },
       {
        "cid": 3,
-       "c": "hero",
-       "y": 115,
-       "h": 498
+       "c": "hero-statement",
+       "y": 105,
+       "h": 1000
       },
       {
        "cid": 4,
-       "c": "steps",
-       "y": 612,
-       "h": 629
+       "c": "reasons",
+       "y": 1105,
+       "h": 2004
       },
       {
        "cid": 5,
-       "c": "photo-band",
-       "y": 1270,
-       "h": 480
+       "c": "split-reveal",
+       "y": 3109,
+       "h": 900
       },
       {
        "cid": 6,
-       "c": "stats",
-       "y": 1778,
-       "h": 222
+       "c": "experience-bento",
+       "y": 4009,
+       "h": 932
       },
       {
        "cid": 7,
-       "c": "cards",
-       "y": 1999,
-       "h": 731
+       "c": "section-head",
+       "y": 4941,
+       "h": 149
       },
       {
        "cid": 8,
-       "c": "section-head",
-       "y": 2731,
-       "h": 149
-      },
-      {
-       "cid": 9,
        "c": "cta-band",
-       "y": 2904,
+       "y": 5115,
        "h": 485
       },
       {
-       "cid": 10,
-       "c": "map",
-       "y": 3389,
-       "h": 1016
+       "cid": 9,
+       "c": "compact-map",
+       "y": 5600,
+       "h": 1074
       },
       {
-       "cid": 11,
+       "cid": 10,
        "c": "flight-map",
-       "y": 4406,
+       "y": 6674,
        "h": 690
       },
       {
-       "cid": 12,
+       "cid": 11,
        "c": "section-head",
-       "y": 5096,
+       "y": 7364,
        "h": 149
       },
       {
-       "cid": 13,
+       "cid": 12,
        "c": "split",
-       "y": 5269,
+       "y": 7538,
        "h": 398
       },
       {
-       "cid": 14,
+       "cid": 13,
        "c": "finder",
-       "y": 5667,
+       "y": 7936,
        "h": 665
       },
       {
-       "cid": 15,
+       "cid": 14,
        "c": "panels",
-       "y": 6332,
+       "y": 8601,
        "h": 528
       },
       {
-       "cid": 16,
+       "cid": 15,
        "c": "list-feature",
-       "y": 6860,
+       "y": 9129,
        "h": 789
+      },
+      {
+       "cid": 16,
+       "c": "planner-support",
+       "y": 9917,
+       "h": 1057
       },
       {
        "cid": 17,
        "c": "cards",
-       "y": 7677,
-       "h": 327
-      },
-      {
-       "cid": 18,
-       "c": "quote",
-       "y": 8032,
-       "h": 188
-      },
-      {
-       "cid": 19,
-       "c": "cards",
-       "y": 8220,
+       "y": 10974,
        "h": 326
       },
       {
-       "cid": 20,
-       "c": "faq",
-       "y": 8547,
-       "h": 423
-      },
-      {
-       "cid": 21,
+       "cid": 18,
        "c": "newsletter",
-       "y": 9003,
+       "y": 11334,
        "h": 167
       },
       {
-       "cid": 22,
+       "cid": 19,
        "c": "enquiry",
-       "y": 9170,
-       "h": 520
+       "y": 11501,
+       "h": 545
       },
       {
-       "cid": 23,
+       "cid": 20,
        "c": "ack",
-       "y": 9689,
+       "y": 12046,
        "h": 162
       },
       {
-       "cid": 24,
+       "cid": 21,
        "c": "partners",
-       "y": 9852,
+       "y": 12208,
        "h": 112
       },
       {
-       "cid": 25,
+       "cid": 22,
        "c": "footer",
-       "y": 9964,
-       "h": 587
+       "y": 12320,
+       "h": 593
       }
      ]
     },
     "m": {
-     "h": 15497,
+     "h": 16875,
      "boxes": [
       {
        "cid": 1,
        "c": "header",
        "y": 0,
-       "h": 81
+       "h": 105
       },
       {
        "cid": 2,
        "c": "breadcrumb",
-       "y": 81,
-       "h": 34
+       "y": 105,
+       "h": 38
       },
       {
        "cid": 3,
-       "c": "hero",
-       "y": 115,
-       "h": 717
+       "c": "hero-statement",
+       "y": 105,
+       "h": 866
       },
       {
        "cid": 4,
-       "c": "steps",
-       "y": 831,
-       "h": 938
+       "c": "reasons",
+       "y": 970,
+       "h": 1987
       },
       {
        "cid": 5,
-       "c": "photo-band",
-       "y": 1791,
-       "h": 480
+       "c": "split-reveal",
+       "y": 2957,
+       "h": 976
       },
       {
        "cid": 6,
-       "c": "stats",
-       "y": 2293,
-       "h": 441
+       "c": "experience-bento",
+       "y": 3933,
+       "h": 1576
       },
       {
        "cid": 7,
-       "c": "cards",
-       "y": 2735,
-       "h": 1315
-      },
-      {
-       "cid": 8,
        "c": "section-head",
-       "y": 4049,
+       "y": 5509,
        "h": 182
       },
       {
-       "cid": 9,
+       "cid": 8,
        "c": "cta-band",
-       "y": 4256,
+       "y": 5715,
        "h": 852
       },
       {
-       "cid": 10,
-       "c": "map",
-       "y": 5107,
-       "h": 896
+       "cid": 9,
+       "c": "compact-map",
+       "y": 6567,
+       "h": 864
       },
       {
-       "cid": 11,
+       "cid": 10,
        "c": "flight-map",
-       "y": 6004,
+       "y": 7431,
        "h": 924
       },
       {
-       "cid": 12,
+       "cid": 11,
        "c": "section-head",
-       "y": 6927,
+       "y": 8355,
        "h": 157
       },
       {
-       "cid": 13,
+       "cid": 12,
        "c": "split",
-       "y": 7109,
+       "y": 8536,
        "h": 819
       },
       {
-       "cid": 14,
+       "cid": 13,
        "c": "finder",
-       "y": 7928,
+       "y": 9355,
        "h": 1252
       },
       {
-       "cid": 15,
+       "cid": 14,
        "c": "panels",
-       "y": 9180,
+       "y": 10607,
        "h": 859
       },
       {
-       "cid": 16,
+       "cid": 15,
        "c": "list-feature",
-       "y": 10038,
+       "y": 11466,
        "h": 848
+      },
+      {
+       "cid": 16,
+       "c": "planner-support",
+       "y": 12313,
+       "h": 1278
       },
       {
        "cid": 17,
        "c": "cards",
-       "y": 10908,
-       "h": 512
-      },
-      {
-       "cid": 18,
-       "c": "quote",
-       "y": 11442,
-       "h": 310
-      },
-      {
-       "cid": 19,
-       "c": "cards",
-       "y": 11752,
+       "y": 13591,
        "h": 426
       },
       {
-       "cid": 20,
-       "c": "faq",
-       "y": 12178,
-       "h": 454
-      },
-      {
-       "cid": 21,
+       "cid": 18,
        "c": "newsletter",
-       "y": 12685,
+       "y": 14069,
        "h": 225
       },
       {
-       "cid": 22,
+       "cid": 19,
        "c": "enquiry",
-       "y": 12909,
-       "h": 803
+       "y": 14294,
+       "h": 790
       },
       {
-       "cid": 23,
+       "cid": 20,
        "c": "ack",
-       "y": 13712,
+       "y": 15084,
        "h": 232
       },
       {
-       "cid": 24,
+       "cid": 21,
        "c": "partners",
-       "y": 13944,
+       "y": 15316,
        "h": 256
       },
       {
-       "cid": 25,
+       "cid": 22,
        "c": "footer",
-       "y": 14200,
-       "h": 1297
+       "y": 15572,
+       "h": 1303
       }
      ]
     }
@@ -24422,6 +24362,10 @@ window.CCC_MANIFEST = {
    "CCC_plan_concept_v7": [
     1086,
     7248
+   ],
+   "CCC_why_cairns_concept_v26": [
+    1086,
+    11958
    ]
   }
  }

@@ -1066,3 +1066,101 @@ def resource_tiles(groups, title, intro=None, label=None, id=None):
             f'<h4>{t(it["title"])}</h4><p>{t(it["text"])}</p><span class="c-link-arrow">{t(it["link"][0])}{A}</span></a>' for it in items)
         out += f'<div class="c-resource-tiles__group"><h3>{t(gt)}</h3><div class="c-resource-tiles__grid" style="--cols:{cols}">{tiles}</div></div>'
     return section('resource-tiles', head(title, intro, label=label, id=id) + out)
+
+
+# ==========================================================================
+# Experiential Why Cairns components (Dec 2026)
+# hero-statement, reasons, split-reveal, experience-bento, compact-map
+# Motion: assets/js/site.js block 9. All content renders without JS and
+# every effect is off under prefers-reduced-motion.
+# ==========================================================================
+COMPONENTS.update({
+  'hero-statement':   ('Statement hero', 'Container (background image, Motion Effects > Vertical) + centred Heading + Text + Buttons + 4 Counter widgets in glass Containers',
+                       'Centred two-line H1 with an aqua second line over a slow-moving aerial, with a glass stat strip that counts up.'),
+  'reasons':          ('Reasons with counter', 'Container (2 columns): left column Sticky (top, offset 130) with a big number; right column 4 Containers (Image + Heading + Text + badge). Small JS updates the number',
+                       'Four reasons. A large 01 to 04 counter and progress bar stay in view and tick over as each reason card lifts into focus.'),
+  'split-reveal':     ('Split reveal', 'Two half-width Containers with background images inside a full-width Container; Motion Effects > Horizontal on each half; centred glass Container with Heading, Counters and Button',
+                       'Rainforest and Reef photos sit together, then part as you scroll to reveal a glass card with the destination story and stats. Stacks on mobile.'),
+  'experience-bento': ('Experience bento', 'Grid Container (3 columns, 2 rows) of background-image Containers with Motion Effects > Vertical; chips row below',
+                       'Large and small photo tiles whose photos drift inside their frames, with an "Also on the doorstep" chip row.'),
+  'compact-map':      ('Compact city map', 'HTML widget (image, hotspots, popup card and script). Data per place lives in data- attributes so it can come from a CPT later',
+                       'Aerial map of central Cairns. Click a place: the map zooms in, a dashed route runs from the Centre and a card shows the photo and travel time. Category filters. Mobile: card shows under the map.'),
+})
+
+def hero_statement(title, accent, intro, img_, label, btns, stats_):
+    st = ''.join(f'<div class="c-hero-statement__stat"><b data-count>{t(n)}</b><span>{t(s)}</span></div>' for n, s in stats_)
+    inner = (f'<div class="c-hero-statement__bg">{img(img_, None, eager=True)}</div><div class="c-hero-statement__shade"></div>'
+             f'<div class="l-container c-hero-statement__copy">{pill_label(label, "light")}<h1>{t(title)}<br><em>{t(accent)}</em></h1>'
+             f'<p>{t(intro)}</p>{buttons(btns)}</div>'
+             f'<div class="l-container c-hero-statement__stats">{st}</div>')
+    return section('hero-statement', inner, container=False)
+
+def reasons(items, title, intro=None, label=None, id=None):
+    """items: (img, title, text, proof)."""
+    rows = ''.join(f'<article class="c-reasons__item{" is-active" if i == 0 else ""}">{img(im, "")}<div><h3>{t(a)}</h3><p>{t(b)}</p>'
+                   f'<span class="c-reasons__proof">{t(pr)}</span></div></article>' for i, (im, a, b, pr) in enumerate(items))
+    n = len(items)
+    words = {2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six'}.get(n, str(n))
+    counter = (f'<div class="c-reasons__counter" aria-hidden="true"><div class="c-reasons__big"><span>0</span><em>1</em></div>'
+               f'<div class="c-reasons__of">of {words} reasons</div><div class="c-reasons__bar"><i style="width:{100 / n:.0f}%"></i></div></div>')
+    return section('reasons', head(title, intro, label=label) + f'<div class="c-reasons__grid">{counter}<div class="c-reasons__list">{rows}</div></div>', id=id)
+
+def split_reveal(left, right, title, text, stats_, btn_, label=None, id=None):
+    """left/right: (img, caption)."""
+    halves = ''.join(f'<div class="c-split-reveal__half c-split-reveal__half--{side}">{img(im, "")}<span>{t(cap)}</span></div>'
+                     for side, (im, cap) in (('l', left), ('r', right)))
+    st = ''.join(f'<div><b data-count>{t(n)}</b><span>{t(s)}</span></div>' for n, s in stats_)
+    card = (f'<div class="c-split-reveal__card">{pill_label(label, "light")}<h2>{t(title)}</h2><p>{t(text)}</p>'
+            f'<div class="c-split-reveal__stats">{st}</div>{btn(btn_[0], btn_[1], "light")}</div>')
+    return section('split-reveal', halves + card, container=False, id=id)
+
+def experience_bento(items, title, intro=None, also_label=None, also_items=None, link_=None, label=None, id=None):
+    """items: 4 x (img, badge, title). First is the large tile, second the tall one."""
+    tiles = ''.join(f'<div class="c-experience-bento__tile c-experience-bento__tile--{i + 1}">{img(im, "")}<div><span>{t(b)}</span><h3>{t(a)}</h3></div></div>'
+                    for i, (im, b, a) in enumerate(items))
+    also = ''
+    if also_items:
+        also = (f'<div class="c-experience-bento__also"><b>{t(also_label)}</b>' + ''.join(f'<span>{t(x)}</span>' for x in also_items)
+                + (link(*link_) if link_ else '') + '</div>')
+    return section('experience-bento', head(title, intro, label=label) + f'<div class="c-experience-bento__grid">{tiles}</div>{also}', id=id)
+
+def compact_map(image, centre, places, cats, legend, title, intro=None, label=None, id='compact-city', alt=''):
+    """places: (name, category, label_x, label_y, place_x, place_y, photo or 'ph', travel, blurb); coords in % of the map.
+    centre: (x, y) of the Convention Centre pin."""
+    cx, cy = centre
+    hs = ''.join(f'<button type="button" class="c-compact-map__poi" data-i="{i}" data-cat="{attr(c)}" data-x="{px}" data-y="{py}" '
+                 f'data-name="{attr(n)}" data-time="{attr(tr)}" data-text="{attr(b)}" aria-label="{attr(n)}" style="left:{lx}%;top:{ly}%;width:{max(8, len(n) * .85):.1f}%"></button>'
+                 f'<span class="c-compact-map__dot" style="left:{px}%;top:{py}%"></span>' for i, (n, c, lx, ly, px, py, ph, tr, b) in enumerate(places))
+    pre = '<div class="c-compact-map__pre" hidden>' + ''.join(img(p[6], '') if p[6] != 'ph' else '<img alt="">' for p in places) + '</div>'
+    chips = ''.join(f'<button type="button" class="{"is-active" if k == 0 else ""}" data-filter="{attr(x)}">{t(x)}</button>' for k, x in enumerate(cats))
+    route = (f'<svg class="c-compact-map__route" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true">'
+             f'<path d="M{cx},{cy * .5625} L{cx},{cy * .5625}" vector-effect="non-scaling-stroke"/></svg>')
+    card = ('<div class="c-compact-map__card" aria-live="polite"><button type="button" class="c-compact-map__close" aria-label="Close">&times;</button>'
+            '<div class="c-compact-map__photo"></div><div class="c-compact-map__body"><span class="c-compact-map__cat"></span><h3></h3>'
+            '<div class="c-compact-map__time"><b></b><span>from Cairns Convention Centre</span></div><p></p></div></div>')
+    leg = ''.join(f'<div><b>{t(a)}</b><span>{t(b)}</span></div>' for a, b in legend)
+    inner = (head(title, intro, label=label) + f'<div class="c-compact-map__filters" role="group" aria-label="Filter places">{chips}</div>'
+             f'<div class="c-compact-map__map"><div class="c-compact-map__zoom" data-cx="{cx}" data-cy="{cy}">{img(image, alt, "c-compact-map__img")}{route}{hs}'
+             f'<span class="c-compact-map__centre" style="left:{cx}%;top:{cy}%"><i></i></span></div>'
+             f'<div class="c-compact-map__hint">Click a place to explore</div>{card}<button type="button" class="c-compact-map__reset">Back to full map</button>{pre}</div>'
+             f'<div class="c-compact-map__legend">{leg}</div>')
+    return section('compact-map', inner, id=id)
+
+
+# Planner support, quote and FAQ. SKIP this file if _build/ccc.py already has `def planner_support` (the Plan kit adds it).
+COMPONENTS['planner-support'] = ('Planner support, quote and FAQ', 'Container: 2 teal Icon Box cards + Testimonial/Blockquote + Accordion (FAQ schema on)',
+                                 'Two support cards, a large centred client quote and a planner FAQ. Outputs FAQPage structured data.')
+
+def planner_support(cards_, quote_, faqs, title, label=None, faq_title='Planner questions', id=None):
+    """cards_: [(title, meta, text, (label, href))]. quote_: (text, cite). faqs: [(q, a)]."""
+    import json, re as _re
+    cs = ''.join(f'<div class="c-support__card"><h3>{t(a)}</h3><div class="c-support__meta">{t(m)}</div><p>{t(x)}</p>{link(*l)}</div>' for a, m, x, l in cards_)
+    q = f'<figure class="c-support__quote"><blockquote>&ldquo;{t(quote_[0])}&rdquo;</blockquote><figcaption>{t(quote_[1])}</figcaption></figure>'
+    rows = ''.join(f'<details{" open" if i == 0 else ""}><summary>{t(a)}</summary><p>{t(b)}</p></details>' for i, (a, b) in enumerate(faqs))
+    plain = lambda s: _re.sub(r'<[^>]+>', '', s).replace('&amp;', '&').replace('&rsquo;', "'")
+    # structured data only for confirmed answers (anything still in [brackets] is left out)
+    qa = [{'@type': 'Question', 'name': plain(a), 'acceptedAnswer': {'@type': 'Answer', 'text': plain(b)}} for a, b in faqs if '[' not in b]
+    ld = f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qa})}</script>' if qa else ''
+    inner = (head(title, label=label) + f'<div class="c-support__grid">{cs}</div>{q}'
+             f'<div class="c-support__faq"><h3>{t(faq_title)}</h3>{rows}</div>{ld}')
+    return section('planner-support', inner, id=id)

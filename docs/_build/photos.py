@@ -7,7 +7,7 @@ ccc.ALT.update({
  'drinks-cocktails': 'Row of colourful cocktails', 'exhibition-visitors': 'Visitors at an exhibition stand',
  'meeting-presenter': 'Presenter speaking to a meeting room', 'poster-ten-tenors': 'The Ten Tenors event poster',
  'room-pre-function': 'Empty pre-function space with feature carpet and long windows', 'auditorium-audience': 'Audience seated in the tiered auditorium',
- 'food-plated-entree': 'Plated entree with tomato and herb oil', 'cairns-marina-aerial': 'Aerial view of the Cairns marina and city',
+ 'food-plated-entree': 'Plated entree with tomato and herb oil', 'cairns-marina-aerial': 'Aerial view of the Cairns marina and city', 'compact-city-map': 'Aerial map of central Cairns showing the Convention Centre, Esplanade, marina, hotels and attractions',
  'reef-turtle': 'Turtle swimming over coral on the Great Barrier Reef', 'cairns-esplanade-aerial': 'Aerial view of the Cairns Esplanade and coastline',
  'conference-panel': 'Panel discussion on stage in front of a whale backdrop', 'esplanade-sculptures-sunset': 'Esplanade bird sculptures at sunset',
  'industry-aviation': 'Aviation engineer working on an aircraft engine', 'esplanade-lagoon': 'Cairns Esplanade lagoon and sculptures',

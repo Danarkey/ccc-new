@@ -7,6 +7,7 @@
    5. Space finder slider      -> custom code or a filter plugin (flagged for the build)
    6. Homepage scroll reveal   -> Motion Effects > Entrance animation
    7. Experiential components (Plan) -> Motion Effects + small HTML widget (picker, chapter bar)
+   8. Experiential components (Why Cairns) -> Motion Effects + HTML widgets (reasons counter, split reveal, map)
    Accordions use native <details>, so they need no script. */
 (function () {
   'use strict';
@@ -264,4 +265,125 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { frame(); ticking = false; }); } }, { passive: true });
   window.addEventListener('resize', frame);
   frame();
+})();
+
+// 8. Experiential Why Cairns components: statement hero, reasons counter,
+//    split reveal, experience bento, compact city map.
+//    Elementor: Motion Effects covers the parallax; the reasons counter,
+//    split reveal and map each need their part of this as an HTML widget.
+(function () {
+  'use strict';
+  var D = document;
+  if (!D.querySelector('.c-hero-statement, .c-reasons, .c-split-reveal, .c-experience-bento, .c-compact-map')) return;
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.webdriver;  // no motion in automated screenshots (canvas thumbnails)
+  var mob = window.matchMedia('(max-width: 767px)');
+  function $$(s, c) { return Array.prototype.slice.call((c || D).querySelectorAll(s)); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function prog(el) { var r = el.getBoundingClientRect(), vh = window.innerHeight; return (vh - r.top) / (vh + r.height); }
+  if (!RM) D.documentElement.classList.add('has-motion');
+
+  // Reveal on scroll
+  var rv = $$('.c-hero-statement__copy > *, .c-hero-statement__stat, .c-reasons .c-section-head > div, .c-experience-bento .c-section-head > div, .c-experience-bento__tile, .c-experience-bento__also, .c-compact-map .c-section-head > div, .c-compact-map__legend > div');
+  var io = null;
+  if (!RM && 'IntersectionObserver' in window) {
+    io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+    rv.forEach(function (el) {
+      if (el.classList.contains('u-reveal')) return;
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.classList.add('u-reveal'); el.style.transitionDelay = (Math.min(i, 6) * 80) + 'ms'; io.observe(el);
+    });
+  }
+
+  // Count-ups (skips anything with [placeholders] and years)
+  function countUp(el) {
+    var txt = el.textContent, m = txt.match(/[\d,]+/);
+    if (!m || txt.indexOf('[') >= 0 || /^\d{4}/.test(m[0])) return;
+    var target = parseInt(m[0].replace(/,/g, ''), 10), pre = txt.slice(0, m.index), post = txt.slice(m.index + m[0].length), st = null;
+    function step(ts) { if (!st) st = ts; var k = clamp((ts - st) / 1500, 0, 1); k = 1 - Math.pow(1 - k, 3); el.textContent = pre + Math.round(target * k).toLocaleString('en-AU') + post; if (k < 1) requestAnimationFrame(step); }
+    el.textContent = pre + '0' + post; requestAnimationFrame(step);
+  }
+  if (!RM && 'IntersectionObserver' in window) {
+    var co = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); co.unobserve(e.target); } }); }, { threshold: 0.6 });
+    $$('[data-count]').forEach(function (b) { co.observe(b); });
+  }
+
+  // Reasons counter
+  var rs = $$('.c-reasons').map(function (sec) {
+    var items = $$('.c-reasons__item', sec), big = sec.querySelector('.c-reasons__big em'), bar = sec.querySelector('.c-reasons__bar i'), cur = 0;
+    return function () {
+      var vh = window.innerHeight, best = 0, bd = 1e9;
+      items.forEach(function (r, i) { var b = r.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - vh * 0.45); if (d < bd) { bd = d; best = i; } });
+      if (best === cur) return; cur = best;
+      items.forEach(function (r, i) { r.classList.toggle('is-active', i === best); });
+      if (big) big.textContent = best + 1;
+      if (bar) bar.style.width = ((best + 1) / items.length * 100) + '%';
+    };
+  });
+
+  var hero = D.querySelector('.c-hero-statement'), hbg = hero && hero.querySelector('.c-hero-statement__bg'), hcopy = hero && hero.querySelector('.c-hero-statement__copy');
+  var splits = $$('.c-split-reveal');
+
+  function frame() {
+    var y = window.scrollY, vh = window.innerHeight;
+    rs.forEach(function (f) { f(); });
+    if (RM) return;
+    if (hero && y < vh * 1.5) {
+      hbg.style.transform = 'translate3d(0,' + (y * 0.4) + 'px,0) scale(1.08)';
+      hcopy.style.transform = 'translate3d(0,' + (-y * 0.15) + 'px,0)';
+      hcopy.style.opacity = clamp(1 - y / (vh * 0.7), 0, 1);
+    }
+    if (!mob.matches) splits.forEach(function (sp) {
+      var r = sp.getBoundingClientRect(), p = clamp((vh * 0.95 - r.top) / (r.height * 0.75), 0, 1), gap = (1 - p) * 14;
+      var l = sp.querySelector('.c-split-reveal__half--l'), rt = sp.querySelector('.c-split-reveal__half--r'), card = sp.querySelector('.c-split-reveal__card');
+      l.style.transform = 'translate3d(' + (-gap) + '%,0,0)'; rt.style.transform = 'translate3d(' + gap + '%,0,0)';
+      [l, rt].forEach(function (h) { h.querySelector('img').style.transform = 'scale(' + (1.25 - p * 0.15) + ')'; });
+      var c = clamp((p - 0.35) * 2.5, 0, 1);
+      card.style.opacity = c; card.style.transform = 'translate(-50%,-50%) scale(' + (0.9 + c * 0.1) + ')';
+    });
+    $$('.c-experience-bento__tile img').forEach(function (im) { im.style.transform = 'translate3d(0,' + ((prog(im.parentNode) - 0.5) * -60) + 'px,0)'; });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { frame(); ticking = false; }); } }, { passive: true });
+  window.addEventListener('resize', frame); frame();
+
+  // Compact city map: click a place to zoom, draw the route and show the card
+  $$('.c-compact-map').forEach(function (sec) {
+    var map = sec.querySelector('.c-compact-map__map'), zoom = map.querySelector('.c-compact-map__zoom'), card = map.querySelector('.c-compact-map__card'),
+        route = map.querySelector('.c-compact-map__route path'), pois = $$('.c-compact-map__poi', map), dots = $$('.c-compact-map__dot', map),
+        pics = $$('.c-compact-map__pre img', map), cx = parseFloat(zoom.getAttribute('data-cx')), cy = parseFloat(zoom.getAttribute('data-cy'));
+    function select(i) {
+      var p = pois[i], px = parseFloat(p.getAttribute('data-x')), py = parseFloat(p.getAttribute('data-y'));
+      pois.forEach(function (x, k) { x.classList.toggle('is-active', k === i); }); dots.forEach(function (x, k) { x.classList.toggle('is-active', k === i); });
+      if (!mob.matches) {
+        var mx = (px + cx) / 2, my = (py + cy) / 2, sx = Math.abs(px - cx), sy = Math.abs(py - cy);
+        var s = Math.max(1.1, Math.min(2.6, Math.min(54 / Math.max(sx, 8), 80 / Math.max(sy, 8))));
+        var tx = Math.min(0, Math.max(100 - 100 * s, 31 - mx * s)), ty = Math.min(0, Math.max(100 - 100 * s, 50 - my * s));
+        zoom.style.transform = 'translate(' + tx + '%,' + ty + '%) scale(' + s + ')';
+      }
+      route.setAttribute('d', 'M' + cx + ',' + (cy * 0.5625) + ' L' + px + ',' + (py * 0.5625));
+      card.querySelector('.c-compact-map__cat').textContent = p.getAttribute('data-cat');
+      card.querySelector('h3').textContent = p.getAttribute('data-name');
+      card.querySelector('.c-compact-map__time b').textContent = p.getAttribute('data-time');
+      card.querySelector('.c-compact-map__body p').textContent = p.getAttribute('data-text');
+      var src = pics[i] && pics[i].getAttribute('src');
+      card.querySelector('.c-compact-map__photo').innerHTML = src ? '<img src="' + src + '" alt="">' : '<div class="c-ph">[Photo to come]</div>';
+      map.classList.add('is-zoomed');
+    }
+    function reset() {
+      zoom.style.transform = ''; map.classList.remove('is-zoomed');
+      pois.forEach(function (x) { x.classList.remove('is-active'); }); dots.forEach(function (x) { x.classList.remove('is-active'); });
+    }
+    pois.forEach(function (p, i) { p.addEventListener('click', function () { select(i); }); });
+    map.querySelector('.c-compact-map__close').addEventListener('click', reset);
+    map.querySelector('.c-compact-map__reset').addEventListener('click', reset);
+    D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && map.classList.contains('is-zoomed')) reset(); });
+    var chips = $$('.c-compact-map__filters button', sec);
+    chips.forEach(function (b) {
+      b.addEventListener('click', function () {
+        chips.forEach(function (x) { x.classList.toggle('is-active', x === b); });
+        var f = b.getAttribute('data-filter');
+        pois.forEach(function (p, k) { p.classList.toggle('is-dim', k >= 0 && f !== 'All' && p.getAttribute('data-cat') !== f); });
+      });
+    });
+  });
 })();

@@ -8,7 +8,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 1 | Header | `.c-header` | Theme Builder > Header. Nav Menu widget (dropdowns), Icon widgets, Button | 52 | Global. Search, 360 virtual tour and Google Maps icons sit in line with the menu, then the Contact button. Burger menu below 1024px. |
 | 2 | Breadcrumb | `.c-breadcrumb` | Breadcrumbs widget (Yoast or Rank Math) | 51 | Home > Section > Page |
 | 3 | Homepage video hero | `.c-hero-home` | Container with background video + Heading + Buttons | 2 | Full-bleed. Video, captions and the petal brand graphic still to supply. |
-| 4 | Page hero | `.c-hero` | Container (background image + gradient overlay) + Heading + Buttons. Save as template | 44 | Pill label, two-line H1, intro, orange primary + white outline button. Variant: stats bar overlapping the bottom. |
+| 4 | Page hero | `.c-hero` | Container (background image + gradient overlay) + Heading + Buttons. Save as template | 43 | Pill label, two-line H1, intro, orange primary + white outline button. Variant: stats bar overlapping the bottom. |
 | 5 | Page title | `.c-page-title` | Container + Heading + Text Editor | 7 | For pages that open with a tool or listing instead of a photo hero. |
 | 6 | Jump / tab pills | `.c-jump-pills` | Buttons in a flex container linking to Menu Anchors | 24 | Active pill is solid navy. Scrolls sideways on mobile. |
 | 7 | Section heading | `.c-section-head` | Heading + Text Editor (+ Button as text link) | 5 | H2, one-line intro, optional "View all" link on the right. |
@@ -21,8 +21,8 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 14 | Full-width navy band | `.c-band` | Full-width Container + Heading + Button | 4 | Short call to action across the full page width. |
 | 15 | Teal tip band | `.c-tip-band` | Saved section: Container (teal tint, radius 26) | 16 | Heading and copy left, navy button right. |
 | 16 | Newsletter band | `.c-newsletter` | Saved section: Heading + Text + Button | 13 | "Stay up to date" band with a button to the Newsletters page. |
-| 17 | Numbered rows | `.c-steps` | Container rows: Heading (number) + Heading + Text Editor | 4 | 01 / 02 / 03 reasons or steps. |
-| 18 | Stat / fact tiles | `.c-stats` | Counter widgets in a Grid container | 21 | Variants: tiles, stacked, bar (overlaps the hero), navy. |
+| 17 | Numbered rows | `.c-steps` | Container rows: Heading (number) + Heading + Text Editor | 3 | 01 / 02 / 03 reasons or steps. |
+| 18 | Stat / fact tiles | `.c-stats` | Counter widgets in a Grid container | 20 | Variants: tiles, stacked, bar (overlaps the hero), navy. |
 | 19 | Video | `.c-video` | Video widget (YouTube / Vimeo / self-hosted) | 4 | Poster, play button, title, optional chapter pills. |
 | 20 | 360 tour banner | `.c-tour-banner` | Container (background image) + Heading + Button | 6 | Links to the VR tour. |
 | 21 | Event listing | `.c-events` | Loop Grid on the Events CPT + Taxonomy Filter; calendar needs a plugin (e.g. The Events Calendar) | 2 | Grid / List / Calendar toggle and category filters. |
@@ -30,22 +30,22 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 23 | What's On (homepage) | `.c-whats-on-home` | Container: calendar (plugin) + Loop Grid (4 upcoming) + Button | 2 | Category filters, calendar and event tiles at equal height, a Subscribe button (links to Newsletters) under the calendar and a View all events link under the tiles. |
 | 24 | Enquiry block | `.c-enquiry` | Saved section: full-width Container (background image + overlay, 2 columns) + Form widget (Pro) | 22 | "Bring your event to Cairns." on a darkened Esplanade Lagoon photo , three quick links + "Start your enquiry" form card: Event type (required select) and an Enquire now button. |
 | 25 | Full form | `.c-form` | Form widget (Pro), multi-step | 4 | Contact and sales enquiry pages. |
-| 26 | Accordion / FAQ | `.c-faq` | Accordion widget (uses <details>, FAQ schema on) | 13 | First item open. |
-| 27 | Quote | `.c-quote` | Testimonial widget or Blockquote | 5 | Client quote with attribution. |
+| 26 | Accordion / FAQ | `.c-faq` | Accordion widget (uses <details>, FAQ schema on) | 12 | First item open. |
+| 27 | Quote | `.c-quote` | Testimonial widget or Blockquote | 4 | Client quote with attribution. |
 | 28 | Table | `.c-table` | TablePress shortcode or HTML widget | 5 | Capacity charts and the AV matrix. |
 | 29 | Gallery | `.c-gallery` | Gallery widget (Pro) with lightbox | 5 | One large image + four small. |
 | 30 | Image tiles | `.c-tiles` | Image Box widgets in a Grid container | 7 | Small linked image tiles (Jump to a space). |
 | 31 | Logo grid | `.c-logos` | Image Carousel or Gallery widget | 5 | Client and partner logos. |
 | 32 | List + feature card | `.c-list-feature` | Container (2 columns): Icon List + navy Container | 2 | Numbered list rows beside a case study card. |
 | 33 | News bento | `.c-bento` | Loop Grid (Posts) with a featured Loop Item | 2 | Homepage News & Media. |
-| 34 | Interactive map | `.c-map` | Embed (Google My Maps / Mapbox) or a map plugin. Decide later | 4 | Image with pins, popup card, filters and a legend. |
+| 34 | Interactive map | `.c-map` | Embed (Google My Maps / Mapbox) or a map plugin. Decide later | 3 | Image with pins, popup card, filters and a legend. |
 | 35 | Capacity selector | `.c-capacity` | Tabs widget: one tab per layout (Single template for Rooms CPT, fields from ACF) | 3 | Layout list, seating diagram, guests and area. |
 | 36 | Room browser | `.c-room-browser` | Tabs widget with a Loop Item per room | 2 | Space pills, photo, specs, capacities. |
 | 37 | Space finder | `.c-finder` | Custom code (small JS) or a filter plugin. Flag for the build | 3 | Guest slider and layout pills rank rooms by capacity. |
 | 38 | Expanding panels | `.c-panels` | Container with custom CSS (flex-grow on hover), or an Image Accordion add-on | 3 | Events we host. |
 | 39 | Previous / next | `.c-prevnext` | Post Navigation widget | 3 | Room and case study templates. |
 | 40 | Timeline | `.c-timeline` | Icon List / Container rows (or a Timeline add-on) | 3 | Dated milestones. |
-| 41 | Full-width photo band | `.c-photo-band` | Full-width Container (background image + overlay) + Heading + Text + Button | 2 | Destination statement over a landscape photo. |
+| 41 | Full-width photo band | `.c-photo-band` | Full-width Container (background image + overlay) + Heading + Text + Button | 1 | Destination statement over a landscape photo. |
 | 42 | Flight routes | `.c-flight-map` | Counter widgets + embed or image for the route map | 2 | Airport facts beside a route map (interactive later). |
 | 43 | VR tour embed | `.c-vr-viewer` | HTML widget with the existing VR / Matterport iframe | 2 | Placeholder for the existing VR tool. Hotspots pull capacity data. |
 | 44 | Season chart | `.c-season-chart` | HTML widget (or an image) fed from a simple table | 2 | Month bars for what is in season. |
@@ -62,6 +62,12 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 55 | Chapter bar | `.c-chapter-bar` | Floating Container (Sticky: bottom) with Buttons linking to Menu Anchors, or a small custom JS widget | 1 | Appears after the hero, highlights the chapter you are in, hides near the footer. Numbers only on mobile. |
 | 56 | Ready-to-plan card | `.c-ready-card` | Container (navy background, radius 30) with Heading + Text Editor + 2 Buttons; save as a global widget | 1 | Navy call-to-action card that closes the event-types section. Heading and copy left, buttons right; stacks on mobile. |
 | 57 | Resource tiles | `.c-resource-tiles` | Container with grouped Icon Box widgets (whole box linked); feature tiles on navy | 1 | Grouped icon tiles: a small group heading, then linked tiles with icon, title, text and arrow link. Feature tiles are navy. |
+| 58 | Statement hero | `.c-hero-statement` | Container (background image, Motion Effects > Vertical) + centred Heading + Text + Buttons + 4 Counter widgets in glass Containers | 1 | Centred two-line H1 with an aqua second line over a slow-moving aerial, with a glass stat strip that counts up. |
+| 59 | Reasons with counter | `.c-reasons` | Container (2 columns): left column Sticky (top, offset 130) with a big number; right column 4 Containers (Image + Heading + Text + badge). Small JS updates the number | 1 | Four reasons. A large 01 to 04 counter and progress bar stay in view and tick over as each reason card lifts into focus. |
+| 60 | Split reveal | `.c-split-reveal` | Two half-width Containers with background images inside a full-width Container; Motion Effects > Horizontal on each half; centred glass Container with Heading, Counters and Button | 1 | Rainforest and Reef photos sit together, then part as you scroll to reveal a glass card with the destination story and stats. Stacks on mobile. |
+| 61 | Experience bento | `.c-experience-bento` | Grid Container (3 columns, 2 rows) of background-image Containers with Motion Effects > Vertical; chips row below | 1 | Large and small photo tiles whose photos drift inside their frames, with an "Also on the doorstep" chip row. |
+| 62 | Compact city map | `.c-compact-map` | HTML widget (image, hotspots, popup card and script). Data per place lives in data- attributes so it can come from a CPT later | 1 | Aerial map of central Cairns. Click a place: the map zooms in, a dashed route runs from the Centre and a card shows the photo and travel time. Category filters. Mobile: card shows under the map. |
+| 63 | Planner support, quote and FAQ | `.c-planner-support` | Container: 2 teal Icon Box cards + Testimonial/Blockquote + Accordion (FAQ schema on) | 1 | Two support cards, a large centred client quote and a planner FAQ. Outputs FAQPage structured data. |
 
 ## Templates (one layout, many entries)
 
