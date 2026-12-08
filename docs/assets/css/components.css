@@ -1341,7 +1341,8 @@ main > .c-resource-tiles { padding-block: var(--ccc-section-space); }
 .c-experience-bento__tile--1 h3 { font-size: 38px; }
 .c-experience-bento__also { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 24px; }
 .c-experience-bento__also b { color: var(--e-global-color-primary); margin-right: 6px; }
-.c-experience-bento__also span { background: #fff; border-radius: var(--ccc-radius-pill); padding: 8px 14px; font-weight: 700; color: var(--e-global-color-primary); font-size: 14px; }
+.c-experience-bento__also span { font-weight: 700; color: var(--e-global-color-primary); font-size: 15px; }
+.c-experience-bento__also span + span::before { content: "·"; margin-right: 10px; color: var(--e-global-color-secondary); }
 .c-experience-bento__also .c-link-arrow { margin-left: auto; }
 
 /* Compact city map --------------------------------------------------------- */
@@ -1809,3 +1810,6 @@ main > .c-blue-tile { padding-block: var(--ccc-section-space); }
 .c-event-support__tile p { font-size: 16px; }
 .c-event-support__tlink { margin-top: 8px !important; }
 @media (max-width: 1024px) { .c-event-support__grid--tile { grid-template-columns: 1fr; gap: 24px; } .c-event-support__grid--tile .c-event-support__video { min-height: 340px; } .c-event-support__tile { padding: 26px; } }
+/* FAQ straight after event support: no double section gap */
+.c-event-support + .c-planner-support { padding-top: 0; }
+.c-event-support + .c-planner-support .c-support__faq { margin-top: 0; }

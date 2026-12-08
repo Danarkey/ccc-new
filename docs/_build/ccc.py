@@ -1117,7 +1117,7 @@ def split_reveal(left, right, title, text, stats_, btn_, label=None, id=None):
 
 def experience_bento(items, title, intro=None, also_label=None, also_items=None, link_=None, label=None, id=None):
     """items: 4 x (img, badge, title). First is the large tile, second the tall one."""
-    tiles = ''.join(f'<div class="c-experience-bento__tile c-experience-bento__tile--{i + 1}">{img(im, "")}<div><span>{t(b)}</span><h3>{t(a)}</h3></div></div>'
+    tiles = ''.join(f'<div class="c-experience-bento__tile c-experience-bento__tile--{i + 1}">{img(im, "")}<div>{("<span>" + t(b) + "</span>") if b else ""}<h3>{t(a)}</h3></div></div>'
                     for i, (im, b, a) in enumerate(items))
     also = ''
     if also_items:
@@ -1152,7 +1152,7 @@ def compact_map(image, centre, places, cats, legend, title, intro=None, label=No
 COMPONENTS['planner-support'] = ('Planner support, quote and FAQ', 'Container: 2 teal Icon Box cards + Testimonial/Blockquote + Accordion (FAQ schema on)',
                                  'Two support cards, a large centred client quote and a planner FAQ. Outputs FAQPage structured data.')
 
-def planner_support(cards_, quote_, faqs, title, label=None, faq_title='Planner questions', id=None):
+def planner_support(cards_, quote_, faqs, title, label=None, faq_title='FAQs', id=None):
     """cards_: [(title, meta, text, (label, href))]. quote_: (text, cite). faqs: [(q, a)]."""
     import json, re as _re
     cs = ''.join(f'<div class="c-support__card"><h3>{t(a)}</h3><div class="c-support__meta">{t(m)}</div><p>{t(x)}</p>{link(*l)}</div>' for a, m, x, l in cards_)
