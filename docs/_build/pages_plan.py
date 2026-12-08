@@ -196,7 +196,7 @@ def why_cairns():
     ])
 
 TOUR_PINS = {  # pin positions on centre-3d-model.jpg, % of the image [positions to confirm with the venue team]
-    'Arena': (75, 24), 'Auditorium': (58, 36), 'Plenary': (22, 44), 'Meeting Rooms': (38, 42), 'Trinity Room': (52, 68), 'Trinity Terrace': (66, 80),
+    'Arena': (75, 24), 'Auditorium': (58, 36), 'Plenary': (22, 44), 'Meeting Rooms': (38, 42), 'Trinity Room': (52, 68), 'Trinity Terrace': (63.3, 58.5),
 }
 
 def spaces():
