@@ -75,12 +75,12 @@ def plan_page():
                      'Industries that choose Cairns.', 'Sectors with deep roots in Tropical North Queensland. [Industries and examples to confirm, with client approval.]',
                      label='04 &middot; Industries', id='key-industries', editorial=True),
         resource_tiles([
-            ('Planning support', 2, [
-                dict(icon='users', feature=True, title='Free planner support', text='Business Events Cairns &amp; Great Barrier Reef offers a complimentary service for planners considering the region. [Confirm services and link.]', link=('Meet the team', '#')),
+            ('Support', 2, [
+                dict(icon='users', feature=True, title='Planning support', text='Business Events Cairns &amp; Great Barrier Reef offers a complimentary service for planners considering the region. [Confirm services and link.]', link=('Meet the team', '#')),
                 dict(icon='funding', feature=True, title='Event funding support', text='State and federal funding programs may be available for your event. See how the Centre can help bring it to Cairns.', link=('Explore funding', '@plan/event-funding')),
             ]),
             ('Guides and information', 4, [
-                dict(icon='doc', title='Event planner resources', text='Fact sheets, floor plans, specifications and forms in one place. [Confirm contents.]', link=('Go to planner resources', '@plan/planner-resources')),
+                dict(icon='doc', title='Event planner resources', text='Fact sheets, floor plans, specifications and forms in one place.', link=('Go to planner resources', '@plan/planner-resources')),
                 dict(icon='pin', title='Why Cairns', text='Two World Heritage sites, a compact walkable city and 30 years of business events.', link=('Discover', '@plan/why-cairns')),
                 dict(icon='access', title='Accessibility', text='Getting in, getting around and the support available for guests at the Centre.', link=('Plan an accessible event', '@visit/accessibility')),
                 dict(icon='leaf', title='Sustainability', text='Designed for energy efficiency and a lighter footprint.', link=('Our commitment', '@about/sustainability')),

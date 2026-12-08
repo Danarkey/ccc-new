@@ -1257,3 +1257,5 @@ main > .c-resource-tiles { padding-block: var(--ccc-section-space); }
 .c-rtile--feature .c-link-arrow { color: #fff; }
 @media (max-width: 1024px) { .c-resource-tiles__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .c-resource-tiles__grid { grid-template-columns: 1fr; } .c-rtile, .c-rtile--feature { padding: 24px; } }
+.c-faq--lines .c-section-head { flex-direction: column; align-items: center; text-align: center; }
+.c-faq--lines .c-faq__list { margin-inline: auto; }
