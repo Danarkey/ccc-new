@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "08 Dec 2026 10:03",
+ "built": "08 Dec 2026 10:39",
  "sections": [
   [
    "home",
@@ -138,10 +138,10 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "type-picker",
+     "c": "cards",
      "v": "",
      "cid": 4,
-     "id": "event-types"
+     "id": ""
     },
     {
      "c": "cards",
@@ -174,45 +174,39 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "cta-band",
+     "c": "newsletter",
      "v": "",
      "cid": 10,
      "id": ""
     },
     {
-     "c": "newsletter",
+     "c": "enquiry",
      "v": "",
      "cid": 11,
      "id": ""
     },
     {
-     "c": "enquiry",
+     "c": "chapter-bar",
      "v": "",
      "cid": 12,
      "id": ""
     },
     {
-     "c": "chapter-bar",
+     "c": "ack",
      "v": "",
      "cid": 13,
      "id": ""
     },
     {
-     "c": "ack",
+     "c": "partners",
      "v": "",
      "cid": 14,
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 15,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 16,
+     "cid": 15,
      "id": ""
     }
    ]
@@ -5217,8 +5211,8 @@ window.CCC_MANIFEST = {
   },
   "tall-cards": {
    "name": "Tall parallax cards",
-   "elementor": "Loop Grid or 3 Containers (background image + overlay), middle card offset 60px, Motion Effects > Vertical on the image",
-   "notes": "Three tall photo cards with the copy at the bottom. Middle card sits lower. Stacks on mobile."
+   "elementor": "Loop Grid or 3 Containers (background image + overlay), Motion Effects > Vertical on the image",
+   "notes": "Three tall photo cards, level, with an aqua kicker, large title, text and link at the bottom. Stacks on mobile."
   },
   "parallax-band": {
    "name": "Parallax photo band",
@@ -5797,7 +5791,7 @@ window.CCC_MANIFEST = {
    },
    "plan": {
     "d": {
-     "h": 7402,
+     "h": 6436,
      "boxes": [
       {
        "cid": 1,
@@ -5819,80 +5813,74 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 4,
-       "c": "type-picker",
+       "c": "cards",
        "y": 954,
-       "h": 1290
+       "h": 894
       },
       {
        "cid": 5,
        "c": "cards",
-       "y": 2245,
+       "y": 1849,
        "h": 618
       },
       {
        "cid": 6,
        "c": "tall-cards",
-       "y": 2863,
-       "h": 880
+       "y": 2467,
+       "h": 820
       },
       {
        "cid": 7,
        "c": "parallax-band",
-       "y": 3743,
-       "h": 724
+       "y": 3287,
+       "h": 640
       },
       {
        "cid": 8,
        "c": "cta-band",
-       "y": 4467,
+       "y": 3927,
        "h": 375
       },
       {
        "cid": 9,
        "c": "cards",
-       "y": 4842,
-       "h": 536
+       "y": 4302,
+       "h": 474
       },
       {
        "cid": 10,
-       "c": "cta-band",
-       "y": 5377,
-       "h": 364
-      },
-      {
-       "cid": 11,
        "c": "newsletter",
-       "y": 5775,
+       "y": 4809,
        "h": 175
       },
       {
-       "cid": 12,
+       "cid": 11,
        "c": "enquiry",
-       "y": 5950,
+       "y": 4984,
        "h": 585
       },
       {
-       "cid": 14,
+       "cid": 13,
        "c": "ack",
-       "y": 6535,
+       "y": 5569,
        "h": 162
       },
       {
-       "cid": 15,
+       "cid": 14,
        "c": "partners",
-       "y": 6697,
+       "y": 5731,
        "h": 112
       },
       {
-       "cid": 16,
+       "cid": 15,
        "c": "footer",
-       "y": 6809,
+       "y": 5844,
        "h": 593
       }
      ]
     },
     "x": {
-     "h": 7434,
+     "h": 6334,
      "boxes": [
       {
        "cid": 1,
@@ -5914,80 +5902,74 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 4,
-       "c": "type-picker",
+       "c": "cards",
        "y": 944,
-       "h": 1360
+       "h": 830
       },
       {
        "cid": 5,
        "c": "cards",
-       "y": 2305,
+       "y": 1774,
        "h": 590
       },
       {
        "cid": 6,
        "c": "tall-cards",
-       "y": 2895,
-       "h": 880
+       "y": 2364,
+       "h": 820
       },
       {
        "cid": 7,
        "c": "parallax-band",
-       "y": 3775,
-       "h": 724
+       "y": 3185,
+       "h": 640
       },
       {
        "cid": 8,
        "c": "cta-band",
-       "y": 4499,
+       "y": 3825,
        "h": 375
       },
       {
        "cid": 9,
        "c": "cards",
-       "y": 4874,
-       "h": 536
+       "y": 4200,
+       "h": 474
       },
       {
        "cid": 10,
-       "c": "cta-band",
-       "y": 5410,
-       "h": 364
-      },
-      {
-       "cid": 11,
        "c": "newsletter",
-       "y": 5807,
+       "y": 4707,
        "h": 175
       },
       {
-       "cid": 12,
+       "cid": 11,
        "c": "enquiry",
-       "y": 5982,
+       "y": 4882,
        "h": 585
       },
       {
-       "cid": 14,
+       "cid": 13,
        "c": "ack",
-       "y": 6567,
+       "y": 5467,
        "h": 162
       },
       {
-       "cid": 15,
+       "cid": 14,
        "c": "partners",
-       "y": 6729,
+       "y": 5629,
        "h": 112
       },
       {
-       "cid": 16,
+       "cid": 15,
        "c": "footer",
-       "y": 6842,
+       "y": 5741,
        "h": 593
       }
      ]
     },
     "t": {
-     "h": 6986,
+     "h": 6098,
      "boxes": [
       {
        "cid": 1,
@@ -6009,80 +5991,74 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 4,
-       "c": "type-picker",
+       "c": "cards",
        "y": 919,
-       "h": 1135
+       "h": 800
       },
       {
        "cid": 5,
        "c": "cards",
-       "y": 2054,
+       "y": 1719,
        "h": 565
       },
       {
        "cid": 6,
        "c": "tall-cards",
-       "y": 2619,
-       "h": 778
+       "y": 2284,
+       "h": 718
       },
       {
        "cid": 7,
        "c": "parallax-band",
-       "y": 3397,
-       "h": 716
+       "y": 3003,
+       "h": 640
       },
       {
        "cid": 8,
        "c": "cta-band",
-       "y": 4113,
+       "y": 3643,
        "h": 362
       },
       {
        "cid": 9,
        "c": "cards",
-       "y": 4475,
-       "h": 543
+       "y": 4005,
+       "h": 481
       },
       {
        "cid": 10,
-       "c": "cta-band",
-       "y": 5017,
-       "h": 356
-      },
-      {
-       "cid": 11,
        "c": "newsletter",
-       "y": 5407,
+       "y": 4519,
        "h": 167
       },
       {
-       "cid": 12,
+       "cid": 11,
        "c": "enquiry",
-       "y": 5574,
+       "y": 4686,
        "h": 545
       },
       {
-       "cid": 14,
+       "cid": 13,
        "c": "ack",
-       "y": 6119,
+       "y": 5231,
        "h": 162
       },
       {
-       "cid": 15,
+       "cid": 14,
        "c": "partners",
-       "y": 6281,
+       "y": 5393,
        "h": 112
       },
       {
-       "cid": 16,
+       "cid": 15,
        "c": "footer",
-       "y": 6393,
+       "y": 5505,
        "h": 593
       }
      ]
     },
     "m": {
-     "h": 11691,
+     "h": 10686,
      "boxes": [
       {
        "cid": 1,
@@ -6104,74 +6080,68 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 4,
-       "c": "type-picker",
+       "c": "cards",
        "y": 949,
-       "h": 2257
+       "h": 2092
       },
       {
        "cid": 5,
        "c": "cards",
-       "y": 3206,
+       "y": 3041,
        "h": 848
       },
       {
        "cid": 6,
        "c": "tall-cards",
-       "y": 4053,
+       "y": 3889,
        "h": 1534
       },
       {
        "cid": 7,
        "c": "parallax-band",
-       "y": 5587,
-       "h": 677
+       "y": 5423,
+       "h": 504
       },
       {
        "cid": 8,
        "c": "cta-band",
-       "y": 6264,
+       "y": 5926,
        "h": 648
       },
       {
        "cid": 9,
        "c": "cards",
-       "y": 6913,
-       "h": 1345
+       "y": 6575,
+       "h": 1252
       },
       {
        "cid": 10,
-       "c": "cta-band",
-       "y": 8258,
-       "h": 575
-      },
-      {
-       "cid": 11,
        "c": "newsletter",
-       "y": 8886,
+       "y": 7880,
        "h": 225
       },
       {
-       "cid": 12,
+       "cid": 11,
        "c": "enquiry",
-       "y": 9111,
+       "y": 8105,
        "h": 790
       },
       {
-       "cid": 14,
+       "cid": 13,
        "c": "ack",
-       "y": 9900,
+       "y": 8895,
        "h": 232
       },
       {
-       "cid": 15,
+       "cid": 14,
        "c": "partners",
-       "y": 10132,
+       "y": 9127,
        "h": 256
       },
       {
-       "cid": 16,
+       "cid": 15,
        "c": "footer",
-       "y": 10389,
+       "y": 9383,
        "h": 1303
       }
      ]

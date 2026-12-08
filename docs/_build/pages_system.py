@@ -42,7 +42,7 @@ def style_guide():
     R = pages_plan.ROOMS
     sample_cards = [dict(img='conference-speaker', title='Conferences and Conventions', text='Purpose-built for conferences and conventions in Tropical North Queensland.', link=('More info', '#')),
                     dict(img='exhibition-hall', badge='Badge', title='Photo card with badge', text='Image on top, badge pill on the image, title, short description, link with an arrow.', link=('More info', '#')),
-                    dict(help=True, title='Not sure where to start?', text='Tell us about your event and our team will help shape it.', link=('Get in touch', '#'))]
+                    dict(help=True, title='Ready to start planning your event?', text='Tell us about your event and our team will help shape it.', link=('Get in touch', '#'))]
     variants = [dict(variant='soft', label='Soft', title='Soft card', text='Tinted card with no photo.', link=('Planner resources', '#')),
                 dict(variant='plain', label='Plain', title='Plain card', text='White card with no photo.', link=('Learn more', '#')),
                 dict(variant='resource', img='centre-3d-model', badge='PDF', title='Resource tile', text='PDF or ONLINE badge with a download link.', link=('Download', '#', 'down')),

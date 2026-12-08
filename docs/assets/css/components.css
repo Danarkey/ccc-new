@@ -1085,13 +1085,13 @@ section.c-prose { max-width: none; }
 main > .c-tall-cards { padding-block: var(--ccc-section-space); }  /* tinted band: full spacing (beats the default half-spacing on main > section) */
 .c-tall-cards__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
 .c-tall-cards__card { position: relative; height: 540px; border-radius: 30px; overflow: hidden; color: #fff; transition: box-shadow .35s; }
-.c-tall-cards__card:nth-child(2) { margin-top: 60px; }  /* margin, not transform: the scroll reveal animates transform */
 .c-tall-cards__card img { position: absolute; inset: -50px 0; width: 100%; height: calc(100% + 100px); object-fit: cover; will-change: transform; }
-.c-tall-cards__card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,31,48,0) 35%, rgba(0,31,48,.9)); }
+.c-tall-cards__card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,31,48,0) 40%, rgba(0,31,48,.55) 68%, rgba(0,31,48,.92) 100%); }
 .c-tall-cards__body { position: absolute; z-index: 2; left: 26px; right: 26px; bottom: 26px; }
-.c-tall-cards__kicker { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ccc-aqua); }
-.c-tall-cards__body h3 { color: #fff; font-size: 32px; font-weight: 800; line-height: 1.02; margin: 8px 0; }
-.c-tall-cards__body p { opacity: .9; margin: 0 0 14px; }
+.c-tall-cards__kicker { display: block; font-size: 13px; font-weight: 800; letter-spacing: .1em; color: var(--ccc-aqua); }
+.c-tall-cards__body h3 { color: #fff; font-size: 34px; font-weight: 800; line-height: 1.05; letter-spacing: -.01em; margin: 10px 0 14px; }
+.c-tall-cards__body p { color: rgba(255,255,255,.9); font-size: 16px; line-height: 1.5; margin: 0 0 16px; }
+.c-tall-cards__body .c-link-arrow { color: #fff; font-weight: 700; font-size: 15.5px; }
 .c-tall-cards__card:hover { box-shadow: 0 24px 50px rgba(0,59,92,.25); }
 
 /* Parallax photo band ------------------------------------------------------ */
@@ -1136,7 +1136,6 @@ main > .c-tall-cards { padding-block: var(--ccc-section-space); }  /* tinted ban
   .c-type-picker__help { display: block; } .c-type-picker__help .c-btn { margin-top: 14px; }
   .c-tall-cards__grid { grid-template-columns: 1fr; }
   .c-tall-cards__card { height: 420px; }
-  .c-tall-cards__card:nth-child(2) { margin-top: 0; }
   .c-parallax-band { min-height: 0; }
   .c-parallax-band__copy { padding-top: 80px; padding-bottom: 80px; }
   .c-parallax-band h2 { font-size: 40px; }

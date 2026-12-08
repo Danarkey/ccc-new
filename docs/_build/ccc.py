@@ -603,7 +603,7 @@ def events(items, filters, cal_html='', title='Upcoming events', id='event-list'
 # --------------------------------------------------------------------------
 ENQ_LINKS = [('Explore planning resources', '@plan/planner-resources'), ('Take the virtual tour', '@plan/virtual-tour'), ('Find funding support', '@plan/event-funding')]
 
-def enquiry(links=None, title='Bring your<br>event to Cairns.', text="Tell us about your event and we'll be in touch to assist you with your enquiry.", uid='enq', bg='esplanade-lagoon'):
+def enquiry(links=None, title='Bring your<br>event to Cairns.', text="Tell us about your event and we'll be in touch to assist you with your enquiry.", uid='enq', bg='esplanade-lagoon-sunset'):
     links = links or ENQ_LINKS
     ll = '<ul class="c-linklist c-linklist--light">' + ''.join(f'<li><a href="{h}">{t(l)}{A}</a></li>' for l, h in links) + '</ul>'
     form = (f'<form class="c-form-card" data-demo aria-labelledby="{uid}-title"><h3 id="{uid}-title">Start your enquiry</h3>'
@@ -949,8 +949,8 @@ COMPONENTS.update({
                     'Big display H1 with an aqua second line, three floating photos that drift at different speeds, numbered chapter pills. Floating photos hide on mobile.'),
   'type-picker':   ('Event-type picker', 'Container (2 columns): Accordion or Icon List on the left, sticky Container (Sticky: top, offset 120) with stacked Images on the right. Small custom JS swaps the image',
                     'Scrolling through the list highlights each type and swaps the photo. Click also works. Mobile: photo on top, every item open.'),
-  'tall-cards':    ('Tall parallax cards', 'Loop Grid or 3 Containers (background image + overlay), middle card offset 60px, Motion Effects > Vertical on the image',
-                    'Three tall photo cards with the copy at the bottom. Middle card sits lower. Stacks on mobile.'),
+  'tall-cards':    ('Tall parallax cards', 'Loop Grid or 3 Containers (background image + overlay), Motion Effects > Vertical on the image',
+                    'Three tall photo cards, level, with an aqua kicker, large title, text and link at the bottom. Stacks on mobile.'),
   'parallax-band': ('Parallax photo band', 'Full-width Container (background image, Motion Effects > Scrolling > Vertical) + Heading + Text + tag chips + Button',
                     'Full-bleed band with a slow-moving photo, statement heading, chips and one white button.'),
   'chapter-bar':   ('Chapter bar', 'Floating Container (Sticky: bottom) with Buttons linking to Menu Anchors, or a small custom JS widget',
