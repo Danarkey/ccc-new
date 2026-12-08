@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "08 Dec 2026 11:58",
+ "built": "08 Dec 2026 12:04",
  "sections": [
   [
    "home",
@@ -162,10 +162,10 @@ window.CCC_MANIFEST = {
      "id": "tailor-your-event"
     },
     {
-     "c": "list-feature",
-     "v": "editorial",
+     "c": "parallax-band",
+     "v": "",
      "cid": 8,
-     "id": ""
+     "id": "key-industries"
     },
     {
      "c": "resource-tiles",
@@ -5807,7 +5807,7 @@ window.CCC_MANIFEST = {
    },
    "plan": {
     "d": {
-     "h": 7352,
+     "h": 7380,
      "boxes": [
       {
        "cid": 1,
@@ -5847,56 +5847,56 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 8,
-       "c": "list-feature",
+       "c": "parallax-band",
        "y": 3521,
-       "h": 722
+       "h": 750
       },
       {
        "cid": 9,
        "c": "resource-tiles",
-       "y": 4243,
+       "y": 4271,
        "h": 906
       },
       {
        "cid": 10,
        "c": "faq",
-       "y": 5149,
+       "y": 5177,
        "h": 542
       },
       {
        "cid": 11,
        "c": "newsletter",
-       "y": 5725,
+       "y": 5752,
        "h": 175
       },
       {
        "cid": 12,
        "c": "enquiry",
-       "y": 5900,
+       "y": 5927,
        "h": 585
       },
       {
        "cid": 14,
        "c": "ack",
-       "y": 6485,
+       "y": 6512,
        "h": 162
       },
       {
        "cid": 15,
        "c": "partners",
-       "y": 6647,
+       "y": 6675,
        "h": 112
       },
       {
        "cid": 16,
        "c": "footer",
-       "y": 6760,
+       "y": 6787,
        "h": 593
       }
      ]
     },
     "x": {
-     "h": 7421,
+     "h": 7459,
      "boxes": [
       {
        "cid": 1,
@@ -5936,56 +5936,56 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 8,
-       "c": "list-feature",
+       "c": "parallax-band",
        "y": 3551,
-       "h": 711
+       "h": 750
       },
       {
        "cid": 9,
        "c": "resource-tiles",
-       "y": 4262,
+       "y": 4301,
        "h": 955
       },
       {
        "cid": 10,
        "c": "faq",
-       "y": 5218,
+       "y": 5256,
        "h": 542
       },
       {
        "cid": 11,
        "c": "newsletter",
-       "y": 5793,
+       "y": 5832,
        "h": 175
       },
       {
        "cid": 12,
        "c": "enquiry",
-       "y": 5968,
+       "y": 6007,
        "h": 585
       },
       {
        "cid": 14,
        "c": "ack",
-       "y": 6553,
+       "y": 6592,
        "h": 162
       },
       {
        "cid": 15,
        "c": "partners",
-       "y": 6715,
+       "y": 6754,
        "h": 112
       },
       {
        "cid": 16,
        "c": "footer",
-       "y": 6828,
+       "y": 6867,
        "h": 593
       }
      ]
     },
     "t": {
-     "h": 8087,
+     "h": 7736,
      "boxes": [
       {
        "cid": 1,
@@ -6025,56 +6025,56 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 8,
-       "c": "list-feature",
+       "c": "parallax-band",
        "y": 3339,
-       "h": 1455
+       "h": 1104
       },
       {
        "cid": 9,
        "c": "resource-tiles",
-       "y": 4794,
+       "y": 4442,
        "h": 1152
       },
       {
        "cid": 10,
        "c": "faq",
-       "y": 5946,
+       "y": 5595,
        "h": 529
       },
       {
        "cid": 11,
        "c": "newsletter",
-       "y": 6508,
+       "y": 6157,
        "h": 167
       },
       {
        "cid": 12,
        "c": "enquiry",
-       "y": 6674,
+       "y": 6323,
        "h": 545
       },
       {
        "cid": 14,
        "c": "ack",
-       "y": 7219,
+       "y": 6868,
        "h": 162
       },
       {
        "cid": 15,
        "c": "partners",
-       "y": 7382,
+       "y": 7030,
        "h": 112
       },
       {
        "cid": 16,
        "c": "footer",
-       "y": 7494,
+       "y": 7143,
        "h": 593
       }
      ]
     },
     "m": {
-     "h": 11450,
+     "h": 11277,
      "boxes": [
       {
        "cid": 1,
@@ -6114,50 +6114,50 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 8,
-       "c": "list-feature",
+       "c": "parallax-band",
        "y": 4916,
-       "h": 1178
+       "h": 1004
       },
       {
        "cid": 9,
        "c": "resource-tiles",
-       "y": 6094,
+       "y": 5921,
        "h": 1945
       },
       {
        "cid": 10,
        "c": "faq",
-       "y": 8039,
+       "y": 7866,
        "h": 552
       },
       {
        "cid": 11,
        "c": "newsletter",
-       "y": 8644,
+       "y": 8471,
        "h": 225
       },
       {
        "cid": 12,
        "c": "enquiry",
-       "y": 8869,
+       "y": 8696,
        "h": 790
       },
       {
        "cid": 14,
        "c": "ack",
-       "y": 9659,
+       "y": 9485,
        "h": 232
       },
       {
        "cid": 15,
        "c": "partners",
-       "y": 9890,
+       "y": 9717,
        "h": 256
       },
       {
        "cid": 16,
        "c": "footer",
-       "y": 10147,
+       "y": 9974,
        "h": 1303
       }
      ]

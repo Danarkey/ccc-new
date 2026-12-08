@@ -1259,3 +1259,15 @@ main > .c-resource-tiles { padding-block: var(--ccc-section-space); }
 @media (max-width: 767px) { .c-resource-tiles__grid { grid-template-columns: 1fr; } .c-rtile, .c-rtile--feature { padding: 24px; } }
 .c-faq--lines .c-section-head { flex-direction: column; align-items: center; text-align: center; }
 .c-faq--lines .c-faq__list { margin-inline: auto; }
+
+/* Industries band with case study tile (Plan page) */
+.c-parallax-band__copy--split { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 60px; align-items: center; }
+.c-parallax-band .c-feature-card--photo { background: #fff; color: var(--e-global-color-text); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.c-parallax-band .c-feature-card__media { aspect-ratio: 16 / 8; }
+.c-parallax-band .c-feature-card__body { padding: 24px 26px 26px; gap: 10px; }
+.c-parallax-band .c-feature-card__kicker { color: var(--e-global-color-secondary); }
+.c-parallax-band .c-feature-card--photo h3 { color: var(--e-global-color-primary); font-size: 22px; }
+.c-parallax-band .c-feature-card--photo .c-cta-band__stats strong { font-size: 24px; color: var(--e-global-color-secondary); }
+.c-parallax-band .c-feature-card--photo .c-cta-band__stats > div > span { color: var(--e-global-color-text); }
+.c-parallax-band .c-feature-card--photo .c-btn { background: var(--e-global-color-primary); color: #fff; border-color: var(--e-global-color-primary); }
+@media (max-width: 1024px) { .c-parallax-band__copy--split { grid-template-columns: 1fr; gap: 40px; } .c-parallax-band .c-feature-card--photo { max-width: 460px; } }

@@ -69,11 +69,10 @@ def plan_page():
             dict(img='auditorium-stage', kicker='Audio visual', title='Technology and IT.', text='In-house audio, visual production and technology for any size of event.', link=('Explore audio visual', '@plan/audio-visual')),
             dict(img='reef-turtle', kicker='Make an impact', title='Give back during your event.', text='Add community impact to your event with reef, turtle and rainforest programs.', link=('Community engagement', '@about/community')),
         ], 'Tailor your event', 'The details that make your event your own.', label='03 &middot; Tailor your event', id='tailor-your-event'),
-        list_feature([('Health &amp; medical research', '@plan/key-industries/health'), ('Local government', '@plan/key-industries'), ('Science &amp; research', '@plan/key-industries'),
-                      ('Aviation &amp; aerospace', '@plan/key-industries'), ('Marine &amp; environment', '@plan/key-industries'), ('Tourism &amp; hospitality', '@plan/key-industries')],
-                     feature_card('[How an industry event thrived in Cairns]', None, 'Case study', [('[000]', 'delegates'), ('[00]%', 'from interstate'), ('[$0m]', 'economic impact')], ('Read the story', '@news-media/case-study'), img_='delegates-buffet'),
-                     'Industries that choose Cairns.', 'Sectors with deep roots in Tropical North Queensland. [Industries and examples to confirm, with client approval.]',
-                     label='04 &middot; Industries', id='key-industries', editorial=True),
+        parallax_band('Plan beyond the venue.', 'Connect your event with the industries and expertise of Cairns: local strengths to build your program around.',
+                      'industry-aviation', btn_=('Explore key industries', '@plan/key-industries'), label='04 &middot; Industries', id='key-industries',
+                      aside=feature_card('[How an industry event thrived in Cairns]', None, 'Case study', [('[000]', 'delegates'), ('[00]%', 'from interstate'), ('[$0m]', 'economic impact')],
+                                         ('Read the story', '@news-media/case-study'), img_='delegates-buffet')),
         resource_tiles([
             ('Support', 2, [
                 dict(icon='users', feature=True, title='Planning support', text='Business Events Cairns &amp; Great Barrier Reef offers a complimentary service for planners considering the region. [Confirm services and link.]', link=('Meet the team', '#')),

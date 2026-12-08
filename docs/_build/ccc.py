@@ -1004,12 +1004,13 @@ def tall_cards(items, title, intro, label=None, id=None, after=''):
                      f'{link(it["link"][0], it["link"][1], "c-link-arrow--light")}</div></article>' for it in items)
     return section('tall-cards', head(title, intro, label=label) + f'<div class="c-tall-cards__grid">{cards_}</div>' + after, id=id)
 
-def parallax_band(title, text, img_, chips=None, btn_=None, label=None, id=None):
+def parallax_band(title, text, img_, chips=None, btn_=None, label=None, id=None, aside=''):
     ch = ('<div class="c-parallax-band__chips">' + ''.join(f'<span>{t(c)}</span>' for c in chips) + '</div>') if chips else ''
     b = btn(btn_[0], btn_[1], 'light') if btn_ else ''
     inner = (f'<div class="c-parallax-band__bg">{img(img_, "")}</div>'
-             f'<div class="l-container c-parallax-band__copy">{pill_label(label, "light")}<h2>{t(title)}</h2>'
-             f'<p class="c-parallax-band__lead">{t(text)}</p>{ch}{b}</div>')
+             f'<div class="l-container c-parallax-band__copy{" c-parallax-band__copy--split" if aside else ""}">'
+             + (f'<div>' if aside else '') + f'{pill_label(label, "light")}<h2>{t(title)}</h2>'
+             f'<p class="c-parallax-band__lead">{t(text)}</p>{ch}{b}' + (f'</div>{aside}' if aside else '') + '</div>')
     return section('parallax-band', inner, container=False, id=id)
 
 def chapter_bar(chapters, end='.c-enquiry'):
