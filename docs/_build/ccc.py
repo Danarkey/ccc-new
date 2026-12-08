@@ -1048,6 +1048,7 @@ def events_under_one_roof(items, title='Conferences to concerts, under one roof.
 
 # Resource tiles (Plan page): grouped icon tiles, whole tile clickable
 ICONS.update({
+    'megaphone': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
   'doc': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
   'users': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>',
   'funding': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-1-1.7-1.5-3-1.5-1.8 0-3 .9-3 2.2 0 3 6 1.6 6 4.4 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.1-1.6M12 6v1.7M12 16.5V18"/></svg>',
@@ -1155,7 +1156,7 @@ def planner_support(cards_, quote_, faqs, title, label=None, faq_title='Planner 
     """cards_: [(title, meta, text, (label, href))]. quote_: (text, cite). faqs: [(q, a)]."""
     import json, re as _re
     cs = ''.join(f'<div class="c-support__card"><h3>{t(a)}</h3><div class="c-support__meta">{t(m)}</div><p>{t(x)}</p>{link(*l)}</div>' for a, m, x, l in cards_)
-    q = f'<figure class="c-support__quote"><blockquote>&ldquo;{t(quote_[0])}&rdquo;</blockquote><figcaption>{t(quote_[1])}</figcaption></figure>'
+    q = f'<figure class="c-support__quote"><blockquote>&ldquo;{t(quote_[0])}&rdquo;</blockquote><figcaption>{t(quote_[1])}</figcaption></figure>' if quote_ else ''
     rows = ''.join(f'<details{" open" if i == 0 else ""}><summary>{t(a)}</summary><p>{t(b)}</p></details>' for i, (a, b) in enumerate(faqs))
     plain = lambda s: _re.sub(r'<[^>]+>', '', s).replace('&amp;', '&').replace('&rsquo;', "'")
     # structured data only for confirmed answers (anything still in [brackets] is left out)
@@ -1192,7 +1193,8 @@ def more_to_discover(title, paras, items, label=None, id=None):
              f'<h2{(" id=" + chr(34) + id + chr(34)) if id else ""}>{t(title)}</h2>{ps}</div><div class="c-discover__tiles">{tiles}</div></div>')
     return section('more-to-discover', inner)
 
-def event_support(title, lead, items, video, cards_, label=None, id=None, cards_title=None):
+def event_support(title, lead, items, video, cards_, label=None, id=None, cards_title=None, tile=None):
+    """tile: (icon, title, text) shown beside the video instead of the items list; the heading then runs full width above."""
     """video: (img, label, href). cards_: [(icon, title, meta, text, (label, href))]."""
     lis = ''.join(f'<li>{t(x)}</li>' for x in items)
     vid = (f'<a class="c-event-support__video" href="{video[2]}">{img(video[0])}<span class="c-event-support__play">{ICONS["play"]}</span>'
@@ -1200,9 +1202,13 @@ def event_support(title, lead, items, video, cards_, label=None, id=None, cards_
     cs = ''.join(f'<a class="c-rtile c-rtile--feature" href="{l[1]}"><span class="c-rtile__icon">{ICONS[ic]}</span><h4>{t(a)}</h4>'
                  f'<div class="c-event-support__meta">{t(m)}</div><p>{t(x)}</p><span class="c-link-arrow">{t(l[0])}{A}</span></a>' for ic, a, m, x, l in cards_)
     ct = f'<h3 class="c-event-support__ctitle">{t(cards_title)}</h3>' if cards_title else ''
-    inner = (f'<div class="c-event-support__grid"><div>{pill_label(label)}<h2{(" id=" + chr(34) + id + chr(34)) if id else ""}>{t(title)}</h2>'
-             f'<p class="c-event-support__lead">{t(lead)}</p><ul class="c-event-support__list">{lis}</ul></div>{vid}</div>'
-             f'{ct}<div class="c-event-support__cards">{cs}</div>')
+    h = f'{pill_label(label)}<h2{(" id=" + chr(34) + id + chr(34)) if id else ""}>{t(title)}</h2><p class="c-event-support__lead">{t(lead)}</p>'
+    if tile:
+        tl = f'<div class="c-event-support__tile"><span class="c-rtile__icon">{ICONS[tile[0]]}</span><h3>{t(tile[1])}</h3><p>{t(tile[2])}</p></div>'
+        top = f'<div class="c-event-support__head">{h}</div><div class="c-event-support__grid c-event-support__grid--tile">{tl}{vid}</div>'
+    else:
+        top = f'<div class="c-event-support__grid"><div>{h}<ul class="c-event-support__list">{lis}</ul></div>{vid}</div>'
+    inner = top + f'{ct}<div class="c-event-support__cards">{cs}</div>'
     return section('event-support', inner)
 
 def impact_cards(items):

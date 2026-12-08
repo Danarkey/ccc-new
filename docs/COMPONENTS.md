@@ -14,7 +14,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 7 | Section heading | `.c-section-head` | Heading + Text Editor (+ Button as text link) | 4 | H2, one-line intro, optional "View all" link on the right. |
 | 8 | Intro split | `.c-intro-split` | Container (2 columns) + Heading + Text Editor, left border on column 2 | 7 | Large statement heading left, copy right. |
 | 9 | Rich text | `.c-prose` | Text Editor | 8 | Long-form copy. |
-| 10 | Photo cards grid | `.c-cards` | Loop Grid with a Loop Item template, or Image Box global widgets in a Grid container | 45 | Variants: default, feature, overlay, soft (tinted, no photo), plain, side, resource (PDF / ONLINE), help ("Can't find it?"). |
+| 10 | Photo cards grid | `.c-cards` | Loop Grid with a Loop Item template, or Image Box global widgets in a Grid container | 44 | Variants: default, feature, overlay, soft (tinted, no photo), plain, side, resource (PDF / ONLINE), help ("Can't find it?"). |
 | 11 | Document rows | `.c-docs` | Icon Box widgets in a Grid container, or Loop Grid on Resources CPT | 12 | PDF icon, title, meta, Download link. |
 | 12 | Split feature card | `.c-split` | Container (2 columns): Image + Heading/Text/Button | 22 | Image one side, copy the other. Variants: reverse, tint, flat, wide. |
 | 13 | Navy CTA band | `.c-cta-band` | Saved section / global widget: Container (2 columns, navy background) | 25 | Image left, navy panel right, pill label, heading, copy, orange button + text link. |

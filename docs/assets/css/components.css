@@ -1787,3 +1787,17 @@ main > .c-blue-tile { padding-block: var(--ccc-section-space); }
   .c-blue-tile__box--img .c-blue-tile__copy { padding: 36px 28px; }
   .c-blue-tile__media { min-height: 220px; order: -1; }
 }
+
+/* event support: heading above, marketing tile beside the video */
+.c-event-support__head { max-width: 820px; margin-bottom: 36px; }
+.c-event-support__head .c-event-support__lead { margin: 0; }
+.c-event-support__grid--tile { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; }
+.c-event-support__tile { background: var(--e-global-color-teal-tint); border-radius: 30px; padding: 44px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.c-event-support__tile h3 { font-size: 28px; line-height: 1.15; color: var(--e-global-color-primary); margin: 10px 0 0; }
+.c-event-support__tile p { font-size: var(--ccc-fs-lead); line-height: 1.5; margin: 0; color: var(--e-global-color-primary); }
+.c-event-support__grid--tile .c-event-support__video { min-height: 400px; }
+@media (max-width: 1024px) {
+  .c-event-support__grid--tile { grid-template-columns: 1fr; }
+  .c-event-support__tile { padding: 32px 28px; }
+}
+.c-event-support__tile .c-rtile__icon { background: #fff; }
