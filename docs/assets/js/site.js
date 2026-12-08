@@ -198,12 +198,20 @@
   if (!RM) D.documentElement.classList.add('has-motion');
 
   // Reveal on scroll
-  var rv = $$('.c-hero-layered__copy > *, .c-hero-layered__jump a, .c-type-picker .c-section-head > div, .c-type-picker__help, .c-tall-cards .c-section-head > div, .c-tall-cards__card, .c-parallax-band__copy > *');
+  var sel = '.c-hero-layered__copy > *, .c-hero-layered__jump a, .c-type-picker .c-section-head > div, .c-type-picker__help, .c-tall-cards .c-section-head > div, .c-tall-cards__card, .c-parallax-band__copy > *';
+  // Plan page: gentle fade-up for the rest of the sections too
+  if (D.querySelector('.c-hero-layered')) sel += ', main > section:not(.c-hero-layered) .c-section-head > *, .c-stats--ruled .c-stat, .c-panels__row, .c-ready-card, .c-cards .l-grid > .c-card, .c-resource-tiles__group > h3, .c-rtile, .c-faq details, .c-newsletter__box, .c-enquiry__grid > *';
+  var rv = $$(sel);
   if (!RM && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
     rv.forEach(function (el) {
       var i = Array.prototype.indexOf.call(el.parentNode.children, el);
       el.classList.add('u-reveal'); el.style.transitionDelay = (Math.min(i, 6) * 90) + 'ms'; io.observe(el);
+      // once shown, hand the element back its own hover transitions
+      el.addEventListener('transitionend', function done(ev) {
+        if (ev.target !== el || ev.propertyName !== 'opacity' || !el.classList.contains('is-in')) return;
+        el.classList.remove('u-reveal', 'is-in'); el.style.transitionDelay = ''; el.removeEventListener('transitionend', done);
+      });
     });
   }
 
