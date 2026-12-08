@@ -204,7 +204,7 @@ def spaces():
     tour = [dict(name=n, img=by_name[n]['img'], x=x, y=y, cap=by_name[n]['cap'], rows=by_name[n]['caps'], text=by_name[n]['text'], href=by_name[n].get('href', '#'))
             for n, (x, y) in TOUR_PINS.items() if n in by_name]
     return page('plan/rooms-and-spaces', 'Rooms and spaces', 'plan/rooms-and-spaces.html', 'plan', 'CCC_spaces_concept_v25', group='Plan', elementor='Page + Archive feel (Rooms CPT)', body=[
-        hero('Find the right space for your event.', 'From a 2,500-delegate plenary to intimate boardrooms, all under one roof.', 'burii-terrace', 'Spaces',
+        hero('Find the right space<br><em>for your event.</em>', 'From a 2,500-delegate plenary to intimate boardrooms, all under one roof.', 'burii-terrace', 'Spaces',
              [('Start your enquiry', '@contact/sales-enquiry'), ('Virtual tour', '@plan/virtual-tour')], full=True),
         building_tour(tour, 'centre-3d-model', 'Take the tour<br>from above.', 'Scroll through the spaces and the model zooms to each one, with its photo and capacities.'),
         download_cards([('Capacity chart', 'Every space, every layout [PDF to add]', '#', 'PDF'), ('Floorplans', 'Ground, level 1 and terraces [PDF to add]', '#', 'PDF'),
