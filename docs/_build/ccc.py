@@ -1304,7 +1304,8 @@ def give_back(title, text, stops, label=None, btns=None, id=None, light=False):
         a, b = stops[i]
         return f'<div class="c-give-back__stop c-give-back__stop--{i + 1}{extra}" data-stop="{i + 1}"><b>{i + 1:02d}</b><h3>{t(a)}</h3><p>{t(b)}</p></div>'
     bubbles = ''.join(f'<i style="left:{l}%;animation-delay:{d}s;--s:{s}px"></i>' for l, d, s in
-                      ((8, 0, 10), (22, 2.4, 6), (47, 1.1, 8), (63, 3.2, 12), (78, .6, 7), (91, 2, 9), (35, 4, 5)))
+                      ((8, 0, 10), (22, 2.4, 6), (47, 1.1, 8), (63, 3.2, 12), (78, .6, 7), (91, 2, 9), (35, 4, 5),
+                       (14, 5.2, 7), (55, 4.6, 6), (70, 1.8, 9), (85, 5.8, 5), (40, 2.9, 11)))
     land = ('<g class="c-give-back__landg">'
             '<path d="M410 190 C440 176 470 150 520 142 C600 132 700 130 1400 128 L1400 192 L410 192 Z" fill="#E7D7A4"/>'
             '<path d="M450 192 C480 170 505 152 540 146 C620 136 720 134 1400 132 L1400 192 Z" fill="#3E8E5A"/>'
@@ -1357,7 +1358,8 @@ def rooms_overlay(rooms, active, title='Rooms and spaces', intro=None, all_link=
 COMPONENTS['blue-tile'] = ('Blue tile', 'Container (blue background, rounded) + Heading + Text + text link',
                            'A single blue tile with a heading, one line of copy and a link.')
 
-def blue_tile(title, text, link_, id=None):
-    inner = (f'<div class="c-blue-tile__box"><div><h2{(" id=" + chr(34) + id + chr(34)) if id else ""}>{t(title)}</h2><p>{t(text)}</p></div>'
-             f'{link(*link_)}</div>')
+def blue_tile(title, text, link_, id=None, img_=None):
+    media = f'<div class="c-blue-tile__media">{img(img_)}</div>' if img_ else ''
+    inner = (f'<div class="c-blue-tile__box{" c-blue-tile__box--img" if img_ else ""}"><div class="c-blue-tile__copy"><h2{(" id=" + chr(34) + id + chr(34)) if id else ""}>{t(title)}</h2><p>{t(text)}</p>'
+             + f'<p class="c-blue-tile__cta">{link(*link_)}</p></div>' + media + '</div>')
     return section('blue-tile', inner)

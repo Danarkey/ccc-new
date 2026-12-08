@@ -1746,7 +1746,7 @@ main > .c-cuisine-feature, main > .c-more-to-discover, main > .c-event-support {
 
 /* Blue tile --------------------------------------------------------------------- */
 main > .c-blue-tile { padding-block: var(--ccc-section-space); }
-.c-blue-tile__box { background: var(--e-global-color-secondary); color: #fff; border-radius: 30px; padding: 56px 64px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; }
+.c-blue-tile__box { background: var(--e-global-color-primary); color: #fff; border-radius: 30px; padding: 56px 64px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; }
 .c-blue-tile h2 { color: #fff; margin: 0 0 14px; }
 .c-blue-tile p { font-size: var(--ccc-fs-lead); margin: 0; max-width: 720px; opacity: .95; }
 .c-blue-tile .c-link-arrow { color: #fff; font-size: 17px; white-space: nowrap; }
@@ -1758,11 +1758,13 @@ main > .c-blue-tile { padding-block: var(--ccc-section-space); }
 /* Give back: white version (no sky or sea background) ------------------------- */
 .c-give-back--light { background: #fff; color: var(--e-global-color-text); }
 .c-give-back--light .c-give-back__pin { background: #fff; }
-.c-give-back--light .c-give-back__sun, .c-give-back--light .c-give-back__cloud, .c-give-back--light .c-give-back__water { display: none; }
+.c-give-back--light .c-give-back__sun, .c-give-back--light .c-give-back__cloud, .c-give-back--light .c-give-back__rays { display: none; }
+.c-give-back--light .c-give-back__water::before { display: none; }
+.c-give-back--light .c-give-back__bubbles i { width: calc(var(--s) * 1.7); height: calc(var(--s) * 1.7); border: 2px solid rgba(0,119,200,.55); background: radial-gradient(circle at 35% 35%, #fff 0 18%, rgba(127,227,239,.3) 45%, rgba(0,119,200,.12) 100%); }
+.c-give-back--light .c-give-back__trail { stroke: none; }
 .c-give-back--light h2 { color: var(--e-global-color-primary); }
 .c-give-back--light .c-give-back__lead { opacity: 1; color: var(--e-global-color-text); }
-.c-give-back--light .c-give-back__waterline { stroke: rgba(0,119,200,.35); stroke-dasharray: 6 8; }
-.c-give-back--light .c-give-back__trail { stroke: rgba(0,59,92,.28); }
+.c-give-back--light .c-give-back__waterline { stroke: none; }
 .c-give-back--light .c-give-back__swum { stroke: var(--e-global-color-secondary); }
 .c-give-back--light .c-give-back__mark circle:last-child { fill: rgba(0,59,92,.25); }
 .c-give-back--light .c-give-back__shadow { fill: rgba(0,59,92,.12); }
@@ -1773,3 +1775,15 @@ main > .c-blue-tile { padding-block: var(--ccc-section-space); }
 .c-give-back--light .c-give-back__stop.is-lit { opacity: 1; background: #fff; border-color: #CFE3EE; box-shadow: 0 16px 40px rgba(0,59,92,.12); }
 .c-give-back--light .c-give-back__stop.is-lit b { color: var(--e-global-color-accent); }
 @media (max-width: 1024px) { .c-give-back--light .c-give-back__list .c-give-back__stop { opacity: 1; } }
+
+/* industry tile with image */
+.c-blue-tile__box--img { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; padding: 0; overflow: hidden; gap: 0; }
+.c-blue-tile__box--img .c-blue-tile__copy { padding: 56px 64px; display: flex; flex-direction: column; justify-content: center; }
+.c-blue-tile__cta { margin-top: 26px !important; }
+.c-blue-tile__media { position: relative; min-height: 340px; }
+.c-blue-tile__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 767px) {
+  .c-blue-tile__box--img { grid-template-columns: 1fr; padding: 0; }
+  .c-blue-tile__box--img .c-blue-tile__copy { padding: 36px 28px; }
+  .c-blue-tile__media { min-height: 220px; order: -1; }
+}

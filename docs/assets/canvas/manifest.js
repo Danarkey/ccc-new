@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "08 Dec 2026 15:39",
+ "built": "08 Dec 2026 15:46",
  "sections": [
   [
    "home",
@@ -253,105 +253,99 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "split-reveal",
+     "c": "experience-bento",
      "v": "",
      "cid": 5,
      "id": ""
     },
     {
-     "c": "experience-bento",
+     "c": "flight-globe",
      "v": "",
      "cid": 6,
      "id": ""
     },
     {
-     "c": "flight-globe",
-     "v": "",
-     "cid": 7,
-     "id": ""
-    },
-    {
      "c": "compact-map",
      "v": "",
-     "cid": 8,
+     "cid": 7,
      "id": "compact-city"
     },
     {
      "c": "parallax-band",
      "v": "",
-     "cid": 9,
+     "cid": 8,
      "id": "accommodation"
     },
     {
      "c": "cuisine-feature",
      "v": "",
-     "cid": 10,
+     "cid": 9,
      "id": ""
     },
     {
      "c": "blue-tile",
      "v": "",
-     "cid": 11,
+     "cid": 10,
      "id": ""
     },
     {
      "c": "venue-hero",
      "v": "",
-     "cid": 12,
+     "cid": 11,
      "id": ""
     },
     {
      "c": "give-back",
      "v": "",
-     "cid": 13,
+     "cid": 12,
      "id": "give-back"
     },
     {
      "c": "event-support",
      "v": "",
-     "cid": 14,
+     "cid": 13,
      "id": ""
     },
     {
      "c": "planner-support",
      "v": "",
-     "cid": 15,
+     "cid": 14,
      "id": "planning-support"
     },
     {
      "c": "cards",
      "v": "",
-     "cid": 16,
+     "cid": 15,
      "id": ""
     },
     {
      "c": "newsletter",
      "v": "",
-     "cid": 17,
+     "cid": 16,
      "id": ""
     },
     {
      "c": "enquiry",
      "v": "",
-     "cid": 18,
+     "cid": 17,
      "id": ""
     },
     {
      "c": "ack",
      "v": "",
-     "cid": 19,
+     "cid": 18,
      "id": ""
     },
     {
      "c": "partners",
      "v": "",
-     "cid": 20,
+     "cid": 19,
      "id": ""
     },
     {
      "c": "footer",
      "v": "",
-     "cid": 21,
+     "cid": 20,
      "id": ""
     }
    ]
@@ -2325,87 +2319,93 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "cards",
+     "c": "split-reveal",
      "v": "",
      "cid": 5,
      "id": ""
     },
     {
-     "c": "climate-chart",
+     "c": "cards",
      "v": "",
      "cid": 6,
      "id": ""
     },
     {
-     "c": "cards",
+     "c": "climate-chart",
      "v": "",
      "cid": 7,
      "id": ""
     },
     {
-     "c": "section-head",
+     "c": "cards",
      "v": "",
      "cid": 8,
      "id": ""
     },
     {
-     "c": "cta-band",
+     "c": "section-head",
      "v": "",
      "cid": 9,
      "id": ""
     },
     {
+     "c": "cta-band",
+     "v": "",
+     "cid": 10,
+     "id": ""
+    },
+    {
      "c": "split",
      "v": "flat",
-     "cid": 10,
+     "cid": 11,
      "id": ""
     },
     {
      "c": "tour-banner",
      "v": "",
-     "cid": 11,
+     "cid": 12,
      "id": ""
     },
     {
      "c": "cards",
      "v": "",
-     "cid": 12,
+     "cid": 13,
      "id": ""
     },
     {
      "c": "stats",
      "v": "panel",
-     "cid": 13,
+     "cid": 14,
      "id": ""
     },
     {
      "c": "tip-band",
      "v": "",
-     "cid": 14,
+     "cid": 15,
      "id": ""
     },
     {
      "c": "cta-band",
      "v": "",
-     "cid": 15,
+     "cid": 16,
      "id": ""
     },
     {
      "c": "ack",
      "v": "",
-     "cid": 16,
+     "cid": 17,
      "id": ""
     },
     {
      "c": "partners",
      "v": "",
-     "cid": 17,
+     "cid": 18,
      "id": ""
     },
     {
      "c": "footer",
      "v": "",
-     "cid": 18,
+     "cid": 19,
      "id": ""
     }
    ]
@@ -6211,7 +6211,7 @@ window.CCC_MANIFEST = {
    },
    "plan/why-cairns": {
     "d": {
-     "h": 15998,
+     "h": 15222,
      "boxes": [
       {
        "cid": 1,
@@ -6239,110 +6239,104 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 5,
-       "c": "split-reveal",
-       "y": 2435,
-       "h": 900
-      },
-      {
-       "cid": 6,
        "c": "experience-bento",
-       "y": 3335,
+       "y": 2435,
        "h": 922
       },
       {
-       "cid": 7,
+       "cid": 6,
        "c": "flight-globe",
-       "y": 4257,
+       "y": 3357,
        "h": 1372
       },
       {
-       "cid": 8,
+       "cid": 7,
        "c": "compact-map",
-       "y": 5630,
+       "y": 4730,
        "h": 1122
       },
       {
-       "cid": 9,
+       "cid": 8,
        "c": "parallax-band",
-       "y": 6751,
+       "y": 5851,
        "h": 640
       },
       {
-       "cid": 10,
+       "cid": 9,
        "c": "cuisine-feature",
-       "y": 7391,
+       "y": 6491,
        "h": 814
       },
       {
-       "cid": 11,
+       "cid": 10,
        "c": "blue-tile",
-       "y": 8206,
-       "h": 352
+       "y": 7306,
+       "h": 477
       },
       {
-       "cid": 12,
+       "cid": 11,
        "c": "venue-hero",
-       "y": 8558,
+       "y": 7782,
        "h": 979
       },
       {
-       "cid": 13,
+       "cid": 12,
        "c": "give-back",
-       "y": 9536,
+       "y": 8761,
        "h": 2700
       },
       {
-       "cid": 14,
+       "cid": 13,
        "c": "event-support",
-       "y": 12236,
+       "y": 11461,
        "h": 1060
       },
       {
-       "cid": 15,
+       "cid": 14,
        "c": "planner-support",
-       "y": 13297,
+       "y": 12521,
        "h": 771
       },
       {
-       "cid": 16,
+       "cid": 15,
        "c": "cards",
-       "y": 14068,
+       "y": 13292,
        "h": 270
       },
       {
-       "cid": 17,
+       "cid": 16,
        "c": "newsletter",
-       "y": 14371,
+       "y": 13595,
        "h": 175
       },
       {
-       "cid": 18,
+       "cid": 17,
        "c": "enquiry",
-       "y": 14546,
+       "y": 13770,
        "h": 585
       },
       {
-       "cid": 19,
+       "cid": 18,
        "c": "ack",
-       "y": 15131,
+       "y": 14355,
        "h": 162
       },
       {
-       "cid": 20,
+       "cid": 19,
        "c": "partners",
-       "y": 15293,
+       "y": 14517,
        "h": 112
       },
       {
-       "cid": 21,
+       "cid": 20,
        "c": "footer",
-       "y": 15406,
+       "y": 14630,
        "h": 593
       }
      ]
     },
     "x": {
-     "h": 16355,
+     "h": 15622,
      "boxes": [
       {
        "cid": 1,
@@ -6370,110 +6364,104 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 5,
-       "c": "split-reveal",
-       "y": 2917,
-       "h": 900
-      },
-      {
-       "cid": 6,
        "c": "experience-bento",
-       "y": 3817,
+       "y": 2917,
        "h": 922
       },
       {
-       "cid": 7,
+       "cid": 6,
        "c": "flight-globe",
-       "y": 4739,
+       "y": 3839,
        "h": 1326
       },
       {
-       "cid": 8,
+       "cid": 7,
        "c": "compact-map",
-       "y": 6065,
+       "y": 5165,
        "h": 1037
       },
       {
-       "cid": 9,
+       "cid": 8,
        "c": "parallax-band",
-       "y": 7102,
+       "y": 6202,
        "h": 640
       },
       {
-       "cid": 10,
+       "cid": 9,
        "c": "cuisine-feature",
-       "y": 7742,
+       "y": 6842,
        "h": 728
       },
       {
-       "cid": 11,
+       "cid": 10,
        "c": "blue-tile",
-       "y": 8470,
-       "h": 352
+       "y": 7570,
+       "h": 519
       },
       {
-       "cid": 12,
+       "cid": 11,
        "c": "venue-hero",
-       "y": 8822,
+       "y": 8089,
        "h": 979
       },
       {
-       "cid": 13,
+       "cid": 12,
        "c": "give-back",
-       "y": 9801,
+       "y": 9068,
        "h": 2700
       },
       {
-       "cid": 14,
+       "cid": 13,
        "c": "event-support",
-       "y": 12501,
+       "y": 11768,
        "h": 1088
       },
       {
-       "cid": 15,
+       "cid": 14,
        "c": "planner-support",
-       "y": 13589,
+       "y": 12856,
        "h": 771
       },
       {
-       "cid": 16,
+       "cid": 15,
        "c": "cards",
-       "y": 14360,
+       "y": 13627,
        "h": 334
       },
       {
-       "cid": 17,
+       "cid": 16,
        "c": "newsletter",
-       "y": 14728,
+       "y": 13995,
        "h": 175
       },
       {
-       "cid": 18,
+       "cid": 17,
        "c": "enquiry",
-       "y": 14903,
+       "y": 14170,
        "h": 585
       },
       {
-       "cid": 19,
+       "cid": 18,
        "c": "ack",
-       "y": 15488,
+       "y": 14755,
        "h": 162
       },
       {
-       "cid": 20,
+       "cid": 19,
        "c": "partners",
-       "y": 15650,
+       "y": 14917,
        "h": 112
       },
       {
-       "cid": 21,
+       "cid": 20,
        "c": "footer",
-       "y": 15763,
+       "y": 15029,
        "h": 593
       }
      ]
     },
     "t": {
-     "h": 17051,
+     "h": 16297,
      "boxes": [
       {
        "cid": 1,
@@ -6501,110 +6489,104 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 5,
-       "c": "split-reveal",
-       "y": 3138,
-       "h": 900
-      },
-      {
-       "cid": 6,
        "c": "experience-bento",
-       "y": 4038,
+       "y": 3138,
        "h": 932
       },
       {
-       "cid": 7,
+       "cid": 6,
        "c": "flight-globe",
-       "y": 4971,
+       "y": 4071,
        "h": 2029
       },
       {
-       "cid": 8,
+       "cid": 7,
        "c": "compact-map",
-       "y": 6999,
+       "y": 6099,
        "h": 1074
       },
       {
-       "cid": 9,
+       "cid": 8,
        "c": "parallax-band",
-       "y": 8073,
+       "y": 7173,
        "h": 640
       },
       {
-       "cid": 10,
+       "cid": 9,
        "c": "cuisine-feature",
-       "y": 8713,
+       "y": 7813,
        "h": 1082
       },
       {
-       "cid": 11,
+       "cid": 10,
        "c": "blue-tile",
-       "y": 9795,
-       "h": 330
+       "y": 8895,
+       "h": 477
       },
       {
-       "cid": 12,
+       "cid": 11,
        "c": "venue-hero",
-       "y": 10126,
+       "y": 9372,
        "h": 1238
       },
       {
-       "cid": 13,
+       "cid": 12,
        "c": "give-back",
-       "y": 11364,
+       "y": 10610,
        "h": 1488
       },
       {
-       "cid": 14,
+       "cid": 13,
        "c": "event-support",
-       "y": 12851,
+       "y": 12098,
        "h": 1506
       },
       {
-       "cid": 15,
+       "cid": 14,
        "c": "planner-support",
-       "y": 14357,
+       "y": 13603,
        "h": 755
       },
       {
-       "cid": 16,
+       "cid": 15,
        "c": "cards",
-       "y": 15112,
+       "y": 14359,
        "h": 326
       },
       {
-       "cid": 17,
+       "cid": 16,
        "c": "newsletter",
-       "y": 15472,
+       "y": 14718,
        "h": 167
       },
       {
-       "cid": 18,
+       "cid": 17,
        "c": "enquiry",
-       "y": 15639,
+       "y": 14885,
        "h": 545
       },
       {
-       "cid": 19,
+       "cid": 18,
        "c": "ack",
-       "y": 16184,
+       "y": 15430,
        "h": 162
       },
       {
-       "cid": 20,
+       "cid": 19,
        "c": "partners",
-       "y": 16346,
+       "y": 15592,
        "h": 112
       },
       {
-       "cid": 21,
+       "cid": 20,
        "c": "footer",
-       "y": 16458,
+       "y": 15705,
        "h": 593
       }
      ]
     },
     "m": {
-     "h": 19021,
+     "h": 18269,
      "boxes": [
       {
        "cid": 1,
@@ -6632,104 +6614,98 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 5,
-       "c": "split-reveal",
-       "y": 3151,
-       "h": 976
-      },
-      {
-       "cid": 6,
        "c": "experience-bento",
-       "y": 4127,
+       "y": 3151,
        "h": 1576
       },
       {
-       "cid": 7,
+       "cid": 6,
        "c": "flight-globe",
-       "y": 5703,
+       "y": 4727,
        "h": 2289
       },
       {
-       "cid": 8,
+       "cid": 7,
        "c": "compact-map",
-       "y": 7992,
+       "y": 7016,
        "h": 864
       },
       {
-       "cid": 9,
+       "cid": 8,
        "c": "parallax-band",
-       "y": 8856,
+       "y": 7880,
        "h": 474
       },
       {
-       "cid": 10,
+       "cid": 9,
        "c": "cuisine-feature",
-       "y": 9330,
+       "y": 8354,
        "h": 815
       },
       {
-       "cid": 11,
+       "cid": 10,
        "c": "blue-tile",
-       "y": 10145,
-       "h": 391
+       "y": 9169,
+       "h": 615
       },
       {
-       "cid": 12,
+       "cid": 11,
        "c": "venue-hero",
-       "y": 10536,
+       "y": 9784,
        "h": 1277
       },
       {
-       "cid": 13,
+       "cid": 12,
        "c": "give-back",
-       "y": 11813,
+       "y": 11062,
        "h": 1429
       },
       {
-       "cid": 14,
+       "cid": 13,
        "c": "event-support",
-       "y": 13242,
+       "y": 12491,
        "h": 1778
       },
       {
-       "cid": 15,
+       "cid": 14,
        "c": "planner-support",
-       "y": 15020,
+       "y": 14269,
        "h": 717
       },
       {
-       "cid": 16,
+       "cid": 15,
        "c": "cards",
-       "y": 15737,
+       "y": 14985,
        "h": 426
       },
       {
-       "cid": 17,
+       "cid": 16,
        "c": "newsletter",
-       "y": 16215,
+       "y": 15463,
        "h": 225
       },
       {
-       "cid": 18,
+       "cid": 17,
        "c": "enquiry",
-       "y": 16440,
+       "y": 15688,
        "h": 790
       },
       {
-       "cid": 19,
+       "cid": 18,
        "c": "ack",
-       "y": 17230,
+       "y": 16478,
        "h": 232
       },
       {
-       "cid": 20,
+       "cid": 19,
        "c": "partners",
-       "y": 17462,
+       "y": 16710,
        "h": 256
       },
       {
-       "cid": 21,
+       "cid": 20,
        "c": "footer",
-       "y": 17718,
+       "y": 16966,
        "h": 1303
       }
      ]
@@ -13899,454 +13875,478 @@ window.CCC_MANIFEST = {
    },
    "visit/discover-cairns": {
     "d": {
-     "h": 6805,
+     "h": 7695,
      "boxes": [
       {
        "cid": 1,
        "c": "header",
        "y": 0,
-       "h": 106
+       "h": 140
       },
       {
        "cid": 2,
        "c": "breadcrumb",
-       "y": 106,
-       "h": 34
+       "y": 140,
+       "h": 42
       },
       {
        "cid": 3,
        "c": "hero",
        "y": 140,
-       "h": 518
+       "h": 502
       },
       {
        "cid": 4,
        "c": "prose",
-       "y": 658,
+       "y": 642,
        "h": 412
       },
       {
        "cid": 5,
-       "c": "cards",
-       "y": 1102,
-       "h": 725
+       "c": "split-reveal",
+       "y": 1054,
+       "h": 900
       },
       {
        "cid": 6,
-       "c": "climate-chart",
-       "y": 1859,
-       "h": 742
+       "c": "cards",
+       "y": 1986,
+       "h": 725
       },
       {
        "cid": 7,
-       "c": "cards",
-       "y": 2601,
-       "h": 863
+       "c": "climate-chart",
+       "y": 2743,
+       "h": 742
       },
       {
        "cid": 8,
-       "c": "section-head",
-       "y": 3464,
-       "h": 78
+       "c": "cards",
+       "y": 3485,
+       "h": 863
       },
       {
        "cid": 9,
-       "c": "cta-band",
-       "y": 3566,
-       "h": 376
+       "c": "section-head",
+       "y": 4348,
+       "h": 78
       },
       {
        "cid": 10,
-       "c": "split",
-       "y": 3942,
-       "h": 469
+       "c": "cta-band",
+       "y": 4450,
+       "h": 376
       },
       {
        "cid": 11,
-       "c": "tour-banner",
-       "y": 4411,
-       "h": 363
+       "c": "split",
+       "y": 4826,
+       "h": 469
       },
       {
        "cid": 12,
-       "c": "cards",
-       "y": 4775,
-       "h": 217
+       "c": "tour-banner",
+       "y": 5295,
+       "h": 363
       },
       {
        "cid": 13,
-       "c": "stats",
-       "y": 4992,
-       "h": 271
+       "c": "cards",
+       "y": 5659,
+       "h": 217
       },
       {
        "cid": 14,
-       "c": "tip-band",
-       "y": 5263,
-       "h": 263
+       "c": "stats",
+       "y": 5875,
+       "h": 271
       },
       {
        "cid": 15,
-       "c": "cta-band",
-       "y": 5526,
-       "h": 385
+       "c": "tip-band",
+       "y": 6147,
+       "h": 263
       },
       {
        "cid": 16,
-       "c": "ack",
-       "y": 5944,
-       "h": 162
+       "c": "cta-band",
+       "y": 6410,
+       "h": 385
       },
       {
        "cid": 17,
-       "c": "partners",
-       "y": 6106,
-       "h": 112
+       "c": "ack",
+       "y": 6828,
+       "h": 162
       },
       {
        "cid": 18,
+       "c": "partners",
+       "y": 6990,
+       "h": 112
+      },
+      {
+       "cid": 19,
        "c": "footer",
-       "y": 6219,
-       "h": 587
+       "y": 7103,
+       "h": 593
       }
      ]
     },
     "x": {
-     "h": 6794,
+     "h": 7684,
      "boxes": [
       {
        "cid": 1,
        "c": "header",
        "y": 0,
-       "h": 96
+       "h": 130
       },
       {
        "cid": 2,
        "c": "breadcrumb",
-       "y": 96,
-       "h": 34
+       "y": 130,
+       "h": 42
       },
       {
        "cid": 3,
        "c": "hero",
        "y": 130,
-       "h": 518
+       "h": 502
       },
       {
        "cid": 4,
        "c": "prose",
-       "y": 648,
+       "y": 632,
        "h": 412
       },
       {
        "cid": 5,
-       "c": "cards",
-       "y": 1092,
-       "h": 725
+       "c": "split-reveal",
+       "y": 1044,
+       "h": 900
       },
       {
        "cid": 6,
-       "c": "climate-chart",
-       "y": 1849,
-       "h": 683
+       "c": "cards",
+       "y": 1976,
+       "h": 725
       },
       {
        "cid": 7,
-       "c": "cards",
-       "y": 2532,
-       "h": 863
+       "c": "climate-chart",
+       "y": 2733,
+       "h": 683
       },
       {
        "cid": 8,
-       "c": "section-head",
-       "y": 3395,
-       "h": 78
+       "c": "cards",
+       "y": 3416,
+       "h": 863
       },
       {
        "cid": 9,
-       "c": "cta-band",
-       "y": 3497,
-       "h": 412
+       "c": "section-head",
+       "y": 4279,
+       "h": 78
       },
       {
        "cid": 10,
-       "c": "split",
-       "y": 3910,
-       "h": 469
+       "c": "cta-band",
+       "y": 4381,
+       "h": 412
       },
       {
        "cid": 11,
-       "c": "tour-banner",
-       "y": 4379,
-       "h": 363
+       "c": "split",
+       "y": 4793,
+       "h": 469
       },
       {
        "cid": 12,
-       "c": "cards",
-       "y": 4742,
-       "h": 238
+       "c": "tour-banner",
+       "y": 5263,
+       "h": 363
       },
       {
        "cid": 13,
-       "c": "stats",
-       "y": 4980,
-       "h": 271
+       "c": "cards",
+       "y": 5626,
+       "h": 238
       },
       {
        "cid": 14,
-       "c": "tip-band",
-       "y": 5251,
-       "h": 263
+       "c": "stats",
+       "y": 5864,
+       "h": 271
       },
       {
        "cid": 15,
-       "c": "cta-band",
-       "y": 5514,
-       "h": 385
+       "c": "tip-band",
+       "y": 6135,
+       "h": 263
       },
       {
        "cid": 16,
-       "c": "ack",
-       "y": 5932,
-       "h": 162
+       "c": "cta-band",
+       "y": 6398,
+       "h": 385
       },
       {
        "cid": 17,
-       "c": "partners",
-       "y": 6095,
-       "h": 112
+       "c": "ack",
+       "y": 6816,
+       "h": 162
       },
       {
        "cid": 18,
+       "c": "partners",
+       "y": 6979,
+       "h": 112
+      },
+      {
+       "cid": 19,
        "c": "footer",
-       "y": 6207,
-       "h": 587
+       "y": 7091,
+       "h": 593
       }
      ]
     },
     "t": {
-     "h": 6934,
+     "h": 7813,
      "boxes": [
       {
        "cid": 1,
        "c": "header",
        "y": 0,
-       "h": 81
+       "h": 105
       },
       {
        "cid": 2,
        "c": "breadcrumb",
-       "y": 81,
-       "h": 34
+       "y": 105,
+       "h": 42
       },
       {
        "cid": 3,
        "c": "hero",
-       "y": 115,
-       "h": 514
+       "y": 105,
+       "h": 498
       },
       {
        "cid": 4,
        "c": "prose",
-       "y": 629,
+       "y": 603,
        "h": 610
       },
       {
        "cid": 5,
-       "c": "cards",
-       "y": 1267,
-       "h": 697
+       "c": "split-reveal",
+       "y": 1213,
+       "h": 900
       },
       {
        "cid": 6,
-       "c": "climate-chart",
-       "y": 1992,
-       "h": 651
+       "c": "cards",
+       "y": 2141,
+       "h": 697
       },
       {
        "cid": 7,
-       "c": "cards",
-       "y": 2644,
-       "h": 849
+       "c": "climate-chart",
+       "y": 2866,
+       "h": 651
       },
       {
        "cid": 8,
-       "c": "section-head",
-       "y": 3493,
-       "h": 74
+       "c": "cards",
+       "y": 3518,
+       "h": 849
       },
       {
        "cid": 9,
-       "c": "cta-band",
-       "y": 3591,
-       "h": 363
+       "c": "section-head",
+       "y": 4367,
+       "h": 74
       },
       {
        "cid": 10,
-       "c": "split",
-       "y": 3955,
-       "h": 456
+       "c": "cta-band",
+       "y": 4465,
+       "h": 363
       },
       {
        "cid": 11,
-       "c": "tour-banner",
-       "y": 4411,
-       "h": 349
+       "c": "split",
+       "y": 4828,
+       "h": 456
       },
       {
        "cid": 12,
-       "c": "cards",
-       "y": 4760,
-       "h": 230
+       "c": "tour-banner",
+       "y": 5285,
+       "h": 349
       },
       {
        "cid": 13,
-       "c": "stats",
-       "y": 4990,
-       "h": 254
+       "c": "cards",
+       "y": 5634,
+       "h": 230
       },
       {
        "cid": 14,
-       "c": "tip-band",
-       "y": 5244,
-       "h": 424
+       "c": "stats",
+       "y": 5864,
+       "h": 254
       },
       {
        "cid": 15,
-       "c": "cta-band",
-       "y": 5667,
-       "h": 372
+       "c": "tip-band",
+       "y": 6117,
+       "h": 424
       },
       {
        "cid": 16,
-       "c": "ack",
-       "y": 6072,
-       "h": 162
+       "c": "cta-band",
+       "y": 6541,
+       "h": 372
       },
       {
        "cid": 17,
-       "c": "partners",
-       "y": 6235,
-       "h": 112
+       "c": "ack",
+       "y": 6946,
+       "h": 162
       },
       {
        "cid": 18,
+       "c": "partners",
+       "y": 7108,
+       "h": 112
+      },
+      {
+       "cid": 19,
        "c": "footer",
-       "y": 6347,
-       "h": 587
+       "y": 7221,
+       "h": 593
       }
      ]
     },
     "m": {
-     "h": 10510,
+     "h": 11466,
      "boxes": [
       {
        "cid": 1,
        "c": "header",
        "y": 0,
-       "h": 81
+       "h": 105
       },
       {
        "cid": 2,
        "c": "breadcrumb",
-       "y": 81,
-       "h": 34
+       "y": 105,
+       "h": 38
       },
       {
        "cid": 3,
        "c": "hero",
-       "y": 115,
-       "h": 508
+       "y": 105,
+       "h": 492
       },
       {
        "cid": 4,
        "c": "prose",
-       "y": 623,
+       "y": 597,
        "h": 744
       },
       {
        "cid": 5,
-       "c": "cards",
-       "y": 1389,
-       "h": 1084
+       "c": "split-reveal",
+       "y": 1341,
+       "h": 976
       },
       {
        "cid": 6,
-       "c": "climate-chart",
-       "y": 2494,
-       "h": 646
+       "c": "cards",
+       "y": 2338,
+       "h": 1084
       },
       {
        "cid": 7,
-       "c": "cards",
-       "y": 3140,
-       "h": 1557
+       "c": "climate-chart",
+       "y": 3444,
+       "h": 646
       },
       {
        "cid": 8,
-       "c": "section-head",
-       "y": 4698,
-       "h": 125
+       "c": "cards",
+       "y": 4090,
+       "h": 1557
       },
       {
        "cid": 9,
-       "c": "cta-band",
-       "y": 4847,
-       "h": 667
+       "c": "section-head",
+       "y": 5647,
+       "h": 125
       },
       {
        "cid": 10,
-       "c": "split",
-       "y": 5514,
-       "h": 762
+       "c": "cta-band",
+       "y": 5796,
+       "h": 667
       },
       {
        "cid": 11,
-       "c": "tour-banner",
-       "y": 6276,
-       "h": 398
+       "c": "split",
+       "y": 6464,
+       "h": 762
       },
       {
        "cid": 12,
-       "c": "cards",
-       "y": 6674,
-       "h": 507
+       "c": "tour-banner",
+       "y": 7226,
+       "h": 398
       },
       {
        "cid": 13,
-       "c": "stats",
-       "y": 7181,
-       "h": 315
+       "c": "cards",
+       "y": 7624,
+       "h": 507
       },
       {
        "cid": 14,
-       "c": "tip-band",
-       "y": 7496,
-       "h": 471
+       "c": "stats",
+       "y": 8131,
+       "h": 315
       },
       {
        "cid": 15,
-       "c": "cta-band",
-       "y": 7967,
-       "h": 705
+       "c": "tip-band",
+       "y": 8446,
+       "h": 471
       },
       {
        "cid": 16,
-       "c": "ack",
-       "y": 8725,
-       "h": 232
+       "c": "cta-band",
+       "y": 8917,
+       "h": 705
       },
       {
        "cid": 17,
-       "c": "partners",
-       "y": 8957,
-       "h": 256
+       "c": "ack",
+       "y": 9674,
+       "h": 232
       },
       {
        "cid": 18,
+       "c": "partners",
+       "y": 9906,
+       "h": 256
+      },
+      {
+       "cid": 19,
        "c": "footer",
-       "y": 9213,
-       "h": 1297
+       "y": 10163,
+       "h": 1303
       }
      ]
     }
