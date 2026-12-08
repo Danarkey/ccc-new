@@ -1242,3 +1242,86 @@ def flight_globe(home, routes, regions, stats_, title, intro=None, label=None, i
              f'<div class="c-flight-globe__regions">{rg}</div>{fn}' + _stats_inner(list(stats_), 'ruled') +
              f'<script type="application/json" class="c-flight-globe__data">{json.dumps(data, separators=(",", ":"))}</script>')
     return section('flight-globe', inner)
+
+
+# Experiential Burii band (Dec 2026). Append to _build/ccc.py.
+COMPONENTS['burii-band'] = ('Burii band (experiential)', 'Full-width Container (dark background, background image with Motion Effects > Vertical) + Heading + Text + chips + Buttons; 3 Image widgets with Motion Effects at different speeds; the cinders are a small canvas script in an HTML widget',
+                            'Firelit Burii band: the fire-table photo moves slowly behind the copy, glowing cinders (the same canvas animation as the Burii page) drift up from a warm glow and three dish photos float at different speeds. Photos stack in a row on mobile; nothing moves with reduced motion.')
+
+def burii_band(title, text, img_, dishes, chips=None, btns=None, label=None, id=None):
+    """dishes: 3 photo names that float on the right (decorative)."""
+    ch = ('<div class="c-burii-band__chips">' + ''.join(f'<span>{t(c)}</span>' for c in chips) + '</div>') if chips else ''
+    fl = ''.join(f'<div class="c-burii-band__dish c-burii-band__dish--{i + 1}" data-speed="{sp}">{img(d, "")}</div>'
+                 for i, (d, sp) in enumerate(zip(dishes, (0.12, 0.22, 0.32))))
+    inner = (f'<div class="c-burii-band__bg">{img(img_, "")}</div><div class="c-burii-band__glow" aria-hidden="true"></div><div class="c-burii-band__embers" data-count="70" aria-hidden="true"></div>'
+             f'<div class="l-container c-burii-band__inner"><div class="c-burii-band__copy">'
+             f'<span class="c-burii-band__label">{t(label)}</span><h2>{t(title)}</h2><p>{t(text)}</p>{ch}'
+             f'{buttons(btns, ("primary", "link-light")) if btns else ""}</div><div class="c-burii-band__dishes" aria-hidden="true">{fl}</div></div>')
+    return section('burii-band', inner, container=False, id=id)
+
+
+# --- Give back: scroll-driven turtle, reef and rainforest (Dec 2026) -------
+COMPONENTS['give-back'] = ('Give back (turtle, reef, rainforest)', 'Full-width Container: a sky strip (HTML widget with the land SVG) above an ocean Container (Heading + Text + Buttons, and an HTML widget with the path SVG and script)',
+                           'Land-and-sea cross-section. A sea turtle swims up as you scroll, the reef comes back to colour as it arrives, and a rainforest tree grows on the shore at the end. Reduced motion shows the finished scene.')
+
+_TURTLE = ('<g class="c-give-back__turtle"><ellipse class="c-give-back__shadow" cx="6" cy="10" rx="30" ry="36"/>'
+           '<path class="c-give-back__fl c-give-back__fl--l" d="M-14 -10 C-36 -22 -58 -12 -66 6 C-50 2 -32 0 -15 2 Z"/>'
+           '<path class="c-give-back__fl c-give-back__fl--r" d="M14 -10 C36 -22 58 -12 66 6 C50 2 32 0 15 2 Z"/>'
+           '<path class="c-give-back__bf c-give-back__bf--l" d="M-12 16 C-24 20 -30 32 -26 40 C-18 34 -10 28 -6 22 Z"/>'
+           '<path class="c-give-back__bf c-give-back__bf--r" d="M12 16 C24 20 30 32 26 40 C18 34 10 28 6 22 Z"/>'
+           '<ellipse cx="0" cy="-33" rx="9" ry="11" fill="#6FB892"/><circle cx="-4" cy="-37" r="1.8" fill="#041434"/><circle cx="4" cy="-37" r="1.8" fill="#041434"/>'
+           '<ellipse cx="0" cy="2" rx="22" ry="28" fill="#2F6F57" stroke="#CFE9D9" stroke-width="2"/>'
+           '<path d="M0 -20 L9 -12 L9 0 L0 8 L-9 0 L-9 -12 Z M0 8 L8 16 L0 24 L-8 16 Z M9 -12 L19 -8 M9 0 L20 6 M-9 -12 L-19 -8 M-9 0 L-20 6 M8 16 L15 20 M-8 16 L-15 20" '
+           'fill="#4F9A76" stroke="#CFE9D9" stroke-width="1.4" stroke-linejoin="round"/></g>')
+
+# Coral reef patch (sits on a sandy rise around the reef stop). Each piece grows and colours in turn.
+_REEF = ('<g class="c-give-back__reef" transform="translate(400 460) scale(1.3) translate(-400 -460)">'
+         '<path d="M300 470 C320 430 360 418 400 420 C440 418 470 432 490 470 Z" fill="#0E5D86" opacity=".55"/>'
+         '<path d="M318 470 C336 446 370 438 400 440 C432 438 458 448 474 470 Z" fill="#E9D8A6" opacity=".35"/>'
+         '<g class="c-give-back__coral" style="--d:0s"><path d="M338 444 v-26 M338 430 l-10 -12 M338 426 l9 -14 M328 418 l-4 -8 M347 412 l4 -8" stroke="#FF7A59" stroke-width="5" stroke-linecap="round" fill="none"/></g>'
+         '<g class="c-give-back__coral" style="--d:.12s"><circle cx="372" cy="430" r="15" fill="#F4A259"/><path d="M360 428 q6 -8 12 0 t12 0 M362 436 q5 -6 10 0 t10 0" stroke="#C9692C" stroke-width="2" fill="none"/></g>'
+         '<g class="c-give-back__coral" style="--d:.24s"><path d="M404 438 C396 410 384 398 392 384 C404 396 404 412 410 420 C414 402 420 390 432 386 C432 402 422 418 418 438 Z" fill="#B65FCF"/></g>'
+         '<g class="c-give-back__coral" style="--d:.36s"><path d="M446 442 C446 420 436 404 442 396 M446 424 C454 414 462 410 466 400 M446 432 C438 424 430 424 428 414" stroke="#FFB4C6" stroke-width="6" stroke-linecap="round" fill="none"/></g>'
+         '<g class="c-give-back__coral" style="--d:.48s"><ellipse cx="420" cy="446" rx="12" ry="7" fill="#58C4B4"/><ellipse cx="356" cy="452" rx="9" ry="5" fill="#FF7A59"/><ellipse cx="462" cy="452" rx="8" ry="5" fill="#F4A259"/></g>'
+         '<g class="c-give-back__fish"><path d="M0 0 c6 -6 14 -6 18 0 c-4 6 -12 6 -18 0 z M18 0 l6 -5 v10 z" fill="#FFD166"/></g>'
+         '</g>')
+
+def _tree(x, y, s, cls=''):
+    return (f'<g class="c-give-back__tree {cls}" transform="translate({x} {y}) scale({s})"><g class="c-give-back__grow">'
+            '<path d="M-5 0 C-4 -24 -6 -46 -2 -66 L4 -66 C6 -46 5 -24 6 0 Z" fill="#7A5230"/>'
+            '<path d="M0 -40 C-10 -48 -20 -50 -26 -58 M2 -50 C12 -58 20 -60 26 -70" stroke="#7A5230" stroke-width="4" stroke-linecap="round" fill="none"/>'
+            '<circle cx="-24" cy="-72" r="22" fill="#2F8F57"/><circle cx="24" cy="-80" r="24" fill="#2F8F57"/><circle cx="0" cy="-96" r="30" fill="#3FA66A"/>'
+            '<circle cx="-12" cy="-104" r="16" fill="#57BF7E"/><circle cx="16" cy="-94" r="12" fill="#57BF7E"/></g></g>')
+
+def give_back(title, text, stops, label=None, btns=None, id=None):
+    """stops: 3 x (title, text): sea (turtle care), reef, land (rainforest).
+    One scene SVG (viewBox 640 x 760): land and sky above y=190, sea below. On desktop the band pins
+    while you scroll: the turtle swims up past the reef to the shore, then the rainforest grows."""
+    path = 'M20 540 C80 520 100 450 150 430 C220 400 320 420 400 380 C470 345 470 170 530 100 C555 70 575 40 592 18'
+    pts = [(150, 430), (400, 380)]
+    marks = ''.join(f'<g class="c-give-back__mark" data-stop="{i + 1}" transform="translate({x} {y})"><circle r="22" class="c-give-back__halo"/><circle r="9"/></g>' for i, (x, y) in enumerate(pts))
+    def card(i, extra=''):
+        a, b = stops[i]
+        return f'<div class="c-give-back__stop c-give-back__stop--{i + 1}{extra}" data-stop="{i + 1}"><b>{i + 1:02d}</b><h3>{t(a)}</h3><p>{t(b)}</p></div>'
+    bubbles = ''.join(f'<i style="left:{l}%;animation-delay:{d}s;--s:{s}px"></i>' for l, d, s in
+                      ((8, 0, 10), (22, 2.4, 6), (47, 1.1, 8), (63, 3.2, 12), (78, .6, 7), (91, 2, 9), (35, 4, 5)))
+    land = ('<g class="c-give-back__landg">'
+            '<path d="M410 190 C440 176 470 150 520 142 C600 132 700 130 1400 128 L1400 192 L410 192 Z" fill="#E7D7A4"/>'
+            '<path d="M450 192 C480 170 505 152 540 146 C620 136 720 134 1400 132 L1400 192 Z" fill="#3E8E5A"/>'
+            '<path d="M600 140 C640 120 700 112 760 122 C820 110 900 110 1400 116 L1400 150 L600 150 Z" fill="#2F6F4B"/>'
+            '<g fill="#2F6F4B"><circle cx="800" cy="106" r="20"/><circle cx="836" cy="98" r="26"/><circle cx="880" cy="104" r="22"/><circle cx="930" cy="100" r="26"/><circle cx="990" cy="106" r="22"/></g>'
+            + _tree(566, 146, 1.15, 'c-give-back__tree--main') + _tree(626, 140, .7) + _tree(512, 152, .5) + _tree(690, 133, .8) + _tree(752, 130, .6) +
+            '<g class="c-give-back__sprout"><path d="M478 166 v-12 M478 158 c-6 -6 -10 -4 -12 -8 M478 156 c6 -6 10 -6 12 -10" stroke="#3FA66A" stroke-width="3" stroke-linecap="round" fill="none"/></g>'
+            '<path class="c-give-back__waterline" d="M-1400 190 H1400"/></g>')
+    sea = (f'<g transform="translate(0 190)">{_REEF}<path class="c-give-back__trail" d="{path}"/><path class="c-give-back__swum" d="{path}"/>{marks}'
+           f'<g class="c-give-back__mover" transform="translate(295 400) rotate(70) scale(1.35)">{_TURTLE}</g></g>')
+    scene = f'<svg class="c-give-back__svg" viewBox="0 0 640 760" aria-hidden="true">{land}{sea}</svg>'
+    inner = (f'<div class="c-give-back__pin"><span class="c-give-back__sun"></span><span class="c-give-back__cloud"></span><span class="c-give-back__cloud c-give-back__cloud--2"></span>'
+             f'<div class="c-give-back__water"><div class="c-give-back__rays"></div><div class="c-give-back__bubbles">{bubbles}</div></div>'
+             f'<div class="l-container c-give-back__inner">'
+             f'<div class="c-give-back__scene">{scene}{card(0)}{card(1)}{card(2, " c-give-back__stop--land")}</div>'
+             f'<div class="c-give-back__copy">{pill_label(label, "light")}<h2>{t(title)}</h2>'
+             f'<p class="c-give-back__lead">{t(text)}</p>{buttons(btns, ("primary", "link-light"))}</div>'
+             f'<div class="c-give-back__list">{card(0)}{card(1)}{card(2)}</div>'
+             f'</div></div>')
+    return section('give-back', inner, container=False, id=id)

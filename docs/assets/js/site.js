@@ -8,6 +8,9 @@
    6. Homepage scroll reveal   -> Motion Effects > Entrance animation
    7. Experiential components (Plan) -> Motion Effects + small HTML widget (picker, chapter bar)
    8. Experiential components (Why Cairns) -> Motion Effects + HTML widgets (reasons counter, split reveal, map)
+   9. Flight globe (Why Cairns)  -> HTML widget (canvas globe + route list)
+  10. Burii band (cinders)      -> Motion Effects + HTML widget (cinders canvas)
+  11. Give back (turtle, reef)  -> HTML widgets (scene SVGs + script)
    Accordions use native <details>, so they need no script. */
 (function () {
   'use strict';
@@ -543,14 +546,23 @@
         ctx.fillText(label, lx, ly);
         ctx.globalAlpha = 1;
       });
+      var hubs = {};
+      routes.forEach(function (r) {
+        if (r.type !== 'conn' || r.p < 0.95 || r.via < 0 || hubs[r.via]) return;
+        var hr = routes[r.via]; if (hr.p >= 0.95) return;
+        hubs[r.via] = 1; var q = P(hr.v); if (q[2] < 0.12) return;
+        ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.beginPath(); ctx.arc(q[0], q[1], 2.6 * dpr, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '700 ' + Math.round(10 * dpr) + 'px ' + font; ctx.fillText(hr.n.toUpperCase(), q[0] + 8 * dpr, q[1]);
+      });
       var hq = P(hv);
       if (hq[2] > 0) {
         if (!RM) { var pr = (t % 1.8) / 1.8; ctx.strokeStyle = 'rgba(252,76,2,' + (1 - pr) + ')'; ctx.lineWidth = 2 * dpr; ctx.beginPath(); ctx.arc(hq[0], hq[1], (6 + pr * 18) * dpr, 0, Math.PI * 2); ctx.stroke(); }
         ctx.fillStyle = '#FC4C02'; ctx.beginPath(); ctx.arc(hq[0], hq[1], 6 * dpr, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = '#fff'; ctx.lineWidth = 2 * dpr; ctx.stroke();
         ctx.font = '800 ' + Math.round(15 * dpr) + 'px ' + font; var cw = ctx.measureText('CAIRNS').width;
-        ctx.fillStyle = '#FC4C02'; ctx.fillRect(hq[0] - cw - 26 * dpr, hq[1] + 8 * dpr, cw + 16 * dpr, 24 * dpr);
-        ctx.fillStyle = '#fff'; ctx.fillText('CAIRNS', hq[0] - cw - 18 * dpr, hq[1] + 20 * dpr);
+        var bx = hq[0] - cw - 26 * dpr; if (bx < 4 * dpr) bx = hq[0] + 10 * dpr;
+        ctx.fillStyle = '#FC4C02'; ctx.fillRect(bx, hq[1] + 8 * dpr, cw + 16 * dpr, 24 * dpr);
+        ctx.fillStyle = '#fff'; ctx.fillText('CAIRNS', bx + 8 * dpr, hq[1] + 20 * dpr);
       }
     }
     size(); window.addEventListener('resize', size);
@@ -562,5 +574,116 @@
       }, { threshold: 0.05 }).observe(stage);
     } else { visible = true; kick(); }
     if (RM) kick();
+  });
+})();
+
+// 10. Experiential Burii band: cinders (same canvas animation as the Burii page),
+//     slow fire photo, floating dish photos, reveal.
+//     Elementor: Motion Effects covers the photos; the cinders need this in an HTML widget.
+(function () {
+  'use strict';
+  var bands = document.querySelectorAll('.c-burii-band');
+  if (!bands.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var mob = window.matchMedia('(max-width: 767px)'), rot = [-4, 3, -2];
+  // Cinders: glowing particles that drift up and flicker, drawn on a canvas sized to the band
+  function cinders(host, layer, count) {
+    var c = document.createElement('canvas'); layer.appendChild(c);
+    var ctx = c.getContext('2d'), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), ps = [];
+    function size() { W = host.offsetWidth; H = host.offsetHeight; c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px'; c.style.height = H + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    function spawn(p, fresh) { p.x = Math.random() * W; p.y = fresh ? Math.random() * H : H + 20; p.r = Math.random() * 2.6 + 0.8; p.vy = -(Math.random() * 0.7 + 0.25) * (p.r / 2); p.vx = (Math.random() - 0.5) * 0.3; p.life = Math.random() * Math.PI * 2; p.hue = Math.random(); return p; }
+    size(); for (var i = 0; i < count; i++) ps.push(spawn({}, true)); window.addEventListener('resize', size);
+    var visible = true; if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(host);
+    (function tick() {
+      if (visible) {
+        ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
+        for (var i = 0; i < ps.length; i++) {
+          var p = ps[i]; p.life += 0.03; p.x += p.vx + Math.sin(p.life) * 0.35; p.y += p.vy; if (p.y < -20) spawn(p, false);
+          var a = Math.max(0, Math.min(1, p.y / H)) * 0.9 * (0.6 + 0.4 * Math.sin(p.life * 1.7)), col = p.hue > 0.5 ? '255,181,71' : '252,110,30';
+          var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+          g.addColorStop(0, 'rgba(255,230,170,' + a + ')'); g.addColorStop(0.25, 'rgba(' + col + ',' + a * 0.8 + ')'); g.addColorStop(1, 'rgba(' + col + ',0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      requestAnimationFrame(tick);
+    })();
+  }
+  Array.prototype.forEach.call(bands, function (b) { var l = b.querySelector('.c-burii-band__embers'); if (l) cinders(b, l, parseInt(l.getAttribute('data-count'), 10) || 70); });
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('has-motion');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: 0.15 });
+    Array.prototype.forEach.call(document.querySelectorAll('.c-burii-band__copy > *'), function (el, i) { el.classList.add('u-reveal'); el.style.transitionDelay = (i % 6) * 90 + 'ms'; io.observe(el); });
+  }
+  function frame() {
+    var vh = window.innerHeight;
+    Array.prototype.forEach.call(bands, function (b) {
+      var r = b.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+      var p = (vh - r.top) / (vh + r.height) - 0.5;
+      b.querySelector('.c-burii-band__bg').style.transform = 'translate3d(0,' + (p * -140) + 'px,0)';
+      if (mob.matches) return;
+      Array.prototype.forEach.call(b.querySelectorAll('.c-burii-band__dish'), function (d, i) {
+        var s = parseFloat(d.getAttribute('data-speed')) || 0.2;
+        d.style.transform = 'translate3d(0,' + (p * -600 * s) + 'px,0) rotate(' + (rot[i] * (1 - p)) + 'deg)';
+      });
+    });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { frame(); ticking = false; }); } }, { passive: true });
+  window.addEventListener('resize', frame); frame();
+})();
+
+// 11. Give back: the turtle swims up past the reef to the shore as the band
+//     scrolls through; the reef colours in and a rainforest tree grows at the end.
+//     Elementor: keep this with the two SVGs in HTML widgets.
+(function () {
+  'use strict';
+  var bands = document.querySelectorAll('.c-give-back');
+  if (!bands.length) return;
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  Array.prototype.forEach.call(bands, function (band) {
+    var path = band.querySelector('.c-give-back__trail'), swum = band.querySelector('.c-give-back__swum'),
+        mover = band.querySelector('.c-give-back__mover'), marks = band.querySelectorAll('.c-give-back__mark'),
+        reef = band.querySelector('.c-give-back__reef'), stage = band.querySelector('.c-give-back__svg'), pin = band.querySelector('.c-give-back__pin'),
+        trees = band.querySelectorAll('.c-give-back__grow'), sprout = band.querySelector('.c-give-back__sprout');
+    if (!path || !path.getTotalLength) return;
+    var len = path.getTotalLength();
+    // where along the path each sea stop sits (0 to 1); the land stop is the end of the path
+    var at = Array.prototype.map.call(marks, function (m) {
+      var tr = m.transform.baseVal.consolidate().matrix, best = 0, bd = 1e9;
+      for (var s = 0; s <= 200; s++) { var p = path.getPointAtLength(len * s / 200), d = Math.pow(p.x - tr.e, 2) + Math.pow(p.y - tr.f, 2); if (d < bd) { bd = d; best = s / 200; } }
+      return best;
+    });
+    at.push(0.97);
+    swum.style.strokeDasharray = len;
+    function light(i, on) { band.querySelectorAll('[data-stop="' + (i + 1) + '"]').forEach(function (el) { el.classList.toggle('is-lit', on); }); }
+    function place(k, g) {
+      var a = path.getPointAtLength(len * k), b = path.getPointAtLength(Math.min(len, len * k + 2)), c = path.getPointAtLength(Math.max(0, len * k - 2));
+      var ang = Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI + 90;
+      mover.setAttribute('transform', 'translate(' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ') scale(1.35)');
+      swum.style.strokeDashoffset = len * (1 - k);
+      at.forEach(function (f, i) { light(i, k >= f - 0.02); });
+      if (reef) reef.classList.toggle('is-lit', k >= at[1] - 0.04);
+      // tree growth runs on after the turtle surfaces (g: 0 to 1)
+      if (sprout) sprout.style.setProperty('--sp', clamp(g * 4).toFixed(3));
+      trees.forEach(function (tr, i) { var d = [0.05, 0.25, 0.35, 0.45, 0.55][i] || 0.5; tr.style.setProperty('--g', clamp((g - d) / 0.45).toFixed(3)); });
+    }
+    if (RM) { place(1, 1); return; }
+    var ticking = false;
+    function frame() {
+      var vh = window.innerHeight, k, g;
+      if (getComputedStyle(pin).position === 'sticky') {
+        // desktop: the band is pinned; progress runs over its extra height
+        var r = band.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - vh));
+        k = clamp(p / 0.68); g = clamp((p - 0.7) / 0.24);
+      } else {
+        // tablet and mobile: driven by where the scene sits in the viewport
+        var s = stage.getBoundingClientRect();
+        k = clamp((vh * 0.9 - s.top) / (vh * 0.65)); g = clamp((vh * 0.25 - s.top) / (vh * 0.2));
+      }
+      place(k, g);
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+    window.addEventListener('resize', frame); frame();
   });
 })();

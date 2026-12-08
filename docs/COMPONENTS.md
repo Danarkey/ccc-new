@@ -17,7 +17,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 10 | Photo cards grid | `.c-cards` | Loop Grid with a Loop Item template, or Image Box global widgets in a Grid container | 45 | Variants: default, feature, overlay, soft (tinted, no photo), plain, side, resource (PDF / ONLINE), help ("Can't find it?"). |
 | 11 | Document rows | `.c-docs` | Icon Box widgets in a Grid container, or Loop Grid on Resources CPT | 12 | PDF icon, title, meta, Download link. |
 | 12 | Split feature card | `.c-split` | Container (2 columns): Image + Heading/Text/Button | 22 | Image one side, copy the other. Variants: reverse, tint, flat, wide. |
-| 13 | Navy CTA band | `.c-cta-band` | Saved section / global widget: Container (2 columns, navy background) | 26 | Image left, navy panel right, pill label, heading, copy, orange button + text link. |
+| 13 | Navy CTA band | `.c-cta-band` | Saved section / global widget: Container (2 columns, navy background) | 25 | Image left, navy panel right, pill label, heading, copy, orange button + text link. |
 | 14 | Full-width navy band | `.c-band` | Full-width Container + Heading + Button | 4 | Short call to action across the full page width. |
 | 15 | Teal tip band | `.c-tip-band` | Saved section: Container (teal tint, radius 26) | 16 | Heading and copy left, navy button right. |
 | 16 | Newsletter band | `.c-newsletter` | Saved section: Heading + Text + Button | 13 | "Stay up to date" band with a button to the Newsletters page. |
@@ -72,6 +72,8 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 65 | More to discover | `.c-more-to-discover` | Container: Text Editor column + Grid of 4 image boxes with captions | 1 | Investment story: text column beside a 2 x 2 grid of captioned photos. |
 | 66 | Event support | `.c-event-support` | Container: Heading + Icon List + video Image Box, then 2 Icon Box cards | 1 | What the Centre does to help promote an event, a destination video tile, and funding and planning support cards. |
 | 67 | Flight globe | `.c-flight-globe` | HTML widget (canvas globe + script) + Heading + Text + filter Buttons + Icon List; 3 Icon Box columns; Counter widgets | 1 | Interactive globe of routes from Cairns, filtered All / Domestic / International, with connection regions and airport stats. |
+| 68 | Burii band (experiential) | `.c-burii-band` | Full-width Container (dark background, background image with Motion Effects > Vertical) + Heading + Text + chips + Buttons; 3 Image widgets with Motion Effects at different speeds; the cinders are a small canvas script in an HTML widget | 1 | Firelit Burii band: the fire-table photo moves slowly behind the copy, glowing cinders (the same canvas animation as the Burii page) drift up from a warm glow and three dish photos float at different speeds. Photos stack in a row on mobile; nothing moves with reduced motion. |
+| 69 | Give back (turtle, reef, rainforest) | `.c-give-back` | Full-width Container: a sky strip (HTML widget with the land SVG) above an ocean Container (Heading + Text + Buttons, and an HTML widget with the path SVG and script) | 1 | Land-and-sea cross-section. A sea turtle swims up as you scroll, the reef comes back to colour as it arrives, and a rainforest tree grows on the shore at the end. Reduced motion shows the finished scene. |
 
 ## Templates (one layout, many entries)
 

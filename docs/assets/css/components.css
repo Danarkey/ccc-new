@@ -1578,3 +1578,120 @@ main > .c-cuisine-feature, main > .c-more-to-discover, main > .c-event-support {
   .c-flight-globe__region, .c-flight-globe__region:first-child { padding: 22px 0 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.2); }
   .c-flight-globe__list { column-gap: 14px; }
 }
+
+/* Experiential Burii band ---------------------------------------------------- */
+.c-burii-band { position: relative; overflow: hidden; color: #fff; background: #140D0A; --amber: #FFB547; }
+.c-burii-band__bg { position: absolute; inset: -80px 0; will-change: transform; }
+.c-burii-band__bg img { width: 100%; height: 100%; object-fit: cover; }
+.c-burii-band::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(20,13,10,.96) 0%, rgba(20,13,10,.72) 48%, rgba(20,13,10,.2) 100%), linear-gradient(0deg, rgba(20,13,10,.6), rgba(20,13,10,0) 35%); }
+.c-burii-band__glow { position: absolute; z-index: 1; left: -10%; right: -10%; bottom: -260px; height: 520px; pointer-events: none; background: radial-gradient(ellipse at 50% 100%, rgba(252,76,2,.55), rgba(252,120,40,.18) 45%, rgba(252,76,2,0) 70%); }
+.c-burii-band__embers { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.c-burii-band__embers canvas { display: block; }
+.c-burii-band__inner { position: relative; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding-top: 130px; padding-bottom: 130px; }
+.c-burii-band__copy { max-width: 560px; }
+.c-burii-band__label { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border: 1px solid rgba(255,181,71,.7); color: var(--amber); border-radius: var(--ccc-radius-pill); padding: 6px 14px; }
+.c-burii-band h2 { color: #fff; font-size: 56px; font-weight: 800; line-height: 1; margin: 16px 0; }
+.c-burii-band p { font-size: 18px; opacity: .9; margin: 0; }
+.c-burii-band .tbc { background: rgba(255,181,71,.18); color: #FFD9A0; }
+.c-burii-band__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 28px; }
+.c-burii-band__chips span { border: 1px solid rgba(255,181,71,.5); color: #FFD9A0; border-radius: var(--ccc-radius-pill); padding: 7px 14px; font-weight: 700; font-size: 14px; }
+.c-burii-band__dishes { position: relative; height: 520px; }
+.c-burii-band__dish { position: absolute; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.55); border: 3px solid rgba(255,217,160,.35); will-change: transform; }
+.c-burii-band__dish img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.c-burii-band__dish--1 { right: 40%; top: 20px; width: 230px; height: 280px; transform: rotate(-4deg); }
+.c-burii-band__dish--2 { right: 2%; top: 80px; width: 250px; height: 200px; transform: rotate(3deg); }
+.c-burii-band__dish--3 { right: 16%; top: 300px; width: 240px; height: 210px; transform: rotate(-2deg); }
+@media (max-width: 1024px) { .c-burii-band h2 { font-size: 46px; } .c-burii-band__dish--1 { right: 36%; width: 190px; height: 240px; } }
+@media (max-width: 767px) {
+  .c-burii-band__inner { grid-template-columns: 1fr; padding-top: 80px; padding-bottom: 80px; gap: 30px; }
+  .c-burii-band h2 { font-size: 38px; } .c-burii-band p { font-size: 17px; }
+  .c-burii-band__dishes { height: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .c-burii-band__dish, .c-burii-band__dish--1, .c-burii-band__dish--2, .c-burii-band__dish--3 { position: relative; right: auto; top: auto; width: auto; height: 120px; transform: none !important; border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .c-burii-band__embers { display: none; } .c-burii-band__bg { transform: none !important; } }
+
+/* Give back: turtle, reef and rainforest --------------------------------- */
+/* --sh: height of the scene; --wl: where the waterline sits (190/760 of the scene) */
+.c-give-back { position: relative; color: #fff; background: var(--ccc-deep); --sh: min(100vh, calc((min(100vw, var(--ccc-container)) - 2 * var(--ccc-gutter) - 430px) * 1.1875)); --wl: calc(var(--sh) * .25); height: 300vh; }
+.c-give-back__pin { position: sticky; top: 0; height: 100vh; overflow: hidden;
+  background: linear-gradient(180deg, #9FDCEB 0, #D4F1F5 calc(var(--wl) * .7), #EAF8F9 var(--wl), #0080AA var(--wl), #0A4E86 calc(var(--wl) + 30%), var(--e-global-color-primary) 82%, var(--ccc-deep) 100%); }
+.c-give-back__sun { position: absolute; left: 12%; top: calc(var(--wl) * .2); width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle, #FFF6CF 0 45%, rgba(255,246,207,0) 70%); }
+.c-give-back__cloud { position: absolute; left: 28%; top: calc(var(--wl) * .3); width: 140px; height: 34px; border-radius: 99px; background: rgba(255,255,255,.85); box-shadow: 40px -14px 0 4px rgba(255,255,255,.85); animation: cgb-cloud 40s linear infinite alternate; }
+.c-give-back__cloud--2 { left: 44%; top: calc(var(--wl) * .6); transform: scale(.7); animation-duration: 55s; }
+@keyframes cgb-cloud { to { margin-left: 120px; } }
+.c-give-back__water { position: absolute; left: 0; right: 0; top: var(--wl); bottom: 0; overflow: hidden; }
+.c-give-back__water::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: linear-gradient(180deg, rgba(234,248,249,.9), rgba(127,227,239,0)); }
+.c-give-back__rays { position: absolute; inset: 0 -10% 30%; background: repeating-linear-gradient(105deg, rgba(255,255,255,0) 0 60px, rgba(199,243,244,.06) 60px 110px, rgba(255,255,255,0) 110px 190px); mask-image: linear-gradient(180deg, #000, transparent); animation: cgb-rays 9s ease-in-out infinite alternate; }
+@keyframes cgb-rays { to { transform: translateX(60px) skewX(-4deg); opacity: .7; } }
+.c-give-back__bubbles i { position: absolute; bottom: -20px; width: var(--s); height: var(--s); border-radius: 50%; border: 1.5px solid rgba(199,243,244,.55); animation: cgb-bub 7s linear infinite; }
+@keyframes cgb-bub { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(18px, -600px); opacity: 0; } }
+.c-give-back__inner { position: relative; z-index: 2; height: 100%; }
+.c-give-back__copy { position: absolute; left: var(--ccc-gutter); top: var(--wl); bottom: 0; width: 390px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-bottom: 20px; }
+.c-give-back h2 { color: #fff; font-size: 56px; font-weight: 800; line-height: .98; margin: 16px 0 0; letter-spacing: -.015em; }
+.c-give-back__lead { font-size: 19px; opacity: .92; margin: 18px 0 28px; }
+.c-give-back__scene { position: absolute; right: var(--ccc-gutter); top: 0; height: var(--sh); aspect-ratio: 640 / 760; }
+.c-give-back__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 2; pointer-events: none; }
+.c-give-back__waterline { stroke: rgba(255,255,255,.7); stroke-width: 2; }
+.c-give-back__trail { fill: none; stroke: rgba(199,243,244,.35); stroke-width: 3; stroke-dasharray: 2 12; stroke-linecap: round; }
+.c-give-back__swum { fill: none; stroke: var(--ccc-aqua); stroke-width: 4; stroke-linecap: round; opacity: .9; }
+.c-give-back__mark circle:last-child { fill: rgba(255,255,255,.35); transition: fill .5s; }
+.c-give-back__halo { fill: rgba(127,227,239,0); transition: fill .5s; }
+.c-give-back__mark.is-lit circle:last-child { fill: var(--e-global-color-accent); }
+.c-give-back__mark.is-lit .c-give-back__halo { fill: rgba(252,76,2,.22); }
+.c-give-back__shadow { fill: rgba(4,20,52,.35); filter: blur(6px); }
+.c-give-back__fl, .c-give-back__bf { fill: #5FA884; stroke: #CFE9D9; stroke-width: 1.2; transform-box: fill-box; }
+.c-give-back__fl--l { transform-origin: 100% 60%; animation: cgb-fl-l 1.6s ease-in-out infinite; }
+.c-give-back__fl--r { transform-origin: 0% 60%; animation: cgb-fl-r 1.6s ease-in-out infinite; }
+.c-give-back__bf--l { transform-origin: 100% 0%; animation: cgb-bf 1.6s ease-in-out infinite; }
+.c-give-back__bf--r { transform-origin: 0% 0%; animation: cgb-bf 1.6s ease-in-out infinite reverse; }
+@keyframes cgb-fl-l { 0%,100% { transform: rotate(-14deg); } 50% { transform: rotate(22deg); } }
+@keyframes cgb-fl-r { 0%,100% { transform: rotate(14deg); } 50% { transform: rotate(-22deg); } }
+@keyframes cgb-bf { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+/* reef: pale and small until the turtle arrives, then grows back to colour */
+.c-give-back__coral { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(.45); filter: grayscale(1) brightness(1.6) opacity(.55); transition: transform .9s cubic-bezier(.3,1.4,.5,1) var(--d), filter .9s var(--d); }
+.c-give-back__reef.is-lit .c-give-back__coral { transform: none; filter: none; }
+.c-give-back__fish { opacity: 0; transform: translate(330px, 410px); transition: opacity .6s .6s, transform 3s ease-out .6s; }
+.c-give-back__reef.is-lit .c-give-back__fish { opacity: 1; transform: translate(480px, 396px); }
+/* rainforest: the trees grow from the ground with scroll (--g set by site.js) */
+.c-give-back__grow { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(var(--g, 1)); }
+.c-give-back__sprout { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(var(--sp, 1)); }
+/* stop cards (positions are % of the scene: x/640, y/760) */
+.c-give-back__stop { z-index: 1; position: absolute; width: 230px; background: rgba(255,255,255,.1); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.25); border-radius: 18px; padding: 14px 16px; opacity: .55; transition: opacity .5s, background .5s; }
+.c-give-back__stop--1 { left: 23.4%; top: 81.6%; transform: translate(-15%, 30px); }
+.c-give-back__stop--2 { left: 62.5%; top: 75%; transform: translate(calc(-100% - 8px), calc(-100% - 26px)); }
+.c-give-back__stop--land { left: 72%; top: 4%; transform: translateX(-100%); background: rgba(255,255,255,.7); border-color: rgba(255,255,255,.9); }
+.c-give-back__stop b { font-size: 12px; letter-spacing: .14em; color: var(--ccc-aqua); }
+.c-give-back__stop h3 { color: #fff; font-size: 19px; font-weight: 800; margin: 2px 0 4px; line-height: 1.15; }
+.c-give-back__stop p { font-size: 14px; opacity: .88; margin: 0; line-height: 1.4; }
+.c-give-back__stop--land b { color: #0080AA; } .c-give-back__stop--land h3 { color: var(--e-global-color-primary); } .c-give-back__stop--land p { color: var(--e-global-color-text); }
+.c-give-back__stop.is-lit { opacity: 1; background: rgba(255,255,255,.18); }
+.c-give-back__stop--land.is-lit { background: #fff; }
+.c-give-back__stop.is-lit b { color: #fff; } .c-give-back__stop--land.is-lit b { color: var(--e-global-color-accent); }
+.c-give-back__list { display: none; }
+/* Tablet and mobile: no pinning; the scene sits on top, copy and stop list below */
+@media (max-width: 1024px) {
+  .c-give-back { height: auto; --sh: calc(min(100vw, 640px) * 1.1875); --wl: calc(min(100vw, 640px) * .296875); }
+  .c-give-back__pin { position: relative; height: auto; }
+  .c-give-back__inner { height: auto; display: flex; flex-direction: column; padding-bottom: 70px; }
+  .c-give-back__scene { position: relative; right: auto; width: min(100vw, 640px); height: auto; margin: 0 auto; left: auto; }
+  .c-give-back__inner.l-container { padding-left: 0; padding-right: 0; }
+  .c-give-back__scene > .c-give-back__stop { display: none; }
+  .c-give-back__copy, .c-give-back__list { position: relative; left: auto; top: auto; width: auto; padding: 0 var(--ccc-gutter); }
+  .c-give-back__copy { margin-top: 10px; }
+  .c-give-back__list { display: flex; flex-direction: column; gap: 10px; margin-top: 30px; }
+  .c-give-back__list .c-give-back__stop { position: relative; left: auto; top: auto; width: auto; transform: none; }
+  .c-give-back h2 { font-size: 44px; }
+}
+@media (max-width: 767px) {
+  .c-give-back h2 { font-size: 38px; }
+  .c-give-back__sun { left: 6%; width: 60px; height: 60px; }
+  .c-give-back__cloud { left: 8%; transform: scale(.6); } .c-give-back__cloud--2 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-give-back { height: auto; }
+  .c-give-back__pin { position: relative; height: max(100vh, calc(var(--sh) + 20px)); }
+  .c-give-back__rays, .c-give-back__bubbles i, .c-give-back__fl, .c-give-back__bf, .c-give-back__cloud { animation: none; }
+  .c-give-back__bubbles { display: none; }
+  .c-give-back__coral, .c-give-back__fish { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 1024px) { .c-give-back__pin { height: auto; } }

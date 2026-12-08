@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "08 Dec 2026 14:22",
+ "built": "08 Dec 2026 14:35",
  "sections": [
   [
    "home",
@@ -265,16 +265,16 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "compact-map",
-     "v": "",
-     "cid": 7,
-     "id": "compact-city"
-    },
-    {
      "c": "flight-globe",
      "v": "",
-     "cid": 8,
+     "cid": 7,
      "id": ""
+    },
+    {
+     "c": "compact-map",
+     "v": "",
+     "cid": 8,
+     "id": "compact-city"
     },
     {
      "c": "parallax-band",
@@ -295,81 +295,87 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "cta-band",
+     "c": "burii-band",
      "v": "",
      "cid": 12,
-     "id": ""
+     "id": "burii"
+    },
+    {
+     "c": "give-back",
+     "v": "",
+     "cid": 13,
+     "id": "give-back"
     },
     {
      "c": "more-to-discover",
      "v": "",
-     "cid": 13,
+     "cid": 14,
      "id": ""
     },
     {
      "c": "parallax-band",
      "v": "",
-     "cid": 14,
+     "cid": 15,
      "id": "make-an-impact"
     },
     {
      "c": "panels",
      "v": "",
-     "cid": 15,
+     "cid": 16,
      "id": ""
     },
     {
      "c": "list-feature",
      "v": "",
-     "cid": 16,
+     "cid": 17,
      "id": ""
     },
     {
      "c": "event-support",
      "v": "",
-     "cid": 17,
+     "cid": 18,
      "id": ""
     },
     {
      "c": "planner-support",
      "v": "",
-     "cid": 18,
+     "cid": 19,
      "id": "planning-support"
     },
     {
      "c": "cards",
      "v": "",
-     "cid": 19,
+     "cid": 20,
      "id": ""
     },
     {
      "c": "newsletter",
      "v": "",
-     "cid": 20,
+     "cid": 21,
      "id": ""
     },
     {
      "c": "enquiry",
      "v": "",
-     "cid": 21,
+     "cid": 22,
      "id": ""
     },
     {
      "c": "ack",
      "v": "",
-     "cid": 22,
+     "cid": 23,
      "id": ""
     },
     {
      "c": "partners",
      "v": "",
-     "cid": 23,
+     "cid": 24,
      "id": ""
     },
     {
      "c": "footer",
      "v": "",
-     "cid": 24,
+     "cid": 25,
      "id": ""
     }
    ]
@@ -5283,6 +5289,16 @@ window.CCC_MANIFEST = {
    "name": "Flight globe",
    "elementor": "HTML widget (canvas globe + script) + Heading + Text + filter Buttons + Icon List; 3 Icon Box columns; Counter widgets",
    "notes": "Interactive globe of routes from Cairns, filtered All / Domestic / International, with connection regions and airport stats."
+  },
+  "burii-band": {
+   "name": "Burii band (experiential)",
+   "elementor": "Full-width Container (dark background, background image with Motion Effects > Vertical) + Heading + Text + chips + Buttons; 3 Image widgets with Motion Effects at different speeds; the cinders are a small canvas script in an HTML widget",
+   "notes": "Firelit Burii band: the fire-table photo moves slowly behind the copy, glowing cinders (the same canvas animation as the Burii page) drift up from a warm glow and three dish photos float at different speeds. Photos stack in a row on mobile; nothing moves with reduced motion."
+  },
+  "give-back": {
+   "name": "Give back (turtle, reef, rainforest)",
+   "elementor": "Full-width Container: a sky strip (HTML widget with the land SVG) above an ocean Container (Heading + Text + Buttons, and an HTML widget with the path SVG and script)",
+   "notes": "Land-and-sea cross-section. A sea turtle swims up as you scroll, the reef comes back to colour as it arrives, and a rainforest tree grows on the shore at the end. Reduced motion shows the finished scene."
   }
  },
  "tokens": {
@@ -6209,7 +6225,7 @@ window.CCC_MANIFEST = {
    },
    "plan/why-cairns": {
     "d": {
-     "h": 15007,
+     "h": 18108,
      "boxes": [
       {
        "cid": 1,
@@ -6249,15 +6265,15 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 7,
-       "c": "compact-map",
+       "c": "flight-globe",
        "y": 4257,
-       "h": 1122
+       "h": 1372
       },
       {
        "cid": 8,
-       "c": "flight-globe",
-       "y": 5379,
-       "h": 1372
+       "c": "compact-map",
+       "y": 5630,
+       "h": 1122
       },
       {
        "cid": 9,
@@ -6279,86 +6295,92 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 12,
-       "c": "cta-band",
+       "c": "burii-band",
        "y": 8393,
-       "h": 442
+       "h": 844
       },
       {
        "cid": 13,
-       "c": "more-to-discover",
-       "y": 8835,
-       "h": 603
+       "c": "give-back",
+       "y": 9237,
+       "h": 2700
       },
       {
        "cid": 14,
-       "c": "parallax-band",
-       "y": 9439,
-       "h": 756
+       "c": "more-to-discover",
+       "y": 11937,
+       "h": 603
       },
       {
        "cid": 15,
-       "c": "panels",
-       "y": 10195,
-       "h": 542
+       "c": "parallax-band",
+       "y": 12540,
+       "h": 756
       },
       {
        "cid": 16,
-       "c": "list-feature",
-       "y": 10737,
-       "h": 508
+       "c": "panels",
+       "y": 13296,
+       "h": 542
       },
       {
        "cid": 17,
-       "c": "event-support",
-       "y": 11245,
-       "h": 1060
+       "c": "list-feature",
+       "y": 13838,
+       "h": 508
       },
       {
        "cid": 18,
-       "c": "planner-support",
-       "y": 12305,
-       "h": 771
+       "c": "event-support",
+       "y": 14346,
+       "h": 1060
       },
       {
        "cid": 19,
-       "c": "cards",
-       "y": 13076,
-       "h": 270
+       "c": "planner-support",
+       "y": 15407,
+       "h": 771
       },
       {
        "cid": 20,
-       "c": "newsletter",
-       "y": 13379,
-       "h": 175
+       "c": "cards",
+       "y": 16178,
+       "h": 270
       },
       {
        "cid": 21,
-       "c": "enquiry",
-       "y": 13554,
-       "h": 585
+       "c": "newsletter",
+       "y": 16481,
+       "h": 175
       },
       {
        "cid": 22,
-       "c": "ack",
-       "y": 14139,
-       "h": 162
+       "c": "enquiry",
+       "y": 16656,
+       "h": 585
       },
       {
        "cid": 23,
-       "c": "partners",
-       "y": 14302,
-       "h": 112
+       "c": "ack",
+       "y": 17241,
+       "h": 162
       },
       {
        "cid": 24,
+       "c": "partners",
+       "y": 17403,
+       "h": 112
+      },
+      {
+       "cid": 25,
        "c": "footer",
-       "y": 14414,
+       "y": 17516,
        "h": 593
       }
      ]
     },
     "x": {
-     "h": 15407,
+     "h": 18448,
      "boxes": [
       {
        "cid": 1,
@@ -6398,15 +6420,15 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 7,
-       "c": "compact-map",
+       "c": "flight-globe",
        "y": 4739,
-       "h": 1037
+       "h": 1326
       },
       {
        "cid": 8,
-       "c": "flight-globe",
-       "y": 5776,
-       "h": 1326
+       "c": "compact-map",
+       "y": 6065,
+       "h": 1037
       },
       {
        "cid": 9,
@@ -6428,86 +6450,92 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 12,
-       "c": "cta-band",
+       "c": "burii-band",
        "y": 8657,
-       "h": 503
+       "h": 844
       },
       {
        "cid": 13,
-       "c": "more-to-discover",
-       "y": 9161,
-       "h": 586
+       "c": "give-back",
+       "y": 9501,
+       "h": 2700
       },
       {
        "cid": 14,
-       "c": "parallax-band",
-       "y": 9746,
-       "h": 756
+       "c": "more-to-discover",
+       "y": 12201,
+       "h": 586
       },
       {
        "cid": 15,
-       "c": "panels",
-       "y": 10502,
-       "h": 542
+       "c": "parallax-band",
+       "y": 12787,
+       "h": 756
       },
       {
        "cid": 16,
-       "c": "list-feature",
-       "y": 11044,
-       "h": 508
+       "c": "panels",
+       "y": 13543,
+       "h": 542
       },
       {
        "cid": 17,
-       "c": "event-support",
-       "y": 11553,
-       "h": 1088
+       "c": "list-feature",
+       "y": 14085,
+       "h": 508
       },
       {
        "cid": 18,
-       "c": "planner-support",
-       "y": 12641,
-       "h": 771
+       "c": "event-support",
+       "y": 14593,
+       "h": 1088
       },
       {
        "cid": 19,
-       "c": "cards",
-       "y": 13412,
-       "h": 334
+       "c": "planner-support",
+       "y": 15682,
+       "h": 771
       },
       {
        "cid": 20,
-       "c": "newsletter",
-       "y": 13780,
-       "h": 175
+       "c": "cards",
+       "y": 16453,
+       "h": 334
       },
       {
        "cid": 21,
-       "c": "enquiry",
-       "y": 13954,
-       "h": 585
+       "c": "newsletter",
+       "y": 16820,
+       "h": 175
       },
       {
        "cid": 22,
-       "c": "ack",
-       "y": 14540,
-       "h": 162
+       "c": "enquiry",
+       "y": 16995,
+       "h": 585
       },
       {
        "cid": 23,
-       "c": "partners",
-       "y": 14702,
-       "h": 112
+       "c": "ack",
+       "y": 17580,
+       "h": 162
       },
       {
        "cid": 24,
+       "c": "partners",
+       "y": 17743,
+       "h": 112
+      },
+      {
+       "cid": 25,
        "c": "footer",
-       "y": 14814,
+       "y": 17855,
        "h": 593
       }
      ]
     },
     "t": {
-     "h": 18135,
+     "h": 19943,
      "boxes": [
       {
        "cid": 1,
@@ -6547,15 +6575,15 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 7,
-       "c": "compact-map",
+       "c": "flight-globe",
        "y": 4971,
-       "h": 1074
+       "h": 2029
       },
       {
        "cid": 8,
-       "c": "flight-globe",
-       "y": 6045,
-       "h": 2029
+       "c": "compact-map",
+       "y": 6999,
+       "h": 1074
       },
       {
        "cid": 9,
@@ -6577,86 +6605,92 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 12,
-       "c": "cta-band",
+       "c": "burii-band",
        "y": 9969,
-       "h": 485
+       "h": 836
       },
       {
        "cid": 13,
-       "c": "more-to-discover",
-       "y": 10454,
-       "h": 1129
+       "c": "give-back",
+       "y": 10805,
+       "h": 1458
       },
       {
        "cid": 14,
-       "c": "parallax-band",
-       "y": 11583,
-       "h": 1036
+       "c": "more-to-discover",
+       "y": 12263,
+       "h": 1129
       },
       {
        "cid": 15,
-       "c": "panels",
-       "y": 12619,
-       "h": 528
+       "c": "parallax-band",
+       "y": 13392,
+       "h": 1036
       },
       {
        "cid": 16,
-       "c": "list-feature",
-       "y": 13146,
-       "h": 789
+       "c": "panels",
+       "y": 14428,
+       "h": 528
       },
       {
        "cid": 17,
-       "c": "event-support",
-       "y": 13935,
-       "h": 1506
+       "c": "list-feature",
+       "y": 14955,
+       "h": 789
       },
       {
        "cid": 18,
-       "c": "planner-support",
-       "y": 15441,
-       "h": 755
+       "c": "event-support",
+       "y": 15744,
+       "h": 1506
       },
       {
        "cid": 19,
-       "c": "cards",
-       "y": 16196,
-       "h": 326
+       "c": "planner-support",
+       "y": 17250,
+       "h": 755
       },
       {
        "cid": 20,
-       "c": "newsletter",
-       "y": 16556,
-       "h": 167
+       "c": "cards",
+       "y": 18005,
+       "h": 326
       },
       {
        "cid": 21,
-       "c": "enquiry",
-       "y": 16722,
-       "h": 545
+       "c": "newsletter",
+       "y": 18365,
+       "h": 167
       },
       {
        "cid": 22,
-       "c": "ack",
-       "y": 17267,
-       "h": 162
+       "c": "enquiry",
+       "y": 18531,
+       "h": 545
       },
       {
        "cid": 23,
-       "c": "partners",
-       "y": 17430,
-       "h": 112
+       "c": "ack",
+       "y": 19076,
+       "h": 162
       },
       {
        "cid": 24,
+       "c": "partners",
+       "y": 19238,
+       "h": 112
+      },
+      {
+       "cid": 25,
        "c": "footer",
-       "y": 17542,
+       "y": 19351,
        "h": 593
       }
      ]
     },
     "m": {
-     "h": 21466,
+     "h": 22767,
      "boxes": [
       {
        "cid": 1,
@@ -6696,15 +6730,15 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 7,
-       "c": "compact-map",
+       "c": "flight-globe",
        "y": 5703,
-       "h": 864
+       "h": 2311
       },
       {
        "cid": 8,
-       "c": "flight-globe",
-       "y": 6567,
-       "h": 2311
+       "c": "compact-map",
+       "y": 8014,
+       "h": 864
       },
       {
        "cid": 9,
@@ -6726,80 +6760,86 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 12,
-       "c": "cta-band",
+       "c": "burii-band",
        "y": 10372,
-       "h": 852
+       "h": 840
       },
       {
        "cid": 13,
-       "c": "more-to-discover",
-       "y": 11224,
-       "h": 1741
+       "c": "give-back",
+       "y": 11213,
+       "h": 1313
       },
       {
        "cid": 14,
-       "c": "parallax-band",
-       "y": 12965,
-       "h": 1016
+       "c": "more-to-discover",
+       "y": 12526,
+       "h": 1741
       },
       {
        "cid": 15,
-       "c": "panels",
-       "y": 13981,
-       "h": 859
+       "c": "parallax-band",
+       "y": 14266,
+       "h": 1016
       },
       {
        "cid": 16,
-       "c": "list-feature",
-       "y": 14840,
-       "h": 848
+       "c": "panels",
+       "y": 15282,
+       "h": 859
       },
       {
        "cid": 17,
-       "c": "event-support",
-       "y": 15687,
-       "h": 1778
+       "c": "list-feature",
+       "y": 16141,
+       "h": 848
       },
       {
        "cid": 18,
-       "c": "planner-support",
-       "y": 17465,
-       "h": 717
+       "c": "event-support",
+       "y": 16989,
+       "h": 1778
       },
       {
        "cid": 19,
-       "c": "cards",
-       "y": 18182,
-       "h": 426
+       "c": "planner-support",
+       "y": 18767,
+       "h": 717
       },
       {
        "cid": 20,
-       "c": "newsletter",
-       "y": 18660,
-       "h": 225
+       "c": "cards",
+       "y": 19483,
+       "h": 426
       },
       {
        "cid": 21,
-       "c": "enquiry",
-       "y": 18885,
-       "h": 790
+       "c": "newsletter",
+       "y": 19961,
+       "h": 225
       },
       {
        "cid": 22,
-       "c": "ack",
-       "y": 19675,
-       "h": 232
+       "c": "enquiry",
+       "y": 20186,
+       "h": 790
       },
       {
        "cid": 23,
-       "c": "partners",
-       "y": 19906,
-       "h": 256
+       "c": "ack",
+       "y": 20976,
+       "h": 232
       },
       {
        "cid": 24,
+       "c": "partners",
+       "y": 21208,
+       "h": 256
+      },
+      {
+       "cid": 25,
        "c": "footer",
-       "y": 20163,
+       "y": 21464,
        "h": 1303
       }
      ]
