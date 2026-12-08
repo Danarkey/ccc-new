@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "08 Dec 2026 11:47",
+ "built": "08 Dec 2026 11:53",
  "sections": [
   [
    "home",
@@ -168,63 +168,51 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "cards",
-     "v": "plain aqua",
+     "c": "resource-tiles",
+     "v": "",
      "cid": 9,
-     "id": ""
-    },
-    {
-     "c": "quote",
-     "v": "",
-     "cid": 10,
-     "id": ""
-    },
-    {
-     "c": "cards",
-     "v": "",
-     "cid": 11,
      "id": ""
     },
     {
      "c": "faq",
      "v": "",
-     "cid": 12,
+     "cid": 10,
      "id": ""
     },
     {
      "c": "newsletter",
      "v": "",
-     "cid": 13,
+     "cid": 11,
      "id": ""
     },
     {
      "c": "enquiry",
      "v": "",
-     "cid": 14,
+     "cid": 12,
      "id": ""
     },
     {
      "c": "chapter-bar",
      "v": "",
-     "cid": 15,
+     "cid": 13,
      "id": ""
     },
     {
      "c": "ack",
      "v": "",
-     "cid": 16,
+     "cid": 14,
      "id": ""
     },
     {
      "c": "partners",
      "v": "",
-     "cid": 17,
+     "cid": 15,
      "id": ""
     },
     {
      "c": "footer",
      "v": "",
-     "cid": 18,
+     "cid": 16,
      "id": ""
     }
    ]
@@ -5246,6 +5234,11 @@ window.CCC_MANIFEST = {
    "name": "Ready-to-plan card",
    "elementor": "Container (navy background, radius 30) with Heading + Text Editor + 2 Buttons; save as a global widget",
    "notes": "Navy call-to-action card that closes the event-types section. Heading and copy left, buttons right; stacks on mobile."
+  },
+  "resource-tiles": {
+   "name": "Resource tiles",
+   "elementor": "Container with grouped Icon Box widgets (whole box linked); feature tiles on navy",
+   "notes": "Grouped icon tiles: a small group heading, then linked tiles with icon, title, text and arrow link. Feature tiles are navy."
   }
  },
  "tokens": {
@@ -5814,7 +5807,7 @@ window.CCC_MANIFEST = {
    },
    "plan": {
     "d": {
-     "h": 7743,
+     "h": 7352,
      "boxes": [
       {
        "cid": 1,
@@ -5838,84 +5831,72 @@ window.CCC_MANIFEST = {
        "cid": 4,
        "c": "panels",
        "y": 920,
-       "h": 1251
+       "h": 1163
       },
       {
        "cid": 6,
        "c": "cards",
-       "y": 2171,
+       "y": 2083,
        "h": 618
       },
       {
        "cid": 7,
        "c": "tall-cards",
-       "y": 2789,
+       "y": 2701,
        "h": 820
       },
       {
        "cid": 8,
        "c": "list-feature",
-       "y": 3609,
-       "h": 800
+       "y": 3521,
+       "h": 722
       },
       {
        "cid": 9,
-       "c": "cards",
-       "y": 4409,
-       "h": 408
+       "c": "resource-tiles",
+       "y": 4243,
+       "h": 906
       },
       {
        "cid": 10,
-       "c": "quote",
-       "y": 4817,
-       "h": 248
-      },
-      {
-       "cid": 11,
-       "c": "cards",
-       "y": 5066,
-       "h": 474
-      },
-      {
-       "cid": 12,
        "c": "faq",
-       "y": 5540,
+       "y": 5149,
        "h": 542
       },
       {
-       "cid": 13,
+       "cid": 11,
        "c": "newsletter",
-       "y": 6115,
+       "y": 5725,
        "h": 175
       },
       {
-       "cid": 14,
+       "cid": 12,
        "c": "enquiry",
-       "y": 6290,
+       "y": 5900,
        "h": 585
       },
       {
-       "cid": 16,
+       "cid": 14,
        "c": "ack",
-       "y": 6875,
+       "y": 6485,
        "h": 162
       },
       {
-       "cid": 17,
+       "cid": 15,
        "c": "partners",
-       "y": 7038,
+       "y": 6647,
        "h": 112
       },
       {
-       "cid": 18,
+       "cid": 16,
        "c": "footer",
-       "y": 7150,
+       "y": 6760,
        "h": 593
       }
      ]
     },
     "x": {
-     "h": 7755,
+     "h": 7443,
      "boxes": [
       {
        "cid": 1,
@@ -5939,84 +5920,72 @@ window.CCC_MANIFEST = {
        "cid": 4,
        "c": "panels",
        "y": 910,
-       "h": 1312
+       "h": 1231
       },
       {
        "cid": 6,
        "c": "cards",
-       "y": 2222,
+       "y": 2141,
        "h": 590
       },
       {
        "cid": 7,
        "c": "tall-cards",
-       "y": 2812,
+       "y": 2731,
        "h": 820
       },
       {
        "cid": 8,
        "c": "list-feature",
-       "y": 3633,
-       "h": 769
+       "y": 3551,
+       "h": 711
       },
       {
        "cid": 9,
-       "c": "cards",
-       "y": 4402,
-       "h": 419
+       "c": "resource-tiles",
+       "y": 4262,
+       "h": 978
       },
       {
        "cid": 10,
-       "c": "quote",
-       "y": 4821,
-       "h": 237
-      },
-      {
-       "cid": 11,
-       "c": "cards",
-       "y": 5058,
-       "h": 495
-      },
-      {
-       "cid": 12,
        "c": "faq",
-       "y": 5552,
+       "y": 5240,
        "h": 542
       },
       {
-       "cid": 13,
+       "cid": 11,
        "c": "newsletter",
-       "y": 6128,
+       "y": 5816,
        "h": 175
       },
       {
-       "cid": 14,
+       "cid": 12,
        "c": "enquiry",
-       "y": 6303,
+       "y": 5991,
        "h": 585
       },
       {
-       "cid": 16,
+       "cid": 14,
        "c": "ack",
-       "y": 6888,
+       "y": 6576,
        "h": 162
       },
       {
-       "cid": 17,
+       "cid": 15,
        "c": "partners",
-       "y": 7050,
+       "y": 6738,
        "h": 112
       },
       {
-       "cid": 18,
+       "cid": 16,
        "c": "footer",
-       "y": 7163,
+       "y": 6850,
        "h": 593
       }
      ]
     },
     "t": {
-     "h": 8182,
+     "h": 8087,
      "boxes": [
       {
        "cid": 1,
@@ -6040,84 +6009,72 @@ window.CCC_MANIFEST = {
        "cid": 4,
        "c": "panels",
        "y": 885,
-       "h": 1254
+       "h": 1171
       },
       {
        "cid": 6,
        "c": "cards",
-       "y": 2139,
+       "y": 2055,
        "h": 565
       },
       {
        "cid": 7,
        "c": "tall-cards",
-       "y": 2704,
+       "y": 2620,
        "h": 718
       },
       {
        "cid": 8,
        "c": "list-feature",
-       "y": 3422,
-       "h": 1506
+       "y": 3339,
+       "h": 1455
       },
       {
        "cid": 9,
-       "c": "cards",
-       "y": 4929,
-       "h": 408
+       "c": "resource-tiles",
+       "y": 4794,
+       "h": 1152
       },
       {
        "cid": 10,
-       "c": "quote",
-       "y": 5337,
-       "h": 223
-      },
-      {
-       "cid": 11,
-       "c": "cards",
-       "y": 5560,
-       "h": 481
-      },
-      {
-       "cid": 12,
        "c": "faq",
-       "y": 6041,
+       "y": 5946,
        "h": 529
       },
       {
-       "cid": 13,
+       "cid": 11,
        "c": "newsletter",
-       "y": 6603,
+       "y": 6508,
        "h": 167
       },
       {
-       "cid": 14,
+       "cid": 12,
        "c": "enquiry",
-       "y": 6770,
+       "y": 6674,
        "h": 545
       },
       {
-       "cid": 16,
+       "cid": 14,
        "c": "ack",
-       "y": 7315,
+       "y": 7219,
        "h": 162
       },
       {
-       "cid": 17,
+       "cid": 15,
        "c": "partners",
-       "y": 7477,
+       "y": 7382,
        "h": 112
       },
       {
-       "cid": 18,
+       "cid": 16,
        "c": "footer",
-       "y": 7589,
+       "y": 7494,
        "h": 593
       }
      ]
     },
     "m": {
-     "h": 11733,
+     "h": 11450,
      "boxes": [
       {
        "cid": 1,
@@ -6141,78 +6098,66 @@ window.CCC_MANIFEST = {
        "cid": 4,
        "c": "panels",
        "y": 915,
-       "h": 1666
+       "h": 1620
       },
       {
        "cid": 6,
        "c": "cards",
-       "y": 2581,
+       "y": 2535,
        "h": 848
       },
       {
        "cid": 7,
        "c": "tall-cards",
-       "y": 3429,
+       "y": 3383,
        "h": 1534
       },
       {
        "cid": 8,
        "c": "list-feature",
-       "y": 4963,
-       "h": 1219
+       "y": 4916,
+       "h": 1178
       },
       {
        "cid": 9,
-       "c": "cards",
-       "y": 6182,
-       "h": 663
+       "c": "resource-tiles",
+       "y": 6094,
+       "h": 1945
       },
       {
        "cid": 10,
-       "c": "quote",
-       "y": 6844,
-       "h": 257
-      },
-      {
-       "cid": 11,
-       "c": "cards",
-       "y": 7102,
-       "h": 1221
-      },
-      {
-       "cid": 12,
        "c": "faq",
-       "y": 8322,
+       "y": 8039,
        "h": 552
       },
       {
-       "cid": 13,
+       "cid": 11,
        "c": "newsletter",
-       "y": 8927,
+       "y": 8644,
        "h": 225
       },
       {
-       "cid": 14,
+       "cid": 12,
        "c": "enquiry",
-       "y": 9152,
+       "y": 8869,
        "h": 790
       },
       {
-       "cid": 16,
+       "cid": 14,
        "c": "ack",
-       "y": 9942,
+       "y": 9659,
        "h": 232
       },
       {
-       "cid": 17,
+       "cid": 15,
        "c": "partners",
-       "y": 10174,
+       "y": 9890,
        "h": 256
       },
       {
-       "cid": 18,
+       "cid": 16,
        "c": "footer",
-       "y": 10430,
+       "y": 10147,
        "h": 1303
       }
      ]

@@ -31,7 +31,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 24 | Enquiry block | `.c-enquiry` | Saved section: full-width Container (background image + overlay, 2 columns) + Form widget (Pro) | 22 | "Bring your event to Cairns." on a darkened Esplanade Lagoon photo , three quick links + "Start your enquiry" form card: Event type (required select) and an Enquire now button. |
 | 25 | Full form | `.c-form` | Form widget (Pro), multi-step | 4 | Contact and sales enquiry pages. |
 | 26 | Accordion / FAQ | `.c-faq` | Accordion widget (uses <details>, FAQ schema on) | 13 | First item open. |
-| 27 | Quote | `.c-quote` | Testimonial widget or Blockquote | 6 | Client quote with attribution. |
+| 27 | Quote | `.c-quote` | Testimonial widget or Blockquote | 5 | Client quote with attribution. |
 | 28 | Table | `.c-table` | TablePress shortcode or HTML widget | 5 | Capacity charts and the AV matrix. |
 | 29 | Gallery | `.c-gallery` | Gallery widget (Pro) with lightbox | 5 | One large image + four small. |
 | 30 | Image tiles | `.c-tiles` | Image Box widgets in a Grid container | 7 | Small linked image tiles (Jump to a space). |
@@ -61,6 +61,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 54 | Parallax photo band | `.c-parallax-band` | Full-width Container (background image, Motion Effects > Scrolling > Vertical) + Heading + Text + tag chips + Button | 0 | Full-bleed band with a slow-moving photo, statement heading, chips and one white button. |
 | 55 | Chapter bar | `.c-chapter-bar` | Floating Container (Sticky: bottom) with Buttons linking to Menu Anchors, or a small custom JS widget | 1 | Appears after the hero, highlights the chapter you are in, hides near the footer. Numbers only on mobile. |
 | 56 | Ready-to-plan card | `.c-ready-card` | Container (navy background, radius 30) with Heading + Text Editor + 2 Buttons; save as a global widget | 1 | Navy call-to-action card that closes the event-types section. Heading and copy left, buttons right; stacks on mobile. |
+| 57 | Resource tiles | `.c-resource-tiles` | Container with grouped Icon Box widgets (whole box linked); feature tiles on navy | 1 | Grouped icon tiles: a small group heading, then linked tiles with icon, title, text and arrow link. Feature tiles are navy. |
 
 ## Templates (one layout, many entries)
 

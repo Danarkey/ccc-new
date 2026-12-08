@@ -1035,7 +1035,7 @@ def head_split(title, intro=None, label=None, id=None):
     ii = f'<p>{t(intro)}</p>' if intro else ''
     return f'<div class="c-section-head c-section-head--split"><div>{lb}<h2{hid}>{t(title)}</h2></div>{ii}</div>'
 
-def events_under_one_roof(items, title='Conferences to concerts,<br>under one roof.',
+def events_under_one_roof(items, title='Conferences to concerts, under one roof.',
                           intro='Event, conference, exhibition and meeting spaces for up to 5,000 guests.',
                           stats_=(('35', 'individual event spaces'), ('4&ndash;5,000', 'guests, from small meetings to large plenaries'), ('3', 'levels with spacious, light-filled foyers')),
                           id=None, label=None, after=''):
@@ -1043,3 +1043,25 @@ def events_under_one_roof(items, title='Conferences to concerts,<br>under one ro
     hd = head_split(title, intro, label, id)
     return section('panels', hd + _stats_inner(list(stats_), 'ruled') + f'<div class="c-panels__row">{_panels_row(items)}</div>' + after,
                    cls='c-panels--roof', variant='roof')
+
+
+# Resource tiles (Plan page): grouped icon tiles, whole tile clickable
+ICONS.update({
+  'doc': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+  'users': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>',
+  'funding': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-1-1.7-1.5-3-1.5-1.8 0-3 .9-3 2.2 0 3 6 1.6 6 4.4 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.1-1.6M12 6v1.7M12 16.5V18"/></svg>',
+  'access': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.2 7-1.2M12 9.7V14m0 0-3.5 6.5M12 14l3.5 6.5"/></svg>',
+  'leaf': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-4 6-6.5 9.5-8.5"/></svg>',
+})
+COMPONENTS['resource-tiles'] = ('Resource tiles', 'Container with grouped Icon Box widgets (whole box linked); feature tiles on navy',
+                                'Grouped icon tiles: a small group heading, then linked tiles with icon, title, text and arrow link. Feature tiles are navy.')
+
+def resource_tiles(groups, title, intro=None, label=None, id=None):
+    """groups: list of (group_title, cols, items); item: dict(icon, title, text, link=(label, href), feature=bool)."""
+    out = ''
+    for gt, cols, items in groups:
+        tiles = ''.join(
+            f'<a class="c-rtile{" c-rtile--feature" if it.get("feature") else ""}" href="{it["link"][1]}"><span class="c-rtile__icon">{ICONS[it["icon"]]}</span>'
+            f'<h4>{t(it["title"])}</h4><p>{t(it["text"])}</p><span class="c-link-arrow">{t(it["link"][0])}{A}</span></a>' for it in items)
+        out += f'<div class="c-resource-tiles__group"><h3>{t(gt)}</h3><div class="c-resource-tiles__grid" style="--cols:{cols}">{tiles}</div></div>'
+    return section('resource-tiles', head(title, intro, label=label, id=id) + out)
