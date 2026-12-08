@@ -1024,7 +1024,7 @@ def ready_card(title='Ready to start planning your event?', text='Tell us about 
 
 
 def events_under_one_roof(items, title='Conferences to concerts,<br>under one roof.',
-                          intro='35 event, conference, exhibition and meeting spaces for 4 to 5,000 guests, across three levels.',
+                          intro='Event, conference, exhibition and meeting spaces for up to 5,000 guests.',
                           stats_=(('35', 'individual event spaces'), ('4&ndash;5,000', 'guests, from small meetings to large plenaries'), ('3', 'levels with spacious, light-filled foyers')),
                           id=None, label=None, after=''):
     """Big split heading + ruled stats + tall expanding panels (reuses panels/stats). `after` sits inside the same container."""
