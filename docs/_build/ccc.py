@@ -1098,7 +1098,7 @@ def hero_statement(title, accent, intro, img_, label, btns, stats_):
 def reasons(items, title, intro=None, label=None, id=None):
     """items: (img, title, text, proof)."""
     rows = ''.join(f'<article class="c-reasons__item{" is-active" if i == 0 else ""}">{img(im, "")}<div><h3>{t(a)}</h3><p>{t(b)}</p>'
-                   f'<span class="c-reasons__proof">{t(pr)}</span></div></article>' for i, (im, a, b, pr) in enumerate(items))
+                   + (f'<span class="c-reasons__proof">{t(pr)}</span>' if pr else '') + '</div></article>' for i, (im, a, b, pr) in enumerate(items))
     n = len(items)
     words = {2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six'}.get(n, str(n))
     counter = (f'<div class="c-reasons__counter" aria-hidden="true"><div class="c-reasons__big"><span>0</span><em>1</em></div>'
@@ -1161,6 +1161,59 @@ def planner_support(cards_, quote_, faqs, title, label=None, faq_title='Planner 
     # structured data only for confirmed answers (anything still in [brackets] is left out)
     qa = [{'@type': 'Question', 'name': plain(a), 'acceptedAnswer': {'@type': 'Answer', 'text': plain(b)}} for a, b in faqs if '[' not in b]
     ld = f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qa})}</script>' if qa else ''
-    inner = (head(title, label=label) + f'<div class="c-support__grid">{cs}</div>{q}'
+    inner = (head(title, label=label) + (f'<div class="c-support__grid">{cs}</div>' if cs else '') + f'{q}'
              f'<div class="c-support__faq"><h3>{t(faq_title)}</h3>{rows}</div>{ld}')
     return section('planner-support', inner, id=id)
+
+
+# Why Cairns, round 2: flight routes, cuisine feature, more to discover, event support
+COMPONENTS['flight-routes'] = ('Flight routes', 'Container: Image (route map) + Icon List (durations) + Counter widgets',
+                               'Route map image with a flight-durations list and four ruled stats.')
+COMPONENTS['cuisine-feature'] = ('Cuisine feature', 'Grid container: large background image with heading and button, chef inset image, two stacked images',
+                                 'Large food photo with heading and menu button, chef portrait inset, and two supporting dish photos.')
+COMPONENTS['more-to-discover'] = ('More to discover', 'Container: Text Editor column + Grid of 4 image boxes with captions',
+                                  'Investment story: text column beside a 2 x 2 grid of captioned photos.')
+COMPONENTS['event-support'] = ('Event support', 'Container: Heading + Icon List + video Image Box, then 2 Icon Box cards',
+                               'What the Centre does to help promote an event, a destination video tile, and funding and planning support cards.')
+
+def flight_routes(img_, stats_, durations, title, intro=None, label=None, id=None, durations_title='Flight durations'):
+    rows = ''.join(f'<li><span>{t(a)}</span><b>{t(b)}</b></li>' for a, b in durations)
+    inner = (head(title, intro, label=label, id=id) +
+             f'<div class="c-flight-routes__grid"><figure class="c-flight-routes__map">{img(img_)}</figure>'
+             f'<div class="c-flight-routes__side"><h3>{t(durations_title)}</h3><ul>{rows}</ul></div></div>' + _stats_inner(list(stats_), 'ruled'))
+    return section('flight-routes', inner)
+
+def cuisine_feature(main_img, title, btn_, side_imgs, chef=None, intro=None, label=None, id=None):
+    """chef: (img, name, role)."""
+    ch = (f'<figure class="c-cuisine__chef">{img(chef[0])}<figcaption><b>{t(chef[1])}</b><span>{t(chef[2])}</span></figcaption></figure>') if chef else ''
+    side = ''.join(f'<div class="c-cuisine__side">{img(s)}</div>' for s in side_imgs)
+    inner = (head(None, None) +
+             f'<div class="c-cuisine__grid"><div class="c-cuisine__main">{img(main_img)}<div class="c-cuisine__copy">{pill_label(label, "light")}'
+             f'<h2{(" id=" + chr(34) + id + chr(34)) if id else ""}>{t(title)}</h2>{("<p>" + t(intro) + "</p>") if intro else ""}{btn(btn_[0], btn_[1], "light")}</div>{ch}</div>'
+             f'<div class="c-cuisine__stack">{side}</div></div>')
+    return section('cuisine-feature', inner)
+
+def more_to_discover(title, paras, items, label=None, id=None):
+    """items: (img, caption)."""
+    ps = ''.join(f'<p>{t(p)}</p>' for p in paras)
+    tiles = ''.join(f'<figure class="c-discover__tile">{img(i)}<figcaption>{t(cap)}</figcaption></figure>' for i, cap in items)
+    inner = (f'<div class="c-discover__grid"><div class="c-discover__text">{pill_label(label)}'
+             f'<h2{(" id=" + chr(34) + id + chr(34)) if id else ""}>{t(title)}</h2>{ps}</div><div class="c-discover__tiles">{tiles}</div></div>')
+    return section('more-to-discover', inner)
+
+def event_support(title, lead, items, video, cards_, label=None, id=None, cards_title=None):
+    """video: (img, label, href). cards_: [(icon, title, meta, text, (label, href))]."""
+    lis = ''.join(f'<li>{t(x)}</li>' for x in items)
+    vid = (f'<a class="c-event-support__video" href="{video[2]}">{img(video[0])}<span class="c-event-support__play">{ICONS["play"]}</span>'
+           f'<span class="c-event-support__vlabel">{t(video[1])}</span></a>')
+    cs = ''.join(f'<a class="c-rtile c-rtile--feature" href="{l[1]}"><span class="c-rtile__icon">{ICONS[ic]}</span><h4>{t(a)}</h4>'
+                 f'<div class="c-event-support__meta">{t(m)}</div><p>{t(x)}</p><span class="c-link-arrow">{t(l[0])}{A}</span></a>' for ic, a, m, x, l in cards_)
+    ct = f'<h3 class="c-event-support__ctitle">{t(cards_title)}</h3>' if cards_title else ''
+    inner = (f'<div class="c-event-support__grid"><div>{pill_label(label)}<h2{(" id=" + chr(34) + id + chr(34)) if id else ""}>{t(title)}</h2>'
+             f'<p class="c-event-support__lead">{t(lead)}</p><ul class="c-event-support__list">{lis}</ul></div>{vid}</div>'
+             f'{ct}<div class="c-event-support__cards">{cs}</div>')
+    return section('event-support', inner)
+
+def impact_cards(items):
+    """Glass cards for a parallax band aside. items: (kicker, title, text)."""
+    return '<div class="c-impact-cards">' + ''.join(f'<div class="c-impact-cards__card"><span>{t(k)}</span><h3>{t(a)}</h3><p>{t(b)}</p></div>' for k, a, b in items) + '</div>'

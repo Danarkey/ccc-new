@@ -1450,3 +1450,86 @@ main > .c-resource-tiles { padding-block: var(--ccc-section-space); }
   .c-support__quote { margin-top: 50px; } .c-support__quote blockquote { font-size: 26px; }
   .c-support__faq { margin-top: 50px; } .c-support__faq h3 { font-size: 28px; } .c-support__faq summary { font-size: 18px; }
 }
+
+/* ==========================================================================
+   Why Cairns, round 2: flight routes, cuisine feature, more to discover,
+   event support, impact cards
+   ========================================================================== */
+main > .c-flight-routes, main > .c-cuisine-feature, main > .c-more-to-discover, main > .c-event-support { padding-block: var(--ccc-section-space); }
+.c-flight-routes__grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; align-items: end; margin-bottom: 36px; }
+.c-flight-routes__map { margin: 0; }
+.c-flight-routes__map img { width: 100%; height: auto; display: block; }
+.c-flight-routes__side h3 { font-size: 22px; margin: 0 0 12px; }
+.c-flight-routes__side ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--e-global-color-divider); }
+.c-flight-routes__side li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--e-global-color-divider); font-size: 16px; }
+.c-flight-routes__side li b { color: var(--e-global-color-primary); }
+.c-flight-routes .c-stats--ruled { margin-bottom: 0; }
+.c-flight-routes .c-stats--ruled .c-stat__num { font-size: clamp(32px, 3.4vw, 48px); }
+
+.c-cuisine__grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 16px; }
+.c-cuisine__main { position: relative; min-height: 600px; border-radius: 30px; overflow: hidden; color: #fff; isolation: isolate; }
+.c-cuisine__main > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.c-cuisine__main::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(160deg, rgba(0,31,48,.75) 0%, rgba(0,31,48,.15) 55%, rgba(0,31,48,0) 100%); }
+.c-cuisine__copy { padding: 44px; max-width: 520px; }
+.c-cuisine__copy h2 { color: #fff; font-size: clamp(40px, 4.6vw, 64px); font-weight: 800; line-height: .98; letter-spacing: -.02em; margin: 14px 0 0; }
+.c-cuisine__copy p { font-size: 18px; margin: 16px 0 0; opacity: .95; }
+.c-cuisine__copy .c-btn { margin-top: 24px; }
+.c-cuisine__chef { position: absolute; right: 36px; bottom: 36px; margin: 0; width: 200px; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+.c-cuisine__chef img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: center top; display: block; }
+.c-cuisine__chef figcaption { padding: 12px 14px 14px; color: var(--e-global-color-text); font-size: 13px; line-height: 1.3; }
+.c-cuisine__chef b { display: block; color: var(--e-global-color-primary); font-size: 15px; }
+.c-cuisine__stack { display: grid; grid-template-rows: 1fr 1fr; gap: 16px; }
+.c-cuisine__side { border-radius: 30px; overflow: hidden; min-height: 0; }
+.c-cuisine__side img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.c-discover__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
+.c-discover__text h2 { margin: 12px 0 18px; }
+.c-discover__text p { font-size: 17px; line-height: 1.6; margin: 0 0 16px; }
+.c-discover__text p strong { color: var(--e-global-color-primary); }
+.c-discover__tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.c-discover__tile { position: relative; margin: 0; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 3; isolation: isolate; }
+.c-discover__tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .5s ease; }
+.c-discover__tile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(0,31,48,.85), rgba(0,31,48,0) 60%); }
+.c-discover__tile:hover img { transform: scale(1.04); }
+.c-discover__tile figcaption { position: absolute; left: 18px; right: 18px; bottom: 16px; color: #fff; font-weight: 700; font-size: 15px; line-height: 1.3; }
+
+.c-event-support__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: stretch; }
+.c-event-support h2 { margin: 12px 0 14px; }
+.c-event-support__lead { font-size: var(--ccc-fs-lead); font-weight: 600; color: var(--e-global-color-primary); margin: 0 0 18px; }
+.c-event-support__list { list-style: none; margin: 0; padding: 0; }
+.c-event-support__list li { padding: 13px 0 13px 30px; border-bottom: 1px solid var(--e-global-color-divider); position: relative; font-size: 16px; }
+.c-event-support__list li::before { content: ""; position: absolute; left: 4px; top: 19px; width: 12px; height: 12px; border-radius: 50%; background: var(--ccc-aqua); box-shadow: inset 0 0 0 3px var(--e-global-color-primary); }
+.c-event-support__video { position: relative; display: block; border-radius: 30px; overflow: hidden; min-height: 460px; color: #fff; isolation: isolate; }
+.c-event-support__video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .5s ease; }
+.c-event-support__video::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(0,31,48,.8), rgba(0,31,48,0) 55%); }
+.c-event-support__video:hover { text-decoration: none; }
+.c-event-support__video:hover img { transform: scale(1.04); }
+.c-event-support__play { position: absolute; left: 32px; bottom: 32px; width: 72px; height: 72px; border-radius: 50%; border: 3px solid #fff; display: grid; place-items: center; }
+.c-event-support__play svg { width: 28px; height: 28px; margin-left: 4px; }
+.c-event-support__vlabel { position: absolute; left: 122px; right: 28px; bottom: 40px; font-weight: 800; font-size: 18px; line-height: 1.25; text-transform: uppercase; letter-spacing: .02em; }
+.c-event-support__ctitle { font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--e-global-color-secondary); margin: 48px 0 16px; }
+.c-event-support__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.c-event-support__meta { color: var(--ccc-aqua); font-weight: 700; font-size: 14px; margin-top: -4px; }
+
+.c-impact-cards { display: grid; gap: 14px; }
+.c-impact-cards__card { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 20px; padding: 20px 22px; }
+.c-impact-cards__card span { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ccc-aqua); }
+.c-impact-cards__card h3 { color: #fff; font-size: 21px; margin: 6px 0 4px; }
+.c-impact-cards__card p { margin: 0; font-size: 15px; opacity: .9; }
+.c-parallax-band .c-btn-row { margin-top: 4px; }
+
+@media (max-width: 1024px) {
+  .c-flight-routes__grid, .c-discover__grid, .c-event-support__grid { grid-template-columns: 1fr; gap: 32px; }
+  .c-cuisine__grid { grid-template-columns: 1fr; }
+  .c-cuisine__stack { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+  .c-cuisine__side { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 767px) {
+  .c-cuisine__main { min-height: 0; }
+  .c-cuisine__copy { padding: 30px 24px 24px; }
+  .c-cuisine__chef { position: relative; right: auto; bottom: auto; margin: 8px 24px 24px; width: 160px; }
+  .c-discover__tiles, .c-event-support__cards { grid-template-columns: 1fr; }
+  .c-event-support__video { min-height: 340px; }
+  .c-event-support__play { left: 22px; bottom: 22px; width: 60px; height: 60px; }
+  .c-event-support__vlabel { left: 96px; bottom: 30px; font-size: 15px; }
+}

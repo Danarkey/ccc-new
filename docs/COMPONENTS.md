@@ -16,7 +16,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 9 | Rich text | `.c-prose` | Text Editor | 8 | Long-form copy. |
 | 10 | Photo cards grid | `.c-cards` | Loop Grid with a Loop Item template, or Image Box global widgets in a Grid container | 45 | Variants: default, feature, overlay, soft (tinted, no photo), plain, side, resource (PDF / ONLINE), help ("Can't find it?"). |
 | 11 | Document rows | `.c-docs` | Icon Box widgets in a Grid container, or Loop Grid on Resources CPT | 12 | PDF icon, title, meta, Download link. |
-| 12 | Split feature card | `.c-split` | Container (2 columns): Image + Heading/Text/Button | 23 | Image one side, copy the other. Variants: reverse, tint, flat, wide. |
+| 12 | Split feature card | `.c-split` | Container (2 columns): Image + Heading/Text/Button | 22 | Image one side, copy the other. Variants: reverse, tint, flat, wide. |
 | 13 | Navy CTA band | `.c-cta-band` | Saved section / global widget: Container (2 columns, navy background) | 26 | Image left, navy panel right, pill label, heading, copy, orange button + text link. |
 | 14 | Full-width navy band | `.c-band` | Full-width Container + Heading + Button | 4 | Short call to action across the full page width. |
 | 15 | Teal tip band | `.c-tip-band` | Saved section: Container (teal tint, radius 26) | 16 | Heading and copy left, navy button right. |
@@ -41,12 +41,12 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 34 | Interactive map | `.c-map` | Embed (Google My Maps / Mapbox) or a map plugin. Decide later | 3 | Image with pins, popup card, filters and a legend. |
 | 35 | Capacity selector | `.c-capacity` | Tabs widget: one tab per layout (Single template for Rooms CPT, fields from ACF) | 3 | Layout list, seating diagram, guests and area. |
 | 36 | Room browser | `.c-room-browser` | Tabs widget with a Loop Item per room | 2 | Space pills, photo, specs, capacities. |
-| 37 | Space finder | `.c-finder` | Custom code (small JS) or a filter plugin. Flag for the build | 3 | Guest slider and layout pills rank rooms by capacity. |
+| 37 | Space finder | `.c-finder` | Custom code (small JS) or a filter plugin. Flag for the build | 2 | Guest slider and layout pills rank rooms by capacity. |
 | 38 | Expanding panels | `.c-panels` | Container with custom CSS (flex-grow on hover), or an Image Accordion add-on | 3 | Events we host. |
 | 39 | Previous / next | `.c-prevnext` | Post Navigation widget | 3 | Room and case study templates. |
 | 40 | Timeline | `.c-timeline` | Icon List / Container rows (or a Timeline add-on) | 3 | Dated milestones. |
 | 41 | Full-width photo band | `.c-photo-band` | Full-width Container (background image + overlay) + Heading + Text + Button | 1 | Destination statement over a landscape photo. |
-| 42 | Flight routes | `.c-flight-map` | Counter widgets + embed or image for the route map | 2 | Airport facts beside a route map (interactive later). |
+| 42 | Flight routes | `.c-flight-map` | Counter widgets + embed or image for the route map | 1 | Airport facts beside a route map (interactive later). |
 | 43 | VR tour embed | `.c-vr-viewer` | HTML widget with the existing VR / Matterport iframe | 2 | Placeholder for the existing VR tool. Hotspots pull capacity data. |
 | 44 | Season chart | `.c-season-chart` | HTML widget (or an image) fed from a simple table | 2 | Month bars for what is in season. |
 | 45 | Eligibility checker | `.c-checker` | Form widget (Pro) with select fields; results need custom logic or a simple redirect | 2 | Event type, delegates and year with a call to action. |
@@ -58,7 +58,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 51 | Layered hero | `.c-hero-layered` | Container (background image, Motion Effects > Scrolling > Vertical) + Image widgets (absolute, Motion Effects at different speeds) + Heading + Buttons + numbered jump pills | 1 | Big display H1 with an aqua second line, three floating photos that drift at different speeds, numbered chapter pills. Floating photos hide on mobile. |
 | 52 | Event-type picker | `.c-type-picker` | Container (2 columns): Accordion or Icon List on the left, sticky Container (Sticky: top, offset 120) with stacked Images on the right. Small custom JS swaps the image | 0 | Scrolling through the list highlights each type and swaps the photo. Click also works. Mobile: photo on top, every item open. |
 | 53 | Tall parallax cards | `.c-tall-cards` | Loop Grid or 3 Containers (background image + overlay), Motion Effects > Vertical on the image | 1 | Three tall photo cards, level, with an aqua kicker, large title, text and link at the bottom. Stacks on mobile. |
-| 54 | Parallax photo band | `.c-parallax-band` | Full-width Container (background image, Motion Effects > Scrolling > Vertical) + Heading + Text + tag chips + Button | 1 | Full-bleed band with a slow-moving photo, statement heading, chips and one white button. |
+| 54 | Parallax photo band | `.c-parallax-band` | Full-width Container (background image, Motion Effects > Scrolling > Vertical) + Heading + Text + tag chips + Button | 2 | Full-bleed band with a slow-moving photo, statement heading, chips and one white button. |
 | 55 | Chapter bar | `.c-chapter-bar` | Floating Container (Sticky: bottom) with Buttons linking to Menu Anchors, or a small custom JS widget | 1 | Appears after the hero, highlights the chapter you are in, hides near the footer. Numbers only on mobile. |
 | 56 | Ready-to-plan card | `.c-ready-card` | Container (navy background, radius 30) with Heading + Text Editor + 2 Buttons; save as a global widget | 1 | Navy call-to-action card that closes the event-types section. Heading and copy left, buttons right; stacks on mobile. |
 | 57 | Resource tiles | `.c-resource-tiles` | Container with grouped Icon Box widgets (whole box linked); feature tiles on navy | 1 | Grouped icon tiles: a small group heading, then linked tiles with icon, title, text and arrow link. Feature tiles are navy. |
@@ -68,6 +68,10 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 61 | Experience bento | `.c-experience-bento` | Grid Container (3 columns, 2 rows) of background-image Containers with Motion Effects > Vertical; chips row below | 1 | Large and small photo tiles whose photos drift inside their frames, with an "Also on the doorstep" chip row. |
 | 62 | Compact city map | `.c-compact-map` | HTML widget (image, hotspots, popup card and script). Data per place lives in data- attributes so it can come from a CPT later | 1 | Aerial map of central Cairns. Click a place: the map zooms in, a dashed route runs from the Centre and a card shows the photo and travel time. Category filters. Mobile: card shows under the map. |
 | 63 | Planner support, quote and FAQ | `.c-planner-support` | Container: 2 teal Icon Box cards + Testimonial/Blockquote + Accordion (FAQ schema on) | 1 | Two support cards, a large centred client quote and a planner FAQ. Outputs FAQPage structured data. |
+| 64 | Flight routes | `.c-flight-routes` | Container: Image (route map) + Icon List (durations) + Counter widgets | 1 | Route map image with a flight-durations list and four ruled stats. |
+| 65 | Cuisine feature | `.c-cuisine-feature` | Grid container: large background image with heading and button, chef inset image, two stacked images | 1 | Large food photo with heading and menu button, chef portrait inset, and two supporting dish photos. |
+| 66 | More to discover | `.c-more-to-discover` | Container: Text Editor column + Grid of 4 image boxes with captions | 1 | Investment story: text column beside a 2 x 2 grid of captioned photos. |
+| 67 | Event support | `.c-event-support` | Container: Heading + Icon List + video Image Box, then 2 Icon Box cards | 1 | What the Centre does to help promote an event, a destination video tile, and funding and planning support cards. |
 
 ## Templates (one layout, many entries)
 
