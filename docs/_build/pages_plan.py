@@ -68,18 +68,16 @@ def plan_page():
         tall_cards([
             dict(img='food-canapes', kicker='Menus', title='Fresh, local, seasonal.', text='Our menu is more than just food, it is about giving guests a taste of our region, Tropical North Queensland.', link=('See the menus', '@plan/menus')),
             dict(img='auditorium-stage', kicker='Audio visual', title='Technology and IT.', text='In-house audio, visual production and technology for any size of event.', link=('Explore audio visual', '@plan/audio-visual')),
-            dict(img='esplanade-lagoon', kicker='Funding', title='Event funding support.', text='State and federal funding programs may be available for your event.', link=('Find out about funding', '@plan/event-funding')),
+            dict(img='reef-turtle', kicker='Make an impact', title='Give back during your event.', text='Add community impact to your event with reef, turtle and rainforest programs.', link=('Community engagement', '@about/community')),
         ], 'Tailor your event', 'The details that make your event your own.', label='03 &middot; Tailor your event', id='tailor-your-event'),
         parallax_band('Plan beyond the venue.', 'Connect your event with the industries and expertise of Cairns: local strengths to build your program around.',
                       'industry-aviation',
                       btn_=('Explore key industries', '@plan/key-industries'), label='04 &middot; Industries', id='plan-beyond-the-venue'),
-        # ---- unchanged from here down ----
-        cta_band('Give back during your event', 'Add community impact to your event with reef, turtle and rainforest programs.', 'ph:Reconciliation artwork', 'Make an impact',
-                 [('Community engagement', '@about/community'), ('Contact the team', '@contact', 'link-light')]),
         cards([
             dict(variant='side span2', img='ph:Spec sheets and floor plans', title='Event planner resources', text='Fact sheets, floor plans, specifications and forms in one place. [Confirm contents.]', link=('Go to planner resources', '@plan/planner-resources')),
-            dict(variant='side', img='car-park-driver', title='Getting here and getting around', text='Parking, drop-off zones and accessibility information for you and your delegates.', link=('Getting here', '@visit/car-park')),
+            dict(variant='side', img='esplanade-lagoon', title='Event funding support', text='State and federal funding programs may be available for your event.', link=('Find out about funding', '@plan/event-funding')),
             dict(variant='side', img='cairns-esplanade-aerial', title='Why Cairns', text='Two World Heritage sites, a compact walkable city and 30 years of business events.', link=('Discover', '@plan/why-cairns')),
+            dict(variant='side span2', img='delegates-esplanade', title='Planning support from Business Events Cairns &amp; Great Barrier Reef', text="The region's convention bureau offers free, impartial support for planners: bid help, site visits, supplier introductions and delegate promotion. [Confirm services and link.]", link=('Get planning support', '#')),
         ], 2, 'Planning resources and visitor information', label='05 &middot; Resources', id='planning-resources'),
         note('Concept only: Plan page content is from the current site; items in brackets and photos are to be confirmed.'),
         NEWS(),

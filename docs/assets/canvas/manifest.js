@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "08 Dec 2026 10:51",
+ "built": "08 Dec 2026 11:13",
  "sections": [
   [
    "home",
@@ -162,51 +162,45 @@ window.CCC_MANIFEST = {
      "id": "plan-beyond-the-venue"
     },
     {
-     "c": "cta-band",
+     "c": "cards",
      "v": "",
      "cid": 8,
      "id": ""
     },
     {
-     "c": "cards",
+     "c": "newsletter",
      "v": "",
      "cid": 9,
      "id": ""
     },
     {
-     "c": "newsletter",
+     "c": "enquiry",
      "v": "",
      "cid": 10,
      "id": ""
     },
     {
-     "c": "enquiry",
+     "c": "chapter-bar",
      "v": "",
      "cid": 11,
      "id": ""
     },
     {
-     "c": "chapter-bar",
+     "c": "ack",
      "v": "",
      "cid": 12,
      "id": ""
     },
     {
-     "c": "ack",
+     "c": "partners",
      "v": "",
      "cid": 13,
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 14,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 15,
+     "cid": 14,
      "id": ""
     }
    ]
@@ -5791,7 +5785,7 @@ window.CCC_MANIFEST = {
    },
    "plan": {
     "d": {
-     "h": 6436,
+     "h": 6201,
      "boxes": [
       {
        "cid": 1,
@@ -5803,84 +5797,78 @@ window.CCC_MANIFEST = {
        "cid": 2,
        "c": "breadcrumb",
        "y": 140,
-       "h": 34
+       "h": 42
       },
       {
        "cid": 3,
        "c": "hero-layered",
-       "y": 174,
+       "y": 140,
        "h": 780
       },
       {
        "cid": 4,
        "c": "cards",
-       "y": 954,
+       "y": 920,
        "h": 894
       },
       {
        "cid": 5,
        "c": "cards",
-       "y": 1849,
+       "y": 1814,
        "h": 618
       },
       {
        "cid": 6,
        "c": "tall-cards",
-       "y": 2467,
+       "y": 2432,
        "h": 820
       },
       {
        "cid": 7,
        "c": "parallax-band",
-       "y": 3287,
+       "y": 3253,
        "h": 640
       },
       {
        "cid": 8,
-       "c": "cta-band",
-       "y": 3927,
-       "h": 375
+       "c": "cards",
+       "y": 3893,
+       "h": 648
       },
       {
        "cid": 9,
-       "c": "cards",
-       "y": 4302,
-       "h": 474
-      },
-      {
-       "cid": 10,
        "c": "newsletter",
-       "y": 4809,
+       "y": 4574,
        "h": 175
       },
       {
-       "cid": 11,
+       "cid": 10,
        "c": "enquiry",
-       "y": 4984,
+       "y": 4748,
        "h": 585
       },
       {
-       "cid": 13,
+       "cid": 12,
        "c": "ack",
-       "y": 5569,
+       "y": 5334,
        "h": 162
       },
       {
-       "cid": 14,
+       "cid": 13,
        "c": "partners",
-       "y": 5731,
+       "y": 5496,
        "h": 112
       },
       {
-       "cid": 15,
+       "cid": 14,
        "c": "footer",
-       "y": 5844,
+       "y": 5608,
        "h": 593
       }
      ]
     },
     "x": {
-     "h": 6334,
+     "h": 6099,
      "boxes": [
       {
        "cid": 1,
@@ -5892,173 +5880,78 @@ window.CCC_MANIFEST = {
        "cid": 2,
        "c": "breadcrumb",
        "y": 130,
-       "h": 34
+       "h": 42
       },
       {
        "cid": 3,
        "c": "hero-layered",
-       "y": 164,
+       "y": 130,
        "h": 780
       },
       {
        "cid": 4,
        "c": "cards",
-       "y": 944,
+       "y": 910,
        "h": 830
       },
       {
        "cid": 5,
        "c": "cards",
-       "y": 1774,
+       "y": 1740,
        "h": 590
       },
       {
        "cid": 6,
        "c": "tall-cards",
-       "y": 2364,
+       "y": 2330,
        "h": 820
       },
       {
        "cid": 7,
        "c": "parallax-band",
-       "y": 3185,
+       "y": 3150,
        "h": 640
       },
       {
        "cid": 8,
-       "c": "cta-band",
-       "y": 3825,
-       "h": 375
+       "c": "cards",
+       "y": 3790,
+       "h": 648
       },
       {
        "cid": 9,
-       "c": "cards",
-       "y": 4200,
-       "h": 474
-      },
-      {
-       "cid": 10,
        "c": "newsletter",
-       "y": 4707,
+       "y": 4471,
        "h": 175
       },
       {
-       "cid": 11,
+       "cid": 10,
        "c": "enquiry",
-       "y": 4882,
+       "y": 4646,
        "h": 585
       },
       {
-       "cid": 13,
-       "c": "ack",
-       "y": 5467,
-       "h": 162
-      },
-      {
-       "cid": 14,
-       "c": "partners",
-       "y": 5629,
-       "h": 112
-      },
-      {
-       "cid": 15,
-       "c": "footer",
-       "y": 5741,
-       "h": 593
-      }
-     ]
-    },
-    "t": {
-     "h": 6098,
-     "boxes": [
-      {
-       "cid": 1,
-       "c": "header",
-       "y": 0,
-       "h": 105
-      },
-      {
-       "cid": 2,
-       "c": "breadcrumb",
-       "y": 105,
-       "h": 34
-      },
-      {
-       "cid": 3,
-       "c": "hero-layered",
-       "y": 139,
-       "h": 780
-      },
-      {
-       "cid": 4,
-       "c": "cards",
-       "y": 919,
-       "h": 800
-      },
-      {
-       "cid": 5,
-       "c": "cards",
-       "y": 1719,
-       "h": 565
-      },
-      {
-       "cid": 6,
-       "c": "tall-cards",
-       "y": 2284,
-       "h": 718
-      },
-      {
-       "cid": 7,
-       "c": "parallax-band",
-       "y": 3003,
-       "h": 640
-      },
-      {
-       "cid": 8,
-       "c": "cta-band",
-       "y": 3643,
-       "h": 362
-      },
-      {
-       "cid": 9,
-       "c": "cards",
-       "y": 4005,
-       "h": 481
-      },
-      {
-       "cid": 10,
-       "c": "newsletter",
-       "y": 4519,
-       "h": 167
-      },
-      {
-       "cid": 11,
-       "c": "enquiry",
-       "y": 4686,
-       "h": 545
-      },
-      {
-       "cid": 13,
+       "cid": 12,
        "c": "ack",
        "y": 5231,
        "h": 162
       },
       {
-       "cid": 14,
+       "cid": 13,
        "c": "partners",
-       "y": 5393,
+       "y": 5394,
        "h": 112
       },
       {
-       "cid": 15,
+       "cid": 14,
        "c": "footer",
-       "y": 5505,
+       "y": 5506,
        "h": 593
       }
      ]
     },
-    "m": {
-     "h": 10686,
+    "t": {
+     "h": 5875,
      "boxes": [
       {
        "cid": 1,
@@ -6070,78 +5963,155 @@ window.CCC_MANIFEST = {
        "cid": 2,
        "c": "breadcrumb",
        "y": 105,
-       "h": 34
+       "h": 42
       },
       {
        "cid": 3,
        "c": "hero-layered",
-       "y": 139,
+       "y": 105,
+       "h": 780
+      },
+      {
+       "cid": 4,
+       "c": "cards",
+       "y": 885,
+       "h": 800
+      },
+      {
+       "cid": 5,
+       "c": "cards",
+       "y": 1685,
+       "h": 565
+      },
+      {
+       "cid": 6,
+       "c": "tall-cards",
+       "y": 2250,
+       "h": 718
+      },
+      {
+       "cid": 7,
+       "c": "parallax-band",
+       "y": 2969,
+       "h": 640
+      },
+      {
+       "cid": 8,
+       "c": "cards",
+       "y": 3609,
+       "h": 655
+      },
+      {
+       "cid": 9,
+       "c": "newsletter",
+       "y": 4297,
+       "h": 167
+      },
+      {
+       "cid": 10,
+       "c": "enquiry",
+       "y": 4463,
+       "h": 545
+      },
+      {
+       "cid": 12,
+       "c": "ack",
+       "y": 5008,
+       "h": 162
+      },
+      {
+       "cid": 13,
+       "c": "partners",
+       "y": 5170,
+       "h": 112
+      },
+      {
+       "cid": 14,
+       "c": "footer",
+       "y": 5283,
+       "h": 593
+      }
+     ]
+    },
+    "m": {
+     "h": 10433,
+     "boxes": [
+      {
+       "cid": 1,
+       "c": "header",
+       "y": 0,
+       "h": 105
+      },
+      {
+       "cid": 2,
+       "c": "breadcrumb",
+       "y": 105,
+       "h": 38
+      },
+      {
+       "cid": 3,
+       "c": "hero-layered",
+       "y": 105,
        "h": 810
       },
       {
        "cid": 4,
        "c": "cards",
-       "y": 949,
+       "y": 915,
        "h": 2092
       },
       {
        "cid": 5,
        "c": "cards",
-       "y": 3041,
+       "y": 3007,
        "h": 848
       },
       {
        "cid": 6,
        "c": "tall-cards",
-       "y": 3889,
+       "y": 3855,
        "h": 1534
       },
       {
        "cid": 7,
        "c": "parallax-band",
-       "y": 5423,
+       "y": 5389,
        "h": 504
       },
       {
        "cid": 8,
-       "c": "cta-band",
-       "y": 5926,
-       "h": 648
+       "c": "cards",
+       "y": 5892,
+       "h": 1682
       },
       {
        "cid": 9,
-       "c": "cards",
-       "y": 6575,
-       "h": 1252
-      },
-      {
-       "cid": 10,
        "c": "newsletter",
-       "y": 7880,
+       "y": 7627,
        "h": 225
       },
       {
-       "cid": 11,
+       "cid": 10,
        "c": "enquiry",
-       "y": 8105,
+       "y": 7852,
        "h": 790
       },
       {
-       "cid": 13,
+       "cid": 12,
        "c": "ack",
-       "y": 8895,
+       "y": 8642,
        "h": 232
       },
       {
-       "cid": 14,
+       "cid": 13,
        "c": "partners",
-       "y": 9127,
+       "y": 8874,
        "h": 256
       },
       {
-       "cid": 15,
+       "cid": 14,
        "c": "footer",
-       "y": 9383,
+       "y": 9130,
        "h": 1303
       }
      ]

@@ -17,7 +17,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 10 | Photo cards grid | `.c-cards` | Loop Grid with a Loop Item template, or Image Box global widgets in a Grid container | 45 | Variants: default, feature, overlay, soft (tinted, no photo), plain, side, resource (PDF / ONLINE), help ("Can't find it?"). |
 | 11 | Document rows | `.c-docs` | Icon Box widgets in a Grid container, or Loop Grid on Resources CPT | 12 | PDF icon, title, meta, Download link. |
 | 12 | Split feature card | `.c-split` | Container (2 columns): Image + Heading/Text/Button | 23 | Image one side, copy the other. Variants: reverse, tint, flat, wide. |
-| 13 | Navy CTA band | `.c-cta-band` | Saved section / global widget: Container (2 columns, navy background) | 27 | Image left, navy panel right, pill label, heading, copy, orange button + text link. |
+| 13 | Navy CTA band | `.c-cta-band` | Saved section / global widget: Container (2 columns, navy background) | 26 | Image left, navy panel right, pill label, heading, copy, orange button + text link. |
 | 14 | Full-width navy band | `.c-band` | Full-width Container + Heading + Button | 4 | Short call to action across the full page width. |
 | 15 | Teal tip band | `.c-tip-band` | Saved section: Container (teal tint, radius 26) | 16 | Heading and copy left, navy button right. |
 | 16 | Newsletter band | `.c-newsletter` | Saved section: Heading + Text + Button | 13 | "Stay up to date" band with a button to the Newsletters page. |

@@ -284,6 +284,7 @@ main > .c-hero-home { padding-block: 0; }
 /* side: text left, image right */
 .c-card--side { flex-direction: row; background: var(--e-global-color-card-tint); box-shadow: none; }
 .c-card--side .c-card__media { order: 2; width: 34%; aspect-ratio: auto; flex: none; }
+.c-card--side .c-card__media img { position: absolute; inset: 0; }
 .c-card--side .c-card__body { padding: 22px; }
 .c-card--side .c-pill-label { align-self: flex-start; background: #fff; }
 /* resource: PDF / ONLINE tile */
