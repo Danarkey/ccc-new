@@ -122,8 +122,8 @@ def why_cairns():
         reasons([
             ('daintree-coast-aerial', 'A globally sought-after destination', 'An extraordinary setting where two UNESCO World Heritage-listed wonders meet: the Great Barrier Reef and the ancient Wet Tropics rainforest.', ''),
             ('centre-facade-day', 'World-class venue', 'An internationally recognised, award-winning convention centre delivering exceptional business events.', ''),
-            ('airport-qantas-apron', 'More connected than ever', 'Expanding international air connectivity and direct domestic services make Cairns increasingly accessible to delegates from around the world.', ''),
-            ('rainforest-falls-lookout', 'An experience beyond the conference', 'Local culture, regional dining and unforgettable natural encounters that enrich every event.', ''),
+            ('airport-qantas-tail', 'More connected than ever', 'Expanding international air connectivity and direct domestic services make Cairns increasingly accessible to delegates from around the world.', ''),
+            ('cultural-fire-hands', 'Experiences beyond the conference', 'Local culture, regional dining and unforgettable natural encounters that enrich every event.', ''),
         ], 'Why choose Cairns.'),
         experience_bento([('delegates-esplanade', None, 'The Esplanade, minutes away'), ('first-nations-culture', None, 'First Nations experiences'),
                           ('reef-turtle', None, 'Great Barrier Reef'), ('rainforest-river-aerial', None, 'Wet Tropics Rainforest')],
