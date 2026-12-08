@@ -288,16 +288,20 @@ def footer():
 # --------------------------------------------------------------------------
 # Heroes
 # --------------------------------------------------------------------------
-def hero(title, intro=None, img_=None, label=None, btns=None, stats_=None, tall=False, alt=None):
+def hero(title, intro=None, img_=None, label=None, btns=None, stats_=None, tall=False, alt=None, full=False):
+    """full: edge-to-edge photo with the copy aligned to the page container."""
     stats_html = ''
     if stats_:
         stats_html = '<div class="c-hero__stats">' + _stats_inner(stats_, 'bar') + '</div>'
-    cls = ('c-hero--stats ' if stats_ else '') + ('c-hero--tall' if tall else '')
+    cls = ('c-hero--full ' if full else '') + ('c-hero--stats ' if stats_ else '') + ('c-hero--tall' if tall else '')
+    content = (f'<div class="c-hero__content"><h1 class="c-hero__title">{t(title)}</h1>'
+               f'{("<p class=" + chr(34) + "c-hero__intro" + chr(34) + ">" + t(intro) + "</p>") if intro else ""}'
+               f'{buttons(btns)}</div>')
+    if full:
+        content = f'<div class="l-container">{content}</div>'
     inner = (f'<div class="c-hero__card">{img(img_, alt, "c-hero__bg", eager=True) if img_ else ""}'
-             f'<div class="c-hero__content"><h1 class="c-hero__title">{t(title)}</h1>'
-             f'{("<p class=" + chr(34) + "c-hero__intro" + chr(34) + ">" + t(intro) + "</p>") if intro else ""}'
-             f'{buttons(btns)}</div></div>{stats_html}')
-    return section('hero', inner, cls=cls.strip(), variant='stats' if stats_ else None)
+             f'{content}</div>{stats_html}')
+    return section('hero', inner, cls=cls.strip(), variant='stats' if stats_ else None, container=not full)
 
 def hero_home(eyebrow, title, img_, btns):
     eyebrow_html = f'<span class="c-hero-home__eyebrow">{eyebrow}</span>' if eyebrow else ''

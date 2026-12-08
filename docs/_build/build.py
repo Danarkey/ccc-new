@@ -48,7 +48,7 @@ def render(p, by_id):
     bc = ccc.breadcrumb(crumbs) if crumbs else ''
     # Breadcrumb over a photo hero: white, laid over the top of the hero, hero runs up to the nav
     first = body.lstrip()
-    if bc and first.startswith('<section class="c-hero-layered'):
+    if bc and (first.startswith('<section class="c-hero-layered') or first.startswith('<section class="c-hero c-hero--full')):
         bc = bc.replace('class="c-breadcrumb"', 'class="c-breadcrumb c-breadcrumb--overlay c-breadcrumb--overlay-full"', 1)
     elif bc and first.startswith('<section class="c-hero'):
         bc = bc.replace('class="c-breadcrumb"', 'class="c-breadcrumb c-breadcrumb--overlay"', 1)

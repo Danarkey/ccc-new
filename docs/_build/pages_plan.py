@@ -199,7 +199,7 @@ def why_cairns():
 def spaces():
     return page('plan/rooms-and-spaces', 'Rooms and spaces', 'plan/rooms-and-spaces.html', 'plan', 'CCC_spaces_concept_v24', group='Plan', elementor='Page + Archive feel (Rooms CPT)', body=[
         hero('Find the right space for your event.', 'From a 2,500-delegate plenary to intimate boardrooms, all under one roof.', 'burii-terrace', 'Spaces',
-             [('Find by guest numbers', '#find-your-space')]),
+             [('Start your enquiry', '@contact/sales-enquiry'), ('Virtual tour', '@plan/virtual-tour')], full=True),
         map_('centre-3d-model', [(52, 66, 'Trinity Room')],
              popup=dict(x=72, y=50, label='Fits 320 guests', title='Trinity Room', sub='Up to 500 guests', rows=[('Banquet', '[000]'), ('Cocktail', '500'), ('Theatre', '[000]')], link=('View space', '@plan/rooms/trinity-rooms')),
              filters=['Highlighting spaces that fit 320 guests &middot; banquet'], hint='Hover to preview &middot; click a space', contain=True,

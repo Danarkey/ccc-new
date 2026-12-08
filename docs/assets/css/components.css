@@ -1813,3 +1813,9 @@ main > .c-blue-tile { padding-block: var(--ccc-section-space); }
 /* FAQ straight after event support: no double section gap */
 .c-event-support + .c-planner-support { padding-top: 0; }
 .c-event-support + .c-planner-support .c-support__faq { margin-top: 0; }
+
+/* full-width page hero */
+.c-hero--full .c-hero__card { border-radius: 0; box-shadow: none; min-height: clamp(520px, 68vh, 680px); }
+.c-hero--full .c-hero__card > .l-container { width: 100%; }
+.c-hero--full .c-hero__content { padding: 96px 0 72px; }
+@media (max-width: 767px) { .c-hero--full .c-hero__content { padding: 120px 0 36px; } }
