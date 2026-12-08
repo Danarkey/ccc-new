@@ -43,4 +43,6 @@ ccc.ALT.update({
  'menu-prawn-plate': 'Plated prawn entree', 'menu-dessert-peach': 'Plated dessert with berries', 'menu-chicken-plate': 'Plated chicken entree on a teal plate',
  'menu-tuna': 'Seared tuna with mango salsa', 'menu-terrine': 'Plated terrine entree', 'menu-chicken-roast': 'Roast chicken on a blue patterned plate',
  'menu-canape-square': 'Single canapé on a square plate',
+ 'airport-qantas-apron': 'Qantas aircraft at the gates of Cairns Airport with the rainforest ranges behind',
+ 'rainforest-falls-lookout': 'Visitors on a rainforest boardwalk lookout above a powerful waterfall',
 })
