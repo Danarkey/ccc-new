@@ -65,10 +65,10 @@ def plan_page():
             dict(img='room-pre-function', badge='360°', title='VR tours', text='Walk through our flexible spaces online, from the dollhouse view to room level.', link=('Take the virtual tour', '@plan/virtual-tour')),
         ], 2, 'Explore the venue', 'See how our spaces work for your event before you visit.', label='02 &middot; Venue', id='explore-the-venue'),
         tall_cards([
-            dict(img='food-canapes', kicker='Menus', title='Fresh, local, seasonal.', text='Our menu is more than just food, it is about giving guests a taste of our region, Tropical North Queensland.', link=('See the menus', '@plan/menus')),
-            dict(img='auditorium-stage', kicker='Audio visual', title='Technology and IT.', text='In-house audio, visual production and technology for any size of event.', link=('Explore audio visual', '@plan/audio-visual')),
+            dict(img='food-canapes', kicker='Menus', title='Fresh, local, seasonal.', text='Our menu is more than just food, it is about giving guests a taste of Tropical North Queensland.', link=('See the menus', '@plan/menus')),
+            dict(img='auditorium-stage', kicker='Audio visual', title='Technology and IT.', text='In-house audio, visual production and technology for events of every size.', link=('Explore audio visual', '@plan/audio-visual')),
             dict(img='reef-turtle', kicker='Make an impact', title='Give back during your event.', text='Add community impact to your event with reef, turtle and rainforest programs.', link=('Community engagement', '@about/community')),
-        ], 'Tailor your event', 'The details that make your event your own.', label='03 &middot; Tailor your event', id='tailor-your-event'),
+        ], 'Tailor your event', 'Explore the options that bring your event to life.', label='03 &middot; Tailor your event', id='tailor-your-event'),
         parallax_band('Plan beyond the venue.', 'Connect your event with the industries and expertise of Cairns, local strengths to build your program around.',
                       'industry-aviation', btn_=('Explore key industries', '@plan/key-industries'), label='04 &middot; Industries', id='key-industries',
                       aside=feature_card('[How an industry event thrived in Cairns]', None, 'Case study', [('[000]', 'delegates'), ('[00]%', 'from interstate'), ('[$0m]', 'economic impact')],
