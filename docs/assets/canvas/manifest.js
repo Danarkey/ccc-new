@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "08 Dec 2026 16:27",
+ "built": "08 Dec 2026 16:41",
  "sections": [
   [
    "home",
@@ -350,7 +350,7 @@ window.CCC_MANIFEST = {
    "path": "plan/rooms-and-spaces.html",
    "section": "plan",
    "group": "Plan",
-   "mockup": "CCC_spaces_concept_v24",
+   "mockup": "CCC_spaces_concept_v25",
    "template": "",
    "elementor": "Page + Archive feel (Rooms CPT)",
    "status": "Built",
@@ -374,63 +374,69 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "map",
+     "c": "building-tour",
      "v": "",
      "cid": 4,
-     "id": ""
+     "id": "explore-the-building"
     },
     {
-     "c": "room-browser",
+     "c": "space-finder",
      "v": "",
      "cid": 5,
-     "id": ""
+     "id": "find-your-space"
     },
     {
-     "c": "finder",
+     "c": "space-rail",
      "v": "",
      "cid": 6,
-     "id": ""
+     "id": "all-spaces"
     },
     {
-     "c": "tour-banner",
+     "c": "vr-portal",
      "v": "",
      "cid": 7,
-     "id": ""
+     "id": "virtual-tour"
+    },
+    {
+     "c": "download-cards",
+     "v": "",
+     "cid": 8,
+     "id": "floorplans-and-capacities"
     },
     {
      "c": "band",
-     "v": "",
-     "cid": 8,
-     "id": ""
-    },
-    {
-     "c": "cards",
      "v": "",
      "cid": 9,
      "id": ""
     },
     {
-     "c": "enquiry",
+     "c": "cards",
      "v": "",
      "cid": 10,
      "id": ""
     },
     {
-     "c": "ack",
+     "c": "enquiry",
      "v": "",
      "cid": 11,
      "id": ""
     },
     {
-     "c": "partners",
+     "c": "ack",
      "v": "",
      "cid": 12,
      "id": ""
     },
     {
-     "c": "footer",
+     "c": "partners",
      "v": "",
      "cid": 13,
+     "id": ""
+    },
+    {
+     "c": "footer",
+     "v": "",
+     "cid": 14,
      "id": ""
     }
    ]
@@ -5279,6 +5285,31 @@ window.CCC_MANIFEST = {
    "name": "Blue tile",
    "elementor": "Container (blue background, rounded) + Heading + Text + text link",
    "notes": "A single blue tile with a heading, one line of copy and a link."
+  },
+  "building-tour": {
+   "name": "Building tour (3D model)",
+   "elementor": "Container (2 columns): left Loop Grid / list of Rooms CPT titles; right Container Sticky (top 110) with the model Image, hotspot pins and a card. Small JS (block 11) zooms and fills the card",
+   "notes": "List of spaces beside a sticky 3D model. Scrolling the list (or clicking a space or pin) zooms the model to that space, lights its pin and fills a card with photo, capacities and link. Mobile: model and card above the list, no zoom."
+  },
+  "space-finder": {
+   "name": "Space finder (slider)",
+   "elementor": "Container: navy panel with a range slider (HTML widget), layout buttons and a CTA; results as a Loop Grid of Rooms CPT with capacity fields in data- attributes",
+   "notes": "Guest slider (10 to 2,500+) and layout buttons. Spaces that fit move up and light up with a capacity bar and your number marked; the rest fade back. Passes the number to the enquiry form."
+  },
+  "space-rail": {
+   "name": "Space rail",
+   "elementor": "Loop Carousel of Rooms CPT (photo, name, capacity), staggered heights, arrows and a progress bar",
+   "notes": "A drag/swipe row of every space with staggered cards, arrows and a progress line."
+  },
+  "vr-portal": {
+   "name": "VR portal",
+   "elementor": "Full-width dark Container, circular masked Image with Motion Effects > Scale on scroll, centred Heading, Text and Button",
+   "notes": "A circular window into the 360 tour that opens out to fill the screen as you scroll, then launches the tour."
+  },
+  "download-cards": {
+   "name": "Download cards",
+   "elementor": "Container with 3 Icon Box widgets linking to files (Media Library PDFs)",
+   "notes": "Three bordered download cards with a PDF badge, title and description."
   }
  },
  "tokens": {
@@ -6683,7 +6714,7 @@ window.CCC_MANIFEST = {
    },
    "plan/rooms-and-spaces": {
     "d": {
-     "h": 6110,
+     "h": 7279,
      "boxes": [
       {
        "cid": 1,
@@ -6705,68 +6736,74 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 4,
-       "c": "map",
+       "c": "building-tour",
        "y": 784,
-       "h": 934
+       "h": 1361
       },
       {
        "cid": 5,
-       "c": "room-browser",
-       "y": 1718,
-       "h": 691
+       "c": "space-finder",
+       "y": 2145,
+       "h": 1103
       },
       {
        "cid": 6,
-       "c": "finder",
-       "y": 2441,
-       "h": 1052
+       "c": "space-rail",
+       "y": 3248,
+       "h": 728
       },
       {
        "cid": 7,
-       "c": "tour-banner",
-       "y": 3525,
-       "h": 403
+       "c": "vr-portal",
+       "y": 3976,
+       "h": 820
       },
       {
        "cid": 8,
-       "c": "band",
-       "y": 3960,
-       "h": 153
+       "c": "download-cards",
+       "y": 4796,
+       "h": 300
       },
       {
        "cid": 9,
-       "c": "cards",
-       "y": 4145,
-       "h": 479
+       "c": "band",
+       "y": 5129,
+       "h": 153
       },
       {
        "cid": 10,
-       "c": "enquiry",
-       "y": 4658,
-       "h": 585
+       "c": "cards",
+       "y": 5314,
+       "h": 479
       },
       {
        "cid": 11,
-       "c": "ack",
-       "y": 5243,
-       "h": 162
+       "c": "enquiry",
+       "y": 5826,
+       "h": 585
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 5405,
-       "h": 112
+       "c": "ack",
+       "y": 6412,
+       "h": 162
       },
       {
        "cid": 13,
+       "c": "partners",
+       "y": 6574,
+       "h": 112
+      },
+      {
+       "cid": 14,
        "c": "footer",
-       "y": 5518,
+       "y": 6686,
        "h": 593
       }
      ]
     },
     "x": {
-     "h": 6018,
+     "h": 7271,
      "boxes": [
       {
        "cid": 1,
@@ -6788,68 +6825,74 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 4,
-       "c": "map",
+       "c": "building-tour",
        "y": 774,
-       "h": 820
+       "h": 1361
       },
       {
        "cid": 5,
-       "c": "room-browser",
-       "y": 1594,
-       "h": 734
+       "c": "space-finder",
+       "y": 2135,
+       "h": 1103
       },
       {
        "cid": 6,
-       "c": "finder",
-       "y": 2360,
-       "h": 1052
+       "c": "space-rail",
+       "y": 3238,
+       "h": 728
       },
       {
        "cid": 7,
-       "c": "tour-banner",
-       "y": 3444,
-       "h": 403
+       "c": "vr-portal",
+       "y": 3966,
+       "h": 820
       },
       {
        "cid": 8,
-       "c": "band",
-       "y": 3879,
-       "h": 153
+       "c": "download-cards",
+       "y": 4786,
+       "h": 314
       },
       {
        "cid": 9,
-       "c": "cards",
-       "y": 4064,
-       "h": 468
+       "c": "band",
+       "y": 5133,
+       "h": 153
       },
       {
        "cid": 10,
-       "c": "enquiry",
-       "y": 4565,
-       "h": 585
+       "c": "cards",
+       "y": 5317,
+       "h": 468
       },
       {
        "cid": 11,
-       "c": "ack",
-       "y": 5150,
-       "h": 162
+       "c": "enquiry",
+       "y": 5819,
+       "h": 585
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 5313,
-       "h": 112
+       "c": "ack",
+       "y": 6404,
+       "h": 162
       },
       {
        "cid": 13,
+       "c": "partners",
+       "y": 6566,
+       "h": 112
+      },
+      {
+       "cid": 14,
        "c": "footer",
-       "y": 5425,
+       "y": 6679,
        "h": 593
       }
      ]
     },
     "t": {
-     "h": 5838,
+     "h": 7548,
      "boxes": [
       {
        "cid": 1,
@@ -6871,68 +6914,74 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 4,
-       "c": "map",
+       "c": "building-tour",
        "y": 745,
-       "h": 779
+       "h": 1328
       },
       {
        "cid": 5,
-       "c": "room-browser",
-       "y": 1524,
-       "h": 743
+       "c": "space-finder",
+       "y": 2073,
+       "h": 1346
       },
       {
        "cid": 6,
-       "c": "finder",
-       "y": 2295,
-       "h": 1030
+       "c": "space-rail",
+       "y": 3418,
+       "h": 707
       },
       {
        "cid": 7,
-       "c": "tour-banner",
-       "y": 3353,
-       "h": 389
+       "c": "vr-portal",
+       "y": 4125,
+       "h": 820
       },
       {
        "cid": 8,
-       "c": "band",
-       "y": 3770,
-       "h": 148
+       "c": "download-cards",
+       "y": 4945,
+       "h": 507
       },
       {
        "cid": 9,
-       "c": "cards",
-       "y": 3946,
-       "h": 446
+       "c": "band",
+       "y": 5480,
+       "h": 148
       },
       {
        "cid": 10,
-       "c": "enquiry",
-       "y": 4426,
-       "h": 545
+       "c": "cards",
+       "y": 5656,
+       "h": 446
       },
       {
        "cid": 11,
-       "c": "ack",
-       "y": 4971,
-       "h": 162
+       "c": "enquiry",
+       "y": 6135,
+       "h": 545
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 5133,
-       "h": 112
+       "c": "ack",
+       "y": 6680,
+       "h": 162
       },
       {
        "cid": 13,
+       "c": "partners",
+       "y": 6843,
+       "h": 112
+      },
+      {
+       "cid": 14,
        "c": "footer",
-       "y": 5246,
+       "y": 6955,
        "h": 593
       }
      ]
     },
     "m": {
-     "h": 8890,
+     "h": 9630,
      "boxes": [
       {
        "cid": 1,
@@ -6954,62 +7003,68 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 4,
-       "c": "map",
+       "c": "building-tour",
        "y": 739,
-       "h": 696
+       "h": 1252
       },
       {
        "cid": 5,
-       "c": "room-browser",
-       "y": 1435,
-       "h": 1214
+       "c": "space-finder",
+       "y": 1990,
+       "h": 1866
       },
       {
        "cid": 6,
-       "c": "finder",
-       "y": 2671,
-       "h": 1690
+       "c": "space-rail",
+       "y": 3856,
+       "h": 598
       },
       {
        "cid": 7,
-       "c": "tour-banner",
-       "y": 4382,
-       "h": 464
+       "c": "vr-portal",
+       "y": 4454,
+       "h": 640
       },
       {
        "cid": 8,
-       "c": "band",
-       "y": 4868,
-       "h": 243
+       "c": "download-cards",
+       "y": 5094,
+       "h": 492
       },
       {
        "cid": 9,
-       "c": "cards",
-       "y": 5133,
-       "h": 1104
+       "c": "band",
+       "y": 5608,
+       "h": 243
       },
       {
        "cid": 10,
-       "c": "enquiry",
-       "y": 6309,
-       "h": 790
+       "c": "cards",
+       "y": 5873,
+       "h": 1104
       },
       {
        "cid": 11,
-       "c": "ack",
-       "y": 7098,
-       "h": 232
+       "c": "enquiry",
+       "y": 7049,
+       "h": 790
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 7330,
-       "h": 256
+       "c": "ack",
+       "y": 7838,
+       "h": 232
       },
       {
        "cid": 13,
+       "c": "partners",
+       "y": 8070,
+       "h": 256
+      },
+      {
+       "cid": 14,
        "c": "footer",
-       "y": 7587,
+       "y": 8327,
        "h": 1303
       }
      ]
@@ -24346,6 +24401,10 @@ window.CCC_MANIFEST = {
    "CCC_why_cairns_concept_v26": [
     1086,
     11958
+   ],
+   "CCC_spaces_concept_v25": [
+    1086,
+    7183
    ]
   }
  }

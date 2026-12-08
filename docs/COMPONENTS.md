@@ -24,7 +24,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 17 | Numbered rows | `.c-steps` | Container rows: Heading (number) + Heading + Text Editor | 3 | 01 / 02 / 03 reasons or steps. |
 | 18 | Stat / fact tiles | `.c-stats` | Counter widgets in a Grid container | 20 | Variants: tiles, stacked, bar (overlaps the hero), navy. |
 | 19 | Video | `.c-video` | Video widget (YouTube / Vimeo / self-hosted) | 4 | Poster, play button, title, optional chapter pills. |
-| 20 | 360 tour banner | `.c-tour-banner` | Container (background image) + Heading + Button | 6 | Links to the VR tour. |
+| 20 | 360 tour banner | `.c-tour-banner` | Container (background image) + Heading + Button | 5 | Links to the VR tour. |
 | 21 | Event listing | `.c-events` | Loop Grid on the Events CPT + Taxonomy Filter; calendar needs a plugin (e.g. The Events Calendar) | 2 | Grid / List / Calendar toggle and category filters. |
 | 22 | Alert band | `.c-alert` | Icon Box widget in a bordered Container | 2 | Ticket-scam warning and other notices. |
 | 23 | What's On (homepage) | `.c-whats-on-home` | Container: calendar (plugin) + Loop Grid (4 upcoming) + Button | 2 | Category filters, calendar and event tiles at equal height, a Subscribe button (links to Newsletters) under the calendar and a View all events link under the tiles. |
@@ -38,10 +38,10 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 31 | Logo grid | `.c-logos` | Image Carousel or Gallery widget | 5 | Client and partner logos. |
 | 32 | List + feature card | `.c-list-feature` | Container (2 columns): Icon List + navy Container | 1 | Numbered list rows beside a case study card. |
 | 33 | News bento | `.c-bento` | Loop Grid (Posts) with a featured Loop Item | 2 | Homepage News & Media. |
-| 34 | Interactive map | `.c-map` | Embed (Google My Maps / Mapbox) or a map plugin. Decide later | 3 | Image with pins, popup card, filters and a legend. |
+| 34 | Interactive map | `.c-map` | Embed (Google My Maps / Mapbox) or a map plugin. Decide later | 2 | Image with pins, popup card, filters and a legend. |
 | 35 | Capacity selector | `.c-capacity` | Tabs widget: one tab per layout (Single template for Rooms CPT, fields from ACF) | 3 | Layout list, seating diagram, guests and area. |
-| 36 | Room browser | `.c-room-browser` | Tabs widget with a Loop Item per room | 2 | Space pills, photo, specs, capacities. |
-| 37 | Space finder | `.c-finder` | Custom code (small JS) or a filter plugin. Flag for the build | 2 | Guest slider and layout pills rank rooms by capacity. |
+| 36 | Room browser | `.c-room-browser` | Tabs widget with a Loop Item per room | 1 | Space pills, photo, specs, capacities. |
+| 37 | Space finder | `.c-finder` | Custom code (small JS) or a filter plugin. Flag for the build | 1 | Guest slider and layout pills rank rooms by capacity. |
 | 38 | Expanding panels | `.c-panels` | Container with custom CSS (flex-grow on hover), or an Image Accordion add-on | 2 | Events we host. |
 | 39 | Previous / next | `.c-prevnext` | Post Navigation widget | 3 | Room and case study templates. |
 | 40 | Timeline | `.c-timeline` | Icon List / Container rows (or a Timeline add-on) | 3 | Dated milestones. |
@@ -76,6 +76,11 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 69 | Give back (turtle, reef, rainforest) | `.c-give-back` | Full-width Container: a sky strip (HTML widget with the land SVG) above an ocean Container (Heading + Text + Buttons, and an HTML widget with the path SVG and script) | 1 | Land-and-sea cross-section. A sea turtle swims up as you scroll, the reef comes back to colour as it arrives, and a rainforest tree grows on the shore at the end. Reduced motion shows the finished scene. |
 | 70 | Venue hero | `.c-venue-hero` | Full-width Container (background image, min height ~80vh, bottom gradient) + Heading + Text bottom left, outline Button box bottom right | 1 | Full-bleed photo of the Centre with the heading and copy along the bottom and a boxed link on the right. |
 | 71 | Blue tile | `.c-blue-tile` | Container (blue background, rounded) + Heading + Text + text link | 1 | A single blue tile with a heading, one line of copy and a link. |
+| 72 | Building tour (3D model) | `.c-building-tour` | Container (2 columns): left Loop Grid / list of Rooms CPT titles; right Container Sticky (top 110) with the model Image, hotspot pins and a card. Small JS (block 11) zooms and fills the card | 1 | List of spaces beside a sticky 3D model. Scrolling the list (or clicking a space or pin) zooms the model to that space, lights its pin and fills a card with photo, capacities and link. Mobile: model and card above the list, no zoom. |
+| 73 | Space finder (slider) | `.c-space-finder` | Container: navy panel with a range slider (HTML widget), layout buttons and a CTA; results as a Loop Grid of Rooms CPT with capacity fields in data- attributes | 1 | Guest slider (10 to 2,500+) and layout buttons. Spaces that fit move up and light up with a capacity bar and your number marked; the rest fade back. Passes the number to the enquiry form. |
+| 74 | Space rail | `.c-space-rail` | Loop Carousel of Rooms CPT (photo, name, capacity), staggered heights, arrows and a progress bar | 1 | A drag/swipe row of every space with staggered cards, arrows and a progress line. |
+| 75 | VR portal | `.c-vr-portal` | Full-width dark Container, circular masked Image with Motion Effects > Scale on scroll, centred Heading, Text and Button | 1 | A circular window into the 360 tour that opens out to fill the screen as you scroll, then launches the tour. |
+| 76 | Download cards | `.c-download-cards` | Container with 3 Icon Box widgets linking to files (Media Library PDFs) | 1 | Three bordered download cards with a PDF badge, title and description. |
 
 ## Templates (one layout, many entries)
 

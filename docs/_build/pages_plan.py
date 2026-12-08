@@ -196,18 +196,24 @@ def why_cairns():
         enquiry(),
     ])
 
+TOUR_PINS = {  # pin positions on centre-3d-model.jpg, % of the image [positions to confirm with the venue team]
+    'Arena': (75, 24), 'Auditorium': (58, 36), 'Plenary': (22, 44), 'Meeting Rooms': (38, 42), 'Trinity Room': (52, 68), 'Trinity Terrace': (66, 80),
+}
+
 def spaces():
-    return page('plan/rooms-and-spaces', 'Rooms and spaces', 'plan/rooms-and-spaces.html', 'plan', 'CCC_spaces_concept_v24', group='Plan', elementor='Page + Archive feel (Rooms CPT)', body=[
+    by_name = {r['name']: r for r in ROOMS}
+    tour = [dict(name=n, img=by_name[n]['img'], x=x, y=y, cap=by_name[n]['cap'], rows=by_name[n]['caps'], text=by_name[n]['text'], href=by_name[n].get('href', '#'))
+            for n, (x, y) in TOUR_PINS.items() if n in by_name]
+    return page('plan/rooms-and-spaces', 'Rooms and spaces', 'plan/rooms-and-spaces.html', 'plan', 'CCC_spaces_concept_v25', group='Plan', elementor='Page + Archive feel (Rooms CPT)', body=[
         hero('Find the right space for your event.', 'From a 2,500-delegate plenary to intimate boardrooms, all under one roof.', 'burii-terrace', 'Spaces',
              [('Start your enquiry', '@contact/sales-enquiry'), ('Virtual tour', '@plan/virtual-tour')], full=True),
-        map_('centre-3d-model', [(52, 66, 'Trinity Room')],
-             popup=dict(x=72, y=50, label='Fits 320 guests', title='Trinity Room', sub='Up to 500 guests', rows=[('Banquet', '[000]'), ('Cocktail', '500'), ('Theatre', '[000]')], link=('View space', '@plan/rooms/trinity-rooms')),
-             filters=['Highlighting spaces that fit 320 guests &middot; banquet'], hint='Hover to preview &middot; click a space', contain=True,
-             title='Explore the building', intro='Hover a space on the 3D model to see its capacities. Click to jump to its details below.'),
-        room_browser(ROOMS, 'Trinity Room'),
-        finder(FINDER_ROOMS),
-        tour_banner('Step inside before you visit.', 'Explore the plenary, ballroom and Trinity Room in 360° and share it with your committee. [Copy and link to existing VR tour to confirm.]',
-                    'room-pre-function', '360° VR tour', ('Launch VR tour', '@plan/virtual-tour'), title_above='Take the virtual tour', intro_above='Walk through the Centre from wherever you are.'),
+        building_tour(tour, 'centre-3d-model', 'Take the tour<br>from above.', 'Scroll through the spaces and the model zooms to each one, with its photo and capacities.'),
+        space_finder(FINDER_ROOMS, 'How many guests?'),
+        space_rail(ROOMS, 'All our spaces.'),
+        vr_portal('Step inside<br>before you visit.', 'Walk the Plenary, Arena and Trinity Room in 360&deg; and share the view with your committee. [Link to the existing VR tour to confirm.]',
+                  'room-pre-function', None, ('Launch the VR tour', '@plan/virtual-tour')),
+        download_cards([('Capacity chart', 'Every space, every layout [PDF to add]', '#', 'PDF'), ('Floorplans', 'Ground, level 1 and terraces [PDF to add]', '#', 'PDF'),
+                        ('Venue fact sheet', 'Specs, AV and access [PDF to add]', '#', 'PDF')], 'Floorplans and capacities.'),
         band('Visit the Centre', 'Book a site visit and walk your spaces with our team.', [('Book a site visit', '@contact/sales-enquiry')]),
         cards(TAILOR, 3, 'Tailor your event', "Menus, audio visual and funding support, shaped around who's in the room."),
         note('Concept only: room names, capacities, layouts, photos and copy are placeholders to be confirmed. Trinity Room description from venue copy.'),

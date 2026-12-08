@@ -11,6 +11,7 @@
    9. Flight globe (Why Cairns)  -> HTML widget (canvas globe + route list)
   10. Burii band (cinders)      -> Motion Effects + HTML widget (cinders canvas)
   11. Give back (turtle, reef)  -> HTML widgets (scene SVGs + script)
+  12. Experiential components (Rooms and spaces) -> HTML widgets + Motion Effects (building tour, space finder, rail, VR portal)
    Accordions use native <details>, so they need no script. */
 (function () {
   'use strict';
@@ -688,4 +689,118 @@
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
     window.addEventListener('resize', frame); frame();
   });
+})();
+
+// 12. Experiential Rooms and spaces: building tour, space finder, space rail,
+//     VR portal. Elementor: each part can live in its own HTML widget.
+(function () {
+  'use strict';
+  var D = document;
+  if (!D.querySelector('.c-building-tour, .c-space-finder, .c-space-rail, .c-vr-portal, .c-download-cards')) return;
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches, mob = window.matchMedia('(max-width: 767px)');
+  function $$(s, c) { return Array.prototype.slice.call((c || D).querySelectorAll(s)); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function prog(el) { var r = el.getBoundingClientRect(), vh = window.innerHeight; return (vh - r.top) / (vh + r.height); }
+  function fmt(n) { return n.toLocaleString('en-AU'); }
+  if (!RM) D.documentElement.classList.add('has-motion');
+
+  // Reveal on scroll
+  if (!RM && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+    $$('.c-building-tour .c-section-head > div, .c-space-finder .c-section-head > div, .c-space-finder__panel, .c-space-finder__room, .c-space-rail .c-section-head > div, .c-space-rail__card, .c-vr-portal__copy > *, .c-download-cards .c-section-head > div, .c-download-cards__card').forEach(function (el) {
+      if (el.classList.contains('u-reveal')) return;
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el); el.classList.add('u-reveal'); el.style.transitionDelay = Math.min(i, 6) * 80 + 'ms'; io.observe(el);
+    });
+  }
+
+  // Building tour
+  var tours = $$('.c-building-tour').map(function (sec) {
+    var items = $$('.c-building-tour__item', sec), pins = $$('.c-building-tour__pin', sec), model = sec.querySelector('.c-building-tour__model'),
+        card = sec.querySelector('.c-building-tour__card'), pre = $$('.c-building-tour__pre img', sec), cur = -1, manual = 0;
+    function set(i, user) {
+      if (user) manual = Date.now() + 1200;
+      if (i === cur) return; cur = i;
+      items.forEach(function (x, k) { x.classList.toggle('is-active', k === i); x.setAttribute('aria-pressed', k === i); });
+      pins.forEach(function (p, k) { p.classList.toggle('is-active', k === i); });
+      model.style.transformOrigin = pins[i].style.left + ' ' + pins[i].style.top; model.classList.add('is-zoomed');
+      var it = items[i];
+      function fill() {
+        card.querySelector('img').src = pre[i].getAttribute('src');
+        card.querySelector('.c-building-tour__cap').innerHTML = it.getAttribute('data-cap');
+        card.querySelector('h3').textContent = it.querySelector('b').textContent;
+        card.querySelector('p').textContent = it.getAttribute('data-text');
+        card.querySelector('.c-building-tour__caps').innerHTML = JSON.parse(it.getAttribute('data-rows')).map(function (r) { return '<div><strong>' + r[1] + '</strong><span>' + r[0] + '</span></div>'; }).join('');
+        var a = card.querySelector('a'); if (a) a.setAttribute('href', it.getAttribute('data-href'));
+        card.classList.remove('is-swapping');
+      }
+      if (RM) fill(); else { card.classList.add('is-swapping'); setTimeout(fill, 250); }
+    }
+    items.forEach(function (x, i) { x.addEventListener('click', function () { set(i, true); if (mob.matches) sec.querySelector('.c-building-tour__stage').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }); });
+    pins.forEach(function (p, i) { p.addEventListener('click', function () { set(i, true); }); });
+    set(0);
+    return function () {
+      if (mob.matches || Date.now() < manual) return;
+      var vh = window.innerHeight, best = -1, bd = 1e9;
+      items.forEach(function (x, i) { var r = x.getBoundingClientRect(), d = Math.abs(r.top + 40 - vh * 0.45); if (r.bottom > 0 && r.top < vh && d < bd) { bd = d; best = i; } });
+      if (best >= 0) set(best);
+    };
+  });
+
+  // Space finder
+  $$('.c-space-finder').forEach(function (sec) {
+    var range = sec.querySelector('input[type=range]'), out = sec.querySelector('output'), rooms = $$('.c-space-finder__room', sec),
+        btns = $$('.c-space-finder__layouts button', sec), cta = sec.querySelector('.c-space-finder__panel .c-btn'), layout = 'banquet';
+    btns.forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true') layout = b.getAttribute('data-layout'); });
+    function guests() { return Math.max(10, Math.round(10 * Math.pow(250, +range.value / 1000) / 10) * 10); }
+    function render() {
+      var g = guests(), caps = rooms.map(function (r) { return +r.getAttribute('data-' + layout) || 0; }), mx = Math.max.apply(null, caps) * 1.08 || 1, fits = 0;
+      out.textContent = fmt(g);
+      var pct = +range.value / 10; sec.querySelector('.c-space-finder__range b').style.width = pct + '%'; sec.querySelector('.c-space-finder__range i').style.left = pct + '%';
+      rooms.forEach(function (r, k) {
+        var c = caps[k], ok = c >= g; if (ok) fits++;
+        r.classList.toggle('is-out', !ok);
+        r.querySelector('.c-space-finder__bar b').style.width = (c / mx * 100) + '%';
+        r.querySelector('.c-space-finder__bar i').style.left = Math.min(100, g / mx * 100) + '%';
+        r.querySelector('.c-space-finder__meta').textContent = c ? fmt(c) + ' ' + layout + (c >= g * 1.8 ? ' · room to spare' : '') : 'Not offered for ' + layout;
+        r.querySelector('.c-space-finder__tag').textContent = ok ? 'Fits ' + fmt(g) : 'Too small';
+      });
+      sec.querySelector('.c-space-finder__count').innerHTML = '<b>' + fits + (fits === 1 ? ' space' : ' spaces') + '</b> fit ' + fmt(g) + ' guests at ' + layout + '.' + (fits ? '' : ' Talk to us about a multi-space plan.');
+      if (cta) { var h = cta.getAttribute('href').split('?')[0]; cta.setAttribute('href', h + '?guests=' + g + '&layout=' + layout); }
+    }
+    range.addEventListener('input', render);
+    btns.forEach(function (b) { b.addEventListener('click', function () { layout = b.getAttribute('data-layout'); btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render(); }); });
+    render();
+  });
+
+  // Space rail: drag, arrows, progress
+  $$('.c-space-rail').forEach(function (sec) {
+    var track = sec.querySelector('.c-space-rail__track'), bar = sec.querySelector('.c-space-rail__progress b');
+    function p() { var m = track.scrollWidth - track.clientWidth; bar.style.width = (m > 0 ? 18 + 82 * track.scrollLeft / m : 100) + '%'; }
+    track.addEventListener('scroll', p, { passive: true }); window.addEventListener('resize', p); p();
+    function by(d) { var c = track.querySelector('.c-space-rail__card'); track.scrollBy({ left: d * (c.offsetWidth + 20), behavior: RM ? 'auto' : 'smooth' }); }
+    var pv = sec.querySelector('.c-space-rail__prev'), nx = sec.querySelector('.c-space-rail__next');
+    if (pv) pv.addEventListener('click', function () { by(-1); }); if (nx) nx.addEventListener('click', function () { by(1); });
+    track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); by(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); by(-1); } });
+    var down = false, sx = 0, sl = 0, moved = false;
+    track.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; track.classList.add('is-dragging'); });
+    window.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; track.scrollLeft = sl - dx; });
+    window.addEventListener('pointerup', function () { if (down) { down = false; track.classList.remove('is-dragging'); } });
+    track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+    track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  });
+
+  // Scroll: building tour auto-select, VR portal opening
+  var portals = $$('.c-vr-portal');
+  function frame() {
+    tours.forEach(function (f) { f(); });
+    if (RM) return;
+    portals.forEach(function (sec) {
+      var k = clamp((prog(sec) - 0.15) / 0.6, 0, 1);
+      sec.querySelector('.c-vr-portal__window').style.transform = 'scale(' + (0.55 + k * (mob.matches ? 2.2 : 2.6)) + ')';
+      sec.querySelector('.c-vr-portal__ring').style.opacity = 1 - k * 1.4;
+    });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { frame(); ticking = false; }); } }, { passive: true });
+  window.addEventListener('resize', frame); frame();
 })();

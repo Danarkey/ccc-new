@@ -1374,3 +1374,85 @@ def blue_tile(title, text, link_, id=None, img_=None):
     inner = (f'<div class="c-blue-tile__box{" c-blue-tile__box--img" if img_ else ""}"><div class="c-blue-tile__copy"><h2{(" id=" + chr(34) + id + chr(34)) if id else ""}>{t(title)}</h2><p>{t(text)}</p>'
              + f'<p class="c-blue-tile__cta">{link(*link_)}</p></div>' + media + '</div>')
     return section('blue-tile', inner)
+
+
+# ==========================================================================
+# Experiential Rooms and spaces components (Dec 2026)
+# building-tour, space-finder, space-rail, vr-portal, download-cards
+# Motion and interaction: assets/js/site.js block 11. Content renders
+# without JS; motion is off under prefers-reduced-motion.
+# ==========================================================================
+import json as _json
+COMPONENTS.update({
+  'building-tour':  ('Building tour (3D model)', 'Container (2 columns): left Loop Grid / list of Rooms CPT titles; right Container Sticky (top 110) with the model Image, hotspot pins and a card. Small JS (block 11) zooms and fills the card',
+                     'List of spaces beside a sticky 3D model. Scrolling the list (or clicking a space or pin) zooms the model to that space, lights its pin and fills a card with photo, capacities and link. Mobile: model and card above the list, no zoom.'),
+  'space-finder':   ('Space finder (slider)', 'Container: navy panel with a range slider (HTML widget), layout buttons and a CTA; results as a Loop Grid of Rooms CPT with capacity fields in data- attributes',
+                     'Guest slider (10 to 2,500+) and layout buttons. Spaces that fit move up and light up with a capacity bar and your number marked; the rest fade back. Passes the number to the enquiry form.'),
+  'space-rail':     ('Space rail', 'Loop Carousel of Rooms CPT (photo, name, capacity), staggered heights, arrows and a progress bar',
+                     'A drag/swipe row of every space with staggered cards, arrows and a progress line.'),
+  'vr-portal':      ('VR portal', 'Full-width dark Container, circular masked Image with Motion Effects > Scale on scroll, centred Heading, Text and Button',
+                     'A circular window into the 360 tour that opens out to fill the screen as you scroll, then launches the tour.'),
+  'download-cards': ('Download cards', 'Container with 3 Icon Box widgets linking to files (Media Library PDFs)',
+                     'Three bordered download cards with a PDF badge, title and description.'),
+})
+
+def building_tour(spaces, model, title, intro=None, label=None, id='explore-the-building', hint='Scroll or tap a space'):
+    """spaces: dict(name, img, x, y, cap, rows=[(layout, value)], text, href). x/y: pin position in % of the model image."""
+    items = ''.join(f'<button type="button" class="c-building-tour__item{" is-active" if i == 0 else ""}" data-i="{i}" data-cap="{attr(t(s["cap"]))}" '
+                    f'data-text="{attr(s["text"])}" data-href="{attr(s.get("href", "#"))}" data-rows="{attr(_json.dumps([[k, t(v)] for k, v in s["rows"]]))}">'
+                    f'<span class="c-building-tour__num">{i + 1:02d}</span><span><b>{t(s["name"])}</b><small>{t(s["cap"])}</small></span></button>' for i, s in enumerate(spaces))
+    pins = ''.join(f'<span class="c-building-tour__pin{" is-active" if i == 0 else ""}" data-i="{i}" style="left:{s["x"]}%;top:{s["y"]}%"><i>{t(s["name"])}</i></span>' for i, s in enumerate(spaces))
+    pre = '<div class="c-building-tour__pre" hidden>' + ''.join(img(s['img'], '') for s in spaces) + '</div>'
+    s0 = spaces[0]
+    card = (f'<div class="c-building-tour__card">{img(s0["img"], "")}<div class="c-building-tour__card-body"><b class="c-building-tour__cap">{t(s0["cap"])}</b>'
+            f'<h3>{t(s0["name"])}</h3><p>{t(s0["text"])}</p><div class="c-building-tour__caps">'
+            + ''.join(f'<div><strong>{t(v)}</strong><span>{t(k)}</span></div>' for k, v in s0['rows']) +
+            f'</div>{link("View space", s0.get("href", "#"))}</div></div>')
+    stage = (f'<div class="c-building-tour__stage"><div class="c-building-tour__model">{img(model, "3D model of Cairns Convention Centre")}{pins}</div>'
+             f'{card}{pre}<span class="c-building-tour__hint">{t(hint)}</span></div>')
+    inner = head(title, intro, label=label) + f'<div class="c-building-tour__grid"><div class="c-building-tour__list">{items}</div>{stage}</div>'
+    return section('building-tour', inner, id=id)
+
+FINDER_LAYOUTS = ['banquet', 'theatre', 'cocktail', 'classroom', 'boardroom']
+
+def space_finder(rooms, title='Find your space', intro='Slide to your numbers and choose a layout. Spaces that fit light up.', guests=320, layout='banquet',
+                 cta=('Enquire for these dates', '@contact/sales-enquiry'), label=None, id='find-your-space'):
+    """rooms: dict(name, img, href, banquet, theatre, cocktail, classroom, boardroom). 0 = layout not offered."""
+    lb = ''.join(f'<button type="button" data-layout="{l}" aria-pressed="{"true" if l == layout else "false"}">{l.capitalize()}</button>' for l in FINDER_LAYOUTS)
+    mx = max(r.get(layout, 0) for r in rooms) * 1.08 or 1
+    rows = ''
+    for r in rooms:
+        c = r.get(layout, 0); ok = c >= guests
+        rows += (f'<div class="c-space-finder__room{"" if ok else " is-out"}" ' + ' '.join(f'data-{l}="{r.get(l, 0)}"' for l in FINDER_LAYOUTS) + '>'
+                 f'{img(r["img"], "")}<div><h3>{t(r["name"])}</h3><div class="c-space-finder__bar"><b style="width:{c / mx * 100:.0f}%"></b><i style="left:{guests / mx * 100:.0f}%"></i></div>'
+                 f'<div class="c-space-finder__meta">{c:,} {layout}</div></div>'
+                 f'<span class="c-space-finder__tag">{"Fits " + str(guests) if ok else "Too small"}</span>{link("View", r.get("href", "#"))}</div>')
+    n = sum(1 for r in rooms if r.get(layout, 0) >= guests)
+    panel = (f'<div class="c-space-finder__panel"><label for="sf-range">Guests</label><div class="c-space-finder__big"><output for="sf-range">{guests}</output><span>people</span></div>'
+             f'<div class="c-space-finder__range"><b></b><i></i><input id="sf-range" type="range" min="0" max="1000" value="628" aria-label="Number of guests"></div>'
+             f'<div class="c-space-finder__scale"><span>10</span><span>2,500+</span></div><span class="c-space-finder__lab">Layout</span><div class="c-space-finder__layouts">{lb}</div>'
+             f'<div class="c-space-finder__count"><b>{n} spaces</b> fit {guests} guests at {layout}.</div>{btn(cta[0], cta[1])}'
+             f'<p class="c-space-finder__note">Capacities indicative <span class="tbc">[to confirm]</span></p></div>')
+    inner = head(title, intro, label=label) + f'<div class="c-space-finder__grid" data-guests="{guests}">{panel}<div class="c-space-finder__results">{rows}</div></div>'
+    return section('space-finder', inner, id=id)
+
+def space_rail(rooms, title, intro=None, label=None, id='all-spaces'):
+    """rooms: dict(name, img, cap, href)."""
+    cards_ = ''.join(f'<a class="c-space-rail__card" href="{attr(r.get("href", "#"))}">{img(r["img"], "")}<div><h3>{t(r["name"])}</h3><span>{t(r["cap"])}</span></div></a>' for r in rooms)
+    nav = (f'<div class="c-space-rail__nav"><button type="button" class="c-space-rail__prev" aria-label="Previous spaces">{A}</button>'
+           f'<button type="button" class="c-space-rail__next" aria-label="Next spaces">{A}</button></div>')
+    hd = head(title, intro, label=label)
+    inner = (f'<div class="l-container"><div class="c-space-rail__head">{hd}{nav}</div></div>'
+             f'<div class="c-space-rail__track" tabindex="0" aria-label="{attr(title)}">{cards_}</div><div class="l-container"><div class="c-space-rail__progress"><b></b></div></div>')
+    return section('space-rail', inner, container=False, id=id)
+
+def vr_portal(title, text, img_, label, btn_, id='virtual-tour'):
+    inner = (f'<div class="c-vr-portal__window">{img(img_, "")}</div><div class="c-vr-portal__ring" aria-hidden="true"></div>'
+             f'<div class="c-vr-portal__copy"><span class="c-vr-portal__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span>'
+             f'{pill_label(label, "light")}<h2>{t(title)}</h2><p>{t(text)}</p>{btn(btn_[0], btn_[1])}</div>')
+    return section('vr-portal', inner, container=False, id=id)
+
+def download_cards(items, title, intro=None, label=None, id='floorplans-and-capacities'):
+    """items: (title, text, href, badge)."""
+    cs = ''.join(f'<a class="c-download-cards__card" href="{attr(h)}"><span class="c-download-cards__badge">{t(b)}</span><div><h3>{t(a)}</h3><p>{t(x)}</p></div></a>' for a, x, h, b in items)
+    return section('download-cards', head(title, intro, label=label) + f'<div class="c-download-cards__grid">{cs}</div>', id=id)
