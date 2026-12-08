@@ -186,7 +186,7 @@ def why_cairns():
                       [('funding', 'Event funding support', 'Cairns Convention Centre', 'State and federal funding programs may be available for your event. See how the Centre can help bring it to Cairns.', ('Explore funding', '@plan/event-funding')),
                        ('users', 'Planning support', 'Business Events Cairns &amp; Great Barrier Reef', 'A complimentary service for planners considering the region. [Confirm services and link.]', ('Learn more', '#'))],
                       label='Event support', id='event-support', cards_title='Funding and planning support',
-                      tile=('megaphone', 'Marketing support', 'The Cairns Convention Centre will support your team to promote your event to your delegates and regional community.')),
+                      tile=('Marketing support', 'The Cairns Convention Centre will support your team to promote your event to your delegates and regional community.', ('Get the marketing support pack', '@plan/planner-resources'))),
         planner_support([],
         None,
         [('How many delegates can the Centre host?', 'The Centre is designed to host conferences of up to 2,500 delegates. [Confirm by layout.]'),

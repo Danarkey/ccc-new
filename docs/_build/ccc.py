@@ -1194,7 +1194,7 @@ def more_to_discover(title, paras, items, label=None, id=None):
     return section('more-to-discover', inner)
 
 def event_support(title, lead, items, video, cards_, label=None, id=None, cards_title=None, tile=None):
-    """tile: (icon, title, text) shown beside the video instead of the items list; the heading then runs full width above."""
+    """tile: (title, text, (link label, href)) shown beside the video instead of the items list; the heading then runs full width above."""
     """video: (img, label, href). cards_: [(icon, title, meta, text, (label, href))]."""
     lis = ''.join(f'<li>{t(x)}</li>' for x in items)
     vid = (f'<a class="c-event-support__video" href="{video[2]}">{img(video[0])}<span class="c-event-support__play">{ICONS["play"]}</span>'
@@ -1204,8 +1204,9 @@ def event_support(title, lead, items, video, cards_, label=None, id=None, cards_
     ct = f'<h3 class="c-event-support__ctitle">{t(cards_title)}</h3>' if cards_title else ''
     h = f'{pill_label(label)}<h2{(" id=" + chr(34) + id + chr(34)) if id else ""}>{t(title)}</h2><p class="c-event-support__lead">{t(lead)}</p>'
     if tile:
-        tl = f'<div class="c-event-support__tile"><span class="c-rtile__icon">{ICONS[tile[0]]}</span><h3>{t(tile[1])}</h3><p>{t(tile[2])}</p></div>'
-        top = f'<div class="c-event-support__head">{h}</div><div class="c-event-support__grid c-event-support__grid--tile">{tl}{vid}</div>'
+        tl = (f'<div class="c-event-support__tile"><h3>{t(tile[0])}</h3><p>{t(tile[1])}</p>'
+              + (f'<p class="c-event-support__tlink">{link(*tile[2])}</p>' if len(tile) > 2 else '') + '</div>')
+        top = f'<div class="c-event-support__grid c-event-support__grid--tile"><div class="c-event-support__side"><div>{h}</div>{tl}</div>{vid}</div>'
     else:
         top = f'<div class="c-event-support__grid"><div>{h}<ul class="c-event-support__list">{lis}</ul></div>{vid}</div>'
     inner = top + f'{ct}<div class="c-event-support__cards">{cs}</div>'

@@ -1800,4 +1800,12 @@ main > .c-blue-tile { padding-block: var(--ccc-section-space); }
   .c-event-support__grid--tile { grid-template-columns: 1fr; }
   .c-event-support__tile { padding: 32px 28px; }
 }
-.c-event-support__tile .c-rtile__icon { background: #fff; }
+/* small marketing tile */
+.c-event-support__grid--tile { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: stretch; }
+.c-event-support__side { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+.c-event-support__grid--tile .c-event-support__video { min-height: 520px; }
+.c-event-support__tile { padding: 32px; gap: 10px; border-radius: 24px; justify-content: flex-start; }
+.c-event-support__tile h3 { font-size: 22px; margin: 0; }
+.c-event-support__tile p { font-size: 16px; }
+.c-event-support__tlink { margin-top: 8px !important; }
+@media (max-width: 1024px) { .c-event-support__grid--tile { grid-template-columns: 1fr; gap: 24px; } .c-event-support__grid--tile .c-event-support__video { min-height: 340px; } .c-event-support__tile { padding: 26px; } }
