@@ -68,10 +68,10 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 61 | Experience bento | `.c-experience-bento` | Grid Container (3 columns, 2 rows) of background-image Containers with Motion Effects > Vertical; chips row below | 1 | Large and small photo tiles whose photos drift inside their frames, with an "Also on the doorstep" chip row. |
 | 62 | Compact city map | `.c-compact-map` | HTML widget (image, hotspots, popup card and script). Data per place lives in data- attributes so it can come from a CPT later | 1 | Aerial map of central Cairns. Click a place: the map zooms in, a dashed route runs from the Centre and a card shows the photo and travel time. Category filters. Mobile: card shows under the map. |
 | 63 | Planner support, quote and FAQ | `.c-planner-support` | Container: 2 teal Icon Box cards + Testimonial/Blockquote + Accordion (FAQ schema on) | 1 | Two support cards, a large centred client quote and a planner FAQ. Outputs FAQPage structured data. |
-| 64 | Flight routes | `.c-flight-routes` | Container: Image (route map) + Icon List (durations) + Counter widgets | 1 | Route map image with a flight-durations list and four ruled stats. |
-| 65 | Cuisine feature | `.c-cuisine-feature` | Grid container: large background image with heading and button, chef inset image, two stacked images | 1 | Large food photo with heading and menu button, chef portrait inset, and two supporting dish photos. |
-| 66 | More to discover | `.c-more-to-discover` | Container: Text Editor column + Grid of 4 image boxes with captions | 1 | Investment story: text column beside a 2 x 2 grid of captioned photos. |
-| 67 | Event support | `.c-event-support` | Container: Heading + Icon List + video Image Box, then 2 Icon Box cards | 1 | What the Centre does to help promote an event, a destination video tile, and funding and planning support cards. |
+| 64 | Cuisine feature | `.c-cuisine-feature` | Grid container: large background image with heading and button, chef inset image, two stacked images | 1 | Large food photo with heading and menu button, chef portrait inset, and two supporting dish photos. |
+| 65 | More to discover | `.c-more-to-discover` | Container: Text Editor column + Grid of 4 image boxes with captions | 1 | Investment story: text column beside a 2 x 2 grid of captioned photos. |
+| 66 | Event support | `.c-event-support` | Container: Heading + Icon List + video Image Box, then 2 Icon Box cards | 1 | What the Centre does to help promote an event, a destination video tile, and funding and planning support cards. |
+| 67 | Flight globe | `.c-flight-globe` | HTML widget (canvas globe + script) + Heading + Text + filter Buttons + Icon List; 3 Icon Box columns; Counter widgets | 1 | Interactive globe of routes from Cairns, filtered All / Domestic / International, with connection regions and airport stats. |
 
 ## Templates (one layout, many entries)
 

@@ -1167,21 +1167,12 @@ def planner_support(cards_, quote_, faqs, title, label=None, faq_title='Planner 
 
 
 # Why Cairns, round 2: flight routes, cuisine feature, more to discover, event support
-COMPONENTS['flight-routes'] = ('Flight routes', 'Container: Image (route map) + Icon List (durations) + Counter widgets',
-                               'Route map image with a flight-durations list and four ruled stats.')
 COMPONENTS['cuisine-feature'] = ('Cuisine feature', 'Grid container: large background image with heading and button, chef inset image, two stacked images',
                                  'Large food photo with heading and menu button, chef portrait inset, and two supporting dish photos.')
 COMPONENTS['more-to-discover'] = ('More to discover', 'Container: Text Editor column + Grid of 4 image boxes with captions',
                                   'Investment story: text column beside a 2 x 2 grid of captioned photos.')
 COMPONENTS['event-support'] = ('Event support', 'Container: Heading + Icon List + video Image Box, then 2 Icon Box cards',
                                'What the Centre does to help promote an event, a destination video tile, and funding and planning support cards.')
-
-def flight_routes(img_, stats_, durations, title, intro=None, label=None, id=None, durations_title='Flight durations'):
-    rows = ''.join(f'<li><span>{t(a)}</span><b>{t(b)}</b></li>' for a, b in durations)
-    inner = (head(title, intro, label=label, id=id) +
-             f'<div class="c-flight-routes__grid"><figure class="c-flight-routes__map">{img(img_)}</figure>'
-             f'<div class="c-flight-routes__side"><h3>{t(durations_title)}</h3><ul>{rows}</ul></div></div>' + _stats_inner(list(stats_), 'ruled'))
-    return section('flight-routes', inner)
 
 def cuisine_feature(main_img, title, btn_, side_imgs, chef=None, intro=None, label=None, id=None):
     """chef: (img, name, role)."""
@@ -1217,3 +1208,37 @@ def event_support(title, lead, items, video, cards_, label=None, id=None, cards_
 def impact_cards(items):
     """Glass cards for a parallax band aside. items: (kicker, title, text)."""
     return '<div class="c-impact-cards">' + ''.join(f'<div class="c-impact-cards__card"><span>{t(k)}</span><h3>{t(a)}</h3><p>{t(b)}</p></div>' for k, a, b in items) + '</div>'
+
+
+# Flight globe: motion in assets/js/site.js block 9. Without JS the static
+# route map shows instead, and the route list is always real content.
+COMPONENTS['flight-globe'] = ('Flight globe', 'HTML widget (canvas globe + script) + Heading + Text + filter Buttons + Icon List; 3 Icon Box columns; Counter widgets',
+                              'Interactive globe of routes from Cairns, filtered All / Domestic / International, with connection regions and airport stats.')
+
+def flight_globe(home, routes, regions, stats_, title, intro=None, label=None, id=None, footnote=None, fallback='flight-route-map',
+                 filters=(('all', 'All'), ('dom', 'Domestic'), ('intl', 'International'))):
+    """home: (lat, lon). routes: dict(name, lat, lon, type 'dom' | 'intl' | 'conn', time, meta, via=<name of hub route>).
+    regions: (title, from_time, text). Connections ('conn') are drawn on the globe but not listed."""
+    import json
+    hub = {r['name']: i for i, r in enumerate(routes)}
+    plain = lambda s: re.sub(r'<[^>]+>', '', s or '').replace('&amp;', '&')
+    data = {'home': list(home), 'routes': [dict(n=plain(r['name']), lat=r['lat'], lon=r['lon'], type=r['type'],
+            time='' if '[' in r.get('time', '') else plain(r.get('time', '')), via=hub.get(r.get('via'), -1), side=r.get('side', '')) for r in routes]}
+    fs = ''.join(f'<button type="button" data-filter="{k}" aria-pressed="{"true" if i == 0 else "false"}">{t(l)}</button>' for i, (k, l) in enumerate(filters))
+    def row(i, r):
+        meta = ' &middot; '.join(x for x in (r.get('time'), r.get('meta')) if x)
+        return (f'<li data-type="{r["type"]}"><button type="button" data-route="{i}"><span class="c-flight-globe__name">{t(r["name"])}</span>'
+                f'<span class="c-flight-globe__meta">{t(meta)}</span></button></li>')
+    li = ''.join(row(i, r) for i, r in enumerate(routes) if r['type'] != 'conn')
+    rg = ''.join(f'<div class="c-flight-globe__region"><h3>{t(a)}</h3><div class="c-flight-globe__from"><small>From*</small><strong>{t(tm)}</strong></div>'
+                 f'<p>{t(x)}</p></div>' for a, tm, x in regions)
+    fn = f'<p class="c-flight-globe__footnote">{t(footnote)}</p>' if footnote else ''
+    inner = (f'<div class="c-flight-globe__head">{pill_label(label, "light")}<h2{(" id=" + chr(34) + id + chr(34)) if id else ""}>{t(title)}</h2>'
+             f'{("<p>" + t(intro) + "</p>") if intro else ""}</div>'
+             f'<div class="c-flight-globe__grid"><div class="c-flight-globe__stage" data-land="{{{{root}}}}assets/js/globe-land.json">'
+             f'<canvas aria-hidden="true"></canvas>{img(fallback, cls="c-flight-globe__fallback")}<span class="c-flight-globe__hint">Drag to spin the globe</span></div>'
+             f'<div class="c-flight-globe__panel"><div class="c-flight-globe__filters" role="group" aria-label="Show routes">{fs}</div>'
+             f'<ul class="c-flight-globe__list">{li}</ul></div></div>'
+             f'<div class="c-flight-globe__regions">{rg}</div>{fn}' + _stats_inner(list(stats_), 'ruled') +
+             f'<script type="application/json" class="c-flight-globe__data">{json.dumps(data, separators=(",", ":"))}</script>')
+    return section('flight-globe', inner)

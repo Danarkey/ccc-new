@@ -387,3 +387,180 @@
     });
   });
 })();
+
+// 9. Flight globe (Why Cairns): a canvas globe of land dots with great-circle
+//    routes from Cairns, filtered All / Domestic / International. Drag to
+//    spin; the route list highlights and turns to each route.
+//    Elementor: an HTML widget with this script. Reduced motion: no drift,
+//    no moving planes, instant transitions.
+(function () {
+  'use strict';
+  var RM = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || navigator.webdriver;
+  var D = Math.PI / 180;
+  function vec(lat, lon) { lat *= D; lon *= D; return [Math.cos(lat) * Math.cos(lon), Math.cos(lat) * Math.sin(lon), Math.sin(lat)]; }
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function angDiff(a, b) { return ((a - b + 540) % 360) - 180; }
+  function arcPts(a, b, n) {
+    var w = Math.acos(Math.max(-1, Math.min(1, dot(a, b)))), s = Math.sin(w) || 1, h = 0.04 + 0.32 * w / Math.PI, out = [];
+    for (var i = 0; i <= n; i++) {
+      var t = i / n, k1 = Math.sin((1 - t) * w) / s, k2 = Math.sin(t * w) / s, r = 1 + h * Math.sin(Math.PI * t);
+      out.push([(a[0] * k1 + b[0] * k2) * r, (a[1] * k1 + b[1] * k2) * r, (a[2] * k1 + b[2] * k2) * r]);
+    }
+    return out;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.c-flight-globe'), function (sec) {
+    var stage = sec.querySelector('.c-flight-globe__stage'), cv = stage && stage.querySelector('canvas'), dataEl = sec.querySelector('.c-flight-globe__data');
+    if (!cv || !cv.getContext || !dataEl) return;
+    var cfg = JSON.parse(dataEl.textContent), routes = cfg.routes, ctx = cv.getContext('2d');
+    var hv = vec(cfg.home[0], cfg.home[1]), land = null, dpr = 1, font = getComputedStyle(sec).fontFamily;
+    var VIEWS = { all: [152, -4, 1], intl: [150, 0, 1], dom: [138, -25, 1.9] };
+    var view = { lon: 152, lat: -4, s: 1 }, target = { lon: 152, lat: -4, s: 1 };
+    var filter = 'all', sel = -1, hover = -1, dragging = false, px = 0, py = 0, t0 = performance.now(), driftStart = 0, visible = false, raf = 0, started = false;
+    routes.forEach(function (r, i) {
+      r.v = vec(r.lat, r.lon); r.from = r.via >= 0 ? routes[r.via].v : hv;
+      r.pts = arcPts(r.from, r.v, 72); r.p = 0; r.show = true; r.start = 0; r.ph = (i * 0.137) % 1;
+    });
+    var btns = sec.querySelectorAll('.c-flight-globe__filters button'), items = sec.querySelectorAll('.c-flight-globe__list li');
+    stage.classList.add('is-live');
+
+    fetch(stage.getAttribute('data-land')).then(function (r) { return r.json(); }).then(function (a) {
+      land = new Float32Array(a.length / 2 * 3);
+      for (var i = 0, j = 0; i < a.length; i += 2, j += 3) { var v = vec(a[i] / 10, a[i + 1] / 10); land[j] = v[0]; land[j + 1] = v[1]; land[j + 2] = v[2]; }
+      if (!raf) draw(performance.now());
+    }).catch(function () {});
+
+    function size() {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      var w = stage.clientWidth; cv.width = Math.round(w * dpr); cv.height = Math.round(w * dpr);
+      if (!raf) draw(performance.now());
+    }
+    function show(r) { return filter === 'all' || (filter === 'dom' ? r.type === 'dom' : r.type !== 'dom'); }
+    function setFilter(f) {
+      filter = f; sel = -1; var now = performance.now(), k = 0;
+      routes.forEach(function (r) { var s = show(r); if (s && !r.show) r.start = now + (k++) * 60; r.show = s; });
+      var v = VIEWS[f]; target.lon = v[0]; target.lat = v[1]; target.s = v[2]; driftStart = (now - t0) / 1000;
+      Array.prototype.forEach.call(btns, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === f ? 'true' : 'false'); });
+      Array.prototype.forEach.call(items, function (li) { li.hidden = !(f === 'all' || li.getAttribute('data-type') === f); });
+      markActive(); kick();
+    }
+    function focusRoute(i) {
+      var r = routes[i], m = [r.from[0] + r.v[0], r.from[1] + r.v[1], r.from[2] + r.v[2]], l = Math.hypot(m[0], m[1], m[2]) || 1;
+      target.lat = Math.asin(m[2] / l) / D; target.lon = Math.atan2(m[1], m[0]) / D;
+      if (filter !== 'dom') target.s = r.type === 'dom' ? 1.5 : 1;
+      driftStart = 1e9;
+    }
+    function markActive() {
+      Array.prototype.forEach.call(sec.querySelectorAll('.c-flight-globe__list button'), function (b) { b.classList.toggle('is-active', +b.getAttribute('data-route') === sel); });
+    }
+    Array.prototype.forEach.call(btns, function (b) { b.addEventListener('click', function () { setFilter(b.getAttribute('data-filter')); }); });
+    Array.prototype.forEach.call(sec.querySelectorAll('.c-flight-globe__list button'), function (b) {
+      var i = +b.getAttribute('data-route');
+      b.addEventListener('click', function () {
+        if (sel === i) { sel = -1; var v = VIEWS[filter]; target.lon = v[0]; target.lat = v[1]; target.s = v[2]; driftStart = (performance.now() - t0) / 1000; }
+        else { sel = i; focusRoute(i); }
+        markActive(); kick();
+      });
+      b.addEventListener('mouseenter', function () { hover = i; kick(); });
+      b.addEventListener('mouseleave', function () { hover = -1; kick(); });
+      b.addEventListener('focus', function () { hover = i; kick(); });
+      b.addEventListener('blur', function () { hover = -1; kick(); });
+    });
+    cv.addEventListener('pointerdown', function (e) { dragging = true; px = e.clientX; py = e.clientY; stage.classList.add('is-dragging', 'is-touched'); try { cv.setPointerCapture(e.pointerId); } catch (x) {} kick(); });
+    cv.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var Rc = stage.clientWidth * 0.44 * view.s;
+      view.lon -= (e.clientX - px) / Rc / D; view.lat = Math.max(-70, Math.min(70, view.lat + (e.clientY - py) / Rc / D));
+      px = e.clientX; py = e.clientY; if (RM) draw(performance.now());
+    });
+    function endDrag() { if (!dragging) return; dragging = false; stage.classList.remove('is-dragging'); target.lon = view.lon; target.lat = view.lat; driftStart = (performance.now() - t0) / 1000 + 3; }
+    cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+
+    function kick() { if (RM) { routes.forEach(function (r) { r.p = r.show ? 1 : 0; }); view.lon = target.lon; view.lat = target.lat; view.s = target.s; draw(performance.now()); } else if (visible && !raf) raf = requestAnimationFrame(loop); }
+    function loop(now) {
+      raf = 0; if (!visible) return;
+      var t = (now - t0) / 1000, k = 0.06, dt = t - driftStart, tl = target.lon;
+      if (sel < 0 && filter !== 'dom' && dt > 0) tl += 30 * Math.sin(dt * 0.11);
+      if (!dragging) { view.lon += angDiff(tl, view.lon) * k; view.lat += (target.lat - view.lat) * k; }
+      view.s += (target.s - view.s) * k;
+      routes.forEach(function (r) { r.p = r.show ? (now > r.start ? Math.min(1, r.p + 0.022) : r.p) : Math.max(0, r.p - 0.06); });
+      draw(now);
+      raf = requestAnimationFrame(loop);
+    }
+    function draw(now) {
+      var w = cv.width, h = cv.height; if (!w) return;
+      var cx = w / 2, cy = h / 2, R = w * 0.44 * view.s, t = (now - t0) / 1000;
+      var la = view.lat * D, lo = view.lon * D, sla = Math.sin(la), cla = Math.cos(la), slo = Math.sin(lo), clo = Math.cos(lo);
+      var C = [cla * clo, cla * slo, sla], E = [-slo, clo, 0], N = [-sla * clo, -sla * slo, cla];
+      function P(p) { var x = dot(p, E), y = dot(p, N), z = dot(p, C); return [cx + R * x, cy - R * y, z, x * x + y * y]; }
+      ctx.clearRect(0, 0, w, h);
+      var g = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.05, cx, cy, R);
+      g.addColorStop(0, '#11618a'); g.addColorStop(0.7, '#023a59'); g.addColorStop(1, '#01263b');
+      ctx.save(); ctx.shadowColor = 'rgba(127,227,239,.45)'; ctx.shadowBlur = 50 * dpr;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill(); ctx.restore();
+      if (land) {
+        ctx.fillStyle = '#7FE3EF'; var ds = Math.max(1, Math.min(R * 0.0105, 3.4 * dpr)) / 2;
+        for (var j = 0; j < land.length; j += 3) {
+          var x = land[j] * E[0] + land[j + 1] * E[1], z = land[j] * C[0] + land[j + 1] * C[1] + land[j + 2] * C[2];
+          if (z <= 0.02) continue;
+          var y = land[j] * N[0] + land[j + 1] * N[1] + land[j + 2] * N[2];
+          ctx.globalAlpha = 0.18 + 0.7 * z; ctx.beginPath(); ctx.arc(cx + R * x, cy - R * y, ds, 0, 6.2832); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      var hi = hover >= 0 ? hover : sel;
+      ctx.lineCap = 'round';
+      routes.forEach(function (r, i) {
+        if (r.p <= 0) return;
+        var on = i === hi || (hi >= 0 && routes[hi].via === i && false), n = Math.max(1, Math.round(r.p * (r.pts.length - 1)));
+        ctx.strokeStyle = on ? '#FC4C02' : r.type === 'dom' ? 'rgba(127,227,239,.95)' : r.type === 'conn' ? 'rgba(255,255,255,.5)' : 'rgba(255,255,255,.92)';
+        ctx.lineWidth = (on ? 3 : r.type === 'conn' ? 1.2 : 1.8) * dpr * Math.min(1.4, view.s);
+        ctx.setLineDash(r.type === 'conn' ? [4 * dpr, 5 * dpr] : []);
+        ctx.beginPath(); var pen = false;
+        for (var k = 0; k <= n; k++) {
+          var q = P(r.pts[k]), vis = q[2] > 0 || q[3] > 1;
+          if (vis) { if (pen) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); pen = true; } else pen = false;
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+        if (!RM && r.p >= 1 && r.type !== 'conn') {
+          var tt = (t * 0.28 + r.ph) % 1, q2 = P(r.pts[Math.round(tt * (r.pts.length - 1))]);
+          if (q2[2] > 0 || q2[3] > 1) { ctx.fillStyle = on ? '#FC4C02' : '#fff'; ctx.globalAlpha = Math.sin(Math.PI * tt); ctx.beginPath(); ctx.arc(q2[0], q2[1], 2.6 * dpr, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
+        }
+      });
+      ctx.textBaseline = 'middle';
+      routes.forEach(function (r, i) {
+        if (r.p < 0.95) return;
+        var q = P(r.v); if (q[2] < 0.12) return;
+        var on = i === hi;
+        if (r.type === 'dom' && view.s < 1.35 && !on) { ctx.fillStyle = '#7FE3EF'; ctx.beginPath(); ctx.arc(q[0], q[1], 2.4 * dpr, 0, Math.PI * 2); ctx.fill(); return; }
+        ctx.globalAlpha = Math.min(1, (q[2] - 0.12) * 5);
+        ctx.fillStyle = on ? '#FC4C02' : r.type === 'dom' ? '#7FE3EF' : '#fff';
+        ctx.beginPath(); ctx.arc(q[0], q[1], (on ? 4.5 : r.type === 'conn' ? 2.2 : 3.2) * dpr, 0, Math.PI * 2); ctx.fill();
+        var label = r.n.toUpperCase() + (on && r.time ? '  ' + r.time : '');
+        ctx.font = (on ? '800 ' : '700 ') + Math.round((on ? 13 : r.type === 'conn' ? 10 : 11) * dpr) + 'px ' + font;
+        var left = q[0] > cx + R * 0.55, tw = ctx.measureText(label).width, lx = left ? q[0] - 8 * dpr - tw : q[0] + 8 * dpr, ly = q[1] + (r.side === 'b' ? 12 : r.side === 't' ? -12 : 0) * dpr;
+        if (on) { ctx.fillStyle = 'rgba(0,37,58,.85)'; ctx.fillRect(lx - 5 * dpr, ly - 10 * dpr, tw + 10 * dpr, 20 * dpr); }
+        ctx.fillStyle = on ? '#fff' : r.type === 'conn' ? 'rgba(255,255,255,.7)' : 'rgba(255,255,255,.95)';
+        ctx.fillText(label, lx, ly);
+        ctx.globalAlpha = 1;
+      });
+      var hq = P(hv);
+      if (hq[2] > 0) {
+        if (!RM) { var pr = (t % 1.8) / 1.8; ctx.strokeStyle = 'rgba(252,76,2,' + (1 - pr) + ')'; ctx.lineWidth = 2 * dpr; ctx.beginPath(); ctx.arc(hq[0], hq[1], (6 + pr * 18) * dpr, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.fillStyle = '#FC4C02'; ctx.beginPath(); ctx.arc(hq[0], hq[1], 6 * dpr, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2 * dpr; ctx.stroke();
+        ctx.font = '800 ' + Math.round(15 * dpr) + 'px ' + font; var cw = ctx.measureText('CAIRNS').width;
+        ctx.fillStyle = '#FC4C02'; ctx.fillRect(hq[0] - cw - 26 * dpr, hq[1] + 8 * dpr, cw + 16 * dpr, 24 * dpr);
+        ctx.fillStyle = '#fff'; ctx.fillText('CAIRNS', hq[0] - cw - 18 * dpr, hq[1] + 20 * dpr);
+      }
+    }
+    size(); window.addEventListener('resize', size);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+        if (visible && !started) { started = true; var now = performance.now(); routes.forEach(function (r, i) { r.p = 0; r.start = now + 300 + i * 70; }); }
+        kick();
+      }, { threshold: 0.05 }).observe(stage);
+    } else { visible = true; kick(); }
+    if (RM) kick();
+  });
+})();

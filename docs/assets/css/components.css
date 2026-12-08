@@ -1455,16 +1455,7 @@ main > .c-resource-tiles { padding-block: var(--ccc-section-space); }
    Why Cairns, round 2: flight routes, cuisine feature, more to discover,
    event support, impact cards
    ========================================================================== */
-main > .c-flight-routes, main > .c-cuisine-feature, main > .c-more-to-discover, main > .c-event-support { padding-block: var(--ccc-section-space); }
-.c-flight-routes__grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; align-items: end; margin-bottom: 36px; }
-.c-flight-routes__map { margin: 0; }
-.c-flight-routes__map img { width: 100%; height: auto; display: block; }
-.c-flight-routes__side h3 { font-size: 22px; margin: 0 0 12px; }
-.c-flight-routes__side ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--e-global-color-divider); }
-.c-flight-routes__side li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--e-global-color-divider); font-size: 16px; }
-.c-flight-routes__side li b { color: var(--e-global-color-primary); }
-.c-flight-routes .c-stats--ruled { margin-bottom: 0; }
-.c-flight-routes .c-stats--ruled .c-stat__num { font-size: clamp(32px, 3.4vw, 48px); }
+main > .c-cuisine-feature, main > .c-more-to-discover, main > .c-event-support { padding-block: var(--ccc-section-space); }
 
 .c-cuisine__grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 16px; }
 .c-cuisine__main { position: relative; min-height: 600px; border-radius: 30px; overflow: hidden; color: #fff; isolation: isolate; }
@@ -1519,7 +1510,7 @@ main > .c-flight-routes, main > .c-cuisine-feature, main > .c-more-to-discover, 
 .c-parallax-band .c-btn-row { margin-top: 4px; }
 
 @media (max-width: 1024px) {
-  .c-flight-routes__grid, .c-discover__grid, .c-event-support__grid { grid-template-columns: 1fr; gap: 32px; }
+  .c-discover__grid, .c-event-support__grid { grid-template-columns: 1fr; gap: 32px; }
   .c-cuisine__grid { grid-template-columns: 1fr; }
   .c-cuisine__stack { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
   .c-cuisine__side { aspect-ratio: 4 / 3; }
@@ -1532,4 +1523,58 @@ main > .c-flight-routes, main > .c-cuisine-feature, main > .c-more-to-discover, 
   .c-event-support__video { min-height: 340px; }
   .c-event-support__play { left: 22px; bottom: 22px; width: 60px; height: 60px; }
   .c-event-support__vlabel { left: 96px; bottom: 30px; font-size: 15px; }
+}
+
+/* ==========================================================================
+   Flight globe (Why Cairns). Canvas drawn by site.js block 9; the static
+   route map shows until the globe is live.
+   ========================================================================== */
+.c-flight-globe { background: radial-gradient(circle at 28% 55%, #0b4d70 0%, var(--e-global-color-primary) 42%, #00253a 100%); color: #fff; padding-block: var(--ccc-section-space); overflow: hidden; }
+.c-flight-globe__head { max-width: 760px; }
+.c-flight-globe__head h2 { color: #fff; margin: 12px 0 12px; }
+.c-flight-globe__head p { font-size: var(--ccc-fs-lead); opacity: .88; margin: 0; }
+.c-flight-globe__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 48px; align-items: center; margin-top: 24px; }
+.c-flight-globe__stage { position: relative; width: 100%; max-width: 680px; margin-inline: auto; }
+.c-flight-globe__stage.is-live { aspect-ratio: 1; }
+.c-flight-globe__stage canvas { display: none; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.c-flight-globe__stage.is-live canvas { display: block; }
+.c-flight-globe__stage.is-dragging canvas { cursor: grabbing; }
+.c-flight-globe__fallback { display: block; width: 100%; height: auto; border-radius: 20px; background: #fff; }
+.c-flight-globe__stage.is-live .c-flight-globe__fallback { display: none; }
+.c-flight-globe__hint { display: none; position: absolute; left: 50%; bottom: 2%; transform: translateX(-50%); padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 13px; font-weight: 600; white-space: nowrap; pointer-events: none; transition: opacity .4s; }
+.c-flight-globe__stage.is-live .c-flight-globe__hint { display: block; }
+.c-flight-globe__stage.is-touched .c-flight-globe__hint { opacity: 0; }
+.c-flight-globe__filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.c-flight-globe__filters button { font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1.5px solid rgba(255,255,255,.4); border-radius: 999px; padding: 10px 20px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.c-flight-globe__filters button:hover { border-color: #fff; }
+.c-flight-globe__filters button[aria-pressed="true"] { background: #fff; color: var(--e-global-color-primary); border-color: #fff; }
+.c-flight-globe__list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
+.c-flight-globe__list li[hidden] { display: none; }
+.c-flight-globe__list button { all: unset; box-sizing: border-box; display: grid; gap: 2px; width: 100%; padding: 10px 0 10px 16px; border-bottom: 1px solid rgba(255,255,255,.16); cursor: pointer; position: relative; transition: background .2s; }
+.c-flight-globe__list button::before { content: ""; position: absolute; left: 0; top: 17px; width: 7px; height: 7px; border-radius: 50%; background: var(--ccc-aqua); transition: background .2s, transform .2s; }
+.c-flight-globe__list li[data-type="intl"] button::before { background: #fff; }
+.c-flight-globe__list button:hover::before, .c-flight-globe__list button:focus-visible::before, .c-flight-globe__list button.is-active::before { background: var(--e-global-color-accent); transform: scale(1.5); }
+.c-flight-globe__list button:focus-visible { outline: 2px solid var(--ccc-aqua); outline-offset: 2px; }
+.c-flight-globe__name { font-weight: 700; font-size: 16px; }
+.c-flight-globe__meta { font-size: 13px; color: var(--ccc-aqua); }
+.c-flight-globe__regions { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 56px; }
+.c-flight-globe__region { padding: 0 32px; border-left: 1px solid rgba(255,255,255,.2); }
+.c-flight-globe__region:first-child { padding-left: 0; border-left: 0; }
+.c-flight-globe__region h3 { color: #fff; font-size: 18px; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 10px; }
+.c-flight-globe__from { display: flex; align-items: baseline; gap: 8px; }
+.c-flight-globe__from small { font-size: 13px; font-weight: 700; color: var(--ccc-aqua); }
+.c-flight-globe__from strong { font-size: clamp(36px, 3.6vw, 52px); font-weight: 800; line-height: 1; color: var(--ccc-aqua); }
+.c-flight-globe__region p { margin: 10px 0 0; opacity: .85; }
+.c-flight-globe__footnote { font-size: 13px; opacity: .7; margin: 24px 0 44px; }
+.c-flight-globe .c-stats--ruled { margin-bottom: 0; }
+.c-flight-globe .c-stats--ruled .c-stat { border-top-color: rgba(255,255,255,.85); }
+.c-flight-globe .c-stats--ruled .c-stat__num, .c-flight-globe .c-stats--ruled .c-stat__label { color: #fff; }
+.c-flight-globe .c-stats--ruled .c-stat__num { font-size: clamp(32px, 3.4vw, 48px); }
+@media (max-width: 1024px) {
+  .c-flight-globe__grid { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 767px) {
+  .c-flight-globe__regions { grid-template-columns: 1fr; gap: 22px; margin-top: 40px; }
+  .c-flight-globe__region, .c-flight-globe__region:first-child { padding: 22px 0 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.2); }
+  .c-flight-globe__list { column-gap: 14px; }
 }
