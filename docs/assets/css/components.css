@@ -1329,7 +1329,7 @@ main > .c-resource-tiles { padding-block: var(--ccc-section-space); }
 
 /* Experience bento --------------------------------------------------------- */
 .c-experience-bento { background: #F3F7FB; padding: var(--ccc-section-space) 0; }
-.c-experience-bento__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: 280px 280px; gap: 20px; margin-top: 40px; }
+.c-experience-bento__grid { display: grid; grid-template-columns: 1.3fr 1.3fr 1fr; grid-template-rows: 280px 280px; gap: 20px; margin-top: 40px; }
 .c-experience-bento__tile { position: relative; border-radius: 26px; overflow: hidden; color: #fff; transition: transform .35s; }
 .c-experience-bento__tile:hover { transform: translateY(-6px); }
 .c-experience-bento__tile img { position: absolute; inset: -40px 0; width: 100%; height: calc(100% + 80px); object-fit: cover; will-change: transform; }
@@ -1338,7 +1338,7 @@ main > .c-resource-tiles { padding-block: var(--ccc-section-space); }
 .c-experience-bento__tile span { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; background: #fff; color: var(--e-global-color-primary); padding: 5px 10px; border-radius: var(--ccc-radius-pill); }
 .c-experience-bento__tile h3 { color: #fff; font-size: 26px; font-weight: 800; margin: 8px 0 0; }
 .c-experience-bento__tile--1, .c-experience-bento__tile--2 { grid-row: span 2; }
-.c-experience-bento__tile--1 h3 { font-size: 38px; }
+.c-experience-bento__tile--1 h3, .c-experience-bento__tile--2 h3 { font-size: 38px; }
 .c-experience-bento__also { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 24px; }
 .c-experience-bento__also b { color: var(--e-global-color-primary); margin-right: 6px; }
 .c-experience-bento__also span { font-weight: 700; color: var(--e-global-color-primary); font-size: 15px; }
@@ -1410,7 +1410,7 @@ main > .c-resource-tiles { padding-block: var(--ccc-section-space); }
   .c-split-reveal__card { position: relative; left: auto; top: auto; transform: none; width: auto; margin: -60px 16px 0; padding: 30px 22px; }
   .c-split-reveal h2 { font-size: 34px; } .c-split-reveal__stats b { font-size: 28px; }
   .c-experience-bento__grid { grid-template-columns: 1fr; grid-template-rows: none; }
-  .c-experience-bento__tile { height: 260px; } .c-experience-bento__tile--1, .c-experience-bento__tile--2 { grid-row: auto; }
+  .c-experience-bento__tile { height: 260px; } .c-experience-bento__tile--1, .c-experience-bento__tile--2 { grid-row: auto; } .c-experience-bento__tile--1, .c-experience-bento__tile--2 { height: 340px; } .c-experience-bento__tile--1 h3, .c-experience-bento__tile--2 h3 { font-size: 32px; }
   .c-experience-bento__also .c-link-arrow { margin-left: 0; }
   .c-compact-map__map { aspect-ratio: auto; overflow: visible; background: none; box-shadow: none; border-radius: 0; }
   .c-compact-map__zoom { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; }

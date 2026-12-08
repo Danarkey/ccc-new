@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "09 Dec 2026 09:51",
+ "built": "09 Dec 2026 09:55",
  "sections": [
   [
    "home",
@@ -6624,7 +6624,7 @@ window.CCC_MANIFEST = {
      ]
     },
     "m": {
-     "h": 16719,
+     "h": 16879,
      "boxes": [
       {
        "cid": 1,
@@ -6654,90 +6654,90 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "experience-bento",
        "y": 2738,
-       "h": 1464
+       "h": 1624
       },
       {
        "cid": 6,
        "c": "flight-globe",
-       "y": 4202,
+       "y": 4362,
        "h": 2262
       },
       {
        "cid": 7,
        "c": "compact-map",
-       "y": 6464,
+       "y": 6624,
        "h": 827
       },
       {
        "cid": 8,
        "c": "parallax-band",
-       "y": 7291,
+       "y": 7451,
        "h": 447
       },
       {
        "cid": 9,
        "c": "cuisine-feature",
-       "y": 7738,
+       "y": 7898,
        "h": 788
       },
       {
        "cid": 10,
        "c": "blue-tile",
-       "y": 8526,
+       "y": 8686,
        "h": 615
       },
       {
        "cid": 11,
        "c": "venue-hero",
-       "y": 9141,
+       "y": 9301,
        "h": 1277
       },
       {
        "cid": 12,
        "c": "give-back",
-       "y": 10418,
+       "y": 10578,
        "h": 1428
       },
       {
        "cid": 13,
        "c": "event-support",
-       "y": 11847,
+       "y": 12007,
        "h": 1574
       },
       {
        "cid": 14,
        "c": "planner-support",
-       "y": 13421,
+       "y": 13581,
        "h": 440
       },
       {
        "cid": 15,
        "c": "newsletter",
-       "y": 13914,
+       "y": 14074,
        "h": 225
       },
       {
        "cid": 16,
        "c": "enquiry",
-       "y": 14138,
+       "y": 14298,
        "h": 790
       },
       {
        "cid": 17,
        "c": "ack",
-       "y": 14928,
+       "y": 15088,
        "h": 232
       },
       {
        "cid": 18,
        "c": "partners",
-       "y": 15160,
+       "y": 15320,
        "h": 256
       },
       {
        "cid": 19,
        "c": "footer",
-       "y": 15416,
+       "y": 15576,
        "h": 1303
       }
      ]
