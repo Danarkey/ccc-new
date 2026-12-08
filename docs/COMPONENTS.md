@@ -16,7 +16,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 9 | Rich text | `.c-prose` | Text Editor | 8 | Long-form copy. |
 | 10 | Photo cards grid | `.c-cards` | Loop Grid with a Loop Item template, or Image Box global widgets in a Grid container | 45 | Variants: default, feature, overlay, soft (tinted, no photo), plain, side, resource (PDF / ONLINE), help ("Can't find it?"). |
 | 11 | Document rows | `.c-docs` | Icon Box widgets in a Grid container, or Loop Grid on Resources CPT | 12 | PDF icon, title, meta, Download link. |
-| 12 | Split feature card | `.c-split` | Container (2 columns): Image + Heading/Text/Button | 23 | Image one side, copy the other. Variants: reverse, tint, flat, wide. |
+| 12 | Split feature card | `.c-split` | Container (2 columns): Image + Heading/Text/Button | 22 | Image one side, copy the other. Variants: reverse, tint, flat, wide. |
 | 13 | Navy CTA band | `.c-cta-band` | Saved section / global widget: Container (2 columns, navy background) | 25 | Image left, navy panel right, pill label, heading, copy, orange button + text link. |
 | 14 | Full-width navy band | `.c-band` | Full-width Container + Heading + Button | 4 | Short call to action across the full page width. |
 | 15 | Teal tip band | `.c-tip-band` | Saved section: Container (teal tint, radius 26) | 16 | Heading and copy left, navy button right. |
@@ -40,8 +40,8 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 33 | News bento | `.c-bento` | Loop Grid (Posts) with a featured Loop Item | 2 | Homepage News & Media. |
 | 34 | Interactive map | `.c-map` | Embed (Google My Maps / Mapbox) or a map plugin. Decide later | 3 | Image with pins, popup card, filters and a legend. |
 | 35 | Capacity selector | `.c-capacity` | Tabs widget: one tab per layout (Single template for Rooms CPT, fields from ACF) | 3 | Layout list, seating diagram, guests and area. |
-| 36 | Room browser | `.c-room-browser` | Tabs widget with a Loop Item per room | 2 | Space pills, photo, specs, capacities. |
-| 37 | Space finder | `.c-finder` | Custom code (small JS) or a filter plugin. Flag for the build | 3 | Guest slider and layout pills rank rooms by capacity. |
+| 36 | Room browser | `.c-room-browser` | Tabs widget with a Loop Item per room | 3 | Space pills, photo, specs, capacities. |
+| 37 | Space finder | `.c-finder` | Custom code (small JS) or a filter plugin. Flag for the build | 2 | Guest slider and layout pills rank rooms by capacity. |
 | 38 | Expanding panels | `.c-panels` | Container with custom CSS (flex-grow on hover), or an Image Accordion add-on | 2 | Events we host. |
 | 39 | Previous / next | `.c-prevnext` | Post Navigation widget | 3 | Room and case study templates. |
 | 40 | Timeline | `.c-timeline` | Icon List / Container rows (or a Timeline add-on) | 3 | Dated milestones. |
@@ -74,6 +74,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 67 | Flight globe | `.c-flight-globe` | HTML widget (canvas globe + script) + Heading + Text + filter Buttons + Icon List; 3 Icon Box columns; Counter widgets | 1 | Interactive globe of routes from Cairns, filtered All / Domestic / International, with connection regions and airport stats. |
 | 68 | Burii band (experiential) | `.c-burii-band` | Full-width Container (dark background, background image with Motion Effects > Vertical) + Heading + Text + chips + Buttons; 3 Image widgets with Motion Effects at different speeds; the cinders are a small canvas script in an HTML widget | 1 | Firelit Burii band: the fire-table photo moves slowly behind the copy, glowing cinders (the same canvas animation as the Burii page) drift up from a warm glow and three dish photos float at different speeds. Photos stack in a row on mobile; nothing moves with reduced motion. |
 | 69 | Give back (turtle, reef, rainforest) | `.c-give-back` | Full-width Container: a sky strip (HTML widget with the land SVG) above an ocean Container (Heading + Text + Buttons, and an HTML widget with the path SVG and script) | 1 | Land-and-sea cross-section. A sea turtle swims up as you scroll, the reef comes back to colour as it arrives, and a rainforest tree grows on the shore at the end. Reduced motion shows the finished scene. |
+| 70 | Venue hero | `.c-venue-hero` | Full-width Container (background image, min height ~80vh, bottom gradient) + Heading + Text bottom left, outline Button box bottom right | 1 | Full-bleed photo of the Centre with the heading and copy along the bottom and a boxed link on the right. |
 
 ## Templates (one layout, many entries)
 

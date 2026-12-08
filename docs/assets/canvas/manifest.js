@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "08 Dec 2026 15:05",
+ "built": "08 Dec 2026 15:18",
  "sections": [
   [
    "home",
@@ -295,19 +295,19 @@ window.CCC_MANIFEST = {
      "id": "burii"
     },
     {
-     "c": "parallax-band",
+     "c": "list-feature",
      "v": "",
      "cid": 12,
-     "id": "facilities"
+     "id": ""
     },
     {
-     "c": "split",
-     "v": "flat",
+     "c": "venue-hero",
+     "v": "",
      "cid": 13,
-     "id": "rooms-and-spaces"
+     "id": ""
     },
     {
-     "c": "finder",
+     "c": "room-browser",
      "v": "",
      "cid": 14,
      "id": ""
@@ -319,57 +319,51 @@ window.CCC_MANIFEST = {
      "id": "give-back"
     },
     {
-     "c": "list-feature",
+     "c": "event-support",
      "v": "",
      "cid": 16,
      "id": ""
     },
     {
-     "c": "event-support",
-     "v": "",
-     "cid": 17,
-     "id": ""
-    },
-    {
      "c": "planner-support",
      "v": "",
-     "cid": 18,
+     "cid": 17,
      "id": "planning-support"
     },
     {
      "c": "cards",
      "v": "",
-     "cid": 19,
+     "cid": 18,
      "id": ""
     },
     {
      "c": "newsletter",
      "v": "",
-     "cid": 20,
+     "cid": 19,
      "id": ""
     },
     {
      "c": "enquiry",
      "v": "",
-     "cid": 21,
+     "cid": 20,
      "id": ""
     },
     {
      "c": "ack",
      "v": "",
-     "cid": 22,
+     "cid": 21,
      "id": ""
     },
     {
      "c": "partners",
      "v": "",
-     "cid": 23,
+     "cid": 22,
      "id": ""
     },
     {
      "c": "footer",
      "v": "",
-     "cid": 24,
+     "cid": 23,
      "id": ""
     }
    ]
@@ -5293,6 +5287,11 @@ window.CCC_MANIFEST = {
    "name": "Give back (turtle, reef, rainforest)",
    "elementor": "Full-width Container: a sky strip (HTML widget with the land SVG) above an ocean Container (Heading + Text + Buttons, and an HTML widget with the path SVG and script)",
    "notes": "Land-and-sea cross-section. A sea turtle swims up as you scroll, the reef comes back to colour as it arrives, and a rainforest tree grows on the shore at the end. Reduced motion shows the finished scene."
+  },
+  "venue-hero": {
+   "name": "Venue hero",
+   "elementor": "Full-width Container (background image, min height ~80vh, bottom gradient) + Heading + Text bottom left, outline Button box bottom right",
+   "notes": "Full-bleed photo of the Centre with the heading and copy along the bottom and a boxed link on the right."
   }
  },
  "tokens": {
@@ -6219,7 +6218,7 @@ window.CCC_MANIFEST = {
    },
    "plan/why-cairns": {
     "d": {
-     "h": 17751,
+     "h": 17654,
      "boxes": [
       {
        "cid": 1,
@@ -6289,86 +6288,80 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 12,
-       "c": "parallax-band",
+       "c": "list-feature",
        "y": 9050,
-       "h": 640
+       "h": 689
       },
       {
        "cid": 13,
-       "c": "split",
-       "y": 9690,
-       "h": 413
+       "c": "venue-hero",
+       "y": 9739,
+       "h": 738
       },
       {
        "cid": 14,
-       "c": "finder",
-       "y": 10102,
-       "h": 679
+       "c": "room-browser",
+       "y": 10477,
+       "h": 716
       },
       {
        "cid": 15,
        "c": "give-back",
-       "y": 10781,
+       "y": 11193,
        "h": 2700
       },
       {
        "cid": 16,
-       "c": "list-feature",
-       "y": 13481,
-       "h": 508
-      },
-      {
-       "cid": 17,
        "c": "event-support",
-       "y": 13989,
+       "y": 13893,
        "h": 1060
       },
       {
-       "cid": 18,
+       "cid": 17,
        "c": "planner-support",
-       "y": 15050,
+       "y": 14953,
        "h": 771
       },
       {
-       "cid": 19,
+       "cid": 18,
        "c": "cards",
-       "y": 15821,
+       "y": 15724,
        "h": 270
       },
       {
-       "cid": 20,
+       "cid": 19,
        "c": "newsletter",
-       "y": 16124,
+       "y": 16027,
        "h": 175
       },
       {
-       "cid": 21,
+       "cid": 20,
        "c": "enquiry",
-       "y": 16298,
+       "y": 16202,
        "h": 585
       },
       {
-       "cid": 22,
+       "cid": 21,
        "c": "ack",
-       "y": 16884,
+       "y": 16787,
        "h": 162
       },
       {
-       "cid": 23,
+       "cid": 22,
        "c": "partners",
-       "y": 17046,
+       "y": 16949,
        "h": 112
       },
       {
-       "cid": 24,
+       "cid": 23,
        "c": "footer",
-       "y": 17158,
+       "y": 17062,
        "h": 593
       }
      ]
     },
     "x": {
-     "h": 18133,
+     "h": 18044,
      "boxes": [
       {
        "cid": 1,
@@ -6438,86 +6431,80 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 12,
-       "c": "parallax-band",
+       "c": "list-feature",
        "y": 9314,
-       "h": 640
+       "h": 679
       },
       {
        "cid": 13,
-       "c": "split",
-       "y": 9954,
-       "h": 437
+       "c": "venue-hero",
+       "y": 9993,
+       "h": 738
       },
       {
        "cid": 14,
-       "c": "finder",
-       "y": 10391,
-       "h": 679
+       "c": "room-browser",
+       "y": 10731,
+       "h": 759
       },
       {
        "cid": 15,
        "c": "give-back",
-       "y": 11070,
+       "y": 11490,
        "h": 2700
       },
       {
        "cid": 16,
-       "c": "list-feature",
-       "y": 13770,
-       "h": 508
-      },
-      {
-       "cid": 17,
        "c": "event-support",
-       "y": 14278,
+       "y": 14190,
        "h": 1088
       },
       {
-       "cid": 18,
+       "cid": 17,
        "c": "planner-support",
-       "y": 15367,
+       "y": 15278,
        "h": 771
       },
       {
-       "cid": 19,
+       "cid": 18,
        "c": "cards",
-       "y": 16138,
+       "y": 16049,
        "h": 334
       },
       {
-       "cid": 20,
+       "cid": 19,
        "c": "newsletter",
-       "y": 16506,
+       "y": 16417,
        "h": 175
       },
       {
-       "cid": 21,
+       "cid": 20,
        "c": "enquiry",
-       "y": 16680,
+       "y": 16592,
        "h": 585
       },
       {
-       "cid": 22,
+       "cid": 21,
        "c": "ack",
-       "y": 17266,
+       "y": 17177,
        "h": 162
       },
       {
-       "cid": 23,
+       "cid": 22,
        "c": "partners",
-       "y": 17428,
+       "y": 17339,
        "h": 112
       },
       {
-       "cid": 24,
+       "cid": 23,
        "c": "footer",
-       "y": 17540,
+       "y": 17452,
        "h": 593
       }
      ]
     },
     "t": {
-     "h": 18805,
+     "h": 19012,
      "boxes": [
       {
        "cid": 1,
@@ -6587,86 +6574,80 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 12,
-       "c": "parallax-band",
+       "c": "list-feature",
        "y": 10631,
-       "h": 640
+       "h": 1217
       },
       {
        "cid": 13,
-       "c": "split",
-       "y": 11271,
-       "h": 423
+       "c": "venue-hero",
+       "y": 11849,
+       "h": 738
       },
       {
        "cid": 14,
-       "c": "finder",
-       "y": 11694,
-       "h": 665
+       "c": "room-browser",
+       "y": 12587,
+       "h": 768
       },
       {
        "cid": 15,
        "c": "give-back",
-       "y": 12359,
+       "y": 13355,
        "h": 1458
       },
       {
        "cid": 16,
-       "c": "list-feature",
-       "y": 13817,
-       "h": 789
-      },
-      {
-       "cid": 17,
        "c": "event-support",
-       "y": 14606,
+       "y": 14813,
        "h": 1506
       },
       {
-       "cid": 18,
+       "cid": 17,
        "c": "planner-support",
-       "y": 16112,
+       "y": 16318,
        "h": 755
       },
       {
-       "cid": 19,
+       "cid": 18,
        "c": "cards",
-       "y": 16867,
+       "y": 17074,
        "h": 326
       },
       {
-       "cid": 20,
+       "cid": 19,
        "c": "newsletter",
-       "y": 17227,
+       "y": 17433,
        "h": 167
       },
       {
-       "cid": 21,
+       "cid": 20,
        "c": "enquiry",
-       "y": 17393,
+       "y": 17600,
        "h": 545
       },
       {
-       "cid": 22,
+       "cid": 21,
        "c": "ack",
-       "y": 17938,
+       "y": 18145,
        "h": 162
       },
       {
-       "cid": 23,
+       "cid": 22,
        "c": "partners",
-       "y": 18100,
+       "y": 18307,
        "h": 112
       },
       {
-       "cid": 24,
+       "cid": 23,
        "c": "footer",
-       "y": 18213,
+       "y": 18420,
        "h": 593
       }
      ]
     },
     "m": {
-     "h": 21530,
+     "h": 21017,
      "boxes": [
       {
        "cid": 1,
@@ -6736,80 +6717,74 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 12,
-       "c": "parallax-band",
+       "c": "list-feature",
        "y": 10952,
-       "h": 543
+       "h": 1064
       },
       {
        "cid": 13,
-       "c": "split",
-       "y": 11495,
-       "h": 844
+       "c": "venue-hero",
+       "y": 12017,
+       "h": 671
       },
       {
        "cid": 14,
-       "c": "finder",
-       "y": 12339,
-       "h": 1252
+       "c": "room-browser",
+       "y": 12687,
+       "h": 1238
       },
       {
        "cid": 15,
        "c": "give-back",
-       "y": 13591,
+       "y": 13926,
        "h": 1313
       },
       {
        "cid": 16,
-       "c": "list-feature",
-       "y": 14904,
-       "h": 848
-      },
-      {
-       "cid": 17,
        "c": "event-support",
-       "y": 15751,
+       "y": 15239,
        "h": 1778
       },
       {
-       "cid": 18,
+       "cid": 17,
        "c": "planner-support",
-       "y": 17529,
+       "y": 17017,
        "h": 717
       },
       {
-       "cid": 19,
+       "cid": 18,
        "c": "cards",
-       "y": 18246,
+       "y": 17733,
        "h": 426
       },
       {
-       "cid": 20,
+       "cid": 19,
        "c": "newsletter",
-       "y": 18724,
+       "y": 18212,
        "h": 225
       },
       {
-       "cid": 21,
+       "cid": 20,
        "c": "enquiry",
-       "y": 18949,
+       "y": 18437,
        "h": 790
       },
       {
-       "cid": 22,
+       "cid": 21,
        "c": "ack",
-       "y": 19739,
+       "y": 19226,
        "h": 232
       },
       {
-       "cid": 23,
+       "cid": 22,
        "c": "partners",
-       "y": 19971,
+       "y": 19458,
        "h": 256
       },
       {
-       "cid": 24,
+       "cid": 23,
        "c": "footer",
-       "y": 20227,
+       "y": 19715,
        "h": 1303
       }
      ]

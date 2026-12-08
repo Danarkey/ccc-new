@@ -1325,3 +1325,14 @@ def give_back(title, text, stops, label=None, btns=None, id=None):
              f'<div class="c-give-back__list">{card(0)}{card(1)}{card(2)}</div>'
              f'</div></div>')
     return section('give-back', inner, container=False, id=id)
+
+
+COMPONENTS['venue-hero'] = ('Venue hero', 'Full-width Container (background image, min height ~80vh, bottom gradient) + Heading + Text bottom left, outline Button box bottom right',
+                            'Full-bleed photo of the Centre with the heading and copy along the bottom and a boxed link on the right.')
+
+def venue_hero(title, text, img_, btn_=None, label=None, id=None):
+    """btn_: (label, href) shown as an outlined box on the right."""
+    cta = f'<a class="c-venue-hero__cta" href="{btn_[1]}">{t(btn_[0])}{A}</a>' if btn_ else ''
+    inner = (f'<div class="c-venue-hero__bg">{img(img_)}</div><div class="l-container c-venue-hero__inner"><div class="c-venue-hero__copy">'
+             f'{pill_label(label, "light")}<h2{(" id=" + chr(34) + id + chr(34)) if id else ""}>{t(title)}</h2><p>{t(text)}</p></div>{cta}</div>')
+    return section('venue-hero', inner, container=False)
