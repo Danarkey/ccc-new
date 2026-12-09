@@ -168,7 +168,7 @@ def why_cairns():
                       'hotel-crystalbrook-render', btn_=('Discover accommodation', '@visit/accommodation'), id='accommodation'),
         cuisine_feature('food-tuna-mango', 'Local, tropical cuisine.', ('Discover our menu', '@plan/menus'), ['food-mango-dome', 'food-barramundi'],
                         chef=('chef-david-hart', 'David Hart', 'Executive Chef'), intro='Menus that give guests a taste of Tropical North Queensland.', id='cuisine'),
-        blue_tile('Connect your programme to local expertise.', 'Cairns offers the potential for a range of industry connections to tailor your programme and make it relevant to your delegates.',
+        blue_tile('Build local expertise into your event.', 'Tap into Cairns&rsquo; diverse industries, leading researchers and local expertise to enrich your programme. From specialist speakers and technical tours to knowledge exchange and industry collaboration, create meaningful connections that deliver real value for your delegates.',
                   ('Explore key industries', '@plan/key-industries'), id='key-industries', img_='industry-aviation'),
         venue_hero('A world-class venue.', 'The Cairns Convention Centre is a world-class venue ideal for business events with 300 to 2,500 delegates. Managed by the global venue management company Legends Global, the Centre offers everything you would expect from an international venue, including state-of-the-art facilities and advanced technology, all surrounded by breathtaking views.',
                    'centre-aerial-dusk', id='facilities',
