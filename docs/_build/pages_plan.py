@@ -125,9 +125,9 @@ def why_cairns():
             ('airport-qantas-tail', 'More connected than ever', 'Expanding international air connectivity and direct domestic services make Cairns increasingly accessible to delegates from around the world.', ''),
             ('rainforest-dome-photographer', 'Experiences beyond the conference', 'Local culture, regional dining and unforgettable natural encounters that enrich every event.', ''),
         ], 'Why choose Cairns.'),
-        experience_bento([('reef-pontoon-aerial', None, 'Great Barrier Reef'), ('rainforest-river-mist', None, 'Wet Tropics Rainforest'),
-                          ('delegates-esplanade', None, 'The Esplanade'), ('first-nations-smoking-ceremony', None, 'First Nations experiences')],
-                         'Attractions &amp; experiences your delegates will remember.', 'From the Reef to the rainforest, all within reach of the Centre.',
+        experience_bento([('reef-sand-cay-helicopter', None, 'Great Barrier Reef'), ('rainforest-river-mist', None, 'Wet Tropics Rainforest'),
+                          ('delegates-esplanade', None, 'The Esplanade'), ('first-nations-portrait-inlet', None, 'First Nations experiences')],
+                         'Give your delegates more to discover.', 'From the Reef to the rainforest, all within easy reach of the Cairns Convention Centre.',
                          'Also on the doorstep:', ['Food &amp; drink', 'Team building', 'Offsite venues', 'Giving back'],
                          ('Explore experiences with Business Events Cairns', '#')),
         flight_globe((-16.88, 145.75), [

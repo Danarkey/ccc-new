@@ -50,4 +50,6 @@ ccc.ALT.update({
  'reef-pontoon-aerial': 'Aerial view of a reef pontoon on the Great Barrier Reef with snorkellers over the coral',
  'first-nations-smoking-ceremony': 'First Nations man in ochre body paint raising smouldering coconut husk for a smoking ceremony',
  'rainforest-river-mist': 'Aerial view of a river winding through misty rainforest towards the ranges at sunrise',
+ 'reef-sand-cay-helicopter': 'Helicopter landed on a white sand cay surrounded by turquoise Great Barrier Reef waters',
+ 'first-nations-portrait-inlet': 'First Nations man in ochre body paint and pearl shell necklace looking out over the inlet and ranges',
 })
