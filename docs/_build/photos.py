@@ -61,4 +61,5 @@ ccc.ALT.update({
  'csr-coral-nursery': 'Snorkeller tending coral fragments growing on an underwater nursery frame',
  'csr-tree-planting': 'Delegate kneeling to plant a rainforest seedling at a Reforest planting site',
  'csr-turtle-feeding': 'Carer feeding a young hawksbill turtle in a rehabilitation tank',
+ 'arena-concert-crowd': 'Packed Arena crowd watching a concert under blue and red stage lights',
 })

@@ -2107,3 +2107,52 @@ main > .c-hero--full { padding-bottom: 0; }
 .c-tour-embed__cta .c-btns, .c-tour-embed__cta { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 1024px) { .c-tour-embed__notes { grid-template-columns: 1fr 1fr; } .c-tour-embed__cta { grid-column: 1 / -1; } }
 @media (max-width: 767px) { .c-tour-embed__frame { aspect-ratio: auto; height: 70vh; min-height: 420px; border-radius: 22px; } .c-tour-embed__notes { grid-template-columns: 1fr; gap: 24px; } }
+
+/* 360 tour cover: our photo and a Start button; the tour loads on click */
+.c-tour-embed__cover { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; transition: opacity .5s ease; }
+.c-tour-embed__cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+.c-tour-embed__cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 59, 92, 0) 35%, rgba(0, 32, 50, .82) 100%); }
+.c-tour-embed__frame:hover .c-tour-embed__cover img { transform: scale(1.03); }
+.c-tour-embed__cover-body { position: relative; z-index: 1; padding: 48px 56px; color: #fff; }
+.c-tour-embed__cover h3 { color: #fff; font-size: clamp(32px, 4vw, 56px); font-weight: 800; line-height: 1; letter-spacing: -.02em; margin: 14px 0 26px; }
+.c-tour-embed__badge { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .8); font-weight: 800; font-size: 18px; }
+.c-tour-embed__frame.is-playing .c-tour-embed__cover { opacity: 0; pointer-events: none; }
+@media (max-width: 767px) { .c-tour-embed__cover-body { padding: 28px 24px; } .c-tour-embed__badge { width: 52px; height: 52px; font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .c-tour-embed__cover, .c-tour-embed__cover img { transition: none; } }
+
+/* on-this-page links inside the hero on every page, matching the Plan page */
+.c-hero--jump .c-hero__content { padding-bottom: 132px; }
+.c-hero--jump.c-hero--stats .c-hero__content { padding-bottom: 170px; }
+.c-hero--jump.c-hero--stats .c-hero__jump { bottom: 84px; }
+@media (max-width: 767px) {
+  .c-hero--jump .c-hero__content { padding-bottom: 100px; }
+  .c-hero--jump.c-hero--stats .c-hero__content { padding-bottom: 140px; }
+  .c-hero__jump { bottom: 24px; }
+  .c-hero--jump.c-hero--stats .c-hero__jump { bottom: 70px; }
+  .c-hero__jump .l-container { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .c-hero__jump .l-container::-webkit-scrollbar { display: none; }
+  .c-hero__jump a { white-space: nowrap; flex: none; }
+}
+
+/* stats panels match the Why Cairns map stats: navy top rule, big navy number, label underneath */
+.c-stats--panel .c-stats__grid { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; gap: 20px; }
+.c-stats--panel .c-stat { border-top: 3px solid var(--e-global-color-primary); padding: 12px 0 0; gap: 4px; }
+.c-stats--panel .c-stat__num { font-size: 32px; font-weight: 800; color: var(--e-global-color-primary); line-height: 1.15; }
+.c-stats--panel .c-stat__label { color: var(--e-global-color-text); font-weight: 600; font-size: 15px; }
+@media (max-width: 767px) { .c-stats--panel .c-stat__num { font-size: 26px; } }
+/* hero stats bars use the same treatment, sitting just below the hero instead of overlapping it */
+.c-hero__stats, .c-hero--full .c-hero__stats { margin-top: 40px; }
+.c-hero__stats .c-stats--bar .c-stats__grid { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; gap: 20px; }
+.c-hero__stats .c-stats--bar .c-stat { background: none; border: 0; border-top: 3px solid var(--e-global-color-primary); border-radius: 0; box-shadow: none; padding: 12px 0 0; gap: 4px; text-align: left; align-items: flex-start; }
+.c-hero__stats .c-stats--bar .c-stat + .c-stat { border-left: 0; }
+.c-hero__stats .c-stats--bar .c-stat__num { font-size: 32px; font-weight: 800; color: var(--e-global-color-primary); line-height: 1.15; }
+.c-hero__stats .c-stats--bar .c-stat__label { color: var(--e-global-color-text); font-weight: 600; font-size: 15px; }
+.c-hero--jump.c-hero--stats .c-hero__content { padding-bottom: 132px; }
+.c-hero--jump.c-hero--stats .c-hero__jump { bottom: 36px; }
+@media (max-width: 767px) {
+  .c-hero__stats, .c-hero--full .c-hero__stats { margin-top: 28px; }
+  .c-hero__stats .c-stats--bar .c-stat__num { font-size: 26px; }
+  .c-hero--jump.c-hero--stats .c-hero__content { padding-bottom: 100px; }
+  .c-hero--jump.c-hero--stats .c-hero__jump { bottom: 24px; }
+}
+.c-stats--panel .c-stat { border-radius: 0; box-shadow: none; background: none; }

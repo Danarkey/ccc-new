@@ -18,7 +18,7 @@ def whats_on():
           '<form class="c-newsletter__form" data-demo style="margin-top:10px"><label class="u-sr" for="wo2-email">Email address</label><input id="wo2-email" type="email" placeholder="Email address">'
           '<button class="c-btn c-btn--primary" type="submit">Sign me up</button></form>')
     return page('whats-on', "What's On", 'whats-on/index.html', 'whats-on', 'CCC_whats_on_concept_v2', group="What's On", nav="What's On listing", elementor='Archive template (Events CPT) + Loop Grid', body=[
-        hero("What's on at<br><em>the Convention Centre.</em>", 'Live shows, family events, NBL, and national and international conferences and exhibitions.', 'event-fireworks', "What's on", [('Get event updates', '#never-miss')]),
+        hero("What's on at<br><em>the Convention Centre.</em>", 'Live shows, family events, NBL, and national and international conferences and exhibitions.', 'arena-concert-crowd', "What's on", [('Get event updates', '#never-miss')]),
         events(EVENTS, [('All', 'all'), ('Live events', 'live'), ('Kids &amp; family', 'family'), ('NBL', 'nbl'), ('Conventions &amp; conferences', 'conferences')],
                cal_html=calendar('March 2027', 0, 31, events=(13, 19, 20, 21), status='4 events in March', prev_days=(28,))),
         alert('Buy tickets only from authorised sellers', "Ticket buttons link to the official seller for each event. To avoid fraud, don't buy from unofficial sites."),

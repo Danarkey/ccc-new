@@ -291,7 +291,7 @@ def vr_tour():
                    [('Walk through before you arrive', 'Move room to room at your own pace, and use full screen or a VR headset for the full effect.'),
                     ('Start planning today', 'Use the tour to shortlist your ideal spaces, then get in touch with our sales team for availability. Prefer a live visit? We&rsquo;ll help arrange it.')],
                    btns=[('Make an enquiry', '@contact/sales-enquiry'), ('Explore rooms and spaces', '@plan/rooms-and-spaces')],
-                   frame_title='360 degree virtual tour of the Cairns Convention Centre', id='tour'),
+                   frame_title='360 degree virtual tour of the Cairns Convention Centre', id='tour', cover='room-pre-function'),
         tiles([('Plenary Rooms', 'plenary-1-theatre', '@plan/rooms/plenary-rooms'), ('Mezzanine Exhibition', 'exhibition-concourse', '#'), ('Arena', 'ph:', '#'), ('Auditorium', 'ph:', '#'),
                ('Trinity Room', 'room-trinity-empty', '@plan/rooms/trinity-rooms'), ('Meeting rooms', 'ph:', '#'), ('City Terrace', 'foyer-event-setup', '#')], 'Jump to a space', active='Trinity Room'),
         docs([dict(title='Floorplans', meta='Level-by-level plans for every space, to go with the tour.')], tint=True),

@@ -842,3 +842,14 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { frame(); ticking = false; }); } }, { passive: true });
   window.addEventListener('resize', frame); frame();
 })();
+
+// 360 tour embed: load the tour only when the visitor presses Start
+(function () {
+  document.querySelectorAll('.c-tour-embed__start').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var frame = b.closest('.c-tour-embed__frame'), f = frame.querySelector('iframe'), cover = frame.querySelector('.c-tour-embed__cover');
+      f.src = f.getAttribute('data-src'); frame.classList.add('is-playing');
+      setTimeout(function () { cover.remove(); f.focus(); }, 500);
+    });
+  });
+})();

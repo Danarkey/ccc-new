@@ -205,7 +205,7 @@ NAV_MENU_LABELS = {
   'plan/event-funding': 'Event Funding Support', 'plan/virtual-tour': 'Virtual Tour', 'plan/planner-resources': 'Event Planner Resources',
   'plan/exhibitor-resources': 'Exhibitor Resources', 'plan/conventions': 'Conventions and Conferences', 'plan/exhibitions': 'Exhibitions',
   'plan/meetings': 'Meetings and Seminars', 'plan/gala-dinners': 'Functions and Gala Dinners', 'plan/concerts': 'Concerts and Entertainment',
-  'plan/christmas-functions': 'Christmas Functions',
+  'plan/christmas-functions': 'Christmas Functions', 'visit/discover-cairns': 'About Cairns',
 }
 NAV_LABELS = {}  # page id -> nav label, filled by build
 MAPS_URL = 'https://www.google.com/maps/search/?api=1&amp;query=Cairns+Convention+Centre'
@@ -831,7 +831,26 @@ def also(label, items):
 # --------------------------------------------------------------------------
 SECTION_NAMES = {'plan': 'Plan', 'visit': 'Visit', 'whats-on': "What's On", 'about': 'About', 'news-media': 'News &amp; Media', 'contact': 'Contact'}
 
+def _hero_jumps(body):
+    """A jump_pills bar straight after a hero moves into the bottom of the hero, styled like the Plan page's on-this-page links."""
+    import re as _re
+    out, i = [], 0
+    while i < len(body):
+        cur = body[i]
+        nxt = body[i + 1] if i + 1 < len(body) else ''
+        if (isinstance(cur, str) and isinstance(nxt, str) and cur.startswith('<section class="c-hero') and '<div class="c-hero__card' in cur
+                and 'data-component="jump-pills"' in nxt):
+            links = ''.join(f'<a href="{h}">{lab}</a>' for h, lab in _re.findall(r'<a class="c-pill[^"]*" href="([^"]*)">(.*?)</a>', nxt))
+            nav_ = f'<nav class="c-hero-layered__jump c-hero__jump" aria-label="On this page"><div class="l-container">{links}</div></nav>'
+            k = cur.index('<div class="c-hero__card'); k = cur.index('>', k) + 1
+            cur = cur[:k] + nav_ + cur[k:]
+            cur = cur.replace('<section class="c-hero', '<section class="c-hero c-hero--jump', 1)
+            out.append(cur); i += 2; continue
+        out.append(cur); i += 1
+    return out
+
 def page(id, title, path, section, mockup, body, crumbs='auto', nav=None, **kw):
+    body = _hero_jumps(body)
     if crumbs == 'auto':
         crumbs = [('Home', 'home')]
         if section in SECTION_NAMES and id != section:
@@ -873,12 +892,18 @@ def vr_viewer(img_, room, rows, caption=None, levels=('L2', 'L1', 'G'), modes=('
 COMPONENTS['tour-embed'] = ('360 tour embed', 'Container: Heading + Text, then an HTML widget (iframe, rounded frame), then 2 columns of Heading + Text + Button',
                              'The venue\'s live 360-degree tour embedded in a rounded frame, with two short planning notes underneath.')
 
-def tour_embed(title, intro, src, notes=(), btns=None, frame_title='Virtual tour', label=None, id='tour'):
+def tour_embed(title, intro, src, notes=(), btns=None, frame_title='Virtual tour', label=None, id='tour',
+               cover=None, cover_title='Step inside the Centre', cover_btn='Start the 360&deg; tour'):
     """src: iframe URL of the 360 tour. notes: [(title, text)] shown in columns under the frame."""
     ns = ''.join(f'<div><h3>{t(a)}</h3><p>{t(b)}</p></div>' for a, b in notes)
     inner = (head(title, intro, label=label)
-             + f'<div class="c-tour-embed__frame"><iframe src="{attr(src)}" title="{attr(frame_title)}" loading="lazy" allowfullscreen '
-               f'allow="xr-spatial-tracking *; accelerometer *; magnetometer *; gyroscope *; fullscreen *"></iframe></div>'
+             + f'<div class="c-tour-embed__frame">'
+               f'<iframe {"data-src" if cover else "src"}="{attr(src)}" title="{attr(frame_title)}" loading="lazy" allowfullscreen '
+               f'allow="xr-spatial-tracking *; accelerometer *; magnetometer *; gyroscope *; fullscreen *"></iframe>'
+               + (f'<div class="c-tour-embed__cover">{img(cover, "")}<div class="c-tour-embed__cover-body"><span class="c-tour-embed__badge">360&deg;</span>'
+                  f'<h3>{t(cover_title)}</h3><button type="button" class="c-btn c-btn--primary c-tour-embed__start">{t(cover_btn)}{A}</button>'
+                  f'<noscript><a class="c-btn c-btn--primary" href="{attr(src)}">Open the tour</a></noscript></div></div>' if cover else '')
+               + '</div>'
              + (f'<div class="c-tour-embed__notes">{ns}' + (f'<div class="c-tour-embed__cta">{buttons(btns, ("primary", "outline"))}</div>' if btns else '') + '</div>' if ns or btns else ''))
     return section('tour-embed', inner, id=id)
 
