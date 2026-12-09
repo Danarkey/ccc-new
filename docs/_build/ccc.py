@@ -1148,7 +1148,7 @@ def compact_map(image, centre, places, cats, legend, title, intro=None, label=No
             '<div class="c-compact-map__photo"></div><div class="c-compact-map__body"><span class="c-compact-map__cat"></span><h3></h3>'
             '<div class="c-compact-map__time"><b></b><span>from Cairns Convention Centre</span></div><p></p></div></div>')
     leg = ''.join(f'<div><b>{t(a)}</b><span>{t(b)}</span></div>' for a, b in legend)
-    inner = (head(title, intro, label=label) + f'<div class="c-compact-map__filters" role="group" aria-label="Filter places">{chips}</div>'
+    inner = (head(title, intro, label=label) +
              f'<div class="c-compact-map__map"><div class="c-compact-map__zoom" data-cx="{cx}" data-cy="{cy}">{img(image, alt, "c-compact-map__img")}{route}{hs}'
              f'<span class="c-compact-map__centre" style="left:{cx}%;top:{cy}%"><i></i></span></div>'
              f'<div class="c-compact-map__hint">Click a place to explore</div>{card}<button type="button" class="c-compact-map__reset">Back to full map</button>{pre}</div>'
