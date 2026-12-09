@@ -793,7 +793,7 @@ def finder(rooms, title='Find your space', intro="Tell us about your event and w
 
 def _panels_row(items):
     return ''.join(f'<a class="c-panel" href="{it["href"]}">{img(it["img"])}<span class="c-panel__label">{t(it["label"])}</span>'
-                 f'<div class="c-panel__body"><h3>{t(it["title"])}</h3><p>{t(it["text"])}</p><span class="c-link-arrow">{t(it.get("cta", "Explore"))}{A}</span></div></a>' for it in items)
+                 f'<div class="c-panel__body"><h3>{t(it["title"])}</h3>{("<p>" + t(it["text"]) + "</p>") if it.get("text") else ""}<span class="c-link-arrow">{t(it.get("cta", "Explore"))}{A}</span></div></a>' for it in items)
 
 def panels(items, title=None, intro=None, after=None, id=None):
     ps = _panels_row(items)

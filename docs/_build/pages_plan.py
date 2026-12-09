@@ -291,13 +291,13 @@ def vr_tour():
     ])
 
 def menus():
-    menu_items = [  # (name, photo, short line, link)  [links: menu PDFs to add]
-        ('Breakfast', 'menu-breakfast-tart', 'Fresh and local to start the day. [Replace with a line from the current menu]', '#'),
-        ('Morning &amp; Afternoon Tea', 'food-opera-cake', 'A proper break between sessions. [Replace with a line from the current menu]', '#'),
-        ('Lunch', 'food-salad', 'Fresh, seasonal and simple. [Replace with a line from the current menu]', '#'),
-        ('Canap&eacute;s', 'menu-canape-tartlets', 'Handheld, shareable and built around local produce. [Replace with a line from the current menu]', '#'),
-        ('Plated Menu', 'menu-barramundi', "Plated dining from the Executive Chef's team, with premium line-caught seafood. [Replace with a line from the current menu]", '#'),
-        ('Beverages', 'menu-pork-belly-wine', 'Beverage packages to suit your event. [Replace with a line from the current menu]', '#'),
+    menu_items = [  # (name, photo, menu PDF)
+        ('Breakfast', 'menu-breakfast-tart', 'https://www.cairnsconvention.com.au/wp-content/uploads/2026/10/2627-CCC-Breakfast.pdf'),
+        ('Morning &amp; Afternoon Tea', 'food-opera-cake', 'https://www.cairnsconvention.com.au/wp-content/uploads/2026/07/2627-CCC-Breaks-1.pdf'),
+        ('Lunch', 'food-salad', 'https://www.cairnsconvention.com.au/wp-content/uploads/2026/07/2627-CCC-Lunch-1.pdf'),
+        ('Canap&eacute;s', 'menu-canape-tartlets', 'https://www.cairnsconvention.com.au/wp-content/uploads/2026/07/2627-CCC-Canapes.pdf'),
+        ('Plated Menu', 'menu-barramundi', 'https://www.cairnsconvention.com.au/wp-content/uploads/2026/07/2627-CCC-Plated.pdf'),
+        ('Beverages', 'menu-pork-belly-wine', 'https://www.cairnsconvention.com.au/wp-content/uploads/2026/07/2627-CCC-Beverage.pdf'),
     ]
     return page('plan/menus', 'Food and beverage', 'plan/menus.html', 'plan', 'CCC_menus_concept_v11', group='Plan', nav='Menus', body=[
         hero_immersive('From the Tablelands<br><em>to your table.</em>', "Simple, fresh and local, cooked by the Centre's own culinary team under Executive Chef David Hart.",
@@ -308,7 +308,7 @@ def menus():
                       ('Tablelands grown', 'Seasonal fruit and vegetables sourced locally, working with Tablelands farmers and suppliers.'),
                       ('Line-caught seafood', 'Premium, line-caught, with suppliers aligned to the Queensland Sustainable Fisheries Strategy.')],
                      ),
-        panels([dict(href=h, img=i, label=n, title=n, text=x, cta='View menu') for n, i, x, h in menu_items],
+        panels([dict(href=h, img=i, label=n, title=n, cta='View menu') for n, i, h in menu_items],
                'Find your menu', 'Hover over a photo to open the menu.', id='our-menus'),
         provenance('Short supply lines, long on flavour',
                    'We work with Tablelands farmers and local suppliers, and choose line-caught seafood from suppliers aligned with the Queensland Sustainable Fisheries Strategy.',
