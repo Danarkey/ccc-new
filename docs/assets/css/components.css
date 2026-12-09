@@ -2087,6 +2087,3 @@ main > .c-hero--full { padding-bottom: 0; }
 .c-hero-immersive h1 em { font-style: normal; color: var(--ccc-aqua); }
 @media (max-width: 1024px) { .c-hero-immersive h1 { font-size: 76px; } }
 @media (max-width: 767px) { .c-hero-immersive h1 { font-size: 52px; } }
-
-/* Hero headings: highlighted line uses the brand blue #00A1DE */
-.c-hero__title em, .c-hero-immersive h1 em, .c-hero-statement h1 em, .c-hero-home__accent, .c-hero-layered__title em { color: #00A1DE; }
