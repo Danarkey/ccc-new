@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "09 Dec 2026 12:08",
+ "built": "09 Dec 2026 12:18",
  "sections": [
   [
    "home",
@@ -6635,7 +6635,7 @@ window.CCC_MANIFEST = {
      ]
     },
     "m": {
-     "h": 17810,
+     "h": 17786,
      "boxes": [
       {
        "cid": 1,
@@ -6677,78 +6677,78 @@ window.CCC_MANIFEST = {
        "cid": 7,
        "c": "compact-map",
        "y": 7407,
-       "h": 827
+       "h": 802
       },
       {
        "cid": 8,
        "c": "parallax-band",
-       "y": 8234,
+       "y": 8209,
        "h": 447
       },
       {
        "cid": 9,
        "c": "cuisine-feature",
-       "y": 8681,
+       "y": 8657,
        "h": 788
       },
       {
        "cid": 10,
        "c": "blue-tile",
-       "y": 9469,
+       "y": 9444,
        "h": 615
       },
       {
        "cid": 11,
        "c": "venue-hero",
-       "y": 10085,
+       "y": 10060,
        "h": 1277
       },
       {
        "cid": 12,
        "c": "impact-cards",
-       "y": 11362,
+       "y": 11337,
        "h": 1518
       },
       {
        "cid": 13,
        "c": "event-support",
-       "y": 12880,
+       "y": 12855,
        "h": 1574
       },
       {
        "cid": 14,
        "c": "planner-support",
-       "y": 14454,
+       "y": 14429,
        "h": 498
       },
       {
        "cid": 15,
        "c": "newsletter",
-       "y": 15005,
+       "y": 14980,
        "h": 225
       },
       {
        "cid": 16,
        "c": "enquiry",
-       "y": 15230,
+       "y": 15205,
        "h": 790
       },
       {
        "cid": 17,
        "c": "ack",
-       "y": 16019,
+       "y": 15995,
        "h": 232
       },
       {
        "cid": 18,
        "c": "partners",
-       "y": 16251,
+       "y": 16226,
        "h": 256
       },
       {
        "cid": 19,
        "c": "footer",
-       "y": 16508,
+       "y": 16483,
        "h": 1303
       }
      ]

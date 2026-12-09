@@ -116,8 +116,8 @@ WHY_PLACES = [  # (name, category, label x %, label y %, place x %, place y %, p
 
 def why_cairns():
     return page('plan/why-cairns', 'Why Cairns', 'plan/why-cairns.html', 'plan', 'CCC_why_cairns_concept_v26', group='Plan', body=[
-        hero_statement('Bring your event somewhere', 'delegates say yes to.', 'A world-class venue between two World Heritage sites, built for up to 2,500 delegates.',
-                       'cairns-esplanade-aerial', None, [('Get a quote', '@contact/sales-enquiry'), ('Download the corporate brochure', '#', 'outline-light')],
+        hero_statement('Bring your event to a destination', 'delegates say yes to.', 'A world-class venue between two World Heritage sites, built for up to 2,500 delegates.',
+                       'cairns-esplanade-aerial', None, [('Enquire', '@contact/sales-enquiry'), ('Download the corporate brochure', '#', 'outline-light')],
                        [('2,500', 'delegate conference capacity'), ('30', 'years of business events'), ('2', 'World Heritage sites'), ('2&times;', "AIPC World's Best Congress Centre")]),
         reasons([
             ('daintree-coast-aerial', 'A globally sought-after destination', 'An extraordinary setting where two UNESCO World Heritage-listed wonders meet: the Great Barrier Reef and the ancient Wet Tropics rainforest.', ''),
@@ -159,16 +159,16 @@ def why_cairns():
             ('North America and Canada', '16 hrs+', 'Connections through Fiji (Nadi).')],
            [('7', 'international cities with direct flights'), ('27', 'domestic destinations with direct flights'), ('7 km', 'from the airport to the CBD'),
             ('3&times;', 'Airport of the Year: 2023, 2024 and 2025 Australian Aviation Awards')],
-           'Cairns is closer than you think.', 'Cairns Airport is just 7 km from the city centre, with direct flights to major domestic and international cities. Choose a filter or drag the globe to explore.', id='closer-than-you-think', footnote='*Times vary depending on the flight path and stopover durations. [Route list and times to confirm.]'),
+           'Cairns is closer than you think.', 'Cairns Airport is just 7 km from the city centre, with direct flights to major domestic and international cities. Choose a filter or drag the globe to explore.', id='closer-than-you-think', footnote='*Times vary depending on the flight path and stopover durations.'),
         compact_map('compact-city-map', (18.8, 73.0), WHY_PLACES, ['All', 'Stay', 'Dine &amp; drink', 'Explore', 'Reef &amp; marina', 'Getting around'],
-        [('~10 min', 'Airport to the city centre'), ('[000]', "hotel rooms within [X] minutes' walk"), ('[0] min', 'walk to the waterfront and dining'), ('[0] min', 'to the Reef Fleet Terminal')],
-        'Everything&rsquo;s a short walk away.', 'Click a place on the map to zoom in and see how far it is from the Centre. [Walking times to be confirmed.]',
+        [('~8 min', 'Airport to the Convention Centre'), ('[000]', "hotel rooms within [X] minutes' walk"), ('[0] min', 'walk to the waterfront and dining'), ('[0] min', 'to the Reef Fleet Terminal')],
+        'Everything&rsquo;s a short walk away.', 'Click a place on the map to zoom in and see how far it is from the Centre.',
         alt='Aerial map of central Cairns showing the Convention Centre, Esplanade, marina, hotels and attractions'),
         parallax_band('Over 8,000 hotel rooms.', 'From waterfront resorts to city hotels, with many a short walk from the Centre.',
                       'hotel-crystalbrook-render', btn_=('Discover accommodation', '@visit/accommodation'), id='accommodation'),
         cuisine_feature('food-tuna-mango', 'Local, tropical cuisine.', ('Discover our menu', '@plan/menus'), ['food-mango-dome', 'food-barramundi'],
                         chef=('chef-david-hart', 'David Hart', 'Executive Chef'), intro='Menus that give guests a taste of Tropical North Queensland.', id='cuisine'),
-        blue_tile('Connect your programme to local industry.', 'Cairns offers the potential for a range of industry connections to tailor your programme and make it relevant to your delegates.',
+        blue_tile('Connect your programme to local expertise.', 'Cairns offers the potential for a range of industry connections to tailor your programme and make it relevant to your delegates.',
                   ('Explore key industries', '@plan/key-industries'), id='key-industries', img_='industry-aviation'),
         venue_hero('A world-class venue.', 'The Cairns Convention Centre is a world-class venue ideal for business events with 300 to 2,500 delegates. Managed by the global venue management company Legends Global, the Centre offers everything you would expect from an international venue, including state-of-the-art facilities and advanced technology, all surrounded by breathtaking views.',
                    'centre-aerial-dusk', id='facilities',
