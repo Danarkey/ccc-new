@@ -1344,7 +1344,7 @@ main > .c-resource-tiles { padding-block: var(--ccc-section-space); }
 .c-experience-bento__also b { color: var(--e-global-color-primary); margin-right: 6px; }
 .c-experience-bento__also span { font-weight: 700; color: var(--e-global-color-primary); font-size: 15px; }
 .c-experience-bento__also span + span::before { content: "·"; margin-right: 10px; color: var(--e-global-color-secondary); }
-.c-experience-bento__also .c-link-arrow { margin-left: auto; }
+.c-experience-bento__also { margin-top: 32px; }
 
 /* Compact city map --------------------------------------------------------- */
 .c-compact-map { padding: var(--ccc-section-space) 0; }

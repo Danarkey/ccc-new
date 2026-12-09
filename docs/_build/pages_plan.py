@@ -130,7 +130,7 @@ def why_cairns():
                           ('wildlife-koala-joey', None, 'Wildlife'), ('bar-cocktails-friends', None, 'Restaurants &amp; Bars'), ('csr-great-reef-census', None, 'Corporate Social Responsibility')],
                          'Give your delegates more to discover.', 'From the Reef to the rainforest, all within easy reach of the Cairns Convention Centre.',
                          None, None,
-                         ('Planning Resources', 'https://businesseventscairns.org.au/planning-resources/')),
+                         ('Explore Planning Resources', 'https://businesseventscairns.org.au/planning-resources/')),
         flight_globe((-16.88, 145.75), [
             dict(name='Brisbane', lat=-27.38, lon=153.12, type='dom', time='2:25 hrs', side='t'),
             dict(name='Sydney', lat=-33.94, lon=151.18, type='dom', time='3:10 hrs'),

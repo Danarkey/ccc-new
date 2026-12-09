@@ -1126,7 +1126,7 @@ def experience_bento(items, title, intro=None, also_label=None, also_items=None,
     also = ''
     if also_items or link_:
         also = (f'<div class="c-experience-bento__also">' + (f'<b>{t(also_label)}</b>' if also_label else '') + ''.join(f'<span>{t(x)}</span>' for x in (also_items or []))
-                + (link(*link_) if link_ else '') + '</div>')
+                + (btn(*link_) if link_ else '') + '</div>')
     return section('experience-bento', head(title, intro, label=label) + f'<div class="c-experience-bento__grid">{tiles}</div>{also}', id=id)
 
 def compact_map(image, centre, places, cats, legend, title, intro=None, label=None, id='compact-city', alt=''):
