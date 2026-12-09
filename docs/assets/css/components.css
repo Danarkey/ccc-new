@@ -1333,6 +1333,8 @@ main > .c-resource-tiles { padding-block: var(--ccc-section-space); }
 .c-experience-bento__tile .c-ph { position: absolute; inset: 0; min-height: 0; padding-bottom: 60px; }
 .c-experience-bento__tile { position: relative; border-radius: 26px; overflow: hidden; color: #fff; transition: transform .35s; }
 .c-experience-bento__tile:hover { transform: translateY(-6px); }
+a.c-experience-bento__tile { display: block; text-decoration: none; }
+a.c-experience-bento__tile:focus-visible { outline: 3px solid var(--e-global-color-secondary); outline-offset: 3px; }
 .c-experience-bento__tile img { position: absolute; inset: -40px 0; width: 100%; height: calc(100% + 80px); object-fit: cover; will-change: transform; }
 .c-experience-bento__tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,31,48,0) 40%, rgba(0,31,48,.85)); }
 .c-experience-bento__tile div { position: absolute; z-index: 2; left: 22px; right: 22px; bottom: 20px; }

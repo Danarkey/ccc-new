@@ -1120,9 +1120,13 @@ def split_reveal(left, right, title, text, stats_, btn_, label=None, id=None):
     return section('split-reveal', halves + card, container=False, id=id)
 
 def experience_bento(items, title, intro=None, also_label=None, also_items=None, link_=None, label=None, id=None):
-    """items: 4 x (img, badge, title). First is the large tile, second the tall one."""
-    tiles = ''.join(f'<div class="c-experience-bento__tile c-experience-bento__tile--{i + 1}">{img(im, "")}<div>{("<span>" + t(b) + "</span>") if b else ""}<h3>{t(a)}</h3></div></div>'
-                    for i, (im, b, a) in enumerate(items))
+    """items: (img, badge, title[, href]). First two are the large tiles; extra items fill rows of three."""
+    def tile(i, it):
+        im, b, a = it[:3]; href = it[3] if len(it) > 3 else None
+        tag, at = ('a', f' href="{attr(href)}"') if href else ('div', '')
+        return (f'<{tag} class="c-experience-bento__tile c-experience-bento__tile--{i + 1}"{at}>{img(im, "")}'
+                f'<div>{("<span>" + t(b) + "</span>") if b else ""}<h3>{t(a)}</h3></div></{tag}>')
+    tiles = ''.join(tile(i, it) for i, it in enumerate(items))
     also = ''
     if also_items or link_:
         also = (f'<div class="c-experience-bento__also">' + (f'<b>{t(also_label)}</b>' if also_label else '') + ''.join(f'<span>{t(x)}</span>' for x in (also_items or []))
