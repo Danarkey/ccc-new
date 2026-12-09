@@ -5,7 +5,7 @@ def crumbs(title, id):
 
 def about_us():
     return page('about', 'About us', 'about/index.html', 'about', 'CCC_about_us_concept_v1', nav='About', group='About', elementor='Page (section parent)', crumbs=[('Home', 'home'), ('About', 'about')], body=[
-        hero('An international, purpose-built venue.', 'Set between the Great Barrier Reef and the Wet Tropics Rainforest, in the heart of Cairns.', 'cairns-esplanade-aerial', 'About us',
+        hero('An international,<br><em>purpose-built venue.</em>', 'Set between the Great Barrier Reef and the Wet Tropics Rainforest, in the heart of Cairns.', 'cairns-esplanade-aerial', 'About us',
              [('Download our brochure', '#'), ('Contact the team', '@contact')]),
         stats([('2,500', 'delegate conferences'), ('7 km', 'from Cairns Airport'), ('EarthCheck', 'certified'), ('Qld Govt', 'owned, managed by Legends Global')], 'panel'),
         prose(['The Cairns Convention Centre is an international purpose-built venue, designed to host conferences of up to 2,500 delegates. It sits between two UNESCO World Heritage Sites: the Great Barrier Reef and the Wet Tropics Rainforest.',
@@ -28,7 +28,7 @@ def about_us():
 
 def clients():
     return page('about/testimonials', 'Testimonials', 'about/testimonials.html', 'about', 'CCC_clients_concept_v1', group='About', nav='Testimonials', crumbs=crumbs('Testimonials', 'about/testimonials'), body=[
-        hero('Trusted by leading organisations.', 'Associations, governments and companies choose Cairns for events that matter.', 'plenary-conference-screens', 'Testimonials',
+        hero('Trusted by<br><em>leading organisations.</em>', 'Associations, governments and companies choose Cairns for events that matter.', 'plenary-conference-screens', 'Testimonials',
              [('Start your enquiry', '@contact/sales-enquiry'), ('Read client stories', '#client-stories')],
              stats_=[('[Number]', 'events hosted each year'), ('[Number]', 'delegates welcomed'), ('[%]', 'repeat clients'), ('2,500', 'largest conference capacity')]),
         logos(['[Client logo]'] * 10, 'Who hosts with us', '[Client logos to add, subject to client approval.]'),
@@ -43,7 +43,7 @@ def clients():
 
 def expansion():
     return page('about/expansion', 'Expansion', 'about/expansion.html', 'about', 'CCC_expansion_concept_v1', group='About', body=[
-        hero('A bigger, better Centre.', 'A major expansion and refurbishment, completed in 2021. [Confirm year]', 'trinity-room', 'Expansion',
+        hero('A bigger,<br><em>better Centre.</em>', 'A major expansion and refurbishment, completed in 2021. [Confirm year]', 'trinity-room', 'Expansion',
              [('Take a virtual tour', '@plan/virtual-tour'), ('Explore rooms and spaces', '@plan/rooms-and-spaces')],
              stats_=[('440', 'seat plenary'), ('500', 'guest Trinity banquet room'), ('30', 'display booths in the Mezzanine'), ('10,500 sqm', 'of new and refurbished space')]),
         cards([dict(img='ph:Photo: porte cochère', title='New porte cochère and lobby', text='A covered, tropically planted porte cochère and an enlarged main entry lobby.'),
@@ -66,7 +66,7 @@ def partners():
               ('Community and conservation', ['Citizens of the Reef', 'Cairns Turtle Rehabilitation Centre', 'Reef Restoration Foundation', 'Reforest']),
               ('Technology and services', ['Eftsure', 'Fans First', '[Partner]', '[Partner]'])]
     return page('about/partners', 'Our partners', 'about/partners.html', 'about', 'CCC_partners_concept_v1', group='About', nav='Partners', crumbs=crumbs('Our partners', 'about/partners'), body=[
-        hero('The organisations we work with.', 'From industry bodies to conservation groups, our partners help us deliver more for events and Cairns.', 'community-snorkel', 'Partners', [('Partner with us', '#partner-with-us')]),
+        hero('The organisations<br><em>we work with.</em>', 'From industry bodies to conservation groups, our partners help us deliver more for events and Cairns.', 'community-snorkel', 'Partners', [('Partner with us', '#partner-with-us')]),
         *[logos(names, g, cols=5) for g, names in groups],
         cta_band('Work with the Centre', 'Interested in partnering with the Cairns Convention Centre? Get in touch.', False, 'Partner with us', [('Contact the team', '@contact')], id='partner-with-us'),
         note('Concept only: partner list is drawn from logos on the current site; logos, groupings and descriptions are to be confirmed.'),
@@ -74,7 +74,7 @@ def partners():
 
 def sustainability():
     return page('about/sustainability', 'Sustainability', 'about/sustainability.html', 'about', 'CCC_sustainability_concept_v1', group='About', body=[
-        hero('Designed for energy efficiency and a lighter footprint.', 'Between the Reef and the Rainforest, we apply strict environmental controls in everything we do.', 'rainforest-fig-tree', 'Sustainability',
+        hero('Designed for energy efficiency<br><em>and a lighter footprint.</em>', 'Between the Reef and the Rainforest, we apply strict environmental controls in everything we do.', 'rainforest-fig-tree', 'Sustainability',
              [('Download the action plan', '#'), ('Local produce map', '@plan/local-produce-map')]),
         stats([('130 m', 'external screen facade'), ('1,200', 'sun blades'), ('~200,000L', 'rainwater tank'), ('50%+', 'native plants in landscaping'), ('190+', 'eco-certified regional businesses')], 'panel'),
         split('EarthCheck Bronze 2026', "Sustainability is built into the Centre's design, water systems, waste management, materials, food sourcing and support for local conservation.",
@@ -96,7 +96,7 @@ def sustainability():
 
 def community():
     return page('about/community', 'Community engagement', 'about/community.html', 'about', 'CCC_community_concept_v1', group='About', body=[
-        hero('Supporting the Reef and the region.', 'Partnerships with reef and wildlife organisations that make a difference in Cairns.', 'community-snorkel', 'Community engagement', [('Our partners', '#our-partners'), ('Add impact to your event', '#add-impact')]),
+        hero('Supporting the Reef<br><em>and the region.</em>', 'Partnerships with reef and wildlife organisations that make a difference in Cairns.', 'community-snorkel', 'Community engagement', [('Our partners', '#our-partners'), ('Add impact to your event', '#add-impact')]),
         stats([('1', "turtle's rehabilitation funded each year"), ('6 of 7', 'marine turtle species found on the Reef'), ('5', 'community and conservation partners')], 'panel'),
         cards([dict(variant='plain', label='Founding partner', title='Citizens of the Reef', text='A collaborative, data-driven movement for Great Barrier Reef conservation.', link=('Visit website', '#')),
                dict(variant='plain', label='Supporter', title='Cairns Turtle Rehabilitation Centre', text='A non-profit rehabilitating sick and injured turtles.', link=('Visit website', '#')),
@@ -117,7 +117,7 @@ def awards():
              ('2015', 'Hall of Fame, Business Tourism', 'Queensland Tourism Awards'), ('2014', "Ranked number 1, World's Best Congress Centres", 'AIPC APEX Awards'),
              ('2013', 'Gold, Business Tourism', 'Queensland Tourism Awards')]
     return page('about/awards', 'Awards and accreditations', 'about/awards.html', 'about', 'CCC_awards_concept_v1', group='About', nav='Awards', crumbs=crumbs('Awards and accreditations', 'about/awards'), body=[
-        hero('Recognised since 1996.', 'Awards for our building design, our service and our people.', 'gala-banquet-lights', 'Awards', [('Read the stories', '@news-media/media-releases')]),
+        hero('Recognised<br><em>since 1996.</em>', 'Awards for our building design, our service and our people.', 'gala-banquet-lights', 'Awards', [('Read the stories', '@news-media/media-releases')]),
         stats([('2004 &amp; 2014', "AIPC APEX World's Best Congress Centre"), ('2025', 'Gold, Business Events Venue, Queensland Tourism Awards'), ('2025', 'Silver, Business Events Venue, Australian Tourism Awards'), ('2026', 'Best Convention Centre Catering, Spice Hot 100')], 'panel'),
         table(['Year', 'Award', 'Awarded by'], [list(y) for y in years], 'Awards by year', left=True),
         logos(['AIPC', 'HD Sunflower', 'QTIC Sustainable', 'ISO 9001', 'ISO 22000'], 'Accreditations'),
@@ -127,7 +127,7 @@ def awards():
 
 def reconciliation():
     return page('about/reconciliation', 'Reconciliation journey', 'about/reconciliation.html', 'about', 'CCC_reconciliation_journey_concept_v2', group='About', body=[
-        hero('Our reconciliation journey.', 'Embedding reconciliation across our operations and the way we welcome guests.', 'first-nations-culture', 'Reconciliation', [('Read our Innovate RAP', '#'), ('Burii', '@about/burii')]),
+        hero('Our reconciliation<br><em>journey.</em>', 'Embedding reconciliation across our operations and the way we welcome guests.', 'first-nations-culture', 'Reconciliation', [('Read our Innovate RAP', '#'), ('Burii', '@about/burii')]),
         jump_pills([('Our RAP', '#our-rap'), ('Partnership', '#focus'), ('Reef Connections', '#reef-connections'), ('Burii', '#burii'), ('First Nations experiences', '#experiences')]),
         stats([('17', 'actions'), ('82', 'deliverables'), ('Innovate', 'Reconciliation Action Plan stage'), ('2026&ndash;2028', 'plan period')], 'panel'),
         prose(['<strong>Reconciliation is part of how we operate, not a standalone initiative.</strong>',
@@ -156,7 +156,7 @@ def reconciliation():
 def careers():
     teams = ['Accounting', 'Audio Visual &amp; IT', 'Business Development', 'Culinary Services', 'Event Services', 'Facilities Management', 'Human Resources', 'IT &amp; Systems', 'Marketing', 'Venue Presentation']
     return page('about/careers', 'Careers', 'about/careers.html', 'about', 'CCC_careers_concept_v1', group='About', body=[
-        hero('Your career starts here.', 'A place with energy, teamwork and room to grow, for people at any career stage.', 'av-control-desk', 'Careers', [('See current roles', '#current-roles'), ('Hear about future roles', '#future-roles')]),
+        hero('Your career<br><em>starts here.</em>', 'A place with energy, teamwork and room to grow, for people at any career stage.', 'av-control-desk', 'Careers', [('See current roles', '#current-roles'), ('Hear about future roles', '#future-roles')]),
         cards([dict(variant='plain', label='Casual &amp; full time', title='Security Coordinators', text='[Short role summary to add.]', link=('View on job board', '#')),
                dict(variant='plain', label='Casual', title='Event Services Supervisor', text='[Short role summary to add.]', link=('View on job board', '#'))],
               2, 'Current roles', 'Applications are made through our job board.', id='current-roles'),
@@ -169,7 +169,7 @@ def careers():
 
 def burii():
     return page('about/burii', 'First Nations and Burii', 'about/burii.html', 'about', 'CCC_burii_concept_v1', group='About', nav='First Nations and Burii', body=[
-        hero('Burii: on the fire.', 'A First Nations-inspired dining experience, shared with respect through story and Country.', 'food-oyster', 'Burii', [('Download the Burii menu', '#'), ('Event enquiry', '@contact/sales-enquiry')]),
+        hero('Burii:<br><em>on the fire.</em>', 'A First Nations-inspired dining experience, shared with respect through story and Country.', 'food-oyster', 'Burii', [('Download the Burii menu', '#'), ('Event enquiry', '@contact/sales-enquiry')]),
         jump_pills([('The story', '#the-story'), ('How it works', '#how-it-works'), ('Partnerships', '#partnerships'), ('Reconciliation', '#reconciliation')]),
         split('Inspired by Country and connection', "Burii means on the fire. The menu was developed with Gimuy Walubara Yidinji Elder Professor Henrietta Marrie AM and the Centre's culinary team, inspired by her memories of gathering around the fire on Country. [Copy to confirm.]",
               'ph:Photo: Burii dish', 'The story', bullets=['Developed with Professor Henrietta Marrie AM', 'Led in the kitchen by our Executive Chef'], tone='flat', id='the-story'),

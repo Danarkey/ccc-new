@@ -2056,3 +2056,7 @@ main > .c-hero--full { padding-bottom: 0; }
   .c-hero-immersive__cue i { animation: none; transform: none; }
   .c-hero-immersive__bg, .c-drift-gallery__row { transform: none !important; }
 }
+/* full-width hero on every inner page: stats bar sits on the page container, photo placeholders fill the banner */
+.c-hero--full .c-hero__stats { width: calc(100% - 2 * var(--ccc-gutter)); max-width: var(--ccc-container); margin: -48px auto 0; }
+.c-hero__card > .c-ph.c-hero__bg { position: absolute; inset: 0; min-height: 0; z-index: -2; }
+@media (max-width: 767px) { .c-hero--full .c-hero__stats { margin-top: -40px; } }

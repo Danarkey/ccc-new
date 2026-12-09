@@ -5,7 +5,7 @@ def contact():
             deflist([('Address', 'Cnr Wharf &amp; Sheridan Street, Cairns QLD 4870'), ('Phone', '(07) 4042 4200'), ('Postal', 'PO Box 8084, Cairns QLD 4870'), ('Email', '[General email to add]'), ('Opening hours', '[Office hours to add]')]) +
             '</div><div class="c-split__media c-map-ph"><span class="c-map-ph__pin" aria-hidden="true"></span><span class="c-map-ph__label">[Placeholder: embedded map with directions link]</span></div></div>')
     return page('contact', 'Contact us', 'contact/index.html', 'contact', 'CCC_contact_concept_v2', nav='Contact', group='Contact', body=[
-        hero('Get in touch.', 'Our team is ready to help with your event, your visit or your enquiry.', 'cairns-esplanade-aerial', 'Contact', [('Sales and event enquiry', '@contact/sales-enquiry'), ('Call (07) 4042 4200', 'tel:+61740424200')]),
+        hero('Get <em>in touch.</em>', 'Our team is ready to help with your event, your visit or your enquiry.', 'cairns-esplanade-aerial', 'Contact', [('Sales and event enquiry', '@contact/sales-enquiry'), ('Call (07) 4042 4200', 'tel:+61740424200')]),
         cards([dict(variant='plain', label='Events', title='Sales and event enquiry', text='Planning a conference, exhibition, function or show? Tell us about your event.', link=('Send an enquiry', '@contact/sales-enquiry')),
                dict(variant='plain', label='General', title='General enquiry', text='Questions about the Centre, visiting or anything else.', link=('Send an enquiry', '#general')),
                dict(variant='plain', label='Media', title='Media enquiries', text='[Media contact to add.]', link=('Contact media team', '@news-media')),
@@ -33,7 +33,7 @@ def sales_enquiry():
     aside = (contact_box('Prefer to talk?', ['Call our sales team<br><strong><a href="tel:+61740424200">+61 7 4042 4200</a></strong>', 'Email<br><strong><a href="mailto:sales@cairnsconvention.com.au">sales@cairnsconvention.com.au</a></strong>', "We'll respond within [X] business days."], navy=True)
              + '<div class="c-contact-box"><h3>While you plan</h3><ul class="c-linklist" style="margin-top:6px">' + ''.join(f'<li><a href="{h}">{l}{A}</a></li>' for l, h in [('Rooms and spaces', '@plan/rooms-and-spaces'), ('Event planner resources', '@plan/planner-resources'), ('Event funding support', '@plan/event-funding')]) + '</ul></div>')
     return page('contact/sales-enquiry', 'Sales and event enquiry', 'contact/sales-enquiry.html', 'contact', 'CCC_sales_enquiry_concept_v1', group='Contact', body=[
-        page_title('Tell us about your event.', 'Our team is ready to help with your enquiry, call +61 7 4042 4200 or complete the form.', 'Sales and event enquiry'),
+        hero('Tell us<br><em>about your event.</em>', 'Our team is ready to help with your enquiry, call +61 7 4042 4200 or complete the form.', 'centre-facade-day', 'Sales and event enquiry'),
         form(f, aside, submit='Send enquiry'),
         note('Concept only: fields follow the current site; privacy text, response time and layout are to be confirmed.'),
     ])

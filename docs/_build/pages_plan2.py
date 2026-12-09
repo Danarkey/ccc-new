@@ -23,7 +23,7 @@ def produce_map():
                  ('[Producer name]', 'Port Douglas', 'Seafood', 80, 60, '[00 km]'), ('[Producer name]', 'Kuranda', 'Native foods', 50, 47, '[00 km]')]
     return page('plan/local-produce-map', 'Local produce map', 'plan/local-produce-map.html', 'plan', 'CCC_produce_map_concept_v2', group='Plan',
                 crumbs=[('Home', 'home'), ('Plan', 'plan'), ('Menus', 'plan/menus'), ('Local produce map', 'plan/local-produce-map')], body=[
-        hero('From the Tablelands to the Coral Sea.', 'Explore the farms, fisheries and makers behind our menus, and see what is in season now.', 'rainforest-river-aerial', 'Food &amp; beverage',
+        hero('From the Tablelands<br><em>to the Coral Sea.</em>', 'Explore the farms, fisheries and makers behind our menus, and see what is in season now.', 'rainforest-river-aerial', 'Food &amp; beverage',
              [('Explore the map', '#the-map'), ('Download the menu', '#')]),
         jump_pills([('The map', '#the-map'), ('In season', '#in-season'), ('On the menu', '#on-the-menu'), ('First Nations ingredients', '#first-nations-ingredients')]),
         stats([('[00]', 'local producers on the map'), ('[00 km]', 'average distance to the Centre'), ('[00%]', 'of menu ingredients from Tropical North Queensland'), ('[00]', 'Supply Nation certified suppliers')], 'panel'),
@@ -45,7 +45,7 @@ def produce_map():
 
 def funding():
     return page('plan/event-funding', 'Event funding support', 'plan/event-funding.html', 'plan', 'CCC_funding_concept_v2', group='Plan', body=[
-        hero('Funding to help bring your event to Cairns.', "Bid support from Business Events Cairns &amp; Great Barrier Reef, plus State and Federal programs. We'll help you find the fit.",
+        hero('Funding to help bring<br><em>your event to Cairns.</em>', "Bid support from Business Events Cairns &amp; Great Barrier Reef, plus State and Federal programs. We'll help you find the fit.",
              'esplanade-sculptures-sunset', 'Event funding support', [('Check your eligibility', '#check'), ('Talk to our team', '@contact')],
              stats_=[('Up to $50K', 'bid support per event'), ('Year-round', 'eligibility, incl. peak season'), ('3 levels', 'local, State and Federal'), ('1 team', 'to guide you')]),
         intro_split("Funding can be the difference when you're bidding for a conference.",
@@ -84,7 +84,7 @@ INDUSTRIES = [
 
 def key_industries():
     return page('plan/key-industries', 'Key industries', 'plan/key-industries.html', 'plan', 'CCC_key_industries_concept_v1', group='Plan', body=[
-        hero('The industries powering Cairns.', 'Tourism, marine, health, education, agriculture and more: a regional hub built for conferences and collaboration.', 'cairns-esplanade-aerial', 'Key industries',
+        hero('The industries<br><em>powering Cairns.</em>', 'Tourism, marine, health, education, agriculture and more: a regional hub built for conferences and collaboration.', 'cairns-esplanade-aerial', 'Key industries',
              [('Explore the industries', '#explore-the-industries')]),
         section('jump-pills', '<div class="c-pills" data-filter="industry-grid">' + ''.join(f'<button class="c-pill" type="button" data-value="{v}" aria-pressed="{"true" if v == "all" else "false"}">{l}</button>' for l, v in
                 [('All industries', 'all'), ('Tourism', 'tourism'), ('Health &amp; science', 'health'), ('Education', 'education'), ('Marine &amp; aviation', 'marine'), ('Agribusiness', 'agri'), ('Renewables', 'renewables')]) + '</div>', label='Filter industries'),
@@ -107,7 +107,7 @@ def key_industry():
     return page('plan/key-industries/life-marine-science', 'Life and marine science', 'plan/key-industries/life-marine-science.html', 'plan', 'CCC_key_industry_template_concept_v2',
                 group='Key industry template', template='Key industries (CPT single)', elementor='Theme Builder > Single (Key industries CPT)',
                 crumbs=[('Home', 'home'), ('Plan', 'plan'), ('Key industries', 'plan/key-industries'), ('Life and marine science', 'plan/key-industries/life-marine-science')], body=[
-        hero('Life and marine science.', 'Home to the Great Barrier Reef, and to researchers solving health challenges in the tropics and beyond.', 'cairns-marina-aerial', 'Key industries',
+        hero('Life and<br><em>marine science.</em>', 'Home to the Great Barrier Reef, and to researchers solving health challenges in the tropics and beyond.', 'cairns-marina-aerial', 'Key industries',
              [('Download the fact sheet', '#'), ('Plan an event', '@plan')]),
         section('jump-pills', '<nav class="c-pills" aria-label="Industries">' + ''.join(f'<a class="c-pill{" is-active" if l == "Life and marine science" else ""}" href="{"@plan/key-industries" if l == "All industries" else "#"}">{l}</a>' for l in
                 ['All industries', 'Aviation', 'Agribusiness', 'Education', 'Life and marine science', 'Tourism', 'Tropical health', 'Renewable energy']) + '</nav>'),
@@ -136,7 +136,7 @@ def res(title, text, im, typ='PDF', action='Download'):
 
 def planner_resources():
     return page('plan/planner-resources', 'Event planner resources', 'plan/planner-resources.html', 'plan', 'CCC_planner_resources_concept_v4', group='Plan', elementor='Page + Loop Grid (Resources CPT)', body=[
-        hero('Everything you need to plan with us.', 'Fact sheets, floor plans, specifications and forms in one place.', 'plenary-conference-screens', 'Event planner resources',
+        hero('Everything you need<br><em>to plan with us.</em>', 'Fact sheets, floor plans, specifications and forms in one place.', 'plenary-conference-screens', 'Event planner resources',
              [('Download the planner pack', '#'), ('Event enquiry', '@contact/sales-enquiry')]),
         jump_pills([('Venue &amp; spaces', '#venue-spaces'), ('Technical &amp; production', '#technical-production'), ('Safety &amp; onsite', '#safety-onsite'), ('Marketing &amp; destination', '#marketing-destination'), ('Sustainability &amp; impact', '#sustainability-impact')]),
         cards([res('Floor plans &amp; capacities', 'Room-by-room floor plans with capacities by layout.', 'centre-3d-model'), res('Venue fact sheet', 'Key facts and figures for your committee at a glance.', 'centre-exterior-dusk'),
@@ -164,7 +164,7 @@ def planner_resources():
 def exhibitor_resources():
     return page('plan/exhibitor-resources', 'Exhibitor resources', 'plan/exhibitor-resources.html', 'plan', 'CCC_exhibitor_resources_concept_v1', group='Plan',
                 crumbs=[('Home', 'home'), ('Plan', 'plan'), ('Exhibitions', 'plan/exhibitions'), ('Exhibitor resources', 'plan/exhibitor-resources')], body=[
-        hero('Ready to exhibit in Cairns?', 'Everything exhibitors need, from bump-in to bump-out.', 'plenary-conference-screens', 'Exhibitor resources', [('Download the exhibitor guide', '#'), ('Contact the team', '@contact')]),
+        hero('Ready to exhibit<br><em>in Cairns?</em>', 'Everything exhibitors need, from bump-in to bump-out.', 'plenary-conference-screens', 'Exhibitor resources', [('Download the exhibitor guide', '#'), ('Contact the team', '@contact')]),
         jump_pills([('Spaces', '#spaces'), ('Show timeline', '#show-timeline'), ('Documents', '#documents'), ('Services', '#services')]),
         stats([('1,470 sqm', 'flat floor in the Arena'), ('1,720 sqm', 'flat floor in the Auditorium'), ('30 booths', 'in the Mezzanine'), ('Drive-in', 'loading dock access')], 'panel', id='spaces'),
         step_cards([('Before', 'Booking, floor plan and stand approvals. [Details to confirm.]'), ('Bump-in', 'Loading dock access and arrival times.'), ('Show days', 'Power, Wi-Fi and on-site support.'), ('Bump-out', 'Pack down and departure.')],
@@ -198,7 +198,7 @@ def event_type(id, mockup, nav, title, intro, label, hero_img, stats_, lede, par
     ])
 
 def conventions():
-    return event_type('plan/conventions', 'CCC_conventions_concept_v3', 'Conventions', 'Host your convention in Cairns.', 'A purpose-built plenary, flexible exhibition space and the tropics right outside the doors.',
+    return event_type('plan/conventions', 'CCC_conventions_concept_v3', 'Conventions', 'Host your convention<br><em>in Cairns.</em>', 'A purpose-built plenary, flexible exhibition space and the tropics right outside the doors.',
         'Conventions', 'plenary-conference-screens', [('[2,500]', 'plenary delegates'), ('[0,000] sqm', 'exhibition space'), ('[00]', 'breakout rooms'), ('10 min', 'from the airport')],
         'Purpose-built for conferences and conventions, the Cairns Convention Centre is an ideal convention venue in one of the most desirable destinations in the world.',
         ["Looking to host a convention that's as memorable as it is seamless? The Cairns Convention Centre combines world-class facilities with an iconic tropical location, making it an ideal destination for national and international conventions of all sizes.",
@@ -219,7 +219,7 @@ def conventions():
         'Delegates step out of the Centre into the Esplanade Lagoon, the reef and the rainforest. A convention in Cairns is one they remember.', 'conventions')
 
 def exhibitions():
-    return event_type('plan/exhibitions', 'CCC_exhibitions_concept_v2', 'Exhibitions', 'Host your exhibition in Cairns.', 'Flexible exhibition space, and a destination that draws visitors from across the region.',
+    return event_type('plan/exhibitions', 'CCC_exhibitions_concept_v2', 'Exhibitions', 'Host your exhibition<br><em>in Cairns.</em>', 'Flexible exhibition space, and a destination that draws visitors from across the region.',
         'Exhibitions', 'exhibition-hall', [('[0,000] sqm', 'exhibition space'), ('[000]', 'stands'), ('[0.0] m', 'clear height'), ('10 min', 'from the airport')],
         '[Lede: one-sentence positioning for exhibitions at the Cairns Convention Centre, in the same voice as the Conventions page.]',
         ['[Paragraph 2: what makes the Centre a strong exhibition venue, e.g. flexible floor space, loading and access, visitor appeal.]',
@@ -253,7 +253,7 @@ def meetings():
                     layout_card('Custom layouts', 'Cocktail', 'Tell us what you need and we will set it up.', ('Talk to our team', '@contact')),
                     layout_card('Breakouts and prep', None, 'Breakout spaces, speaker prep rooms and pre-function areas.', ('Explore spaces', '@plan/rooms-and-spaces'))])
     return page('plan/meetings', 'Meetings and seminars', 'plan/meetings.html', 'plan', 'CCC_meetings_concept_v2', group='Event types', nav='Meetings &amp; seminars', body=[
-        hero('Professional spaces for productive sessions.', 'Adaptable rooms for meetings, seminars, workshops and training.', 'meeting-room-audience', 'Meetings &amp; seminars',
+        hero('Professional spaces<br><em>for productive sessions.</em>', 'Adaptable rooms for meetings, seminars, workshops and training.', 'meeting-room-audience', 'Meetings &amp; seminars',
              [('Request a proposal', '@contact/sales-enquiry'), ('Explore spaces', '@plan/rooms-and-spaces')],
              stats_=[('Any size', 'from boardrooms to large seminars'), ('4+', 'standard layouts, plus custom'), ('In-room', 'AV, Wi-Fi and live streaming'), ('On-site', 'technicians throughout')]),
         jump_pills([('Rooms', '#layouts'), ('Built-in support', '#support'), ('Catering', '#catering')]),
@@ -271,7 +271,7 @@ def meetings():
 
 def gala():
     return page('plan/gala-dinners', 'Functions and gala dinners', 'plan/gala-dinners.html', 'plan', 'CCC_gala_concept_v2', group='Event types', nav='Functions &amp; gala dinners', body=[
-        hero('Exceptional spaces for unforgettable events.', 'Black-tie galas, awards nights, fundraisers and celebrations, with a team behind you.', 'gala-banquet-lights', 'Functions &amp; gala dinners',
+        hero('Exceptional spaces<br><em>for unforgettable events.</em>', 'Black-tie galas, awards nights, fundraisers and celebrations, with a team behind you.', 'gala-banquet-lights', 'Functions &amp; gala dinners',
              [('Event enquiry', '@contact/sales-enquiry'), ('Explore spaces', '#spaces')]),
         jump_pills([('Spaces', '#spaces'), ('Food and drink', '#food-and-drink'), ('Staging and theming', '#staging-and-theming'), ('Christmas', '#christmas')]),
         stats([('470', 'guests in the Trinity Room'), ('990', 'banquet in the Auditorium'), ('1,180', 'cocktail on City Terrace'), ('1,400', 'cocktail in the Auditorium')], 'panel'),
@@ -300,7 +300,7 @@ def christmas():
              + checklist(['Minimum 40 guests', 'Two package styles', 'Tailored menus with local produce', 'We reply within [X] business days']))
     return page('plan/christmas-functions', 'Christmas function packages', 'plan/christmas-functions.html', 'plan', 'CCC_christmas_packages_concept_v2', group='Event types', nav='Christmas functions',
                 crumbs=[('Home', 'home'), ('Plan', 'plan'), ('Functions and gala dinners', 'plan/gala-dinners'), ('Christmas function packages', 'plan/christmas-functions')], body=[
-        hero('Celebrate the season in Cairns.', 'Christmas parties and end-of-year celebrations with local flavours and a team behind you.', 'gala-banquet-lights', 'Christmas functions',
+        hero('Celebrate the season<br><em>in Cairns.</em>', 'Christmas parties and end-of-year celebrations with local flavours and a team behind you.', 'gala-banquet-lights', 'Christmas functions',
              [('Enquire now', '#enquire'), ('See the packages', '#packages')]),
         jump_pills([('Packages', '#packages'), ('Why the Centre', '#why-host-with-us'), ('Enquire', '#enquire'), ('Questions', '#questions')]),
         stats([('40+', 'guests minimum'), ('2', 'package styles'), ('Trinity Room', 'our largest function space'), ('Local', 'seasonal produce on every menu')], 'panel'),
@@ -321,7 +321,7 @@ def christmas():
 
 def concerts():
     return page('plan/concerts', 'Concerts and entertainment', 'plan/concerts.html', 'plan', 'CCC_concerts_concept_v1', group='Event types', nav='Concerts &amp; entertainment', body=[
-        hero('Built for live energy.', 'National tours, major sport and one-night-only performances, in the heart of Cairns.', 'concert-stage', 'Concerts &amp; entertainment',
+        hero('Built for<br><em>live energy.</em>', 'National tours, major sport and one-night-only performances, in the heart of Cairns.', 'concert-stage', 'Concerts &amp; entertainment',
              [('Event enquiry', '@contact/sales-enquiry'), ("See what's on", '@whats-on')]),
         jump_pills([('What we host', '#what-we-host'), ('For promoters', '#for-promoters'), ('Upcoming', '#upcoming')]),
         stats([('5,000', 'seats in the Arena'), ('17 m', 'Arena ceiling height'), ('2,330', 'tiered seats in the Auditorium [confirm]'), ('Undercover', 'parking beneath the venue')], 'panel'),

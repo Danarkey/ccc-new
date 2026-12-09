@@ -288,7 +288,7 @@ def footer():
 # --------------------------------------------------------------------------
 # Heroes
 # --------------------------------------------------------------------------
-def hero(title, intro=None, img_=None, label=None, btns=None, stats_=None, tall=False, alt=None, full=False):
+def hero(title, intro=None, img_=None, label=None, btns=None, stats_=None, tall=False, alt=None, full=True):
     """full: edge-to-edge photo with the copy aligned to the page container."""
     stats_html = ''
     if stats_:

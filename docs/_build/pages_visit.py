@@ -2,7 +2,7 @@ from ccc import *
 
 def visit():
     return page('visit', 'Plan your visit', 'visit/index.html', 'visit', 'CCC_visit_concept_v4', nav='Visit', group='Visit', elementor='Page (section parent)', body=[
-        hero('Plan your visit<br>to the Centre.', 'Everything you need before you arrive: where to stay, what to do, and how to get here and around.', 'esplanade-sunset-reflection', 'Visit',
+        hero('Plan your visit<br><em>to the Centre.</em>', 'Everything you need before you arrive: where to stay, what to do, and how to get here and around.', 'esplanade-sunset-reflection', 'Visit',
              [('Getting here', '@visit/car-park'), ("What's on", '@whats-on')]),
         jump_pills([('Cairns', '@visit/discover-cairns'), ('Accommodation', '@visit/accommodation'), ('Things to do', '@visit/things-to-do'), ('Food &amp; Drink', '@visit/food-and-drink'), ('Accessibility', '@visit/accessibility'), ('Car park', '@visit/car-park')]),
         cards([dict(img='cairns-esplanade-aerial', badge='Destination', title='Discover Cairns', text='A walkable city set between two World Heritage areas, with the Lagoon, markets and gardens close by.', link=('Discover Cairns', '@visit/discover-cairns')),
@@ -29,7 +29,7 @@ def discover():
     form_html = ('<form class="c-newsletter__form" data-demo style="margin-top:18px"><label class="u-sr" for="dc-email">Email address</label><input id="dc-email" type="email" placeholder="Your email address">'
                  '<button class="c-btn c-btn--primary" type="submit">Subscribe</button></form><p style="font-size:12.5px;margin-top:8px;opacity:.8">No spam. Unsubscribe any time.</p>')
     return page('visit/discover-cairns', 'Discover Cairns', 'visit/discover-cairns.html', 'visit', 'CCC_about_cairns_concept_v13', group='Visit', body=[
-        hero('A tropical city between the Reef and the Rainforest.', 'Your guide to where to go, when to come and what to see.', 'cairns-esplanade-aerial', 'About Cairns', tall=True),
+        hero('A tropical city between<br><em>the Reef and the Rainforest.</em>', 'Your guide to where to go, when to come and what to see.', 'cairns-esplanade-aerial', 'About Cairns', tall=True),
         prose(['<span style="font-size:22px;line-height:1.45;color:var(--e-global-color-primary);font-weight:500">Cairns is the gateway to Tropical North Queensland: a relaxed, walkable city on the waterfront, with two World Heritage areas on its doorstep.</span>',
                '[Welcome paragraph: a short, warm introduction to the city, its people and its pace. Draft copy to come from Tourism and Events Queensland / Tropical North Queensland content, with approval.]',
                link("See what's on in Cairns", '@whats-on')], aside=glance),
@@ -63,7 +63,7 @@ def discover():
 
 def accommodation():
     return page('visit/accommodation', 'Accommodation', 'visit/accommodation.html', 'visit', 'CCC_accommodation_concept_v1', group='Visit', body=[
-        hero('Stay close to everything.', 'More than 8,000 hotel rooms in a compact, walkable city, many within 10 minutes of the Centre.', 'cairns-marina-aerial', 'Accommodation',
+        hero('Stay close<br><em>to everything.</em>', 'More than 8,000 hotel rooms in a compact, walkable city, many within 10 minutes of the Centre.', 'cairns-marina-aerial', 'Accommodation',
              [('Find delegate accommodation', '#booking-for-groups'), ('Things to do', '@visit/things-to-do')]),
         jump_pills([('A compact city', '#a-compact-city'), ('Where to stay', '#where-to-stay'), ('Booking for groups', '#booking-for-groups'), ('FAQs', '#faqs')]),
         stats([('8,000+', 'hotel rooms, luxury to budget'), ('Under 10 min', 'walk to many hotels'), ('5 min', 'to the Reef Fleet Terminal'), ('1 city', 'walkable and compact')], 'panel'),
@@ -82,7 +82,7 @@ def accommodation():
 
 def things_to_do():
     return page('visit/things-to-do', 'Things to do', 'visit/things-to-do.html', 'visit', 'CCC_things_to_do_concept_v2', group='Visit', body=[
-        hero('Top things to do in Cairns for delegates.', 'Combine work and leisure, from relaxing to thrilling, with the Reef and rainforest on your doorstep.', 'reef-turtle', 'Things to do',
+        hero('Top things to do in Cairns<br><em>for delegates.</em>', 'Combine work and leisure, from relaxing to thrilling, with the Reef and rainforest on your doorstep.', 'reef-turtle', 'Things to do',
              [('Explore experiences', '#experience-cairns'), ('Delegate activity guide', '#more-ideas')]),
         section('jump-pills', '<div class="c-pills" data-filter="todo-grid">' + ''.join(f'<button class="c-pill" type="button" data-value="{v}" aria-pressed="{"true" if v == "all" else "false"}">{l}</button>' for l, v in
                 [('All', 'all'), ('Indigenous culture', 'culture'), ('Adventure', 'adventure'), ('Wildlife', 'wildlife'), ('Food and wine', 'food'), ('Art', 'art')]) + '</div>', label='Filter experiences'),
@@ -101,7 +101,7 @@ def things_to_do():
 
 def food_drink():
     return page('visit/food-and-drink', 'Food and drink', 'visit/food-and-drink.html', 'visit', 'CCC_food_drink_concept_v1', group='Visit', nav='Food &amp; Drink', body=[
-        hero('Eat and drink in Cairns.', 'From waterfront dining to tropical fruit markets, Cairns is built for long lunches and late dinners.', 'drinks-cocktails', 'Food &amp; Drink',
+        hero('Eat and drink<br><em>in Cairns.</em>', 'From waterfront dining to tropical fruit markets, Cairns is built for long lunches and late dinners.', 'drinks-cocktails', 'Food &amp; Drink',
              [('Where to eat', '#where-to-eat-and-drink'), ('Dining at the Centre', '#dining-at-the-centre')]),
         jump_pills([('Waterfront dining', '#where-to-eat-and-drink'), ('Markets &amp; local produce', '#where-to-eat-and-drink'), ('Bars &amp; rooftops', '#where-to-eat-and-drink'), ('Breakfast &amp; coffee', '#where-to-eat-and-drink')], active=None),
         cards([dict(variant='side', img='ph:', title='Waterfront dining', text='Fresh seafood and sunset views along the Esplanade and the marina.', link=('Explore', '#')),
@@ -130,7 +130,7 @@ def accessibility():
            ('Auslan &amp; captions', 'Auslan and captioning', '[To confirm: how organisers can arrange interpreters and live captioning.]'),
            ('Quiet', 'Quiet and calm space', '[To confirm: a dedicated quiet space. See sensory information below.]')]
     return page('visit/accessibility', 'Accessibility', 'visit/accessibility.html', 'visit', 'CCC_accessibility_concept_v1', group='Visit', body=[
-        hero('Welcoming and accessible to all.', 'Plan your visit with details on getting in, getting around and the support available at the Centre.', 'delegates-esplanade', 'Accessibility',
+        hero('Welcoming and<br><em>accessible to all.</em>', 'Plan your visit with details on getting in, getting around and the support available at the Centre.', 'delegates-esplanade', 'Accessibility',
              [('Download the accessibility guide', '#guide'), ('Contact the team', '@contact')]),
         jump_pills([('Getting around', '#arriving'), ('Support &amp; facilities', '#support-and-facilities'), ('Sensory &amp; quiet spaces', '#sensory'), ('Events', '#for-event-organisers'), ('FAQs', '#faqs')]),
         section('split', head('Arriving at the Centre', 'Drop-off zones, entries and parking.', id='arriving') + '<div class="c-split__card" style="box-shadow:none;background:none;gap:28px;overflow:visible">'
@@ -165,7 +165,7 @@ def accessibility():
 
 def car_park():
     return page('visit/car-park', 'Car park', 'visit/car-park.html', 'visit', 'CCC_car_park_concept_v1', group='Visit', body=[
-        hero('Easy, undercover parking.', 'Park beneath the Centre and pay by app, with rates, hours and monthly options all in one place.', 'car-park-driver', 'Car park',
+        hero('Easy,<br><em>undercover parking.</em>', 'Park beneath the Centre and pay by app, with rates, hours and monthly options all in one place.', 'car-park-driver', 'Car park',
              [('Pay with EasyPark', '#easypark'), ('Monthly parking', '#monthly-parking')]),
         jump_pills([('Rates', '#rates-and-hours'), ('EasyPark', '#easypark'), ('EV charging', '#ev-charging'), ('Monthly parking', '#monthly-parking'), ('Events', '#events'), ('Nearby parking', '#nearby'), ('FAQs', '#faqs')]),
         stats([('219', 'undercover bays [confirm: other pages say 239]'), ('$5', 'first 4 hours, including GST'), ('$10', 'daily rate, including GST'), ('2', 'EV charging stations')], 'panel'),

@@ -178,7 +178,7 @@ def why_cairns():
                    ('Reef restoration', 'Help restore the Great Barrier Reef, contributing to coral recovery, reef monitoring and science-led conservation.'),
                    ('Ecosystem regeneration', 'Connect your delegates to nature and leave a lasting legacy through Business Events Cairns&rsquo; program, in partnership with Reforest.')], btns=[('Community engagement', '@about/community')], id='give-back', light=True),
         event_support('We&rsquo;re with you all the way.',
-                      'From your first enquiry to your closing session, the Cairns Convention Centre is here to support your event, with a range of support opportunities to help you attract delegates, fund your event and plan with confidence.',
+                      'From your first enquiry to your closing session, the Cairns Convention Centre is here to support your event, with a range of opportunities to help you attract delegates, fund your event and plan with confidence.',
                       [],
                       ('koala-joey', 'Watch an example of our destination video', '#'),
                       [('funding', 'Event funding support', 'Cairns Convention Centre', 'State and federal funding programs may be available for your event. See how the Centre can help bring it to Cairns.', ('Explore funding', '@plan/event-funding')),
@@ -276,7 +276,7 @@ PLENARY = dict(id='plan/rooms/plenary-rooms', path='plan/rooms/plenary-rooms.htm
 def vr_tour():
     return page('plan/virtual-tour', 'Virtual tour', 'plan/virtual-tour.html', 'plan', 'CCC_vr_tour_concept_v5', group='Plan', nav='Virtual tour',
                 crumbs=[('Home', 'home'), ('Plan', 'plan'), ('Rooms and spaces', 'plan/rooms-and-spaces'), ('Virtual tour', 'plan/virtual-tour')], body=[
-        page_title('Step inside the Centre', 'Walk through our spaces in 360°. Jump to a room, check its capacities and share it with your team.', 'Virtual tour'),
+        hero('Step inside<br><em>the Centre</em>', 'Walk through our spaces in 360°. Jump to a room, check its capacities and share it with your team.', 'trinity-room', 'Virtual tour'),
         vr_viewer('trinity-lounge', 'Trinity Room', [('Banquet', '[000]'), ('Area', '[000] sqm'), ('Pre-function space', 'Yes')],
                   '[Placeholder for the existing VR tool. Hotspot tags pull capacity data from the space database.]'),
         tiles([('Plenary Rooms', 'plenary-1-theatre', '@plan/rooms/plenary-rooms'), ('Mezzanine Exhibition', 'exhibition-concourse', '#'), ('Arena', 'ph:', '#'), ('Auditorium', 'ph:', '#'),
@@ -342,7 +342,7 @@ def menus():
 
 def av():
     return page('plan/audio-visual', 'Audio visual, technology and IT', 'plan/audio-visual.html', 'plan', 'CCC_av_concept_v3', group='Plan', nav='Audio visual', body=[
-        hero('AV built into every room.', 'An in-house AV and ICT team, integrated technology and support for hybrid and live-streamed events.', 'plenary-conference-screens',
+        hero('AV built into<br><em>every room.</em>', 'An in-house AV and ICT team, integrated technology and support for hybrid and live-streamed events.', 'plenary-conference-screens',
              'Audio visual, technology &amp; IT', [('Talk to our AV team', '@contact'), ('Download spec sheet', '#')],
              stats_=[('15 m', 'screen, three-projector blend'), ('4K', 'PTZ and webcast cameras'), ('3&times;', 'redundant internet'), ('In-house', 'AV and ICT team')]),
         intro_split('State-of-the-art AV, integrated across every room.', ["The Centre's AV integration spans all rooms and spaces, giving planners the flexibility to meet even the most demanding requirements.",

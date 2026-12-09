@@ -12,7 +12,7 @@ MEDIA_TIP = lambda: tip_band('Media enquiries', '[Media contact name, email and 
 
 def news():
     return page('news-media', 'News and media', 'news-media/index.html', 'news-media', 'CCC_news_media_concept_v2', nav='News &amp; Media overview', group='News &amp; Media', elementor='Page (section parent) + Loop Grid (Posts)', body=[
-        hero('Stories from the Centre.', 'Media releases, event highlights and behind-the-scenes insights from the Cairns Convention Centre.', 'conference-panel', 'News &amp; Media', [('Media releases', '@news-media/media-releases'), ('Subscribe', '@news-media/newsletters')]),
+        hero('Stories<br><em>from the Centre.</em>', 'Media releases, event highlights and behind-the-scenes insights from the Cairns Convention Centre.', 'conference-panel', 'News &amp; Media', [('Media releases', '@news-media/media-releases'), ('Subscribe', '@news-media/newsletters')]),
         section('jump-pills', '<div class="c-pills" data-filter="news-grid">' + ''.join(f'<button class="c-pill" type="button" data-value="{v}" aria-pressed="{"true" if v == "all" else "false"}">{l}</button>' for l, v in
                 [('Latest', 'all'), ('Media releases', 'releases'), ('Case studies', 'cases'), ('Featured blogs', 'blogs')]) + '</div>'
                 + '<div class="c-pills" style="margin-top:10px"><a class="c-pill" href="@news-media/newsletters">Newsletters</a><a class="c-pill" href="@news-media/media-library">Media library</a></div>', label='Filter stories'),
@@ -29,7 +29,7 @@ def releases():
              dict(img='ph:', badge='Media release', meta='[Date]', title='Cairns Convention Centre to host RotorTech 2028', text='[Summary to add.]', link=('Read more', '#'), cats='y2025'),
              dict(img='ph:', badge='Media release', meta='[Date]', title='Rural Medicine Australia is coming to Cairns in 2027', text='Hundreds of rural and remote doctors will gather in Cairns.', link=('Read more', '#'), cats='y2025')]
     return page('news-media/media-releases', 'Media releases', 'news-media/media-releases.html', 'news-media', 'CCC_media_releases_concept_v1', group='News &amp; Media', elementor='Archive template (Posts, Media release category)', body=[
-        page_title('Official announcements', 'The latest news from the Cairns Convention Centre.', 'Media releases'),
+        hero('Official<br><em>announcements</em>', 'The latest news from the Cairns Convention Centre.', 'conference-panel', 'Media releases'),
         section('jump-pills', '<div class="c-pills" data-filter="release-grid">' + ''.join(f'<button class="c-pill" type="button" data-value="{v}" aria-pressed="{"true" if v == "all" else "false"}">{l}</button>' for l, v in
                 [('All years', 'all'), ('2026', 'y2026'), ('2025', 'y2025'), ('2024', 'y2024')]) + '</div>', label='Filter by year'),
         cards(items, 3, 'Media releases', grid_id='release-grid', after='<div style="text-align:center;margin-top:28px">' + btn('Load more releases', '#', 'outline', arrow=False, size='lg') + '</div>'),
@@ -43,7 +43,7 @@ CASES = [dict(img='ph:', badge='Case study', meta='6 May 2026', title='20th Inte
 
 def case_studies():
     return page('news-media/case-studies', 'Case studies', 'news-media/case-studies.html', 'news-media', 'CCC_case_studies_concept_v1', group='News &amp; Media', elementor='Archive template (Case studies CPT)', body=[
-        page_title('Events that came to life in Cairns.', 'Real stories, delegate numbers and results from events hosted at the Centre.', 'Case studies', [('Start an enquiry', '@contact/sales-enquiry')]),
+        hero('Events that came<br><em>to life in Cairns.</em>', 'Real stories, delegate numbers and results from events hosted at the Centre.', 'meeting-room-audience', 'Case studies', [('Start an enquiry', '@contact/sales-enquiry')]),
         section('jump-pills', '<div class="c-pills" data-filter="case-grid">' + ''.join(f'<button class="c-pill" type="button" data-value="{v}" aria-pressed="{"true" if v == "all" else "false"}">{l}</button>' for l, v in
                 [('All', 'all'), ('Health and science', 'health'), ('Aviation', 'aviation'), ('Government', 'government'), ('Association', 'association'), ('Corporate', 'corporate')]) + '</div>', label='Filter case studies'),
         cards(CASES, 3, 'Case studies', grid_id='case-grid'),
@@ -72,7 +72,7 @@ def blogs():
              dict(img='ph:', badge='Featured blog', meta='23 Jun 2026', title='Breakthrough skin cancer detection technology showcased at BioEM 2026', text='Research on show at a Cairns conference.', link=('Read more', '#')),
              dict(img='rainforest-fig-tree', badge='Featured blog', meta='8 Dec 2025', title='Cairns as a living laboratory', text="How Cairns' setting shapes research and events.", link=('Read more', '#'))]
     return page('news-media/featured-blogs', 'Featured blogs', 'news-media/featured-blogs.html', 'news-media', 'CCC_featured_blogs_concept_v2', group='News &amp; Media', elementor='Archive template (Posts, Blog category)', body=[
-        page_title('Longer stories from the Centre.', 'Facilities, research and regional topics.', 'Featured blogs'),
+        hero('Longer stories<br><em>from the Centre.</em>', 'Facilities, research and regional topics.', 'cairns-marina-aerial', 'Featured blogs'),
         cta_band('Inside the Changing Places facility', 'Why accessible facilities matter for delegates and guests. [Excerpt to confirm.]', 'ph:Photo', 'Featured blog', [('Read more', '#')],
                  extra_html='<p style="font-size:13.5px;opacity:.85">19 August 2026</p>'),
         cards(items, 3, 'All blogs'),
@@ -89,7 +89,7 @@ def newsletters():
                 f'<button class="c-btn c-btn--primary" type="submit">Sign me up{A}</button></form>')
     grid = '<div class="l-grid l-grid--2">' + nl_card('General', "What's On updates", 'New shows, on-sale dates and family events at the Centre.', f1, 2) + nl_card('Business', 'Business event updates', 'Conferences, exhibitions and news for planners and industry.', f2, 2) + '</div>'
     return page('news-media/newsletters', 'Newsletters', 'news-media/newsletters.html', 'news-media', 'CCC_newsletters_concept_v1', group='News &amp; Media', body=[
-        hero('Stay in the loop.', 'Choose the updates you want and we will send them straight to your inbox.', 'plenary-conference-screens', 'Newsletters', [('Choose your newsletter', '#choose')]),
+        hero('Stay<br><em>in the loop.</em>', 'Choose the updates you want and we will send them straight to your inbox.', 'plenary-conference-screens', 'Newsletters', [('Choose your newsletter', '#choose')]),
         section('form', head('Choose your newsletter', id='choose') + grid),
         note("Concept only: form fields match the current site's two newsletter forms."),
     ])
@@ -98,7 +98,7 @@ def media_library():
     assets = [('Cairns aerial', 'cairns-esplanade-aerial', 'photos'), ('Cairns marina', 'cairns-marina-aerial', 'photos'), ('Rainforest river', 'rainforest-river-aerial', 'photos'), ('Plenary', 'plenary-conference-screens', 'photos'),
               ('Trinity Room', 'trinity-room', 'photos'), ('Gala performance', 'show-dancers', 'photos'), ('Live event', 'concert-stage', 'videos'), ('Centre exterior', 'centre-exterior-dusk', 'photos')]
     return page('news-media/media-library', 'Media library', 'news-media/media-library.html', 'news-media', 'CCC_media_library_concept_v1', group='News &amp; Media', body=[
-        page_title('Images, logos and assets.', 'Download approved assets for media and event partners.', 'Media library'),
+        hero('Images, logos<br><em>and assets.</em>', 'Download approved assets for media and event partners.', 'centre-exterior-dusk', 'Media library'),
         section('jump-pills', '<div class="c-pills" data-filter="asset-grid">' + ''.join(f'<button class="c-pill" type="button" data-value="{v}" aria-pressed="{"true" if v == "all" else "false"}">{l}</button>' for l, v in
                 [('All', 'all'), ('Photos', 'photos'), ('Videos', 'videos'), ('Logos and brand', 'logos'), ('Floor plans', 'plans'), ('Fact sheets', 'facts')]) + '</div>', label='Filter assets'),
         cards([dict(img=im, title=n, text='[Credit and size to add]', link=('Download', '#', 'down'), cats=c) for n, im, c in assets], 4, 'Assets', grid_id='asset-grid', keep2=True,

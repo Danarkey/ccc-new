@@ -8,7 +8,7 @@ def not_found_page():
            dict(variant='plain', label='Contact', title='Contact us', text='Talk to our team.', link=('Contact', '@contact'))]
     search = section('not-found', '<form class="c-search c-search--lg" role="search" data-demo>' + icon('search') + '<label class="u-sr" for="nf-q">Search the site</label><input id="nf-q" type="search" placeholder="Search for events, rooms, menus..."><button class="c-btn c-btn--dark c-btn--sm" type="submit">Search</button></form>')
     return page('404', 'Page not found', '404.html', 'utility', 'CCC_404_concept_v1', nav='404', group='Utility', elementor='Theme Builder > 404', crumbs=[('Home', 'home'), ('Page not found', '404')], body=[
-        hero("We can't find that page.", 'It may have moved. Try searching, or head to one of these popular pages.', 'esplanade-sculptures-sunset', '404'),
+        hero("We can't find<br><em>that page.</em>", 'It may have moved. Try searching, or head to one of these popular pages.', 'esplanade-sculptures-sunset', '404'),
         search,
         cards(pop, 4, 'Popular pages'),
         note('Concept only: 404 template. Search results, privacy policy and terms pages would use the standard page layout.'),
@@ -57,8 +57,8 @@ def style_guide():
         sg('header', nx(), '', 'Shown at the top of this page.'),
         sg('breadcrumb', nx(), breadcrumb([('Home', 'home'), ('Plan', 'plan'), ('Why Cairns', 'plan/why-cairns')])),
         sg('hero-home', nx(), hero_home('Cairns Convention Centre', 'Where exceptional comes naturally.', 'centre-exterior-dusk', [('Explore the venue', '#'), ('Plan your event', '#', 'outline-light', True)])),
-        sg('hero', nx(), hero('Exceptional events<br>begin in Cairns.', 'Smooth, flexible event planning with a team behind you.', 'plenary-conference-screens', 'Plan', [('Start your enquiry', '#'), ('Explore spaces', '#')])
-           + hero('Bring your event somewhere delegates say yes to.', 'Variant with the stats bar.', 'cairns-esplanade-aerial', 'Why Cairns', [('Get a quote', '#', 'light')], stats_=[('2,500', 'delegates'), ('30', 'years'), ('2', 'World Heritage sites'), ('2&times;', "World's Best")])),
+        sg('hero', nx(), hero('Exceptional events<br>begin in Cairns.', 'Smooth, flexible event planning with a team behind you.', 'plenary-conference-screens', 'Plan', [('Start your enquiry', '#'), ('Explore spaces', '#')], full=False)
+           + hero('Bring your event somewhere delegates say yes to.', 'Variant with the stats bar.', 'cairns-esplanade-aerial', 'Why Cairns', [('Get a quote', '#', 'light')], full=False, stats_=[('2,500', 'delegates'), ('30', 'years'), ('2', 'World Heritage sites'), ('2&times;', "World's Best")])),
         sg('page-title', nx(), page_title('Step inside the Centre', 'For pages that open with a tool or a listing.', 'Virtual tour', h1=False)),
         sg('jump-pills', nx(), jump_pills(['Event types', 'The venue', 'Tailor your event', 'Resources'])),
         sg('section-head', nx(), section_head('Section heading', 'H2 with a one-line intro and an optional link.', ('View all', '#'))),
