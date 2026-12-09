@@ -2087,3 +2087,12 @@ main > .c-hero--full { padding-bottom: 0; }
 .c-hero-immersive h1 em { font-style: normal; color: var(--ccc-aqua); }
 @media (max-width: 1024px) { .c-hero-immersive h1 { font-size: 76px; } }
 @media (max-width: 767px) { .c-hero-immersive h1 { font-size: 52px; } }
+
+/* building tour: clickable room shapes traced from the venue's own map */
+.c-building-tour__areas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+.c-building-tour__area { fill: rgba(124, 58, 237, .42); stroke: rgba(255, 255, 255, .7); stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .3s; }
+.c-building-tour__area:hover { fill: rgba(124, 58, 237, .62); }
+.c-building-tour__area.is-active { fill: rgba(252, 76, 2, .5); stroke: #fff; stroke-width: 2; }
+.c-building-tour__model:has(.c-building-tour__areas) { left: -4%; top: 10%; width: 96%; }
+.c-building-tour__model:has(.c-building-tour__areas) img { mix-blend-mode: normal; }
+@media (max-width: 900px) { .c-building-tour__model:has(.c-building-tour__areas) { left: -2%; top: -10px; width: 104%; } }

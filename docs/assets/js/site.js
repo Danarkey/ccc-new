@@ -717,12 +717,13 @@
   // Building tour
   var tours = $$('.c-building-tour').map(function (sec) {
     var items = $$('.c-building-tour__item', sec), pins = $$('.c-building-tour__pin', sec), model = sec.querySelector('.c-building-tour__model'),
-        card = sec.querySelector('.c-building-tour__card'), pre = $$('.c-building-tour__pre img', sec), cur = -1, manual = 0;
+        card = sec.querySelector('.c-building-tour__card'), pre = $$('.c-building-tour__pre img', sec), shapes = $$('.c-building-tour__area', sec), cur = -1, manual = 0;
     function set(i, user) {
       if (user) manual = Date.now() + 1200;
       if (i === cur) return; cur = i; card.classList.remove('is-min');
       items.forEach(function (x, k) { x.classList.toggle('is-active', k === i); x.setAttribute('aria-pressed', k === i); });
       pins.forEach(function (p, k) { p.classList.toggle('is-active', k === i); });
+      shapes.forEach(function (p) { p.classList.toggle('is-active', +p.getAttribute('data-i') === i); });
       model.style.transformOrigin = pins[i].style.left + ' ' + pins[i].style.top; model.classList.add('is-zoomed');
       var it = items[i];
       function fill() {
@@ -739,6 +740,7 @@
     items.forEach(function (x, i) { x.addEventListener('click', function () { set(i, true); if (mob.matches) sec.querySelector('.c-building-tour__stage').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }); });
     // clicking the active pin again minimises the card; clicking it once more brings it back
     pins.forEach(function (p, i) { p.addEventListener('click', function () { if (i === cur) { manual = Date.now() + 1200; card.classList.toggle('is-min'); } else set(i, true); }); });
+    shapes.forEach(function (p) { p.addEventListener('click', function () { var i = +p.getAttribute('data-i'); if (i === cur) { manual = Date.now() + 1200; card.classList.toggle('is-min'); } else set(i, true); }); });
     set(0);
     return function () {
       if (mob.matches || Date.now() < manual) return;

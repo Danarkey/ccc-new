@@ -1420,18 +1420,31 @@ COMPONENTS.update({
 })
 
 def building_tour(spaces, model, title, intro=None, label=None, id='explore-the-building', hint='Scroll or tap a space'):
-    """spaces: dict(name, img, x, y, cap, rows=[(layout, value)], text, href). x/y: pin position in % of the model image."""
+    """spaces: dict(name, img, cap, rows=[(layout, value)], text, href) plus either x/y (pin position, % of the model image)
+    or areas: [[(x, y), ...], ...] clickable shapes in % of the model image; the pin then sits in the middle of the largest shape."""
+    def _centroid(p):
+        a = cx = cy = 0
+        for k in range(len(p)):
+            (x1, y1), (x2, y2) = p[k], p[(k + 1) % len(p)]; c = x1 * y2 - x2 * y1; a += c; cx += (x1 + x2) * c; cy += (y1 + y2) * c
+        return abs(a / 2), cx / (3 * a), cy / (3 * a)
+    for s in spaces:
+        if s.get('areas') and 'x' not in s:
+            _, x, y = max(_centroid(p) for p in s['areas'])
+            s['x'], s['y'] = round(x, 1), round(y, 1)
     items = ''.join(f'<button type="button" class="c-building-tour__item{" is-active" if i == 0 else ""}" data-i="{i}" data-cap="{attr(t(s["cap"]))}" '
                     f'data-text="{attr(s["text"])}" data-href="{attr(s.get("href", "#"))}" data-rows="{attr(_json.dumps([[k, t(v)] for k, v in s["rows"]]))}">'
                     f'<span class="c-building-tour__num">{i + 1:02d}</span><span><b>{t(s["name"])}</b><small>{t(s["cap"])}</small></span></button>' for i, s in enumerate(spaces))
     pins = ''.join(f'<span class="c-building-tour__pin{" is-active" if i == 0 else ""}" data-i="{i}" style="left:{s["x"]}%;top:{s["y"]}%"><i>{t(s["name"])}</i></span>' for i, s in enumerate(spaces))
+    shapes = ''.join(f'<polygon class="c-building-tour__area{" is-active" if i == 0 else ""}" data-i="{i}" points="{" ".join(f"{x},{y}" for x, y in p)}"><title>{t(s["name"])}</title></polygon>'
+                     for i, s in enumerate(spaces) for p in s.get('areas', []))
+    areas = f'<svg class="c-building-tour__areas" viewBox="0 0 100 100" preserveAspectRatio="none">{shapes}</svg>' if shapes else ''
     pre = '<div class="c-building-tour__pre" hidden>' + ''.join(img(s['img'], '') for s in spaces) + '</div>'
     s0 = spaces[0]
     card = (f'<div class="c-building-tour__card">{img(s0["img"], "")}<div class="c-building-tour__card-body"><b class="c-building-tour__cap">{t(s0["cap"])}</b>'
             f'<h3>{t(s0["name"])}</h3><p>{t(s0["text"])}</p><div class="c-building-tour__caps">'
             + ''.join(f'<div><strong>{t(v)}</strong><span>{t(k)}</span></div>' for k, v in s0['rows']) +
             f'</div>{link("View space", s0.get("href", "#"))}</div></div>')
-    stage = (f'<div class="c-building-tour__stage"><div class="c-building-tour__model">{img(model, "3D model of Cairns Convention Centre")}{pins}</div>'
+    stage = (f'<div class="c-building-tour__stage"><div class="c-building-tour__model">{img(model, "3D model of Cairns Convention Centre")}{areas}{pins}</div>'
              f'{card}{pre}<span class="c-building-tour__hint">{t(hint)}</span></div>')
     inner = head(title, intro, label=label) + f'<div class="c-building-tour__grid"><div class="c-building-tour__list">{items}</div>{stage}</div>'
     return section('building-tour', inner, id=id)
