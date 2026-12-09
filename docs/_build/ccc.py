@@ -977,7 +977,7 @@ def hero_layered(title, accent, intro, img_, floaties, label, btns, jumps):
     """title + accent: H1 lines (accent shows in aqua). floaties: 3 photo names. jumps: [(label, '#anchor')]."""
     fl = ''.join(f'<div class="c-hero-layered__float c-hero-layered__float--{i + 1}" data-speed="{s}">{img(n, "")}</div>'
                  for i, (n, s) in enumerate(zip(floaties, (0.35, 0.6, 0.85))))
-    pills = ''.join(f'<a href="{attr(h)}"><b>{i + 1:02d}</b>{t(l)}</a>' for i, (l, h) in enumerate(jumps))
+    pills = ''.join(f'<a href="{attr(h)}">{t(l)}</a>' for l, h in jumps)
     inner = (f'{img(img_, None, "c-hero-layered__bg", eager=True)}<div class="c-hero-layered__shade"></div>{fl}'
              f'<div class="l-container c-hero-layered__copy">{pill_label(label)}'
              f'<h1 class="c-hero-layered__title">{t(title)}<br><em>{t(accent)}</em></h1>'
