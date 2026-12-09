@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "09 Dec 2026 17:01",
+ "built": "09 Dec 2026 17:10",
  "sections": [
   [
    "home",
@@ -1034,10 +1034,10 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "map",
-     "v": "producers",
+     "c": "produce-atlas",
+     "v": "",
      "cid": 5,
-     "id": ""
+     "id": "the-map"
     },
     {
      "c": "season-chart",
@@ -5060,6 +5060,11 @@ window.CCC_MANIFEST = {
    "elementor": "Container: Heading + Text, then an HTML widget (iframe, rounded frame), then 2 columns of Heading + Text + Button",
    "notes": "The venue's live 360-degree tour embedded in a rounded frame, with two short planning notes underneath."
   },
+  "produce-atlas": {
+   "name": "Local produce map",
+   "elementor": "Container: Heading + Text, then 2 columns: an HTML widget (illustrated SVG map with place pins) and a panel listing the produce for the selected place",
+   "notes": "An illustrated map of Tropical North Queensland. Select a place to see what grows, is caught or is made there, with a dashed line back to the Centre."
+  },
   "hero-layered": {
    "name": "Layered hero",
    "elementor": "Container (background image, Motion Effects > Scrolling > Vertical) + Image widgets (absolute, Motion Effects at different speeds) + Heading + Buttons + numbered jump pills",
@@ -8526,7 +8531,7 @@ window.CCC_MANIFEST = {
      ]
     },
     "m": {
-     "h": 10477,
+     "h": 10265,
      "boxes": [
       {
        "cid": 1,
@@ -8586,42 +8591,42 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "burii-band",
        "y": 6205,
-       "h": 849
+       "h": 636
       },
       {
        "cid": 11,
        "c": "faq",
-       "y": 7054,
+       "y": 6841,
        "h": 541
       },
       {
        "cid": 12,
        "c": "tip-band",
-       "y": 7595,
+       "y": 7382,
        "h": 249
       },
       {
        "cid": 13,
        "c": "enquiry",
-       "y": 7896,
+       "y": 7684,
        "h": 790
       },
       {
        "cid": 14,
        "c": "ack",
-       "y": 8686,
+       "y": 8474,
        "h": 232
       },
       {
        "cid": 15,
        "c": "partners",
-       "y": 8918,
+       "y": 8706,
        "h": 256
       },
       {
        "cid": 16,
        "c": "footer",
-       "y": 9174,
+       "y": 8962,
        "h": 1303
       }
      ]
@@ -9059,7 +9064,7 @@ window.CCC_MANIFEST = {
    },
    "plan/local-produce-map": {
     "d": {
-     "h": 5141,
+     "h": 5239,
      "boxes": [
       {
        "cid": 1,
@@ -9087,68 +9092,68 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 5,
-       "c": "map",
+       "c": "produce-atlas",
        "y": 912,
-       "h": 817
+       "h": 915
       },
       {
        "cid": 6,
        "c": "season-chart",
-       "y": 1729,
+       "y": 1827,
        "h": 468
       },
       {
        "cid": 7,
        "c": "cards",
-       "y": 2197,
+       "y": 2295,
        "h": 516
       },
       {
        "cid": 8,
        "c": "split",
-       "y": 2713,
+       "y": 2811,
        "h": 404
       },
       {
        "cid": 9,
        "c": "cta-band",
-       "y": 3117,
+       "y": 3215,
        "h": 364
       },
       {
        "cid": 10,
        "c": "newsletter",
-       "y": 3481,
+       "y": 3579,
        "h": 175
       },
       {
        "cid": 11,
        "c": "enquiry",
-       "y": 3689,
+       "y": 3787,
        "h": 585
       },
       {
        "cid": 12,
        "c": "ack",
-       "y": 4274,
+       "y": 4372,
        "h": 162
       },
       {
        "cid": 13,
        "c": "partners",
-       "y": 4436,
+       "y": 4534,
        "h": 112
       },
       {
        "cid": 14,
        "c": "footer",
-       "y": 4549,
+       "y": 4647,
        "h": 593
       }
      ]
     },
     "x": {
-     "h": 5114,
+     "h": 5223,
      "boxes": [
       {
        "cid": 1,
@@ -9176,68 +9181,68 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 5,
-       "c": "map",
+       "c": "produce-atlas",
        "y": 902,
-       "h": 817
+       "h": 926
       },
       {
        "cid": 6,
        "c": "season-chart",
-       "y": 1719,
+       "y": 1828,
        "h": 468
       },
       {
        "cid": 7,
        "c": "cards",
-       "y": 2187,
+       "y": 2296,
        "h": 498
       },
       {
        "cid": 8,
        "c": "split",
-       "y": 2685,
+       "y": 2794,
        "h": 404
       },
       {
        "cid": 9,
        "c": "cta-band",
-       "y": 3089,
+       "y": 3198,
        "h": 364
       },
       {
        "cid": 10,
        "c": "newsletter",
-       "y": 3453,
+       "y": 3562,
        "h": 175
       },
       {
        "cid": 11,
        "c": "enquiry",
-       "y": 3661,
+       "y": 3770,
        "h": 585
       },
       {
        "cid": 12,
        "c": "ack",
-       "y": 4247,
+       "y": 4355,
        "h": 162
       },
       {
        "cid": 13,
        "c": "partners",
-       "y": 4409,
+       "y": 4517,
        "h": 112
       },
       {
        "cid": 14,
        "c": "footer",
-       "y": 4521,
+       "y": 4630,
        "h": 593
       }
      ]
     },
     "t": {
-     "h": 5378,
+     "h": 5072,
      "boxes": [
       {
        "cid": 1,
@@ -9265,68 +9270,68 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 5,
-       "c": "map",
+       "c": "produce-atlas",
        "y": 869,
-       "h": 1216
+       "h": 910
       },
       {
        "cid": 6,
        "c": "season-chart",
-       "y": 2085,
+       "y": 1779,
        "h": 454
       },
       {
        "cid": 7,
        "c": "cards",
-       "y": 2539,
+       "y": 2232,
        "h": 475
       },
       {
        "cid": 8,
        "c": "split",
-       "y": 3014,
+       "y": 2708,
        "h": 396
       },
       {
        "cid": 9,
        "c": "cta-band",
-       "y": 3410,
+       "y": 3104,
        "h": 356
       },
       {
        "cid": 10,
        "c": "newsletter",
-       "y": 3766,
+       "y": 3460,
        "h": 167
       },
       {
        "cid": 11,
        "c": "enquiry",
-       "y": 3966,
+       "y": 3660,
        "h": 545
       },
       {
        "cid": 12,
        "c": "ack",
-       "y": 4511,
+       "y": 4205,
        "h": 162
       },
       {
        "cid": 13,
        "c": "partners",
-       "y": 4673,
+       "y": 4367,
        "h": 112
       },
       {
        "cid": 14,
        "c": "footer",
-       "y": 4786,
+       "y": 4479,
        "h": 593
       }
      ]
     },
     "m": {
-     "h": 8058,
+     "h": 8378,
      "boxes": [
       {
        "cid": 1,
@@ -9354,62 +9359,62 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 5,
-       "c": "map",
+       "c": "produce-atlas",
        "y": 1021,
-       "h": 1306
+       "h": 1606
       },
       {
        "cid": 6,
        "c": "season-chart",
-       "y": 2327,
+       "y": 2627,
        "h": 460
       },
       {
        "cid": 7,
        "c": "cards",
-       "y": 2786,
+       "y": 3087,
        "h": 1156
       },
       {
        "cid": 8,
        "c": "split",
-       "y": 3943,
+       "y": 4243,
        "h": 609
       },
       {
        "cid": 9,
        "c": "cta-band",
-       "y": 4551,
+       "y": 4851,
        "h": 648
       },
       {
        "cid": 10,
        "c": "newsletter",
-       "y": 5200,
+       "y": 5500,
        "h": 225
       },
       {
        "cid": 11,
        "c": "enquiry",
-       "y": 5477,
+       "y": 5797,
        "h": 790
       },
       {
        "cid": 12,
        "c": "ack",
-       "y": 6267,
+       "y": 6587,
        "h": 232
       },
       {
        "cid": 13,
        "c": "partners",
-       "y": 6499,
+       "y": 6818,
        "h": 256
       },
       {
        "cid": 14,
        "c": "footer",
-       "y": 6755,
+       "y": 7075,
        "h": 1303
       }
      ]

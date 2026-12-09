@@ -343,10 +343,8 @@ def menus():
                       ['menu-chicken-roast', 'menu-canape-square', 'food-salad', 'menu-canape-tartlets', 'food-opera-cake', 'menu-barramundi'],
                       'Made to be shared'),
         burii_band('Burii: On The Fire',
-                   "Here, where rainforest meets reef, one of the world's oldest living cultures has walked, gathered, eaten, danced and sung for countless generations. "
                    'Burii, meaning on the fire, is a First Nations menu inspired by Country, culture and connection, respectfully shared through the stories and knowledge of Gimuy Walubara Yidinji Elder, Professor Henrietta Marrie.',
                    'burii-fire-table', ['burii-clam', 'burii-quail-top', 'burii-dessert'],
-                   chips=['Local First Nations suppliers', 'Bush foods', 'Local artists'],
                    btns=[('Explore the Burii Menu', '@about/burii'), ('Our First Nations partnerships', '@about/reconciliation', 'link-light')],
                    id='burii'),
         faq([('Can you cater for dietary and allergen requirements?', '[Answer to confirm: dietary process, allergen information, how far ahead to advise.]'),

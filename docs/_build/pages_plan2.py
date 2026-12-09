@@ -26,8 +26,8 @@ def produce_map():
         hero('From the Tablelands<br><em>to the Coral Sea.</em>', 'Explore the farms, fisheries and makers behind our menus, and see what is in season now.', 'rainforest-river-aerial', 'Food &amp; beverage',
              [('Explore the map', '#the-map'), ('Download the menu', '#')]),
         jump_pills([('The map', '#the-map'), ('In season', '#in-season'), ('On the menu', '#on-the-menu'), ('First Nations ingredients', '#first-nations-ingredients')]),
-        stats([('[00]', 'local producers on the map'), ('[00 km]', 'average distance to the Centre'), ('[00%]', 'of menu ingredients from Tropical North Queensland'), ('[00]', 'Supply Nation certified suppliers')], 'panel'),
-        producer_map(producers, cats, 'Explore our producers', 'Select a pin to see who grows, catches or makes it, and where it appears on our menus.', id='the-map'),
+        stats([('22', 'places on the map'), ('[00 km]', 'average distance to the Centre'), ('[00%]', 'of menu ingredients from Tropical North Queensland'), ('[00]', 'Supply Nation certified suppliers')], 'panel'),
+        produce_atlas('Explore the region&rsquo;s produce', 'From the Tablelands to the Coral Sea, select a place on the map to see what grows, is caught or is made there.', id='the-map'),
         season_chart([('Fruit &amp; veg', '#3C9A5F', [(0, 11, False), (0, 1, True), (8, 11, True)]), ('Seafood', '#1B6FB3', [(0, 11, False), (3, 8, True)]),
                       ('Coffee &amp; tea', '#8A5A2B', [(3, 9, False), (4, 7, True)]), ('Beef &amp; dairy', '#E08A2E', [(0, 11, False)]), ('Native foods', '#A6366E', [(0, 11, False), (8, 11, True)])],
                      intro='See what is at its best through the year, and plan your menu around it.', now=10, id='in-season',
@@ -39,7 +39,7 @@ def produce_map():
               btns=[('Explore Burii', '@about/burii', 'link')], reverse=True, tone='flat', id='first-nations-ingredients'),
         cta_band('Explore our menu', 'See the full menu, built around local, seasonal produce.', 'ph:Photo', 'Our menus', [('Download the menu (PDF)', '#'), ('Plan an event', '@plan', 'link-light')]),
         newsletter(),
-        note('Concept only: producers, distances, counts, seasons and dishes are placeholders; the live page does not yet list producer details.'),
+        note('Concept only: the map uses the places and produce from the live produce map; distances, other counts, seasons and dishes are placeholders.'),
         enquiry(),
     ])
 

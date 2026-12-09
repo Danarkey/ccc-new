@@ -853,3 +853,23 @@
     });
   });
 })();
+
+// Local produce map: select a place on the map (or step through) to show its produce
+(function () {
+  document.querySelectorAll('.c-produce-atlas').forEach(function (sec) {
+    var pins = [].slice.call(sec.querySelectorAll('.c-produce-atlas__pin')), places = [].slice.call(sec.querySelectorAll('.c-produce-atlas__place')),
+        sel = sec.querySelector('.c-produce-atlas__select'), route = sec.querySelector('.c-produce-atlas__route'), panel = sec.querySelector('.c-produce-atlas__panel'), cur = 0;
+    function set(i, scroll) {
+      cur = (i + pins.length) % pins.length;
+      pins.forEach(function (p, j) { p.classList.toggle('is-active', j === cur); p.setAttribute('aria-pressed', j === cur ? 'true' : 'false'); });
+      places.forEach(function (a, j) { a.hidden = j !== cur; });
+      sel.value = cur;
+      route.setAttribute('x2', pins[cur].dataset.x); route.setAttribute('y2', pins[cur].dataset.y);
+      route.classList.remove('is-drawn'); void route.getBoundingClientRect(); route.classList.add('is-drawn');
+      if (scroll && window.matchMedia('(max-width: 900px)').matches) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    pins.forEach(function (p, j) { p.addEventListener('click', function () { set(j, true); }); });
+    sel.addEventListener('change', function () { set(+sel.value, false); });
+    sec.querySelectorAll('.c-produce-atlas__step').forEach(function (b) { b.addEventListener('click', function () { set(cur + (+b.dataset.step), false); }); });
+  });
+})();

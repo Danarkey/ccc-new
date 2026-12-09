@@ -907,6 +907,38 @@ def tour_embed(title, intro, src, notes=(), btns=None, frame_title='Virtual tour
              + (f'<div class="c-tour-embed__notes">{ns}' + (f'<div class="c-tour-embed__cta">{buttons(btns, ("primary", "outline"))}</div>' if btns else '') + '</div>' if ns or btns else ''))
     return section('tour-embed', inner, id=id)
 
+COMPONENTS['produce-atlas'] = ('Local produce map', 'Container: Heading + Text, then 2 columns: an HTML widget (illustrated SVG map with place pins) and a panel listing the produce for the selected place', 'An illustrated map of Tropical North Queensland. Select a place to see what grows, is caught or is made there, with a dashed line back to the Centre.')
+def produce_atlas(title, intro, label=None, id='the-map'):
+    from produce_data import LAND, ISLAND, CATS, PLACES, MAP_W, MAP_H, VIEW
+    vx, vy, vw, vh = VIEW
+    hx, hy = PLACES[0][1], PLACES[0][2]
+    pins, arts = '', ''
+    for i, (name, x, y, about, items) in enumerate(PLACES):
+        home = i == 0
+        pins += (f'<button type="button" class="c-produce-atlas__pin{" is-home" if home else ""}{" is-left" if (x - vx) / vw > .58 else ""}{" is-active" if home else ""}" data-i="{i}" data-x="{x}" data-y="{y}" '
+                 f'style="left:{(x - vx) / vw * 100:.2f}%;top:{(y - vy) / vh * 100:.2f}%" aria-label="{attr(name)}: {len(items)} local product{"s" if len(items) != 1 else ""}" aria-pressed="{"true" if home else "false"}">'
+                 f'<span class="c-produce-atlas__dot">{len(items)}</span><span class="c-produce-atlas__name">{t(name)}{" &middot; the Centre" if home else ""}</span></button>')
+        lis = ''.join(f'<li style="--c:{CATS[c][1]}"><b>{t(n)}</b><span class="c-produce-atlas__cat">{t(CATS[c][0])}</span><p>{t(tx)}</p></li>' for n, c, tx in items)
+        arts += (f'<article class="c-produce-atlas__place" data-i="{i}"{"" if home else " hidden"}>'
+                 f'<p class="c-produce-atlas__kicker">{"Home of the Centre" if home else f"{len(items)} local product" + ("s" if len(items) != 1 else "")}</p>'
+                 f'<h3>{t(name)}</h3>{f"<p class=c-produce-atlas__about>{t(about)}</p>" if about else ""}<ul>{lis}</ul></article>')
+    legend = ''.join(f'<li><i style="background:{c}"></i>{t(l)}</li>' for l, c in CATS.values())
+    svg = (f'<svg viewBox="{vx} {vy} {vw} {vh}" aria-hidden="true" focusable="false" preserveAspectRatio="none">'
+           f'<defs><pattern id="pa-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff" opacity=".55"/></pattern></defs>'
+           f'<rect width="{MAP_W}" height="{MAP_H}" class="c-produce-atlas__sea"/><rect width="{MAP_W}" height="{MAP_H}" fill="url(#pa-dots)"/>'
+           f'<path d="{LAND}" class="c-produce-atlas__land"/><path d="{ISLAND}" class="c-produce-atlas__land"/>'
+           f'<text x="690" y="440" class="c-produce-atlas__sea-label">Coral Sea</text>'
+           f'<text x="100" y="905" class="c-produce-atlas__region-label">Atherton Tablelands</text>'
+           f'<line class="c-produce-atlas__route" x1="{hx}" y1="{hy}" x2="{hx}" y2="{hy}"/></svg>')
+    inner = (head(title, intro, label=label)
+             + f'<div class="c-produce-atlas__grid"><div class="c-produce-atlas__side-map"><div class="c-produce-atlas__map" style="aspect-ratio:{vw} / {vh}">{svg}{pins}</div>'
+             + f'<ul class="c-produce-atlas__legend">{legend}</ul></div>'
+             + f'<div class="c-produce-atlas__panel" aria-live="polite"><div class="c-produce-atlas__nav">'
+             + f'<button type="button" class="c-produce-atlas__step" data-step="-1" aria-label="Previous place">{A}</button>'
+             + '<select class="c-produce-atlas__select" aria-label="Choose a place">' + ''.join(f'<option value="{i}">{t(pl[0])}</option>' for i, pl in enumerate(PLACES)) + '</select>'
+             + f'<button type="button" class="c-produce-atlas__step" data-step="1" aria-label="Next place">{A}</button></div>{arts}</div></div>')
+    return section('produce-atlas', inner, id=id)
+
 def btn_row(items, styles=('dark', 'link', 'link')):
     return section('section-head', buttons(items, styles), cls='c-btnrow-section')
 
