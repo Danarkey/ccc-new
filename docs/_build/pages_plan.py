@@ -126,10 +126,11 @@ def why_cairns():
             ('rainforest-dome-photographer', 'Experiences beyond the conference', 'Local culture, regional dining and unforgettable natural encounters that enrich every event.', ''),
         ], 'Why choose Cairns.'),
         experience_bento([('reef-sand-cay-helicopter', None, 'Great Barrier Reef'), ('rainforest-river-mist', None, 'Wet Tropics Rainforest'),
-                          ('delegates-esplanade', None, 'The Esplanade'), ('first-nations-portrait-inlet', None, 'First Nations experiences')],
+                          ('delegates-esplanade', None, 'The Esplanade'), ('first-nations-portrait-inlet', None, 'First Nations experiences'),
+                          ('ph:Photo', None, 'Wildlife'), ('ph:Photo', None, 'Restaurants &amp; bars'), ('ph:Photo', None, 'Corporate social responsibility')],
                          'Give your delegates more to discover.', 'From the Reef to the rainforest, all within easy reach of the Cairns Convention Centre.',
                          'Also on the doorstep:', ['Food &amp; drink', 'Team building', 'Offsite venues', 'Giving back'],
-                         ('Explore experiences with Business Events Cairns', '#')),
+                         ('Planning Resources', 'https://businesseventscairns.org.au/planning-resources/')),
         flight_globe((-16.88, 145.75), [
             dict(name='Brisbane', lat=-27.38, lon=153.12, type='dom', time='2:25 hrs', side='t'),
             dict(name='Sydney', lat=-33.94, lon=151.18, type='dom', time='3:10 hrs'),

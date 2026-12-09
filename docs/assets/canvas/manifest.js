@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "09 Dec 2026 10:21",
+ "built": "09 Dec 2026 10:27",
  "sections": [
   [
    "home",
@@ -6267,7 +6267,7 @@ window.CCC_MANIFEST = {
    },
    "plan/why-cairns": {
     "d": {
-     "h": 14376,
+     "h": 14676,
      "boxes": [
       {
        "cid": 1,
@@ -6297,96 +6297,96 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "experience-bento",
        "y": 2353,
-       "h": 872
+       "h": 1172
       },
       {
        "cid": 6,
        "c": "flight-globe",
-       "y": 3225,
+       "y": 3525,
        "h": 1345
       },
       {
        "cid": 7,
        "c": "compact-map",
-       "y": 4570,
+       "y": 4870,
        "h": 1085
       },
       {
        "cid": 8,
        "c": "parallax-band",
-       "y": 5655,
+       "y": 5955,
        "h": 640
       },
       {
        "cid": 9,
        "c": "cuisine-feature",
-       "y": 6295,
+       "y": 6595,
        "h": 814
       },
       {
        "cid": 10,
        "c": "blue-tile",
-       "y": 7109,
+       "y": 7409,
        "h": 477
       },
       {
        "cid": 11,
        "c": "venue-hero",
-       "y": 7586,
+       "y": 7886,
        "h": 979
       },
       {
        "cid": 12,
        "c": "give-back",
-       "y": 8564,
+       "y": 8864,
        "h": 2700
       },
       {
        "cid": 13,
        "c": "event-support",
-       "y": 11264,
+       "y": 11564,
        "h": 1024
       },
       {
        "cid": 14,
        "c": "planner-support",
-       "y": 12288,
+       "y": 12588,
        "h": 427
       },
       {
        "cid": 15,
        "c": "newsletter",
-       "y": 12749,
+       "y": 13049,
        "h": 175
       },
       {
        "cid": 16,
        "c": "enquiry",
-       "y": 12923,
+       "y": 13223,
        "h": 585
       },
       {
        "cid": 17,
        "c": "ack",
-       "y": 13509,
+       "y": 13809,
        "h": 162
       },
       {
        "cid": 18,
        "c": "partners",
-       "y": 13671,
+       "y": 13971,
        "h": 112
       },
       {
        "cid": 19,
        "c": "footer",
-       "y": 13783,
+       "y": 14083,
        "h": 593
       }
      ]
     },
     "x": {
-     "h": 14217,
+     "h": 14517,
      "boxes": [
       {
        "cid": 1,
@@ -6416,96 +6416,96 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "experience-bento",
        "y": 2368,
-       "h": 872
+       "h": 1172
       },
       {
        "cid": 6,
        "c": "flight-globe",
-       "y": 3241,
+       "y": 3541,
        "h": 1299
       },
       {
        "cid": 7,
        "c": "compact-map",
-       "y": 4539,
+       "y": 4839,
        "h": 1000
       },
       {
        "cid": 8,
        "c": "parallax-band",
-       "y": 5540,
+       "y": 5840,
        "h": 640
       },
       {
        "cid": 9,
        "c": "cuisine-feature",
-       "y": 6180,
+       "y": 6480,
        "h": 728
       },
       {
        "cid": 10,
        "c": "blue-tile",
-       "y": 6908,
+       "y": 7208,
        "h": 519
       },
       {
        "cid": 11,
        "c": "venue-hero",
-       "y": 7427,
+       "y": 7727,
        "h": 979
       },
       {
        "cid": 12,
        "c": "give-back",
-       "y": 8405,
+       "y": 8705,
        "h": 2700
       },
       {
        "cid": 13,
        "c": "event-support",
-       "y": 11105,
+       "y": 11405,
        "h": 1024
       },
       {
        "cid": 14,
        "c": "planner-support",
-       "y": 12129,
+       "y": 12429,
        "h": 427
       },
       {
        "cid": 15,
        "c": "newsletter",
-       "y": 12589,
+       "y": 12889,
        "h": 175
       },
       {
        "cid": 16,
        "c": "enquiry",
-       "y": 12764,
+       "y": 13064,
        "h": 585
       },
       {
        "cid": 17,
        "c": "ack",
-       "y": 13349,
+       "y": 13649,
        "h": 162
       },
       {
        "cid": 18,
        "c": "partners",
-       "y": 13512,
+       "y": 13812,
        "h": 112
       },
       {
        "cid": 19,
        "c": "footer",
-       "y": 13624,
+       "y": 13924,
        "h": 593
       }
      ]
     },
     "t": {
-     "h": 14864,
+     "h": 15164,
      "boxes": [
       {
        "cid": 1,
@@ -6535,96 +6535,96 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "experience-bento",
        "y": 2888,
-       "h": 850
+       "h": 1150
       },
       {
        "cid": 6,
        "c": "flight-globe",
-       "y": 3739,
+       "y": 4039,
        "h": 2002
       },
       {
        "cid": 7,
        "c": "compact-map",
-       "y": 5740,
+       "y": 6040,
        "h": 1037
       },
       {
        "cid": 8,
        "c": "parallax-band",
-       "y": 6778,
+       "y": 7078,
        "h": 640
       },
       {
        "cid": 9,
        "c": "cuisine-feature",
-       "y": 7418,
+       "y": 7718,
        "h": 1082
       },
       {
        "cid": 10,
        "c": "blue-tile",
-       "y": 8500,
+       "y": 8800,
        "h": 477
       },
       {
        "cid": 11,
        "c": "venue-hero",
-       "y": 8976,
+       "y": 9276,
        "h": 1238
       },
       {
        "cid": 12,
        "c": "give-back",
-       "y": 10214,
+       "y": 10514,
        "h": 1463
       },
       {
        "cid": 13,
        "c": "event-support",
-       "y": 11677,
+       "y": 11977,
        "h": 1156
       },
       {
        "cid": 14,
        "c": "planner-support",
-       "y": 12833,
+       "y": 13133,
        "h": 419
       },
       {
        "cid": 15,
        "c": "newsletter",
-       "y": 13285,
+       "y": 13585,
        "h": 167
       },
       {
        "cid": 16,
        "c": "enquiry",
-       "y": 13452,
+       "y": 13752,
        "h": 545
       },
       {
        "cid": 17,
        "c": "ack",
-       "y": 13997,
+       "y": 14297,
        "h": 162
       },
       {
        "cid": 18,
        "c": "partners",
-       "y": 14159,
+       "y": 14459,
        "h": 112
       },
       {
        "cid": 19,
        "c": "footer",
-       "y": 14271,
+       "y": 14571,
        "h": 593
       }
      ]
     },
     "m": {
-     "h": 16879,
+     "h": 17699,
      "boxes": [
       {
        "cid": 1,
@@ -6654,90 +6654,90 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "experience-bento",
        "y": 2738,
-       "h": 1624
+       "h": 2444
       },
       {
        "cid": 6,
        "c": "flight-globe",
-       "y": 4362,
+       "y": 5182,
        "h": 2262
       },
       {
        "cid": 7,
        "c": "compact-map",
-       "y": 6624,
+       "y": 7444,
        "h": 827
       },
       {
        "cid": 8,
        "c": "parallax-band",
-       "y": 7451,
+       "y": 8271,
        "h": 447
       },
       {
        "cid": 9,
        "c": "cuisine-feature",
-       "y": 7898,
+       "y": 8718,
        "h": 788
       },
       {
        "cid": 10,
        "c": "blue-tile",
-       "y": 8686,
+       "y": 9506,
        "h": 615
       },
       {
        "cid": 11,
        "c": "venue-hero",
-       "y": 9301,
+       "y": 10121,
        "h": 1277
       },
       {
        "cid": 12,
        "c": "give-back",
-       "y": 10578,
+       "y": 11398,
        "h": 1428
       },
       {
        "cid": 13,
        "c": "event-support",
-       "y": 12007,
+       "y": 12827,
        "h": 1574
       },
       {
        "cid": 14,
        "c": "planner-support",
-       "y": 13581,
+       "y": 14401,
        "h": 440
       },
       {
        "cid": 15,
        "c": "newsletter",
-       "y": 14074,
+       "y": 14894,
        "h": 225
       },
       {
        "cid": 16,
        "c": "enquiry",
-       "y": 14298,
+       "y": 15118,
        "h": 790
       },
       {
        "cid": 17,
        "c": "ack",
-       "y": 15088,
+       "y": 15908,
        "h": 232
       },
       {
        "cid": 18,
        "c": "partners",
-       "y": 15320,
+       "y": 16140,
        "h": 256
       },
       {
        "cid": 19,
        "c": "footer",
-       "y": 15576,
+       "y": 16396,
        "h": 1303
       }
      ]
