@@ -192,7 +192,8 @@ NAV = [
     ('Planning', ['plan/why-cairns', 'plan/rooms-and-spaces', 'plan/menus', 'plan/audio-visual', 'plan/event-funding', 'plan/virtual-tour', 'plan/planner-resources', 'plan/exhibitor-resources']),
     ('Events', ['plan/conventions', 'plan/exhibitions', 'plan/meetings', 'plan/gala-dinners', 'plan/concerts', 'plan/christmas-functions']),
   ]),
-  ('visit', 'Visit', [(None, ['visit/discover-cairns', 'visit/accommodation', 'visit/things-to-do', 'visit/food-and-drink', 'visit/accessibility', 'visit/car-park'])]),
+  # Accommodation, Things to do and Food and drink are hidden from the menu for now (pages still build): 'visit/accommodation', 'visit/things-to-do', 'visit/food-and-drink'
+  ('visit', 'Visit', [(None, ['visit/discover-cairns', 'visit/accessibility', 'visit/car-park'])]),
   ('whats-on', "What's On", None),
   ('about', 'About', [(None, ['about/testimonials', 'about/sustainability', 'about/community', 'about/awards', 'about/reconciliation', 'about/careers'])]),
   ('news-media', 'News &amp; Media', [(None, ['news-media/media-releases', 'news-media/case-studies', 'news-media/featured-blogs', 'news-media/newsletters', 'news-media/media-library'])]),
