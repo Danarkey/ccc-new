@@ -300,7 +300,7 @@ def menus():
         ('Beverages', 'menu-pork-belly-wine', 'Beverage packages to suit your event. [Replace with a line from the current menu]', '#'),
     ]
     return page('plan/menus', 'Food and beverage', 'plan/menus.html', 'plan', 'CCC_menus_concept_v11', group='Plan', nav='Menus', body=[
-        hero_immersive('From the Tablelands<br><em>to your table</em>', "Simple, fresh and local, cooked by the Centre's own kitchen team under Executive Chef David Hart.",
+        hero_immersive('From the Tablelands<br><em>to your table</em>', "Simple, fresh and local, cooked by the Centre's own culinary team under Executive Chef David Hart.",
                        'menu-hero-spread'),
         intro_points('Taste of Tropical North Queensland',
                      'We are fortunate to have some of Australia&rsquo;s most incredible produce right on our doorstep. Inspired by our surroundings and the passionate farmers and producers of Tropical North Queensland, our menu offers guests a genuine taste of the region. Our team is incredibly passionate about delivering exceptional culinary experiences incorporating fresh produce from the rainforest to the reef. The Cairns Convention Centre proudly serves Australian seafood, prioritising and supporting local fisheries.',
