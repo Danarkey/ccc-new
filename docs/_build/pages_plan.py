@@ -300,10 +300,10 @@ def menus():
         ('Beverages', 'menu-pork-belly-wine', 'Beverage packages to suit your event. [Replace with a line from the current menu]', '#'),
     ]
     return page('plan/menus', 'Food and beverage', 'plan/menus.html', 'plan', 'CCC_menus_concept_v11', group='Plan', nav='Menus', body=[
-        hero_immersive('From the Tablelands to your table', "Simple, fresh and local, cooked by the Centre's own kitchen team under Executive Chef David Hart.",
+        hero_immersive('From the Tablelands<br><em>to your table</em>', "Simple, fresh and local, cooked by the Centre's own kitchen team under Executive Chef David Hart.",
                        'menu-hero-spread'),
-        intro_points('Food that tastes like where you are',
-                     'Every event menu starts with what is in season and who grows it nearby. Local suppliers come first wherever possible, so your delegates taste Tropical North Queensland, not a catalogue.',
+        intro_points('Taste of Tropical North Queensland',
+                     'We are fortunate to have some of Australia&rsquo;s most incredible produce right on our doorstep. Inspired by our surroundings and the passionate farmers and producers of Tropical North Queensland, our menu offers guests a genuine taste of the region. Our team is incredibly passionate about delivering exceptional culinary experiences incorporating fresh produce from the rainforest to the reef. The Cairns Convention Centre proudly serves Australian seafood, prioritising and supporting local fisheries.',
                      [('Local first', 'Local suppliers prioritised wherever possible.'),
                       ('Tablelands grown', 'Seasonal fruit and vegetables sourced locally, working with Tablelands farmers and suppliers.'),
                       ('Line-caught seafood', 'Premium, line-caught, with suppliers aligned to the Queensland Sustainable Fisheries Strategy.')],

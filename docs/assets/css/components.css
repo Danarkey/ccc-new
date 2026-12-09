@@ -2081,3 +2081,9 @@ main > .c-hero--full { padding-bottom: 0; }
 .c-support__faq details[open] summary::after { content: "\2212"; }
 .c-support__faq details p { font-size: 16px; margin-top: 14px; }
 @media (max-width: 767px) { .c-support__faq summary { font-size: 18px; } }
+
+/* Menus hero: same two-tone title treatment as the other page heroes */
+.c-hero-immersive h1 { font-size: var(--ccc-fs-hero-xl); font-weight: 800; line-height: .92; letter-spacing: -.025em; }
+.c-hero-immersive h1 em { font-style: normal; color: var(--ccc-aqua); }
+@media (max-width: 1024px) { .c-hero-immersive h1 { font-size: 76px; } }
+@media (max-width: 767px) { .c-hero-immersive h1 { font-size: 52px; } }
