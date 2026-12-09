@@ -1566,7 +1566,7 @@ def intro_points(title, text, points, label=None, id=None):
 def provenance(title, text, btn_, img_, caption, tiles, label=None, id=None):
     """tiles: [(title, text)]."""
     tl = ''.join(f'<div class="c-provenance__tile"><b>{t(a)}</b>{t(b)}</div>' for a, b in tiles)
-    inner = (f'<div class="c-provenance__grid"><div>{pill_label(label) if label else ""}<h2>{t(title)}</h2><p class="c-provenance__lead">{t(text)}</p>'
+    inner = (f'<div class="c-provenance__grid"><div>{pill_label(label) if label else ""}<h2>{t(title)}</h2>{"".join(f'<p class="c-provenance__lead">{t(x)}</p>' for x in (text if isinstance(text, list) else [text]))}'
              f'{btn(btn_[0], btn_[1]) if btn_ else ""}</div><figure class="c-provenance__photo">{img(img_)}<figcaption>{t(caption)}</figcaption></figure></div>'
              f'<div class="c-provenance__tiles">{tl}</div>')
     return section('provenance', inner, id=id)

@@ -2157,3 +2157,6 @@ main > .c-hero--full { padding-bottom: 0; }
 }
 .c-stats--panel .c-stat { border-radius: 0; box-shadow: none; background: none; }
 .c-panels .c-also:has(> .c-btn) { margin-top: 36px; }
+
+.c-provenance__lead + .c-provenance__lead { margin-top: -6px; }
+.c-provenance__lead a { color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
