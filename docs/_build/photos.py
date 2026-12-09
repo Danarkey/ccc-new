@@ -55,4 +55,10 @@ ccc.ALT.update({
  'wildlife-koala-joey': 'Koala with a joey on its back climbing a eucalyptus branch',
  'bar-cocktails-friends': 'Two women at a backlit cocktail bar with drinks on the counter',
  'csr-great-reef-census': 'Snorkellers holding a Great Reef Census flag underwater above a coral bommie',
+ 'cairns-aquarium-tank': 'Two visitors silhouetted against a large reef tank at Cairns Aquarium',
+ 'rustys-market-fruit': 'Tropical fruit stalls with mangoes and dragon fruit at Rusty&rsquo;s Markets',
+ 'esplanade-bench-waterfront': 'Curved timber bench on the Cairns Esplanade boardwalk beside the water',
+ 'csr-coral-nursery': 'Snorkeller tending coral fragments growing on an underwater nursery frame',
+ 'csr-tree-planting': 'Delegate kneeling to plant a rainforest seedling at a Reforest planting site',
+ 'csr-turtle-feeding': 'Carer feeding a young hawksbill turtle in a rehabilitation tank',
 })

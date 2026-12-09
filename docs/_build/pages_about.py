@@ -98,6 +98,7 @@ def community():
     return page('about/community', 'Community engagement', 'about/community.html', 'about', 'CCC_community_concept_v1', group='About', body=[
         hero('Supporting the Reef<br><em>and the region.</em>', 'Partnerships with reef and wildlife organisations that make a difference in Cairns.', 'community-snorkel', 'Community engagement', [('Our partners', '#our-partners'), ('Add impact to your event', '#add-impact')]),
         stats([('1', "turtle's rehabilitation funded each year"), ('6 of 7', 'marine turtle species found on the Reef'), ('5', 'community and conservation partners')], 'panel'),
+        give_back(GIVE_BACK_TITLE, GIVE_BACK_TEXT, GIVE_BACK_STOPS, btns=[('See our partners', '#our-partners')], id='give-back', light=True),
         cards([dict(variant='plain', label='Founding partner', title='Citizens of the Reef', text='A collaborative, data-driven movement for Great Barrier Reef conservation.', link=('Visit website', '#')),
                dict(variant='plain', label='Supporter', title='Cairns Turtle Rehabilitation Centre', text='A non-profit rehabilitating sick and injured turtles.', link=('Visit website', '#')),
                dict(variant='plain', label='Program', title='Reef Unlimited: Reef Connect', text='Adds conservation, cultural and citizen-science activities to Reef trips.', link=('Visit website', '#')),

@@ -43,7 +43,7 @@ FINDER_ROOMS = [r for r in ROOMS if r['name'] in ('Trinity Room', 'Auditorium', 
 PLAN_TAILOR = [
             dict(img='food-canapes', kicker='Menus', title='Fresh, local, seasonal.', text='Our menu is more than just food, it is about giving guests a taste of Tropical North Queensland.', link=('See the menus', '@plan/menus')),
             dict(img='auditorium-stage', kicker='Audio visual', title='Technology and IT.', text='In-house audio, visual production and technology for events of every size.', link=('Explore audio visual', '@plan/audio-visual')),
-            dict(img='reef-turtle', kicker='Make an impact', title='Give back during your event.', text='Add community impact to your event with reef, turtle and rainforest programs.', link=('Community engagement', '@about/community')),
+            dict(img='csr-great-reef-census', kicker='Make an impact', title='Give back during your event.', text='Add community impact to your event with reef, turtle and rainforest programs.', link=('Community engagement', '@about/community')),
 ]
 
 PLAN_RESOURCES = [
@@ -96,7 +96,7 @@ def plan_page():
     ])
 
 WHY_PLACES = [  # (name, category, label x %, label y %, place x %, place y %, photo or 'ph', travel time, blurb)
-            ('The Esplanade', 'Explore', 51.2, 23.1, 48.8, 28.3, 'delegates-esplanade', '[0] min walk', 'Palm-lined waterfront boardwalk, parks and public art.'),
+            ('The Esplanade', 'Explore', 51.2, 23.1, 48.8, 28.3, 'esplanade-bench-waterfront', '[0] min walk', 'Palm-lined waterfront boardwalk, parks and public art.'),
             ('Cafes, restaurants and bars', 'Dine &amp; drink', 56.0, 28.9, 52.5, 33.3, 'food-share-plates', '[0] min walk', 'Waterfront dining along the Esplanade.'),
             ('Esplanade Lagoon', 'Explore', 63.8, 33.6, 60.9, 38.9, 'esplanade-lagoon', '[0] min walk', 'Free saltwater swimming lagoon on the foreshore. [to confirm]'),
             ('Marina Waterfront Dining', 'Reef &amp; marina', 80.4, 34.4, 76.9, 39.4, 'cairns-marina-aerial', '[0] min walk', 'Restaurants and bars overlooking the marina.'),
@@ -107,8 +107,8 @@ WHY_PLACES = [  # (name, category, label x %, label y %, place x %, place y %, p
             ('Hotel precinct (city)', 'Stay', 38.5, 65.8, 37.5, 62.0, 'ph', '[0] min walk', 'City hotels a short walk from the Centre. [Hotels to confirm]'),
             ('Cairns Art Gallery', 'Explore', 56.3, 37.3, 51.9, 41.0, 'ph', '[0] min walk', 'Regional gallery on the Esplanade precinct. [to confirm]'),
             ('Night Markets', 'Dine &amp; drink', 46.5, 39.6, 45.0, 40.5, 'ph', '[0] min walk', 'Evening food court and market stalls.'),
-            ('Cairns Aquarium', 'Explore', 39.8, 35.1, 39.0, 38.9, 'ph', '[0] min walk', 'Aquarium showcasing the Reef and rainforest waterways.'),
-            ("Rusty's Markets", 'Dine &amp; drink', 25.0, 42.4, 25.6, 40.0, 'ph', '[0] min walk', 'Weekend produce markets with tropical fruit and local food.'),
+            ('Cairns Aquarium', 'Explore', 39.8, 35.1, 39.0, 38.9, 'cairns-aquarium-tank', '[0] min walk', 'Aquarium showcasing the Reef and rainforest waterways.'),
+            ("Rusty's Markets", 'Dine &amp; drink', 25.0, 42.4, 25.6, 40.0, 'rustys-market-fruit', '[0] min walk', 'Weekend produce markets with tropical fruit and local food.'),
             ('Cairns Central Shopping Centre', 'Explore', 12.1, 39.3, 6.0, 37.0, 'ph', '[0] min walk', 'Shopping centre and Cairns railway station.'),
             ('Cairns Botanic Gardens', 'Explore', 25.0, 10.9, 22.8, 16.4, 'ph', '[00] min drive', 'Tropical gardens at the foot of Mount Whitfield.'),
             ('Cairns International Airport', 'Getting around', 50.0, 8.9, 47.5, 14.2, 'ph', '~10 min drive', 'Domestic and international flights, about 10 minutes from the city centre.'),
@@ -173,10 +173,8 @@ def why_cairns():
         venue_hero('A world-class venue.', 'The Cairns Convention Centre is a world-class venue ideal for business events with 300 to 2,500 delegates. Managed by the global venue management company Legends Global, the Centre offers everything you would expect from an international venue, including state-of-the-art facilities and advanced technology, all surrounded by breathtaking views.',
                    'centre-aerial-dusk', id='facilities',
                    aside=rooms_overlay(ROOMS, 'Trinity Room', intro='35 spaces for 4 to 5,000 guests.', all_link=('Explore all rooms and spaces', '@plan/rooms-and-spaces'), id='rooms-and-spaces')),
-        give_back('Moments your delegates will remember.', 'Cairns gives delegates real ways to engage with the region, from protecting sea turtles to replanting reef and rainforest. Meaningful experiences that stay with them long after the event.',
-                  [('Turtle Rehabilitation Centre', 'The Cairns Convention Centre is a supporter of the Cairns Turtle Rehabilitation Centre (CTRC) and funds the rehabilitation of a turtle every year.'),
-                   ('Reef restoration', 'Help restore the Great Barrier Reef, contributing to coral recovery, reef monitoring and science-led conservation.'),
-                   ('Ecosystem regeneration', 'Connect your delegates to nature and leave a lasting legacy through Business Events Cairns&rsquo; program, in partnership with Reforest.')], btns=[('Community engagement', '@about/community')], id='give-back', light=True),
+        impact_cards(GIVE_BACK_TITLE, GIVE_BACK_TEXT, [(im,) + st for im, st in zip(('csr-turtle-feeding', 'csr-coral-nursery', 'csr-tree-planting'), GIVE_BACK_STOPS)],
+                     btns=[('Community engagement', '@about/community')], id='give-back'),
         event_support('We&rsquo;re with you all the way.',
                       'From your first enquiry to your closing session, the Cairns Convention Centre is here to support your event, with a range of opportunities to help you attract delegates, fund your event and plan with confidence.',
                       [],

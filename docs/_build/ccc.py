@@ -490,7 +490,7 @@ def quote(text, cite=None, link_=None, tint=False, big=False):
              f'{("<figcaption>" + t(cite) + "</figcaption>") if cite else ""}{link(*link_) if link_ else ""}</div></figure>')
     return section('quote', inner, cls=' '.join(x for x in ('c-quote--tint' if tint else '', 'c-quote--big' if big else '') if x))
 
-def faq(items, title='Frequently asked questions', intro=None, id=None, white=False, label=None, lines=False):
+def faq(items, title='Frequently asked questions', intro=None, id=None, white=False, label=None, lines=True):
     rows = ''.join(f'<details{" open" if i == 0 else ""}><summary>{t(q)}</summary><div class="c-faq__answer"><p>{t(a)}</p></div></details>' for i, (q, a) in enumerate(items))
     return section('faq', head(title, intro, label=label, id=id) + f'<div class="c-faq__list">{rows}</div>', cls=' '.join(x for x in ('c-faq--white' if white else '', 'c-faq--lines' if lines else '') if x))
 
@@ -1342,6 +1342,24 @@ def give_back(title, text, stops, label=None, btns=None, id=None, light=False):
              f'</div></div>')
     return section('give-back', inner, cls='c-give-back--light' if light else '', container=False, id=id)
 
+
+# Shared copy for the turtle, reef and rainforest give-back story (Why Cairns photo cards, Community engagement animation)
+GIVE_BACK_TITLE = 'Moments your delegates will remember.'
+GIVE_BACK_TEXT = ('Cairns gives delegates real ways to engage with the region, from protecting sea turtles to replanting reef and rainforest. '
+                  'Meaningful experiences that stay with them long after the event.')
+GIVE_BACK_STOPS = [('Turtle Rehabilitation Centre', 'The Cairns Convention Centre is a supporter of the Cairns Turtle Rehabilitation Centre (CTRC) and funds the rehabilitation of a turtle every year.'),
+                   ('Reef restoration', 'Help restore the Great Barrier Reef, contributing to coral recovery, reef monitoring and science-led conservation.'),
+                   ('Ecosystem regeneration', 'Connect your delegates to nature and leave a lasting legacy through Business Events Cairns&rsquo; program, in partnership with Reforest.')]
+
+COMPONENTS['impact-cards'] = ('Impact photo cards', 'Container: Heading + Text, then a 3-column grid of Image + Heading + Text, then Buttons',
+                              'A calm white section with three photo cards: turtle care, reef restoration and rainforest regeneration.')
+
+def impact_cards(title, text, items, btns=None, label=None, id=None):
+    """items: (img, title, text). Simple photo cards on white; the animated version is give_back()."""
+    cards_ = ''.join(f'<article class="c-impact-cards__card"><div class="c-impact-cards__img">{img(im)}</div><h3>{t(a)}</h3><p>{t(b)}</p></article>' for im, a, b in items)
+    inner = (head(title, text, label=label) + f'<div class="c-impact-cards__grid">{cards_}</div>'
+             + (f'<div class="c-impact-cards__cta">{buttons(btns, ("primary", "outline"))}</div>' if btns else ''))
+    return section('impact-cards', inner, id=id)
 
 COMPONENTS['venue-hero'] = ('Venue hero', 'Full-width Container (background image, min height ~80vh, bottom gradient) + Heading + Text bottom left, outline Button box bottom right',
                             'Full-bleed photo of the Centre with the heading and copy along the bottom and a boxed link on the right.')
