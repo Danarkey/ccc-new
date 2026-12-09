@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "09 Dec 2026 15:45",
+ "built": "09 Dec 2026 16:00",
  "sections": [
   [
    "home",
@@ -725,10 +725,10 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "vr-viewer",
+     "c": "tour-embed",
      "v": "",
      "cid": 4,
-     "id": ""
+     "id": "tour"
     },
     {
      "c": "tiles",
@@ -5193,6 +5193,11 @@ window.CCC_MANIFEST = {
    "elementor": "Theme Builder > Footer",
    "notes": "Logo, address, Subscribe, social, link columns, legal row."
   },
+  "tour-embed": {
+   "name": "360 tour embed",
+   "elementor": "Container: Heading + Text, then an HTML widget (iframe, rounded frame), then 2 columns of Heading + Text + Button",
+   "notes": "The venue's live 360-degree tour embedded in a rounded frame, with two short planning notes underneath."
+  },
   "hero-layered": {
    "name": "Layered hero",
    "elementor": "Container (background image, Motion Effects > Scrolling > Vertical) + Image widgets (absolute, Motion Effects at different speeds) + Heading + Buttons + numbered jump pills",
@@ -8070,7 +8075,7 @@ window.CCC_MANIFEST = {
    },
    "plan/virtual-tour": {
     "d": {
-     "h": 4642,
+     "h": 4916,
      "boxes": [
       {
        "cid": 1,
@@ -8092,68 +8097,68 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 4,
-       "c": "vr-viewer",
+       "c": "tour-embed",
        "y": 752,
-       "h": 757
+       "h": 1032
       },
       {
        "cid": 5,
        "c": "tiles",
-       "y": 1510,
+       "y": 1784,
        "h": 261
       },
       {
        "cid": 6,
        "c": "docs",
-       "y": 1770,
+       "y": 2045,
        "h": 148
       },
       {
        "cid": 7,
        "c": "video",
-       "y": 1918,
+       "y": 2193,
        "h": 860
       },
       {
        "cid": 8,
        "c": "band",
-       "y": 2810,
+       "y": 3085,
        "h": 153
       },
       {
        "cid": 9,
        "c": "newsletter",
-       "y": 3014,
+       "y": 3289,
        "h": 175
       },
       {
        "cid": 10,
        "c": "enquiry",
-       "y": 3189,
+       "y": 3464,
        "h": 585
       },
       {
        "cid": 11,
        "c": "ack",
-       "y": 3774,
+       "y": 4049,
        "h": 162
       },
       {
        "cid": 12,
        "c": "partners",
-       "y": 3937,
+       "y": 4211,
        "h": 112
       },
       {
        "cid": 13,
        "c": "footer",
-       "y": 4049,
+       "y": 4324,
        "h": 593
       }
      ]
     },
     "x": {
-     "h": 4403,
+     "h": 4704,
      "boxes": [
       {
        "cid": 1,
@@ -8175,68 +8180,68 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 4,
-       "c": "vr-viewer",
+       "c": "tour-embed",
        "y": 742,
-       "h": 651
+       "h": 951
       },
       {
        "cid": 5,
        "c": "tiles",
-       "y": 1393,
+       "y": 1694,
        "h": 239
       },
       {
        "cid": 6,
        "c": "docs",
-       "y": 1631,
+       "y": 1932,
        "h": 148
       },
       {
        "cid": 7,
        "c": "video",
-       "y": 1779,
+       "y": 2080,
        "h": 761
       },
       {
        "cid": 8,
        "c": "band",
-       "y": 2572,
+       "y": 2873,
        "h": 153
       },
       {
        "cid": 9,
        "c": "newsletter",
-       "y": 2776,
+       "y": 3077,
        "h": 175
       },
       {
        "cid": 10,
        "c": "enquiry",
-       "y": 2951,
+       "y": 3252,
        "h": 585
       },
       {
        "cid": 11,
        "c": "ack",
-       "y": 3536,
+       "y": 3837,
        "h": 162
       },
       {
        "cid": 12,
        "c": "partners",
-       "y": 3698,
+       "y": 3999,
        "h": 112
       },
       {
        "cid": 13,
        "c": "footer",
-       "y": 3811,
+       "y": 4111,
        "h": 593
       }
      ]
     },
     "t": {
-     "h": 4498,
+     "h": 4824,
      "boxes": [
       {
        "cid": 1,
@@ -8258,68 +8263,68 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 4,
-       "c": "vr-viewer",
+       "c": "tour-embed",
        "y": 717,
-       "h": 617
+       "h": 944
       },
       {
        "cid": 5,
        "c": "tiles",
-       "y": 1334,
+       "y": 1660,
        "h": 499
       },
       {
        "cid": 6,
        "c": "docs",
-       "y": 1833,
+       "y": 2159,
        "h": 140
       },
       {
        "cid": 7,
        "c": "video",
-       "y": 1972,
+       "y": 2299,
        "h": 724
       },
       {
        "cid": 8,
        "c": "band",
-       "y": 2724,
+       "y": 3050,
        "h": 148
       },
       {
        "cid": 9,
        "c": "newsletter",
-       "y": 2919,
+       "y": 3246,
        "h": 167
       },
       {
        "cid": 10,
        "c": "enquiry",
-       "y": 3086,
+       "y": 3412,
        "h": 545
       },
       {
        "cid": 11,
        "c": "ack",
-       "y": 3631,
+       "y": 3957,
        "h": 162
       },
       {
        "cid": 12,
        "c": "partners",
-       "y": 3793,
+       "y": 4119,
        "h": 112
       },
       {
        "cid": 13,
        "c": "footer",
-       "y": 3906,
+       "y": 4232,
        "h": 593
       }
      ]
     },
     "m": {
-     "h": 5837,
+     "h": 6520,
      "boxes": [
       {
        "cid": 1,
@@ -8341,62 +8346,62 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 4,
-       "c": "vr-viewer",
+       "c": "tour-embed",
        "y": 717,
-       "h": 563
+       "h": 1246
       },
       {
        "cid": 5,
        "c": "tiles",
-       "y": 1280,
+       "y": 1962,
        "h": 674
       },
       {
        "cid": 6,
        "c": "docs",
-       "y": 1954,
+       "y": 2636,
        "h": 228
       },
       {
        "cid": 7,
        "c": "video",
-       "y": 2182,
+       "y": 2864,
        "h": 524
       },
       {
        "cid": 8,
        "c": "band",
-       "y": 2728,
+       "y": 3410,
        "h": 243
       },
       {
        "cid": 9,
        "c": "newsletter",
-       "y": 3032,
+       "y": 3714,
        "h": 225
       },
       {
        "cid": 10,
        "c": "enquiry",
-       "y": 3257,
+       "y": 3939,
        "h": 790
       },
       {
        "cid": 11,
        "c": "ack",
-       "y": 4046,
+       "y": 4729,
        "h": 232
       },
       {
        "cid": 12,
        "c": "partners",
-       "y": 4278,
+       "y": 4961,
        "h": 256
       },
       {
        "cid": 13,
        "c": "footer",
-       "y": 4535,
+       "y": 5217,
        "h": 1303
       }
      ]

@@ -870,6 +870,18 @@ def vr_viewer(img_, room, rows, caption=None, levels=('L2', 'L1', 'G'), modes=('
              f'</div>{("<p class=" + chr(34) + "c-note" + chr(34) + " data-note>" + t(caption) + "</p>") if caption else ""}</div>')
     return section('vr-viewer', inner)
 
+COMPONENTS['tour-embed'] = ('360 tour embed', 'Container: Heading + Text, then an HTML widget (iframe, rounded frame), then 2 columns of Heading + Text + Button',
+                             'The venue\'s live 360-degree tour embedded in a rounded frame, with two short planning notes underneath.')
+
+def tour_embed(title, intro, src, notes=(), btns=None, frame_title='Virtual tour', label=None, id='tour'):
+    """src: iframe URL of the 360 tour. notes: [(title, text)] shown in columns under the frame."""
+    ns = ''.join(f'<div><h3>{t(a)}</h3><p>{t(b)}</p></div>' for a, b in notes)
+    inner = (head(title, intro, label=label)
+             + f'<div class="c-tour-embed__frame"><iframe src="{attr(src)}" title="{attr(frame_title)}" loading="lazy" allowfullscreen '
+               f'allow="xr-spatial-tracking *; accelerometer *; magnetometer *; gyroscope *; fullscreen *"></iframe></div>'
+             + (f'<div class="c-tour-embed__notes">{ns}' + (f'<div class="c-tour-embed__cta">{buttons(btns, ("primary", "outline"))}</div>' if btns else '') + '</div>' if ns or btns else ''))
+    return section('tour-embed', inner, id=id)
+
 def btn_row(items, styles=('dark', 'link', 'link')):
     return section('section-head', buttons(items, styles), cls='c-btnrow-section')
 
