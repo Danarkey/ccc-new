@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "09 Dec 2026 13:45",
+ "built": "09 Dec 2026 15:07",
  "sections": [
   [
    "home",
@@ -828,16 +828,16 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "provenance",
-     "v": "",
-     "cid": 6,
-     "id": "sustainable-food-service"
-    },
-    {
      "c": "chef-statement",
      "v": "",
-     "cid": 7,
+     "cid": 6,
      "id": "executive-chef"
+    },
+    {
+     "c": "provenance",
+     "v": "",
+     "cid": 7,
+     "id": "sustainable-food-service"
     },
     {
      "c": "parallax-band",
@@ -8438,15 +8438,15 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 6,
-       "c": "provenance",
+       "c": "chef-statement",
        "y": 1886,
-       "h": 811
+       "h": 764
       },
       {
        "cid": 7,
-       "c": "chef-statement",
-       "y": 2697,
-       "h": 764
+       "c": "provenance",
+       "y": 2650,
+       "h": 811
       },
       {
        "cid": 8,
@@ -8539,15 +8539,15 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 6,
-       "c": "provenance",
+       "c": "chef-statement",
        "y": 1891,
-       "h": 755
+       "h": 654
       },
       {
        "cid": 7,
-       "c": "chef-statement",
-       "y": 2646,
-       "h": 654
+       "c": "provenance",
+       "y": 2545,
+       "h": 755
       },
       {
        "cid": 8,
@@ -8640,15 +8640,15 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 6,
-       "c": "provenance",
+       "c": "chef-statement",
        "y": 1821,
-       "h": 728
+       "h": 630
       },
       {
        "cid": 7,
-       "c": "chef-statement",
-       "y": 2549,
-       "h": 630
+       "c": "provenance",
+       "y": 2451,
+       "h": 728
       },
       {
        "cid": 8,
@@ -8741,15 +8741,15 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 6,
-       "c": "provenance",
+       "c": "chef-statement",
        "y": 2550,
-       "h": 1234
+       "h": 848
       },
       {
        "cid": 7,
-       "c": "chef-statement",
-       "y": 3784,
-       "h": 848
+       "c": "provenance",
+       "y": 3398,
+       "h": 1234
       },
       {
        "cid": 8,
