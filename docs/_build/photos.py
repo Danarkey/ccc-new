@@ -52,4 +52,7 @@ ccc.ALT.update({
  'rainforest-river-mist': 'Aerial view of a river winding through misty rainforest towards the ranges at sunrise',
  'reef-sand-cay-helicopter': 'Helicopter landed on a white sand cay surrounded by turquoise Great Barrier Reef waters',
  'first-nations-portrait-inlet': 'First Nations man in ochre body paint and pearl shell necklace looking out over the inlet and ranges',
+ 'wildlife-koala-joey': 'Koala with a joey on its back climbing a eucalyptus branch',
+ 'bar-cocktails-friends': 'Two women at a backlit cocktail bar with drinks on the counter',
+ 'csr-great-reef-census': 'Snorkellers holding a Great Reef Census flag underwater above a coral bommie',
 })
