@@ -1226,8 +1226,8 @@ def compact_map(image, centre, places, cats, legend, title, intro=None, label=No
     centre: (x, y) of the Convention Centre pin."""
     cx, cy = centre
     hs = ''.join(f'<button type="button" class="c-compact-map__poi" data-i="{i}" data-cat="{attr(c)}" data-x="{px}" data-y="{py}" '
-                 f'data-name="{attr(n)}" data-time="{attr(tr)}" data-text="{attr(b)}" aria-label="{attr(n)}" style="left:{lx}%;top:{ly}%;width:{max(8, len(n) * .85):.1f}%"></button>'
-                 f'<span class="c-compact-map__dot" style="left:{px}%;top:{py}%"></span>' for i, (n, c, lx, ly, px, py, ph, tr, b) in enumerate(places))
+                 f'data-name="{attr(n)}" data-time="{attr(tr)}" data-text="{attr(b)}" aria-label="{attr(n)}" style="left:{lx}%;top:{ly}%;width:{(w[0] if w else max(8, len(n) * .85)):.1f}%"></button>'
+                 f'<span class="c-compact-map__dot" style="left:{px}%;top:{py}%"></span>' for i, (n, c, lx, ly, px, py, ph, tr, b, *w) in enumerate(places))
     pre = '<div class="c-compact-map__pre" hidden>' + ''.join(img(p[6], '') if p[6] != 'ph' else '<img alt="">' for p in places) + '</div>'
     chips = ''.join(f'<button type="button" class="{"is-active" if k == 0 else ""}" data-filter="{attr(x)}">{t(x)}</button>' for k, x in enumerate(cats))
     route = (f'<svg class="c-compact-map__route" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true">'
