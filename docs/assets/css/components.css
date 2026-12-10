@@ -2353,3 +2353,6 @@ main > .c-hero--full { padding-bottom: 0; }
 .c-footer__gov-logos { background: none; padding: 0; border-radius: 0; gap: 18px; }
 .c-footer__gov-logos img { height: 52px; width: auto; }
 .c-footer__gov-logos img.is-wide { height: 26px; }
+
+/* homepage hero accent word: pale sky tint (20% of #00A1DE) */
+.c-hero-home__accent { color: #CCECF8; }
