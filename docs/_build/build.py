@@ -127,6 +127,12 @@ def parse_tokens():
             lay.append({'name': name, 'd': val[:60], 't': over.get(name, {}).get('1024', ''), 'm': over.get(name, {}).get('767', ''), 'note': note})
     return {'colors': colors, 'type': typ, 'layout': lay}
 
+def heading_stops(html):
+    """Headings match the homepage hero: a closing full stop (or ? / !) sits outside the aqua highlight, in the heading colour."""
+    import re
+    fix = lambda m: re.sub(r'([.!?])(</(?:em|span)>)', lambda s: s.group(2) + s.group(1), m.group(0))
+    return re.sub(r'<h[1-6][^>]*>.*?</h[1-6]>', fix, html, flags=re.S)
+
 def write_component_map(manifest, used):
     """COMPONENTS.md: the Elementor mapping for every component, with where it is used."""
     where = {}
@@ -157,7 +163,7 @@ def main():
         ccc.NAV_LABELS[p['id']] = p.get('nav', p['title'])
     manifest = {'built': datetime.datetime.now().strftime('%d %b %Y %H:%M'), 'sections': SECTIONS, 'pages': [], 'components': {}}
     for p in pages:
-        html = render(p, by_id)
+        html = heading_stops(render(p, by_id))
         out = os.path.join(ROOT, p['path'])
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, 'w', encoding='utf-8') as f:
