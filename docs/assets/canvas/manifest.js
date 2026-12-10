@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "10 Dec 2026 12:38",
+ "built": "10 Dec 2026 13:07",
  "sections": [
   [
    "home",
@@ -95,15 +95,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 9,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 10,
+     "cid": 9,
      "id": ""
     }
    ]
@@ -204,15 +198,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 15,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 16,
+     "cid": 15,
      "id": ""
     }
    ]
@@ -331,15 +319,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 18,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 19,
+     "cid": 18,
      "id": ""
     }
    ]
@@ -428,15 +410,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 13,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 14,
+     "cid": 13,
      "id": ""
     }
    ]
@@ -549,15 +525,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 17,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 18,
+     "cid": 17,
      "id": ""
     }
    ]
@@ -670,15 +640,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 17,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 18,
+     "cid": 17,
      "id": ""
     }
    ]
@@ -761,15 +725,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 12,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 13,
+     "cid": 12,
      "id": ""
     }
    ]
@@ -870,15 +828,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 15,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 16,
+     "cid": 15,
      "id": ""
     }
    ]
@@ -985,15 +937,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 16,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 17,
+     "cid": 16,
      "id": ""
     }
    ]
@@ -1082,15 +1028,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 13,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 14,
+     "cid": 13,
      "id": ""
     }
    ]
@@ -1185,15 +1125,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 14,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 15,
+     "cid": 14,
      "id": ""
     }
    ]
@@ -1276,15 +1210,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 12,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 13,
+     "cid": 12,
      "id": ""
     }
    ]
@@ -1379,15 +1307,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 14,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 15,
+     "cid": 14,
      "id": ""
     }
    ]
@@ -1470,15 +1392,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 12,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 13,
+     "cid": 12,
      "id": ""
     }
    ]
@@ -1555,15 +1471,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 11,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 12,
+     "cid": 11,
      "id": ""
     }
    ]
@@ -1664,15 +1574,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 15,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 16,
+     "cid": 15,
      "id": ""
     }
    ]
@@ -1773,15 +1677,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 15,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 16,
+     "cid": 15,
      "id": ""
     }
    ]
@@ -1858,15 +1756,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 11,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 12,
+     "cid": 11,
      "id": ""
     }
    ]
@@ -1949,15 +1841,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 12,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 13,
+     "cid": 12,
      "id": ""
     }
    ]
@@ -2040,15 +1926,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 12,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 13,
+     "cid": 12,
      "id": ""
     }
    ]
@@ -2143,15 +2023,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 14,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 15,
+     "cid": 14,
      "id": ""
     }
    ]
@@ -2204,15 +2078,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 7,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 8,
+     "cid": 7,
      "id": ""
     }
    ]
@@ -2331,15 +2199,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 18,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 19,
+     "cid": 18,
      "id": ""
     }
    ]
@@ -2410,15 +2272,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 10,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 11,
+     "cid": 10,
      "id": ""
     }
    ]
@@ -2477,15 +2333,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 8,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 9,
+     "cid": 8,
      "id": ""
     }
    ]
@@ -2556,15 +2406,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 10,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 11,
+     "cid": 10,
      "id": ""
     }
    ]
@@ -2671,15 +2515,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 16,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 17,
+     "cid": 16,
      "id": ""
     }
    ]
@@ -2774,15 +2612,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 14,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 15,
+     "cid": 14,
      "id": ""
     }
    ]
@@ -2841,15 +2673,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 8,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 9,
+     "cid": 8,
      "id": ""
     }
    ]
@@ -2926,15 +2752,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 11,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 12,
+     "cid": 11,
      "id": ""
     }
    ]
@@ -2999,15 +2819,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 9,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 10,
+     "cid": 9,
      "id": ""
     }
    ]
@@ -3084,15 +2898,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 11,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 12,
+     "cid": 11,
      "id": ""
     }
    ]
@@ -3157,15 +2965,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 9,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 10,
+     "cid": 9,
      "id": ""
     }
    ]
@@ -3230,15 +3032,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 9,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 10,
+     "cid": 9,
      "id": ""
     }
    ]
@@ -3315,15 +3111,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 11,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 12,
+     "cid": 11,
      "id": ""
     }
    ]
@@ -3400,15 +3190,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 11,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 12,
+     "cid": 11,
      "id": ""
     }
    ]
@@ -3473,15 +3257,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 9,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 10,
+     "cid": 9,
      "id": ""
     }
    ]
@@ -3546,15 +3324,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 9,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 10,
+     "cid": 9,
      "id": ""
     }
    ]
@@ -3643,15 +3415,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 13,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 14,
+     "cid": 13,
      "id": ""
     }
    ]
@@ -3716,15 +3482,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 9,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 10,
+     "cid": 9,
      "id": ""
     }
    ]
@@ -3795,15 +3555,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 10,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 11,
+     "cid": 10,
      "id": ""
     }
    ]
@@ -3856,15 +3610,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 7,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 8,
+     "cid": 7,
      "id": ""
     }
    ]
@@ -3917,15 +3665,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 7,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 8,
+     "cid": 7,
      "id": ""
     }
    ]
@@ -3978,15 +3720,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 7,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 8,
+     "cid": 7,
      "id": ""
     }
    ]
@@ -4057,15 +3793,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 10,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 11,
+     "cid": 10,
      "id": ""
     }
    ]
@@ -4118,15 +3848,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 7,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 8,
+     "cid": 7,
      "id": ""
     }
    ]
@@ -4173,15 +3897,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 6,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 7,
+     "cid": 6,
      "id": ""
     }
    ]
@@ -4234,15 +3952,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 7,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 8,
+     "cid": 7,
      "id": ""
     }
    ]
@@ -4307,15 +4019,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 9,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 10,
+     "cid": 9,
      "id": ""
     }
    ]
@@ -4362,15 +4068,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 6,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 7,
+     "cid": 6,
      "id": ""
     }
    ]
@@ -4423,15 +4123,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 7,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 8,
+     "cid": 7,
      "id": ""
     }
    ]
@@ -4790,15 +4484,9 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "partners",
-     "v": "",
-     "cid": 58,
-     "id": ""
-    },
-    {
      "c": "footer",
      "v": "",
-     "cid": 59,
+     "cid": 58,
      "id": ""
     }
    ]
@@ -5530,7 +5218,7 @@ window.CCC_MANIFEST = {
   "pages": {
    "home": {
     "d": {
-     "h": 4431,
+     "h": 4689,
      "boxes": [
       {
        "cid": 1,
@@ -5578,24 +5266,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 3564,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 3726,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 3838,
-       "h": 593
+       "y": 3984,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 4468,
+     "h": 4746,
      "boxes": [
       {
        "cid": 1,
@@ -5643,24 +5325,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 3600,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 3763,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 3875,
-       "h": 593
+       "y": 4020,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 5586,
+     "h": 5884,
      "boxes": [
       {
        "cid": 1,
@@ -5708,24 +5384,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 4719,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 4881,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 4994,
-       "h": 593
+       "y": 5139,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 8303,
+     "h": 8607,
      "boxes": [
       {
        "cid": 1,
@@ -5773,26 +5443,20 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 6512,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 6744,
-       "h": 256
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 7000,
-       "h": 1303
+       "y": 7140,
+       "h": 1466
       }
      ]
     }
    },
    "plan": {
     "d": {
-     "h": 7380,
+     "h": 7638,
      "boxes": [
       {
        "cid": 1,
@@ -5864,24 +5528,18 @@ window.CCC_MANIFEST = {
        "cid": 14,
        "c": "ack",
        "y": 6512,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 15,
-       "c": "partners",
-       "y": 6675,
-       "h": 112
-      },
-      {
-       "cid": 16,
        "c": "footer",
-       "y": 6787,
-       "h": 593
+       "y": 6932,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 7459,
+     "h": 7737,
      "boxes": [
       {
        "cid": 1,
@@ -5953,24 +5611,18 @@ window.CCC_MANIFEST = {
        "cid": 14,
        "c": "ack",
        "y": 6592,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 15,
-       "c": "partners",
-       "y": 6754,
-       "h": 112
-      },
-      {
-       "cid": 16,
        "c": "footer",
-       "y": 6867,
-       "h": 593
+       "y": 7012,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 7736,
+     "h": 8033,
      "boxes": [
       {
        "cid": 1,
@@ -6042,24 +5694,18 @@ window.CCC_MANIFEST = {
        "cid": 14,
        "c": "ack",
        "y": 6868,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 15,
-       "c": "partners",
-       "y": 7030,
-       "h": 112
-      },
-      {
-       "cid": 16,
        "c": "footer",
-       "y": 7143,
-       "h": 593
+       "y": 7288,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 11277,
+     "h": 11580,
      "boxes": [
       {
        "cid": 1,
@@ -6131,26 +5777,20 @@ window.CCC_MANIFEST = {
        "cid": 14,
        "c": "ack",
        "y": 9485,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 15,
-       "c": "partners",
-       "y": 9717,
-       "h": 256
-      },
-      {
-       "cid": 16,
        "c": "footer",
-       "y": 9974,
-       "h": 1303
+       "y": 10114,
+       "h": 1466
       }
      ]
     }
    },
    "plan/why-cairns": {
     "d": {
-     "h": 12845,
+     "h": 13104,
      "boxes": [
       {
        "cid": 1,
@@ -6252,24 +5892,18 @@ window.CCC_MANIFEST = {
        "cid": 17,
        "c": "ack",
        "y": 11978,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 18,
-       "c": "partners",
-       "y": 12140,
-       "h": 112
-      },
-      {
-       "cid": 19,
        "c": "footer",
-       "y": 12252,
-       "h": 593
+       "y": 12398,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 12651,
+     "h": 12929,
      "boxes": [
       {
        "cid": 1,
@@ -6371,24 +6005,18 @@ window.CCC_MANIFEST = {
        "cid": 17,
        "c": "ack",
        "y": 11784,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 18,
-       "c": "partners",
-       "y": 11946,
-       "h": 112
-      },
-      {
-       "cid": 19,
        "c": "footer",
-       "y": 12058,
-       "h": 593
+       "y": 12204,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 14540,
+     "h": 14838,
      "boxes": [
       {
        "cid": 1,
@@ -6490,24 +6118,18 @@ window.CCC_MANIFEST = {
        "cid": 17,
        "c": "ack",
        "y": 13673,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 18,
-       "c": "partners",
-       "y": 13835,
-       "h": 112
-      },
-      {
-       "cid": 19,
        "c": "footer",
-       "y": 13948,
-       "h": 593
+       "y": 14093,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 17777,
+     "h": 18080,
      "boxes": [
       {
        "cid": 1,
@@ -6609,26 +6231,20 @@ window.CCC_MANIFEST = {
        "cid": 17,
        "c": "ack",
        "y": 15986,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 18,
-       "c": "partners",
-       "y": 16218,
-       "h": 256
-      },
-      {
-       "cid": 19,
        "c": "footer",
-       "y": 16474,
-       "h": 1303
+       "y": 16614,
+       "h": 1466
       }
      ]
     }
    },
    "plan/rooms-and-spaces": {
     "d": {
-     "h": 8566,
+     "h": 8824,
      "boxes": [
       {
        "cid": 1,
@@ -6700,24 +6316,18 @@ window.CCC_MANIFEST = {
        "cid": 12,
        "c": "ack",
        "y": 7698,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 13,
-       "c": "partners",
-       "y": 7861,
-       "h": 112
-      },
-      {
-       "cid": 14,
        "c": "footer",
-       "y": 7973,
-       "h": 593
+       "y": 8118,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 8619,
+     "h": 8897,
      "boxes": [
       {
        "cid": 1,
@@ -6789,24 +6399,18 @@ window.CCC_MANIFEST = {
        "cid": 12,
        "c": "ack",
        "y": 7751,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 13,
-       "c": "partners",
-       "y": 7914,
-       "h": 112
-      },
-      {
-       "cid": 14,
        "c": "footer",
-       "y": 8026,
-       "h": 593
+       "y": 8171,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 9028,
+     "h": 9326,
      "boxes": [
       {
        "cid": 1,
@@ -6878,24 +6482,18 @@ window.CCC_MANIFEST = {
        "cid": 12,
        "c": "ack",
        "y": 8161,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 13,
-       "c": "partners",
-       "y": 8323,
-       "h": 112
-      },
-      {
-       "cid": 14,
        "c": "footer",
-       "y": 8436,
-       "h": 593
+       "y": 8581,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 11652,
+     "h": 11956,
      "boxes": [
       {
        "cid": 1,
@@ -6967,26 +6565,20 @@ window.CCC_MANIFEST = {
        "cid": 12,
        "c": "ack",
        "y": 9861,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 13,
-       "c": "partners",
-       "y": 10093,
-       "h": 256
-      },
-      {
-       "cid": 14,
        "c": "footer",
-       "y": 10349,
-       "h": 1303
+       "y": 10489,
+       "h": 1466
       }
      ]
     }
    },
    "plan/rooms/trinity-rooms": {
     "d": {
-     "h": 6108,
+     "h": 6366,
      "boxes": [
       {
        "cid": 1,
@@ -7082,24 +6674,18 @@ window.CCC_MANIFEST = {
        "cid": 16,
        "c": "ack",
        "y": 5241,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 17,
-       "c": "partners",
-       "y": 5403,
-       "h": 112
-      },
-      {
-       "cid": 18,
        "c": "footer",
-       "y": 5515,
-       "h": 593
+       "y": 5661,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 6151,
+     "h": 6429,
      "boxes": [
       {
        "cid": 1,
@@ -7195,24 +6781,18 @@ window.CCC_MANIFEST = {
        "cid": 16,
        "c": "ack",
        "y": 5284,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 17,
-       "c": "partners",
-       "y": 5446,
-       "h": 112
-      },
-      {
-       "cid": 18,
        "c": "footer",
-       "y": 5558,
-       "h": 593
+       "y": 5704,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 5908,
+     "h": 6205,
      "boxes": [
       {
        "cid": 1,
@@ -7308,24 +6888,18 @@ window.CCC_MANIFEST = {
        "cid": 16,
        "c": "ack",
        "y": 5041,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 17,
-       "c": "partners",
-       "y": 5203,
-       "h": 112
-      },
-      {
-       "cid": 18,
        "c": "footer",
-       "y": 5315,
-       "h": 593
+       "y": 5461,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 9490,
+     "h": 9794,
      "boxes": [
       {
        "cid": 1,
@@ -7421,26 +6995,20 @@ window.CCC_MANIFEST = {
        "cid": 16,
        "c": "ack",
        "y": 7699,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 17,
-       "c": "partners",
-       "y": 7931,
-       "h": 256
-      },
-      {
-       "cid": 18,
        "c": "footer",
-       "y": 8188,
-       "h": 1303
+       "y": 8327,
+       "h": 1466
       }
      ]
     }
    },
    "plan/rooms/plenary-rooms": {
     "d": {
-     "h": 6146,
+     "h": 6405,
      "boxes": [
       {
        "cid": 1,
@@ -7536,24 +7104,18 @@ window.CCC_MANIFEST = {
        "cid": 16,
        "c": "ack",
        "y": 5279,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 17,
-       "c": "partners",
-       "y": 5441,
-       "h": 112
-      },
-      {
-       "cid": 18,
        "c": "footer",
-       "y": 5553,
-       "h": 593
+       "y": 5699,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 6151,
+     "h": 6429,
      "boxes": [
       {
        "cid": 1,
@@ -7649,24 +7211,18 @@ window.CCC_MANIFEST = {
        "cid": 16,
        "c": "ack",
        "y": 5284,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 17,
-       "c": "partners",
-       "y": 5446,
-       "h": 112
-      },
-      {
-       "cid": 18,
        "c": "footer",
-       "y": 5558,
-       "h": 593
+       "y": 5704,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 5908,
+     "h": 6205,
      "boxes": [
       {
        "cid": 1,
@@ -7762,24 +7318,18 @@ window.CCC_MANIFEST = {
        "cid": 16,
        "c": "ack",
        "y": 5041,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 17,
-       "c": "partners",
-       "y": 5203,
-       "h": 112
-      },
-      {
-       "cid": 18,
        "c": "footer",
-       "y": 5315,
-       "h": 593
+       "y": 5461,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 9573,
+     "h": 9876,
      "boxes": [
       {
        "cid": 1,
@@ -7875,26 +7425,20 @@ window.CCC_MANIFEST = {
        "cid": 16,
        "c": "ack",
        "y": 7782,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 17,
-       "c": "partners",
-       "y": 8014,
-       "h": 256
-      },
-      {
-       "cid": 18,
        "c": "footer",
-       "y": 8270,
-       "h": 1303
+       "y": 8410,
+       "h": 1466
       }
      ]
     }
    },
    "plan/virtual-tour": {
     "d": {
-     "h": 4916,
+     "h": 5175,
      "boxes": [
       {
        "cid": 1,
@@ -7960,24 +7504,18 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 4049,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 4211,
-       "h": 112
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 4324,
-       "h": 593
+       "y": 4469,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 4704,
+     "h": 4982,
      "boxes": [
       {
        "cid": 1,
@@ -8043,24 +7581,18 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 3837,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 3999,
-       "h": 112
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 4111,
-       "h": 593
+       "y": 4257,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 4824,
+     "h": 5122,
      "boxes": [
       {
        "cid": 1,
@@ -8126,24 +7658,18 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 3957,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 4119,
-       "h": 112
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 4232,
-       "h": 593
+       "y": 4377,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 6520,
+     "h": 6823,
      "boxes": [
       {
        "cid": 1,
@@ -8209,26 +7735,20 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 4729,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 4961,
-       "h": 256
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 5217,
-       "h": 1303
+       "y": 5357,
+       "h": 1466
       }
      ]
     }
    },
    "plan/menus": {
     "d": {
-     "h": 8192,
+     "h": 8451,
      "boxes": [
       {
        "cid": 1,
@@ -8312,24 +7832,18 @@ window.CCC_MANIFEST = {
        "cid": 14,
        "c": "ack",
        "y": 7325,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 15,
-       "c": "partners",
-       "y": 7487,
-       "h": 112
-      },
-      {
-       "cid": 16,
        "c": "footer",
-       "y": 7600,
-       "h": 593
+       "y": 7745,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 8171,
+     "h": 8449,
      "boxes": [
       {
        "cid": 1,
@@ -8413,24 +7927,18 @@ window.CCC_MANIFEST = {
        "cid": 14,
        "c": "ack",
        "y": 7304,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 15,
-       "c": "partners",
-       "y": 7466,
-       "h": 112
-      },
-      {
-       "cid": 16,
        "c": "footer",
-       "y": 7579,
-       "h": 593
+       "y": 7724,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 7966,
+     "h": 8264,
      "boxes": [
       {
        "cid": 1,
@@ -8514,24 +8022,18 @@ window.CCC_MANIFEST = {
        "cid": 14,
        "c": "ack",
        "y": 7099,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 15,
-       "c": "partners",
-       "y": 7261,
-       "h": 112
-      },
-      {
-       "cid": 16,
        "c": "footer",
-       "y": 7374,
-       "h": 593
+       "y": 7519,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 10265,
+     "h": 10568,
      "boxes": [
       {
        "cid": 1,
@@ -8615,26 +8117,20 @@ window.CCC_MANIFEST = {
        "cid": 14,
        "c": "ack",
        "y": 8474,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 15,
-       "c": "partners",
-       "y": 8706,
-       "h": 256
-      },
-      {
-       "cid": 16,
        "c": "footer",
-       "y": 8962,
-       "h": 1303
+       "y": 9102,
+       "h": 1466
       }
      ]
     }
    },
    "plan/audio-visual": {
     "d": {
-     "h": 6582,
+     "h": 6840,
      "boxes": [
       {
        "cid": 1,
@@ -8724,24 +8220,18 @@ window.CCC_MANIFEST = {
        "cid": 15,
        "c": "ack",
        "y": 5714,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 16,
-       "c": "partners",
-       "y": 5877,
-       "h": 112
-      },
-      {
-       "cid": 17,
        "c": "footer",
-       "y": 5989,
-       "h": 593
+       "y": 6134,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 6463,
+     "h": 6741,
      "boxes": [
       {
        "cid": 1,
@@ -8831,24 +8321,18 @@ window.CCC_MANIFEST = {
        "cid": 15,
        "c": "ack",
        "y": 5595,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 16,
-       "c": "partners",
-       "y": 5757,
-       "h": 112
-      },
-      {
-       "cid": 17,
        "c": "footer",
-       "y": 5870,
-       "h": 593
+       "y": 6015,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 6222,
+     "h": 6520,
      "boxes": [
       {
        "cid": 1,
@@ -8938,24 +8422,18 @@ window.CCC_MANIFEST = {
        "cid": 15,
        "c": "ack",
        "y": 5355,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 16,
-       "c": "partners",
-       "y": 5517,
-       "h": 112
-      },
-      {
-       "cid": 17,
        "c": "footer",
-       "y": 5630,
-       "h": 593
+       "y": 5775,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 9318,
+     "h": 9621,
      "boxes": [
       {
        "cid": 1,
@@ -9045,26 +8523,20 @@ window.CCC_MANIFEST = {
        "cid": 15,
        "c": "ack",
        "y": 7527,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 16,
-       "c": "partners",
-       "y": 7759,
-       "h": 256
-      },
-      {
-       "cid": 17,
        "c": "footer",
-       "y": 8015,
-       "h": 1303
+       "y": 8155,
+       "h": 1466
       }
      ]
     }
    },
    "plan/local-produce-map": {
     "d": {
-     "h": 5287,
+     "h": 5546,
      "boxes": [
       {
        "cid": 1,
@@ -9136,24 +8608,18 @@ window.CCC_MANIFEST = {
        "cid": 12,
        "c": "ack",
        "y": 4420,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 13,
-       "c": "partners",
-       "y": 4582,
-       "h": 112
-      },
-      {
-       "cid": 14,
        "c": "footer",
-       "y": 4695,
-       "h": 593
+       "y": 4840,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 5311,
+     "h": 5589,
      "boxes": [
       {
        "cid": 1,
@@ -9225,24 +8691,18 @@ window.CCC_MANIFEST = {
        "cid": 12,
        "c": "ack",
        "y": 4443,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 13,
-       "c": "partners",
-       "y": 4606,
-       "h": 112
-      },
-      {
-       "cid": 14,
        "c": "footer",
-       "y": 4718,
-       "h": 593
+       "y": 4863,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 5184,
+     "h": 5481,
      "boxes": [
       {
        "cid": 1,
@@ -9314,24 +8774,18 @@ window.CCC_MANIFEST = {
        "cid": 12,
        "c": "ack",
        "y": 4317,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 13,
-       "c": "partners",
-       "y": 4479,
-       "h": 112
-      },
-      {
-       "cid": 14,
        "c": "footer",
-       "y": 4591,
-       "h": 593
+       "y": 4737,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 8460,
+     "h": 8764,
      "boxes": [
       {
        "cid": 1,
@@ -9403,26 +8857,20 @@ window.CCC_MANIFEST = {
        "cid": 12,
        "c": "ack",
        "y": 6669,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 13,
-       "c": "partners",
-       "y": 6901,
-       "h": 256
-      },
-      {
-       "cid": 14,
        "c": "footer",
-       "y": 7157,
-       "h": 1303
+       "y": 7297,
+       "h": 1466
       }
      ]
     }
    },
    "plan/event-funding": {
     "d": {
-     "h": 5083,
+     "h": 5342,
      "boxes": [
       {
        "cid": 1,
@@ -9500,24 +8948,18 @@ window.CCC_MANIFEST = {
        "cid": 13,
        "c": "ack",
        "y": 4216,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 4378,
-       "h": 112
-      },
-      {
-       "cid": 15,
        "c": "footer",
-       "y": 4491,
-       "h": 593
+       "y": 4636,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 5087,
+     "h": 5365,
      "boxes": [
       {
        "cid": 1,
@@ -9595,24 +9037,18 @@ window.CCC_MANIFEST = {
        "cid": 13,
        "c": "ack",
        "y": 4220,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 4382,
-       "h": 112
-      },
-      {
-       "cid": 15,
        "c": "footer",
-       "y": 4494,
-       "h": 593
+       "y": 4640,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 4948,
+     "h": 5246,
      "boxes": [
       {
        "cid": 1,
@@ -9690,24 +9126,18 @@ window.CCC_MANIFEST = {
        "cid": 13,
        "c": "ack",
        "y": 4081,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 4243,
-       "h": 112
-      },
-      {
-       "cid": 15,
        "c": "footer",
-       "y": 4356,
-       "h": 593
+       "y": 4501,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 8382,
+     "h": 8685,
      "boxes": [
       {
        "cid": 1,
@@ -9785,26 +9215,20 @@ window.CCC_MANIFEST = {
        "cid": 13,
        "c": "ack",
        "y": 6591,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 6823,
-       "h": 256
-      },
-      {
-       "cid": 15,
        "c": "footer",
-       "y": 7079,
-       "h": 1303
+       "y": 7219,
+       "h": 1466
       }
      ]
     }
    },
    "plan/key-industries": {
     "d": {
-     "h": 5568,
+     "h": 5826,
      "boxes": [
       {
        "cid": 1,
@@ -9870,24 +9294,18 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 4701,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 4863,
-       "h": 112
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 4975,
-       "h": 593
+       "y": 5121,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 5374,
+     "h": 5652,
      "boxes": [
       {
        "cid": 1,
@@ -9953,24 +9371,18 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 4506,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 4669,
-       "h": 112
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 4781,
-       "h": 593
+       "y": 4926,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 5189,
+     "h": 5487,
      "boxes": [
       {
        "cid": 1,
@@ -10036,24 +9448,18 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 4322,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 4484,
-       "h": 112
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 4597,
-       "h": 593
+       "y": 4742,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 8787,
+     "h": 9091,
      "boxes": [
       {
        "cid": 1,
@@ -10119,26 +9525,20 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 6996,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 7228,
-       "h": 256
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 7484,
-       "h": 1303
+       "y": 7624,
+       "h": 1466
       }
      ]
     }
    },
    "plan/key-industries/life-marine-science": {
     "d": {
-     "h": 4628,
+     "h": 4886,
      "boxes": [
       {
        "cid": 1,
@@ -10216,24 +9616,18 @@ window.CCC_MANIFEST = {
        "cid": 13,
        "c": "ack",
        "y": 3761,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 3923,
-       "h": 112
-      },
-      {
-       "cid": 15,
        "c": "footer",
-       "y": 4035,
-       "h": 593
+       "y": 4181,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 4634,
+     "h": 4912,
      "boxes": [
       {
        "cid": 1,
@@ -10311,24 +9705,18 @@ window.CCC_MANIFEST = {
        "cid": 13,
        "c": "ack",
        "y": 3767,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 3929,
-       "h": 112
-      },
-      {
-       "cid": 15,
        "c": "footer",
-       "y": 4042,
-       "h": 593
+       "y": 4187,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 4676,
+     "h": 4974,
      "boxes": [
       {
        "cid": 1,
@@ -10406,24 +9794,18 @@ window.CCC_MANIFEST = {
        "cid": 13,
        "c": "ack",
        "y": 3809,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 3971,
-       "h": 112
-      },
-      {
-       "cid": 15,
        "c": "footer",
-       "y": 4084,
-       "h": 593
+       "y": 4229,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 8048,
+     "h": 8352,
      "boxes": [
       {
        "cid": 1,
@@ -10501,26 +9883,20 @@ window.CCC_MANIFEST = {
        "cid": 13,
        "c": "ack",
        "y": 6257,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 6489,
-       "h": 256
-      },
-      {
-       "cid": 15,
        "c": "footer",
-       "y": 6745,
-       "h": 1303
+       "y": 6885,
+       "h": 1466
       }
      ]
     }
    },
    "plan/planner-resources": {
     "d": {
-     "h": 4860,
+     "h": 5119,
      "boxes": [
       {
        "cid": 1,
@@ -10586,24 +9962,18 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 3993,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 4155,
-       "h": 112
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 4268,
-       "h": 593
+       "y": 4413,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 4750,
+     "h": 5028,
      "boxes": [
       {
        "cid": 1,
@@ -10669,24 +10039,18 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 3883,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 4045,
-       "h": 112
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 4158,
-       "h": 593
+       "y": 4303,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 6222,
+     "h": 6519,
      "boxes": [
       {
        "cid": 1,
@@ -10752,24 +10116,18 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 5355,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 5517,
-       "h": 112
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 5629,
-       "h": 593
+       "y": 5775,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 11066,
+     "h": 11370,
      "boxes": [
       {
        "cid": 1,
@@ -10835,26 +10193,20 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 9275,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 9507,
-       "h": 256
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 9763,
-       "h": 1303
+       "y": 9903,
+       "h": 1466
       }
      ]
     }
    },
    "plan/exhibitor-resources": {
     "d": {
-     "h": 4003,
+     "h": 4261,
      "boxes": [
       {
        "cid": 1,
@@ -10914,24 +10266,18 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 3135,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 3298,
-       "h": 112
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 3410,
-       "h": 593
+       "y": 3555,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 4029,
+     "h": 4307,
      "boxes": [
       {
        "cid": 1,
@@ -10991,24 +10337,18 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 3162,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 3324,
-       "h": 112
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 3436,
-       "h": 593
+       "y": 3582,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 3981,
+     "h": 4279,
      "boxes": [
       {
        "cid": 1,
@@ -11068,24 +10408,18 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 3114,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 3276,
-       "h": 112
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 3389,
-       "h": 593
+       "y": 3534,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 6327,
+     "h": 6630,
      "boxes": [
       {
        "cid": 1,
@@ -11145,26 +10479,20 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 4536,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 4768,
-       "h": 256
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 5024,
-       "h": 1303
+       "y": 5164,
+       "h": 1466
       }
      ]
     }
    },
    "plan/conventions": {
     "d": {
-     "h": 5658,
+     "h": 5916,
      "boxes": [
       {
        "cid": 1,
@@ -11248,24 +10576,18 @@ window.CCC_MANIFEST = {
        "cid": 14,
        "c": "ack",
        "y": 4791,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 15,
-       "c": "partners",
-       "y": 4953,
-       "h": 112
-      },
-      {
-       "cid": 16,
        "c": "footer",
-       "y": 5065,
-       "h": 593
+       "y": 5211,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 5598,
+     "h": 5876,
      "boxes": [
       {
        "cid": 1,
@@ -11349,24 +10671,18 @@ window.CCC_MANIFEST = {
        "cid": 14,
        "c": "ack",
        "y": 4731,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 15,
-       "c": "partners",
-       "y": 4893,
-       "h": 112
-      },
-      {
-       "cid": 16,
        "c": "footer",
-       "y": 5006,
-       "h": 593
+       "y": 5151,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 5771,
+     "h": 6069,
      "boxes": [
       {
        "cid": 1,
@@ -11450,24 +10766,18 @@ window.CCC_MANIFEST = {
        "cid": 14,
        "c": "ack",
        "y": 4904,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 15,
-       "c": "partners",
-       "y": 5066,
-       "h": 112
-      },
-      {
-       "cid": 16,
        "c": "footer",
-       "y": 5179,
-       "h": 593
+       "y": 5324,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 9551,
+     "h": 9855,
      "boxes": [
       {
        "cid": 1,
@@ -11551,26 +10861,20 @@ window.CCC_MANIFEST = {
        "cid": 14,
        "c": "ack",
        "y": 7760,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 15,
-       "c": "partners",
-       "y": 7992,
-       "h": 256
-      },
-      {
-       "cid": 16,
        "c": "footer",
-       "y": 8249,
-       "h": 1303
+       "y": 8388,
+       "h": 1466
       }
      ]
     }
    },
    "plan/exhibitions": {
     "d": {
-     "h": 5646,
+     "h": 5905,
      "boxes": [
       {
        "cid": 1,
@@ -11654,24 +10958,18 @@ window.CCC_MANIFEST = {
        "cid": 14,
        "c": "ack",
        "y": 4779,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 15,
-       "c": "partners",
-       "y": 4941,
-       "h": 112
-      },
-      {
-       "cid": 16,
        "c": "footer",
-       "y": 5054,
-       "h": 593
+       "y": 5199,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 5562,
+     "h": 5840,
      "boxes": [
       {
        "cid": 1,
@@ -11755,24 +11053,18 @@ window.CCC_MANIFEST = {
        "cid": 14,
        "c": "ack",
        "y": 4695,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 15,
-       "c": "partners",
-       "y": 4857,
-       "h": 112
-      },
-      {
-       "cid": 16,
        "c": "footer",
-       "y": 4969,
-       "h": 593
+       "y": 5115,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 5735,
+     "h": 6033,
      "boxes": [
       {
        "cid": 1,
@@ -11856,24 +11148,18 @@ window.CCC_MANIFEST = {
        "cid": 14,
        "c": "ack",
        "y": 4868,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 15,
-       "c": "partners",
-       "y": 5030,
-       "h": 112
-      },
-      {
-       "cid": 16,
        "c": "footer",
-       "y": 5142,
-       "h": 593
+       "y": 5288,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 9514,
+     "h": 9817,
      "boxes": [
       {
        "cid": 1,
@@ -11957,26 +11243,20 @@ window.CCC_MANIFEST = {
        "cid": 14,
        "c": "ack",
        "y": 7723,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 15,
-       "c": "partners",
-       "y": 7955,
-       "h": 256
-      },
-      {
-       "cid": 16,
        "c": "footer",
-       "y": 8211,
-       "h": 1303
+       "y": 8351,
+       "h": 1466
       }
      ]
     }
    },
    "plan/meetings": {
     "d": {
-     "h": 5016,
+     "h": 5274,
      "boxes": [
       {
        "cid": 1,
@@ -12036,24 +11316,18 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 4148,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 4311,
-       "h": 112
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 4423,
-       "h": 593
+       "y": 4568,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 4911,
+     "h": 5189,
      "boxes": [
       {
        "cid": 1,
@@ -12113,24 +11387,18 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 4044,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 4206,
-       "h": 112
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 4318,
-       "h": 593
+       "y": 4464,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 4667,
+     "h": 4965,
      "boxes": [
       {
        "cid": 1,
@@ -12190,24 +11458,18 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 3800,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 3962,
-       "h": 112
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 4075,
-       "h": 593
+       "y": 4220,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 8136,
+     "h": 8439,
      "boxes": [
       {
        "cid": 1,
@@ -12267,26 +11529,20 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 6345,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 6576,
-       "h": 256
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 6833,
-       "h": 1303
+       "y": 6973,
+       "h": 1466
       }
      ]
     }
    },
    "plan/gala-dinners": {
     "d": {
-     "h": 4526,
+     "h": 4785,
      "boxes": [
       {
        "cid": 1,
@@ -12352,24 +11608,18 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 3659,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 3821,
-       "h": 112
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 3933,
-       "h": 593
+       "y": 4079,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 4469,
+     "h": 4747,
      "boxes": [
       {
        "cid": 1,
@@ -12435,24 +11685,18 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 3602,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 3764,
-       "h": 112
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 3877,
-       "h": 593
+       "y": 4022,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 4679,
+     "h": 4976,
      "boxes": [
       {
        "cid": 1,
@@ -12518,24 +11762,18 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 3811,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 3974,
-       "h": 112
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 4086,
-       "h": 593
+       "y": 4231,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 7470,
+     "h": 7774,
      "boxes": [
       {
        "cid": 1,
@@ -12601,26 +11839,20 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 5679,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 5911,
-       "h": 256
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 6167,
-       "h": 1303
+       "y": 6307,
+       "h": 1466
       }
      ]
     }
    },
    "plan/christmas-functions": {
     "d": {
-     "h": 5075,
+     "h": 5333,
      "boxes": [
       {
        "cid": 1,
@@ -12686,24 +11918,18 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 4208,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 4370,
-       "h": 112
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 4482,
-       "h": 593
+       "y": 4628,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 5074,
+     "h": 5352,
      "boxes": [
       {
        "cid": 1,
@@ -12769,24 +11995,18 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 4207,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 4369,
-       "h": 112
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 4481,
-       "h": 593
+       "y": 4627,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 5338,
+     "h": 5636,
      "boxes": [
       {
        "cid": 1,
@@ -12852,24 +12072,18 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 4471,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 4633,
-       "h": 112
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 4746,
-       "h": 593
+       "y": 4891,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 8064,
+     "h": 8367,
      "boxes": [
       {
        "cid": 1,
@@ -12935,26 +12149,20 @@ window.CCC_MANIFEST = {
        "cid": 11,
        "c": "ack",
        "y": 6272,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 12,
-       "c": "partners",
-       "y": 6504,
-       "h": 256
-      },
-      {
-       "cid": 13,
        "c": "footer",
-       "y": 6761,
-       "h": 1303
+       "y": 6901,
+       "h": 1466
       }
      ]
     }
    },
    "plan/concerts": {
     "d": {
-     "h": 4784,
+     "h": 5043,
      "boxes": [
       {
        "cid": 1,
@@ -13032,24 +12240,18 @@ window.CCC_MANIFEST = {
        "cid": 13,
        "c": "ack",
        "y": 3917,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 4079,
-       "h": 112
-      },
-      {
-       "cid": 15,
        "c": "footer",
-       "y": 4192,
-       "h": 593
+       "y": 4337,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 4756,
+     "h": 5034,
      "boxes": [
       {
        "cid": 1,
@@ -13127,24 +12329,18 @@ window.CCC_MANIFEST = {
        "cid": 13,
        "c": "ack",
        "y": 3888,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 4051,
-       "h": 112
-      },
-      {
-       "cid": 15,
        "c": "footer",
-       "y": 4163,
-       "h": 593
+       "y": 4308,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 4604,
+     "h": 4902,
      "boxes": [
       {
        "cid": 1,
@@ -13222,24 +12418,18 @@ window.CCC_MANIFEST = {
        "cid": 13,
        "c": "ack",
        "y": 3737,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 3899,
-       "h": 112
-      },
-      {
-       "cid": 15,
        "c": "footer",
-       "y": 4011,
-       "h": 593
+       "y": 4157,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 7234,
+     "h": 7537,
      "boxes": [
       {
        "cid": 1,
@@ -13317,26 +12507,20 @@ window.CCC_MANIFEST = {
        "cid": 13,
        "c": "ack",
        "y": 5443,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 5675,
-       "h": 256
-      },
-      {
-       "cid": 15,
        "c": "footer",
-       "y": 5931,
-       "h": 1303
+       "y": 6071,
+       "h": 1466
       }
      ]
     }
    },
    "visit": {
     "d": {
-     "h": 2757,
+     "h": 3016,
      "boxes": [
       {
        "cid": 1,
@@ -13372,24 +12556,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1890,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 2052,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 2165,
-       "h": 593
+       "y": 2310,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 2713,
+     "h": 2991,
      "boxes": [
       {
        "cid": 1,
@@ -13425,24 +12603,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1845,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 2008,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 2120,
-       "h": 593
+       "y": 2265,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 2647,
+     "h": 2945,
      "boxes": [
       {
        "cid": 1,
@@ -13478,24 +12650,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1780,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 1942,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 2054,
-       "h": 593
+       "y": 2200,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 5149,
+     "h": 5453,
      "boxes": [
       {
        "cid": 1,
@@ -13531,26 +12697,20 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 3358,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 3590,
-       "h": 256
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 3846,
-       "h": 1303
+       "y": 3986,
+       "h": 1466
       }
      ]
     }
    },
    "visit/discover-cairns": {
     "d": {
-     "h": 7773,
+     "h": 8032,
      "boxes": [
       {
        "cid": 1,
@@ -13652,24 +12812,18 @@ window.CCC_MANIFEST = {
        "cid": 17,
        "c": "ack",
        "y": 6906,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 18,
-       "c": "partners",
-       "y": 7068,
-       "h": 112
-      },
-      {
-       "cid": 19,
        "c": "footer",
-       "y": 7180,
-       "h": 593
+       "y": 7326,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 7761,
+     "h": 8039,
      "boxes": [
       {
        "cid": 1,
@@ -13771,24 +12925,18 @@ window.CCC_MANIFEST = {
        "cid": 17,
        "c": "ack",
        "y": 6894,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 18,
-       "c": "partners",
-       "y": 7056,
-       "h": 112
-      },
-      {
-       "cid": 19,
        "c": "footer",
-       "y": 7169,
-       "h": 593
+       "y": 7314,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 7899,
+     "h": 8197,
      "boxes": [
       {
        "cid": 1,
@@ -13890,24 +13038,18 @@ window.CCC_MANIFEST = {
        "cid": 17,
        "c": "ack",
        "y": 7032,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 18,
-       "c": "partners",
-       "y": 7194,
-       "h": 112
-      },
-      {
-       "cid": 19,
        "c": "footer",
-       "y": 7307,
-       "h": 593
+       "y": 7452,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 11561,
+     "h": 11865,
      "boxes": [
       {
        "cid": 1,
@@ -14009,26 +13151,20 @@ window.CCC_MANIFEST = {
        "cid": 17,
        "c": "ack",
        "y": 9770,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 18,
-       "c": "partners",
-       "y": 10002,
-       "h": 256
-      },
-      {
-       "cid": 19,
        "c": "footer",
-       "y": 10259,
-       "h": 1303
+       "y": 10398,
+       "h": 1466
       }
      ]
     }
    },
    "visit/accommodation": {
     "d": {
-     "h": 3602,
+     "h": 3861,
      "boxes": [
       {
        "cid": 1,
@@ -14082,24 +13218,18 @@ window.CCC_MANIFEST = {
        "cid": 9,
        "c": "ack",
        "y": 2735,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 10,
-       "c": "partners",
-       "y": 2897,
-       "h": 112
-      },
-      {
-       "cid": 11,
        "c": "footer",
-       "y": 3010,
-       "h": 593
+       "y": 3155,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 3596,
+     "h": 3874,
      "boxes": [
       {
        "cid": 1,
@@ -14153,24 +13283,18 @@ window.CCC_MANIFEST = {
        "cid": 9,
        "c": "ack",
        "y": 2729,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 10,
-       "c": "partners",
-       "y": 2891,
-       "h": 112
-      },
-      {
-       "cid": 11,
        "c": "footer",
-       "y": 3004,
-       "h": 593
+       "y": 3149,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 3501,
+     "h": 3799,
      "boxes": [
       {
        "cid": 1,
@@ -14224,24 +13348,18 @@ window.CCC_MANIFEST = {
        "cid": 9,
        "c": "ack",
        "y": 2634,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 10,
-       "c": "partners",
-       "y": 2796,
-       "h": 112
-      },
-      {
-       "cid": 11,
        "c": "footer",
-       "y": 2909,
-       "h": 593
+       "y": 3054,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 5763,
+     "h": 6067,
      "boxes": [
       {
        "cid": 1,
@@ -14295,26 +13413,20 @@ window.CCC_MANIFEST = {
        "cid": 9,
        "c": "ack",
        "y": 3972,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 10,
-       "c": "partners",
-       "y": 4204,
-       "h": 256
-      },
-      {
-       "cid": 11,
        "c": "footer",
-       "y": 4460,
-       "h": 1303
+       "y": 4600,
+       "h": 1466
       }
      ]
     }
    },
    "visit/things-to-do": {
     "d": {
-     "h": 2921,
+     "h": 3180,
      "boxes": [
       {
        "cid": 1,
@@ -14356,24 +13468,18 @@ window.CCC_MANIFEST = {
        "cid": 7,
        "c": "ack",
        "y": 2054,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 8,
-       "c": "partners",
-       "y": 2216,
-       "h": 112
-      },
-      {
-       "cid": 9,
        "c": "footer",
-       "y": 2329,
-       "h": 593
+       "y": 2474,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 2868,
+     "h": 3146,
      "boxes": [
       {
        "cid": 1,
@@ -14415,24 +13521,18 @@ window.CCC_MANIFEST = {
        "cid": 7,
        "c": "ack",
        "y": 2000,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 8,
-       "c": "partners",
-       "y": 2163,
-       "h": 112
-      },
-      {
-       "cid": 9,
        "c": "footer",
-       "y": 2275,
-       "h": 593
+       "y": 2420,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 2755,
+     "h": 3053,
      "boxes": [
       {
        "cid": 1,
@@ -14474,24 +13574,18 @@ window.CCC_MANIFEST = {
        "cid": 7,
        "c": "ack",
        "y": 1888,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 8,
-       "c": "partners",
-       "y": 2050,
-       "h": 112
-      },
-      {
-       "cid": 9,
        "c": "footer",
-       "y": 2162,
-       "h": 593
+       "y": 2308,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 5305,
+     "h": 5609,
      "boxes": [
       {
        "cid": 1,
@@ -14533,26 +13627,20 @@ window.CCC_MANIFEST = {
        "cid": 7,
        "c": "ack",
        "y": 3514,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 8,
-       "c": "partners",
-       "y": 3746,
-       "h": 256
-      },
-      {
-       "cid": 9,
        "c": "footer",
-       "y": 4003,
-       "h": 1303
+       "y": 4142,
+       "h": 1466
       }
      ]
     }
    },
    "visit/food-and-drink": {
     "d": {
-     "h": 3189,
+     "h": 3448,
      "boxes": [
       {
        "cid": 1,
@@ -14606,24 +13694,18 @@ window.CCC_MANIFEST = {
        "cid": 9,
        "c": "ack",
        "y": 2322,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 10,
-       "c": "partners",
-       "y": 2484,
-       "h": 112
-      },
-      {
-       "cid": 11,
        "c": "footer",
-       "y": 2597,
-       "h": 593
+       "y": 2742,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 3224,
+     "h": 3502,
      "boxes": [
       {
        "cid": 1,
@@ -14677,24 +13759,18 @@ window.CCC_MANIFEST = {
        "cid": 9,
        "c": "ack",
        "y": 2357,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 10,
-       "c": "partners",
-       "y": 2519,
-       "h": 112
-      },
-      {
-       "cid": 11,
        "c": "footer",
-       "y": 2631,
-       "h": 593
+       "y": 2777,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 3270,
+     "h": 3567,
      "boxes": [
       {
        "cid": 1,
@@ -14748,24 +13824,18 @@ window.CCC_MANIFEST = {
        "cid": 9,
        "c": "ack",
        "y": 2402,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 10,
-       "c": "partners",
-       "y": 2565,
-       "h": 112
-      },
-      {
-       "cid": 11,
        "c": "footer",
-       "y": 2677,
-       "h": 593
+       "y": 2822,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 5938,
+     "h": 6241,
      "boxes": [
       {
        "cid": 1,
@@ -14819,26 +13889,20 @@ window.CCC_MANIFEST = {
        "cid": 9,
        "c": "ack",
        "y": 4147,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 10,
-       "c": "partners",
-       "y": 4379,
-       "h": 256
-      },
-      {
-       "cid": 11,
        "c": "footer",
-       "y": 4635,
-       "h": 1303
+       "y": 4775,
+       "h": 1466
       }
      ]
     }
    },
    "visit/accessibility": {
     "d": {
-     "h": 5783,
+     "h": 6042,
      "boxes": [
       {
        "cid": 1,
@@ -14928,24 +13992,18 @@ window.CCC_MANIFEST = {
        "cid": 15,
        "c": "ack",
        "y": 4916,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 16,
-       "c": "partners",
-       "y": 5078,
-       "h": 112
-      },
-      {
-       "cid": 17,
        "c": "footer",
-       "y": 5191,
-       "h": 593
+       "y": 5336,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 5873,
+     "h": 6151,
      "boxes": [
       {
        "cid": 1,
@@ -15035,24 +14093,18 @@ window.CCC_MANIFEST = {
        "cid": 15,
        "c": "ack",
        "y": 5006,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 16,
-       "c": "partners",
-       "y": 5168,
-       "h": 112
-      },
-      {
-       "cid": 17,
        "c": "footer",
-       "y": 5281,
-       "h": 593
+       "y": 5426,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 5867,
+     "h": 6164,
      "boxes": [
       {
        "cid": 1,
@@ -15142,24 +14194,18 @@ window.CCC_MANIFEST = {
        "cid": 15,
        "c": "ack",
        "y": 4999,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 16,
-       "c": "partners",
-       "y": 5162,
-       "h": 112
-      },
-      {
-       "cid": 17,
        "c": "footer",
-       "y": 5274,
-       "h": 593
+       "y": 5419,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 9470,
+     "h": 9774,
      "boxes": [
       {
        "cid": 1,
@@ -15249,26 +14295,20 @@ window.CCC_MANIFEST = {
        "cid": 15,
        "c": "ack",
        "y": 7679,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 16,
-       "c": "partners",
-       "y": 7911,
-       "h": 256
-      },
-      {
-       "cid": 17,
        "c": "footer",
-       "y": 8167,
-       "h": 1303
+       "y": 8307,
+       "h": 1466
       }
      ]
     }
    },
    "visit/car-park": {
     "d": {
-     "h": 4717,
+     "h": 4976,
      "boxes": [
       {
        "cid": 1,
@@ -15346,24 +14386,18 @@ window.CCC_MANIFEST = {
        "cid": 13,
        "c": "ack",
        "y": 3850,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 4012,
-       "h": 112
-      },
-      {
-       "cid": 15,
        "c": "footer",
-       "y": 4125,
-       "h": 593
+       "y": 4270,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 4815,
+     "h": 5093,
      "boxes": [
       {
        "cid": 1,
@@ -15441,24 +14475,18 @@ window.CCC_MANIFEST = {
        "cid": 13,
        "c": "ack",
        "y": 3948,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 4110,
-       "h": 112
-      },
-      {
-       "cid": 15,
        "c": "footer",
-       "y": 4223,
-       "h": 593
+       "y": 4368,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 4707,
+     "h": 5004,
      "boxes": [
       {
        "cid": 1,
@@ -15536,24 +14564,18 @@ window.CCC_MANIFEST = {
        "cid": 13,
        "c": "ack",
        "y": 3840,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 4002,
-       "h": 112
-      },
-      {
-       "cid": 15,
        "c": "footer",
-       "y": 4114,
-       "h": 593
+       "y": 4260,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 7450,
+     "h": 7754,
      "boxes": [
       {
        "cid": 1,
@@ -15631,26 +14653,20 @@ window.CCC_MANIFEST = {
        "cid": 13,
        "c": "ack",
        "y": 5659,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 14,
-       "c": "partners",
-       "y": 5891,
-       "h": 256
-      },
-      {
-       "cid": 15,
        "c": "footer",
-       "y": 6148,
-       "h": 1303
+       "y": 6287,
+       "h": 1466
       }
      ]
     }
    },
    "whats-on": {
     "d": {
-     "h": 3343,
+     "h": 3601,
      "boxes": [
       {
        "cid": 1,
@@ -15692,24 +14708,18 @@ window.CCC_MANIFEST = {
        "cid": 7,
        "c": "ack",
        "y": 2476,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 8,
-       "c": "partners",
-       "y": 2638,
-       "h": 112
-      },
-      {
-       "cid": 9,
        "c": "footer",
-       "y": 2750,
-       "h": 593
+       "y": 2896,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 3291,
+     "h": 3569,
      "boxes": [
       {
        "cid": 1,
@@ -15751,24 +14761,18 @@ window.CCC_MANIFEST = {
        "cid": 7,
        "c": "ack",
        "y": 2424,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 8,
-       "c": "partners",
-       "y": 2586,
-       "h": 112
-      },
-      {
-       "cid": 9,
        "c": "footer",
-       "y": 2698,
-       "h": 593
+       "y": 2844,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 4675,
+     "h": 4972,
      "boxes": [
       {
        "cid": 1,
@@ -15810,24 +14814,18 @@ window.CCC_MANIFEST = {
        "cid": 7,
        "c": "ack",
        "y": 3808,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 8,
-       "c": "partners",
-       "y": 3970,
-       "h": 112
-      },
-      {
-       "cid": 9,
        "c": "footer",
-       "y": 4082,
-       "h": 593
+       "y": 4228,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 7670,
+     "h": 7973,
      "boxes": [
       {
        "cid": 1,
@@ -15869,26 +14867,20 @@ window.CCC_MANIFEST = {
        "cid": 7,
        "c": "ack",
        "y": 5879,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 8,
-       "c": "partners",
-       "y": 6111,
-       "h": 256
-      },
-      {
-       "cid": 9,
        "c": "footer",
-       "y": 6367,
-       "h": 1303
+       "y": 6507,
+       "h": 1466
       }
      ]
     }
    },
    "whats-on/event-show": {
     "d": {
-     "h": 3602,
+     "h": 3861,
      "boxes": [
       {
        "cid": 1,
@@ -15948,24 +14940,18 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 2735,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 2897,
-       "h": 112
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 3010,
-       "h": 593
+       "y": 3155,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 3560,
+     "h": 3838,
      "boxes": [
       {
        "cid": 1,
@@ -16025,24 +15011,18 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 2693,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 2855,
-       "h": 112
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 2967,
-       "h": 593
+       "y": 3113,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 3606,
+     "h": 3903,
      "boxes": [
       {
        "cid": 1,
@@ -16102,24 +15082,18 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 2739,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 2901,
-       "h": 112
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 3013,
-       "h": 593
+       "y": 3159,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 6041,
+     "h": 6345,
      "boxes": [
       {
        "cid": 1,
@@ -16179,26 +15153,20 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 4250,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 4482,
-       "h": 256
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 4739,
-       "h": 1303
+       "y": 4878,
+       "h": 1466
       }
      ]
     }
    },
    "whats-on/event-conference": {
     "d": {
-     "h": 2999,
+     "h": 3258,
      "boxes": [
       {
        "cid": 1,
@@ -16246,24 +15214,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 2132,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 2294,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 2407,
-       "h": 593
+       "y": 2552,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 2957,
+     "h": 3235,
      "boxes": [
       {
        "cid": 1,
@@ -16311,24 +15273,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 2090,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 2252,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 2364,
-       "h": 593
+       "y": 2510,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 2927,
+     "h": 3225,
      "boxes": [
       {
        "cid": 1,
@@ -16376,24 +15332,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 2060,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 2222,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 2335,
-       "h": 593
+       "y": 2480,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 4733,
+     "h": 5036,
      "boxes": [
       {
        "cid": 1,
@@ -16441,26 +15391,20 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 2942,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 3174,
-       "h": 256
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 3430,
-       "h": 1303
+       "y": 3570,
+       "h": 1466
       }
      ]
     }
    },
    "about": {
     "d": {
-     "h": 4316,
+     "h": 4575,
      "boxes": [
       {
        "cid": 1,
@@ -16520,24 +15464,18 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 3449,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 3611,
-       "h": 112
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 3723,
-       "h": 593
+       "y": 3869,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 4240,
+     "h": 4518,
      "boxes": [
       {
        "cid": 1,
@@ -16597,24 +15535,18 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 3373,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 3535,
-       "h": 112
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 3648,
-       "h": 593
+       "y": 3793,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 4342,
+     "h": 4640,
      "boxes": [
       {
        "cid": 1,
@@ -16674,24 +15606,18 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 3475,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 3637,
-       "h": 112
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 3750,
-       "h": 593
+       "y": 3895,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 7739,
+     "h": 8042,
      "boxes": [
       {
        "cid": 1,
@@ -16751,26 +15677,20 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 5948,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 6180,
-       "h": 256
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 6436,
-       "h": 1303
+       "y": 6576,
+       "h": 1466
       }
      ]
     }
    },
    "about/expansion": {
     "d": {
-     "h": 3909,
+     "h": 4167,
      "boxes": [
       {
        "cid": 1,
@@ -16818,24 +15738,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 3041,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 3204,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 3316,
-       "h": 593
+       "y": 3461,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 3880,
+     "h": 4158,
      "boxes": [
       {
        "cid": 1,
@@ -16883,24 +15797,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 3013,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 3175,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 3287,
-       "h": 593
+       "y": 3433,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 3764,
+     "h": 4061,
      "boxes": [
       {
        "cid": 1,
@@ -16948,24 +15856,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 2897,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 3059,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 3171,
-       "h": 593
+       "y": 3317,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 6379,
+     "h": 6683,
      "boxes": [
       {
        "cid": 1,
@@ -17013,26 +15915,20 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 4588,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 4820,
-       "h": 256
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 5076,
-       "h": 1303
+       "y": 5216,
+       "h": 1466
       }
      ]
     }
    },
    "about/partners": {
     "d": {
-     "h": 3207,
+     "h": 3466,
      "boxes": [
       {
        "cid": 1,
@@ -17092,24 +15988,18 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 2340,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 2502,
-       "h": 112
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 2615,
-       "h": 593
+       "y": 2760,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 3100,
+     "h": 3378,
      "boxes": [
       {
        "cid": 1,
@@ -17169,24 +16059,18 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 2233,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 2395,
-       "h": 112
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 2508,
-       "h": 593
+       "y": 2653,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 2969,
+     "h": 3267,
      "boxes": [
       {
        "cid": 1,
@@ -17246,24 +16130,18 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 2102,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 2264,
-       "h": 112
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 2377,
-       "h": 593
+       "y": 2522,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 4321,
+     "h": 4624,
      "boxes": [
       {
        "cid": 1,
@@ -17323,26 +16201,20 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 2530,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 2762,
-       "h": 256
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 3018,
-       "h": 1303
+       "y": 3158,
+       "h": 1466
       }
      ]
     }
    },
    "about/sustainability": {
     "d": {
-     "h": 3948,
+     "h": 4207,
      "boxes": [
       {
        "cid": 1,
@@ -17402,24 +16274,18 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 3081,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 3243,
-       "h": 112
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 3356,
-       "h": 593
+       "y": 3501,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 3905,
+     "h": 4183,
      "boxes": [
       {
        "cid": 1,
@@ -17479,24 +16345,18 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 3038,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 3200,
-       "h": 112
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 3313,
-       "h": 593
+       "y": 3458,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 3806,
+     "h": 4103,
      "boxes": [
       {
        "cid": 1,
@@ -17556,24 +16416,18 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 2939,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 3101,
-       "h": 112
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 3213,
-       "h": 593
+       "y": 3359,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 6830,
+     "h": 7133,
      "boxes": [
       {
        "cid": 1,
@@ -17633,26 +16487,20 @@ window.CCC_MANIFEST = {
        "cid": 10,
        "c": "ack",
        "y": 5039,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 11,
-       "c": "partners",
-       "y": 5271,
-       "h": 256
-      },
-      {
-       "cid": 12,
        "c": "footer",
-       "y": 5527,
-       "h": 1303
+       "y": 5667,
+       "h": 1466
       }
      ]
     }
    },
    "about/community": {
     "d": {
-     "h": 5412,
+     "h": 5671,
      "boxes": [
       {
        "cid": 1,
@@ -17700,24 +16548,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 4545,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 4707,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 4820,
-       "h": 593
+       "y": 4965,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 5438,
+     "h": 5717,
      "boxes": [
       {
        "cid": 1,
@@ -17765,24 +16607,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 4571,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 4733,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 4846,
-       "h": 593
+       "y": 4991,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 4182,
+     "h": 4479,
      "boxes": [
       {
        "cid": 1,
@@ -17830,24 +16666,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 3314,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 3477,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 3589,
-       "h": 593
+       "y": 3734,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 6011,
+     "h": 6314,
      "boxes": [
       {
        "cid": 1,
@@ -17895,26 +16725,20 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 4220,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 4452,
-       "h": 256
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 4708,
-       "h": 1303
+       "y": 4848,
+       "h": 1466
       }
      ]
     }
    },
    "about/awards": {
     "d": {
-     "h": 2933,
+     "h": 3192,
      "boxes": [
       {
        "cid": 1,
@@ -17962,24 +16786,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 2066,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 2228,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 2341,
-       "h": 593
+       "y": 2486,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 2904,
+     "h": 3182,
      "boxes": [
       {
        "cid": 1,
@@ -18027,24 +16845,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 2037,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 2199,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 2311,
-       "h": 593
+       "y": 2457,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 2830,
+     "h": 3128,
      "boxes": [
       {
        "cid": 1,
@@ -18092,24 +16904,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 1963,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 2125,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 2238,
-       "h": 593
+       "y": 2383,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 4205,
+     "h": 4508,
      "boxes": [
       {
        "cid": 1,
@@ -18157,26 +16963,20 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 2414,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 2645,
-       "h": 256
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 2902,
-       "h": 1303
+       "y": 3042,
+       "h": 1466
       }
      ]
     }
    },
    "about/reconciliation": {
     "d": {
-     "h": 4247,
+     "h": 4506,
      "boxes": [
       {
        "cid": 1,
@@ -18248,24 +17048,18 @@ window.CCC_MANIFEST = {
        "cid": 12,
        "c": "ack",
        "y": 3380,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 13,
-       "c": "partners",
-       "y": 3542,
-       "h": 112
-      },
-      {
-       "cid": 14,
        "c": "footer",
-       "y": 3655,
-       "h": 593
+       "y": 3800,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 4281,
+     "h": 4559,
      "boxes": [
       {
        "cid": 1,
@@ -18337,24 +17131,18 @@ window.CCC_MANIFEST = {
        "cid": 12,
        "c": "ack",
        "y": 3414,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 13,
-       "c": "partners",
-       "y": 3576,
-       "h": 112
-      },
-      {
-       "cid": 14,
        "c": "footer",
-       "y": 3688,
-       "h": 593
+       "y": 3834,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 4391,
+     "h": 4689,
      "boxes": [
       {
        "cid": 1,
@@ -18426,24 +17214,18 @@ window.CCC_MANIFEST = {
        "cid": 12,
        "c": "ack",
        "y": 3524,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 13,
-       "c": "partners",
-       "y": 3686,
-       "h": 112
-      },
-      {
-       "cid": 14,
        "c": "footer",
-       "y": 3799,
-       "h": 593
+       "y": 3944,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 7189,
+     "h": 7492,
      "boxes": [
       {
        "cid": 1,
@@ -18515,26 +17297,20 @@ window.CCC_MANIFEST = {
        "cid": 12,
        "c": "ack",
        "y": 5398,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 13,
-       "c": "partners",
-       "y": 5630,
-       "h": 256
-      },
-      {
-       "cid": 14,
        "c": "footer",
-       "y": 5886,
-       "h": 1303
+       "y": 6026,
+       "h": 1466
       }
      ]
     }
    },
    "about/careers": {
     "d": {
-     "h": 2824,
+     "h": 3083,
      "boxes": [
       {
        "cid": 1,
@@ -18582,24 +17358,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 1957,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 2119,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 2231,
-       "h": 593
+       "y": 2377,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 2814,
+     "h": 3092,
      "boxes": [
       {
        "cid": 1,
@@ -18647,24 +17417,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 1947,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 2109,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 2221,
-       "h": 593
+       "y": 2367,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 2745,
+     "h": 3042,
      "boxes": [
       {
        "cid": 1,
@@ -18712,24 +17476,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 1878,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 2040,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 2152,
-       "h": 593
+       "y": 2298,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 4231,
+     "h": 4534,
      "boxes": [
       {
        "cid": 1,
@@ -18777,26 +17535,20 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 2440,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 2672,
-       "h": 256
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 2928,
-       "h": 1303
+       "y": 3068,
+       "h": 1466
       }
      ]
     }
    },
    "about/burii": {
     "d": {
-     "h": 3281,
+     "h": 3540,
      "boxes": [
       {
        "cid": 1,
@@ -18850,24 +17602,18 @@ window.CCC_MANIFEST = {
        "cid": 9,
        "c": "ack",
        "y": 2414,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 10,
-       "c": "partners",
-       "y": 2576,
-       "h": 112
-      },
-      {
-       "cid": 11,
        "c": "footer",
-       "y": 2688,
-       "h": 593
+       "y": 2834,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 3247,
+     "h": 3525,
      "boxes": [
       {
        "cid": 1,
@@ -18921,24 +17667,18 @@ window.CCC_MANIFEST = {
        "cid": 9,
        "c": "ack",
        "y": 2380,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 10,
-       "c": "partners",
-       "y": 2542,
-       "h": 112
-      },
-      {
-       "cid": 11,
        "c": "footer",
-       "y": 2654,
-       "h": 593
+       "y": 2800,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 3466,
+     "h": 3764,
      "boxes": [
       {
        "cid": 1,
@@ -18992,24 +17732,18 @@ window.CCC_MANIFEST = {
        "cid": 9,
        "c": "ack",
        "y": 2599,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 10,
-       "c": "partners",
-       "y": 2761,
-       "h": 112
-      },
-      {
-       "cid": 11,
        "c": "footer",
-       "y": 2873,
-       "h": 593
+       "y": 3019,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 5577,
+     "h": 5880,
      "boxes": [
       {
        "cid": 1,
@@ -19063,26 +17797,20 @@ window.CCC_MANIFEST = {
        "cid": 9,
        "c": "ack",
        "y": 3786,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 10,
-       "c": "partners",
-       "y": 4017,
-       "h": 256
-      },
-      {
-       "cid": 11,
        "c": "footer",
-       "y": 4274,
-       "h": 1303
+       "y": 4414,
+       "h": 1466
       }
      ]
     }
    },
    "news-media": {
     "d": {
-     "h": 2787,
+     "h": 3045,
      "boxes": [
       {
        "cid": 1,
@@ -19118,24 +17846,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1920,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 2082,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 2194,
-       "h": 593
+       "y": 2340,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 2754,
+     "h": 3032,
      "boxes": [
       {
        "cid": 1,
@@ -19171,24 +17893,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1887,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 2049,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 2162,
-       "h": 593
+       "y": 2307,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 2692,
+     "h": 2989,
      "boxes": [
       {
        "cid": 1,
@@ -19224,24 +17940,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1825,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 1987,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 2099,
-       "h": 593
+       "y": 2245,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 4799,
+     "h": 5102,
      "boxes": [
       {
        "cid": 1,
@@ -19277,26 +17987,20 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 3007,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 3239,
-       "h": 256
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 3496,
-       "h": 1303
+       "y": 3636,
+       "h": 1466
       }
      ]
     }
    },
    "news-media/media-releases": {
     "d": {
-     "h": 2792,
+     "h": 3050,
      "boxes": [
       {
        "cid": 1,
@@ -19332,24 +18036,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1924,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 2087,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 2199,
-       "h": 593
+       "y": 2344,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 2780,
+     "h": 3058,
      "boxes": [
       {
        "cid": 1,
@@ -19385,24 +18083,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1913,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 2075,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 2188,
-       "h": 593
+       "y": 2333,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 2718,
+     "h": 3015,
      "boxes": [
       {
        "cid": 1,
@@ -19438,24 +18130,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1850,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 2013,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 2125,
-       "h": 593
+       "y": 2270,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 5181,
+     "h": 5485,
      "boxes": [
       {
        "cid": 1,
@@ -19491,26 +18177,20 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 3390,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 3622,
-       "h": 256
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 3879,
-       "h": 1303
+       "y": 4018,
+       "h": 1466
       }
      ]
     }
    },
    "news-media/case-studies": {
     "d": {
-     "h": 2511,
+     "h": 2769,
      "boxes": [
       {
        "cid": 1,
@@ -19546,24 +18226,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1643,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 1806,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 1918,
-       "h": 593
+       "y": 2063,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 2511,
+     "h": 2789,
      "boxes": [
       {
        "cid": 1,
@@ -19599,24 +18273,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1643,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 1806,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 1918,
-       "h": 593
+       "y": 2063,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 2456,
+     "h": 2753,
      "boxes": [
       {
        "cid": 1,
@@ -19652,24 +18320,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1588,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 1751,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 1863,
-       "h": 593
+       "y": 2008,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 4337,
+     "h": 4641,
      "boxes": [
       {
        "cid": 1,
@@ -19705,26 +18367,20 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 2546,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 2778,
-       "h": 256
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 3034,
-       "h": 1303
+       "y": 3174,
+       "h": 1466
       }
      ]
     }
    },
    "news-media/case-study": {
     "d": {
-     "h": 3764,
+     "h": 4023,
      "boxes": [
       {
        "cid": 1,
@@ -19778,24 +18434,18 @@ window.CCC_MANIFEST = {
        "cid": 9,
        "c": "ack",
        "y": 2897,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 10,
-       "c": "partners",
-       "y": 3059,
-       "h": 112
-      },
-      {
-       "cid": 11,
        "c": "footer",
-       "y": 3172,
-       "h": 593
+       "y": 3317,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 3777,
+     "h": 4055,
      "boxes": [
       {
        "cid": 1,
@@ -19849,24 +18499,18 @@ window.CCC_MANIFEST = {
        "cid": 9,
        "c": "ack",
        "y": 2910,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 10,
-       "c": "partners",
-       "y": 3072,
-       "h": 112
-      },
-      {
-       "cid": 11,
        "c": "footer",
-       "y": 3184,
-       "h": 593
+       "y": 3330,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 3868,
+     "h": 4166,
      "boxes": [
       {
        "cid": 1,
@@ -19920,24 +18564,18 @@ window.CCC_MANIFEST = {
        "cid": 9,
        "c": "ack",
        "y": 3001,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 10,
-       "c": "partners",
-       "y": 3163,
-       "h": 112
-      },
-      {
-       "cid": 11,
        "c": "footer",
-       "y": 3276,
-       "h": 593
+       "y": 3421,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 6286,
+     "h": 6590,
      "boxes": [
       {
        "cid": 1,
@@ -19991,26 +18629,20 @@ window.CCC_MANIFEST = {
        "cid": 9,
        "c": "ack",
        "y": 4495,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 10,
-       "c": "partners",
-       "y": 4727,
-       "h": 256
-      },
-      {
-       "cid": 11,
        "c": "footer",
-       "y": 4984,
-       "h": 1303
+       "y": 5123,
+       "h": 1466
       }
      ]
     }
    },
    "news-media/featured-blogs": {
     "d": {
-     "h": 2559,
+     "h": 2817,
      "boxes": [
       {
        "cid": 1,
@@ -20046,24 +18678,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1692,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 1854,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 1966,
-       "h": 593
+       "y": 2112,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 2574,
+     "h": 2852,
      "boxes": [
       {
        "cid": 1,
@@ -20099,24 +18725,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1706,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 1868,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 1981,
-       "h": 593
+       "y": 2126,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 2478,
+     "h": 2775,
      "boxes": [
       {
        "cid": 1,
@@ -20152,24 +18772,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1610,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 1773,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 1885,
-       "h": 593
+       "y": 2030,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 4406,
+     "h": 4709,
      "boxes": [
       {
        "cid": 1,
@@ -20205,26 +18819,20 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 2615,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 2847,
-       "h": 256
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 3103,
-       "h": 1303
+       "y": 3243,
+       "h": 1466
       }
      ]
     }
    },
    "news-media/newsletters": {
     "d": {
-     "h": 2425,
+     "h": 2684,
      "boxes": [
       {
        "cid": 1,
@@ -20254,24 +18862,18 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "ack",
        "y": 1558,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 6,
-       "c": "partners",
-       "y": 1720,
-       "h": 112
-      },
-      {
-       "cid": 7,
        "c": "footer",
-       "y": 1833,
-       "h": 593
+       "y": 1978,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 2415,
+     "h": 2694,
      "boxes": [
       {
        "cid": 1,
@@ -20301,24 +18903,18 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "ack",
        "y": 1548,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 6,
-       "c": "partners",
-       "y": 1710,
-       "h": 112
-      },
-      {
-       "cid": 7,
        "c": "footer",
-       "y": 1823,
-       "h": 593
+       "y": 1968,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 2376,
+     "h": 2674,
      "boxes": [
       {
        "cid": 1,
@@ -20348,24 +18944,18 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "ack",
        "y": 1509,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 6,
-       "c": "partners",
-       "y": 1671,
-       "h": 112
-      },
-      {
-       "cid": 7,
        "c": "footer",
-       "y": 1784,
-       "h": 593
+       "y": 1929,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 3928,
+     "h": 4231,
      "boxes": [
       {
        "cid": 1,
@@ -20395,26 +18985,20 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "ack",
        "y": 2137,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 6,
-       "c": "partners",
-       "y": 2369,
-       "h": 256
-      },
-      {
-       "cid": 7,
        "c": "footer",
-       "y": 2625,
-       "h": 1303
+       "y": 2765,
+       "h": 1466
       }
      ]
     }
    },
    "news-media/media-library": {
     "d": {
-     "h": 2706,
+     "h": 2964,
      "boxes": [
       {
        "cid": 1,
@@ -20450,24 +19034,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1839,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 2001,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 2113,
-       "h": 593
+       "y": 2259,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 2668,
+     "h": 2946,
      "boxes": [
       {
        "cid": 1,
@@ -20503,24 +19081,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1801,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 1963,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 2076,
-       "h": 593
+       "y": 2221,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 2981,
+     "h": 3279,
      "boxes": [
       {
        "cid": 1,
@@ -20556,24 +19128,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 2114,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 2276,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 2389,
-       "h": 593
+       "y": 2534,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 4291,
+     "h": 4594,
      "boxes": [
       {
        "cid": 1,
@@ -20609,26 +19175,20 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 2500,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 2732,
-       "h": 256
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 2988,
-       "h": 1303
+       "y": 3128,
+       "h": 1466
       }
      ]
     }
    },
    "contact": {
     "d": {
-     "h": 2871,
+     "h": 3129,
      "boxes": [
       {
        "cid": 1,
@@ -20676,24 +19236,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 2003,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 2166,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 2278,
-       "h": 593
+       "y": 2423,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 2861,
+     "h": 3139,
      "boxes": [
       {
        "cid": 1,
@@ -20741,24 +19295,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 1993,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 2156,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 2268,
-       "h": 593
+       "y": 2413,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 2951,
+     "h": 3249,
      "boxes": [
       {
        "cid": 1,
@@ -20806,24 +19354,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 2084,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 2246,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 2358,
-       "h": 593
+       "y": 2504,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 4985,
+     "h": 5288,
      "boxes": [
       {
        "cid": 1,
@@ -20871,26 +19413,20 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 3194,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 3426,
-       "h": 256
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 3682,
-       "h": 1303
+       "y": 3822,
+       "h": 1466
       }
      ]
     }
    },
    "contact/sales-enquiry": {
     "d": {
-     "h": 3018,
+     "h": 3276,
      "boxes": [
       {
        "cid": 1,
@@ -20920,24 +19456,18 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "ack",
        "y": 2150,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 6,
-       "c": "partners",
-       "y": 2313,
-       "h": 112
-      },
-      {
-       "cid": 7,
        "c": "footer",
-       "y": 2425,
-       "h": 593
+       "y": 2570,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 3103,
+     "h": 3381,
      "boxes": [
       {
        "cid": 1,
@@ -20967,24 +19497,18 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "ack",
        "y": 2236,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 6,
-       "c": "partners",
-       "y": 2398,
-       "h": 112
-      },
-      {
-       "cid": 7,
        "c": "footer",
-       "y": 2511,
-       "h": 593
+       "y": 2656,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 3445,
+     "h": 3743,
      "boxes": [
       {
        "cid": 1,
@@ -21014,24 +19538,18 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "ack",
        "y": 2578,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 6,
-       "c": "partners",
-       "y": 2740,
-       "h": 112
-      },
-      {
-       "cid": 7,
        "c": "footer",
-       "y": 2853,
-       "h": 593
+       "y": 2998,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 5261,
+     "h": 5564,
      "boxes": [
       {
        "cid": 1,
@@ -21061,26 +19579,20 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "ack",
        "y": 3470,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 6,
-       "c": "partners",
-       "y": 3701,
-       "h": 256
-      },
-      {
-       "cid": 7,
        "c": "footer",
-       "y": 3958,
-       "h": 1303
+       "y": 4098,
+       "h": 1466
       }
      ]
     }
    },
    "404": {
     "d": {
-     "h": 2110,
+     "h": 2368,
      "boxes": [
       {
        "cid": 1,
@@ -21116,24 +19628,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1242,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 1405,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 1517,
-       "h": 593
+       "y": 1662,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 2121,
+     "h": 2399,
      "boxes": [
       {
        "cid": 1,
@@ -21169,24 +19675,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1253,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 1416,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 1528,
-       "h": 593
+       "y": 1673,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 2232,
+     "h": 2530,
      "boxes": [
       {
        "cid": 1,
@@ -21222,24 +19722,18 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1365,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 1527,
-       "h": 112
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 1639,
-       "h": 593
+       "y": 1785,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 3494,
+     "h": 3797,
      "boxes": [
       {
        "cid": 1,
@@ -21275,26 +19769,20 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "ack",
        "y": 1703,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 7,
-       "c": "partners",
-       "y": 1935,
-       "h": 256
-      },
-      {
-       "cid": 8,
        "c": "footer",
-       "y": 2191,
-       "h": 1303
+       "y": 2331,
+       "h": 1466
       }
      ]
     }
    },
    "components": {
     "d": {
-     "h": 30482,
+     "h": 30740,
      "boxes": [
       {
        "cid": 1,
@@ -21636,24 +20124,18 @@ window.CCC_MANIFEST = {
        "cid": 57,
        "c": "ack",
        "y": 29615,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 58,
-       "c": "partners",
-       "y": 29777,
-       "h": 112
-      },
-      {
-       "cid": 59,
        "c": "footer",
-       "y": 29889,
-       "h": 593
+       "y": 30035,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 30020,
+     "h": 30298,
      "boxes": [
       {
        "cid": 1,
@@ -21995,24 +20477,18 @@ window.CCC_MANIFEST = {
        "cid": 57,
        "c": "ack",
        "y": 29153,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 58,
-       "c": "partners",
-       "y": 29315,
-       "h": 112
-      },
-      {
-       "cid": 59,
        "c": "footer",
-       "y": 29427,
-       "h": 593
+       "y": 29573,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 31533,
+     "h": 31831,
      "boxes": [
       {
        "cid": 1,
@@ -22354,24 +20830,18 @@ window.CCC_MANIFEST = {
        "cid": 57,
        "c": "ack",
        "y": 30666,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 58,
-       "c": "partners",
-       "y": 30828,
-       "h": 112
-      },
-      {
-       "cid": 59,
        "c": "footer",
-       "y": 30941,
-       "h": 593
+       "y": 31086,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 42316,
+     "h": 42620,
      "boxes": [
       {
        "cid": 1,
@@ -22713,26 +21183,20 @@ window.CCC_MANIFEST = {
        "cid": 57,
        "c": "ack",
        "y": 40525,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 58,
-       "c": "partners",
-       "y": 40757,
-       "h": 256
-      },
-      {
-       "cid": 59,
        "c": "footer",
-       "y": 41014,
-       "h": 1303
+       "y": 41153,
+       "h": 1466
       }
      ]
     }
    },
    "about/testimonials": {
     "d": {
-     "h": 3291,
+     "h": 3549,
      "boxes": [
       {
        "cid": 1,
@@ -22780,24 +21244,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 2424,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 2586,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 2698,
-       "h": 593
+       "y": 2844,
+       "h": 706
       }
      ]
     },
     "x": {
-     "h": 3264,
+     "h": 3542,
      "boxes": [
       {
        "cid": 1,
@@ -22845,24 +21303,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 2397,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 2559,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 2672,
-       "h": 593
+       "y": 2817,
+       "h": 725
       }
      ]
     },
     "t": {
-     "h": 3178,
+     "h": 3476,
      "boxes": [
       {
        "cid": 1,
@@ -22910,24 +21362,18 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 2311,
-       "h": 162
+       "h": 420
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 2473,
-       "h": 112
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 2586,
-       "h": 593
+       "y": 2731,
+       "h": 745
       }
      ]
     },
     "m": {
-     "h": 5686,
+     "h": 5990,
      "boxes": [
       {
        "cid": 1,
@@ -22975,19 +21421,13 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "ack",
        "y": 3895,
-       "h": 232
+       "h": 628
       },
       {
        "cid": 9,
-       "c": "partners",
-       "y": 4127,
-       "h": 256
-      },
-      {
-       "cid": 10,
        "c": "footer",
-       "y": 4383,
-       "h": 1303
+       "y": 4523,
+       "h": 1466
       }
      ]
     }
@@ -23561,12 +22001,12 @@ window.CCC_MANIFEST = {
    "ack": {
     "d": {
      "w": 1440,
-     "h": 162,
+     "h": 420,
      "y": 29615
     },
     "m": {
      "w": 390,
-     "h": 232,
+     "h": 628,
      "y": 40525
     }
    },
@@ -23585,13 +22025,13 @@ window.CCC_MANIFEST = {
    "footer": {
     "d": {
      "w": 1440,
-     "h": 593,
-     "y": 29889
+     "h": 706,
+     "y": 30035
     },
     "m": {
      "w": 390,
-     "h": 1303,
-     "y": 41014
+     "h": 1466,
+     "y": 41153
     }
    }
   },

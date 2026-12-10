@@ -53,7 +53,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 46 | Climate chart | `.c-climate-chart` | HTML widget with an inline SVG chart (or an image); data from the Bureau of Meteorology | 2 | Temperature and rainfall by month. |
 | 47 | 404 | `.c-not-found` | Theme Builder > 404 | 2 | Search and quick links. |
 | 48 | Acknowledgement of Country | `.c-ack` | Part of the Footer template | 52 | Fixed text. |
-| 49 | Partner strip | `.c-partners` | Part of the Footer template: Image widgets + Text Editor | 52 | Queensland Government and Legends Global on the left; accreditation logos on the right. |
+| 49 | Partner strip | `.c-partners` | Part of the Footer template: Image widgets + Text Editor | 0 | Queensland Government and Legends Global on the left; accreditation logos on the right. |
 | 50 | Footer | `.c-footer` | Theme Builder > Footer | 52 | Logo, address, Subscribe, social, link columns, legal row. |
 | 51 | 360 tour embed | `.c-tour-embed` | Container: Heading + Text, then an HTML widget (iframe, rounded frame), then 2 columns of Heading + Text + Button | 1 | The venue's live 360-degree tour embedded in a rounded frame, with two short planning notes underneath. |
 | 52 | Local produce map | `.c-produce-atlas` | Container: Heading + Text, then 2 columns: an HTML widget (illustrated SVG map with food-icon pins) and a panel listing the produce for the selected place | 1 | An illustrated map of Tropical North Queensland with food-icon pins. Select a place to see what grows, is caught or is made there, with a dashed line back to the Centre. |
