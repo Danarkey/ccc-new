@@ -2382,3 +2382,30 @@ main > .c-hero--full { padding-bottom: 0; }
 .c-ack--band h2 { font-size: 12.5px; letter-spacing: .14em; color: #fff; margin-bottom: 6px; }
 .c-ack--band p { font-size: 14.5px; font-weight: 400; line-height: 1.55; max-width: none; margin: 0; }
 @media (max-width: 767px) { .c-ack--band { padding: 20px 0; } .c-ack--band p { font-size: 14px; } }
+
+/* Plan hero: stats as glass tiles at the bottom (Why Cairns treatment) */
+.c-hero-layered__stats { position: absolute; left: 0; right: 0; bottom: 50px; z-index: 3; }
+.c-hero-layered__stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.c-hero-layered__float--1 { top: 150px; }
+.c-hero-layered__float--2 { top: 390px; }
+.c-hero-layered__float--3 { top: 420px; height: 220px; }
+
+/* All heroes: same height as the Why Cairns hero */
+.c-hero--full .c-hero__card, .c-hero--full.c-hero--tall .c-hero__card { min-height: 920px; }
+.c-hero-layered { height: 920px; }
+.c-hero-immersive { min-height: 920px; }
+@media (max-width: 767px) {
+  .c-hero--full .c-hero__card, .c-hero--full.c-hero--tall .c-hero__card { min-height: 840px; }
+  .c-hero-immersive { min-height: 840px; }
+  .c-hero-layered { height: auto; min-height: 840px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .c-hero-layered__copy { position: relative; top: auto; padding-top: 120px; }
+  .c-hero-layered__stats { position: relative; bottom: auto; margin: 32px 0 40px; }
+  .c-hero-layered__stats-grid { grid-template-columns: 1fr; gap: 10px; }
+  .c-hero-layered__stats .c-hero-statement__stat { padding: 14px 16px; }
+  .c-hero-layered__stats .c-hero-statement__stat b { font-size: 32px; }
+  .c-hero-layered__stats .c-hero-statement__stat span { font-size: 13.5px; }
+}
+/* Ready card: solid navy, no orange edge or glow */
+.c-ready-card { background: var(--e-global-color-primary); }
+.c-ready-card::before, .c-ready-card::after { content: none; }
+@media (max-width: 767px) { .c-ready-card { padding: 30px 24px; } }

@@ -1060,8 +1060,9 @@ COMPONENTS.update({
 def _num_label(n, text, light=False):
     return pill_label(f'{n} &middot; {text}', 'light' if light else '')
 
-def hero_layered(title, accent, intro, img_, floaties, label, btns, jumps):
-    """title + accent: H1 lines (accent shows in aqua). floaties: 3 photo names. jumps: [(label, '#anchor')]."""
+def hero_layered(title, accent, intro, img_, floaties, label, btns, jumps, stats_=None):
+    """title + accent: H1 lines (accent shows in aqua). floaties: 3 photo names. jumps: [(label, '#anchor')] (optional).
+    stats_: [(number, label)] shown as glass tiles at the bottom of the hero, like the Why Cairns hero."""
     fl = ''.join(f'<div class="c-hero-layered__float c-hero-layered__float--{i + 1}" data-speed="{s}">{img(n, "")}</div>'
                  for i, (n, s) in enumerate(zip(floaties, (0.35, 0.6, 0.85))))
     pills = ''.join(f'<a href="{attr(h)}">{t(l)}</a>' for l, h in jumps)
@@ -1069,7 +1070,10 @@ def hero_layered(title, accent, intro, img_, floaties, label, btns, jumps):
              f'<div class="l-container c-hero-layered__copy">{pill_label(label)}'
              f'<h1 class="c-hero-layered__title">{t(title)}<br><em>{t(accent)}</em></h1>'
              f'<p class="c-hero-layered__intro">{t(intro)}</p>{buttons(btns)}</div>'
-             f'<nav class="c-hero-layered__jump" aria-label="On this page"><div class="l-container">{pills}</div></nav>')
+             + (f'<nav class="c-hero-layered__jump" aria-label="On this page"><div class="l-container">{pills}</div></nav>' if jumps else '')
+             + (f'<div class="c-hero-layered__stats"><div class="l-container"><div class="c-hero-layered__stats-grid">'
+                + ''.join(f'<div class="c-hero-statement__stat"><b>{t(n)}</b><span>{t(l)}</span></div>' for n, l in stats_)
+                + '</div></div></div>' if stats_ else ''))
     return section('hero-layered', inner, container=False)
 
 def type_picker(items, title, intro, help_, label=None, id=None):
@@ -1134,7 +1138,7 @@ def events_under_one_roof(items, title='Conferences to concerts, under one roof.
                           id=None, label=None, after=''):
     """Big split heading + ruled stats + tall expanding panels (reuses panels/stats). `after` sits inside the same container."""
     hd = head_split(title, intro, label, id)
-    return section('panels', hd + _stats_inner(list(stats_), 'ruled') + f'<div class="c-panels__row">{_panels_row(items)}</div>' + after,
+    return section('panels', hd + (_stats_inner(list(stats_), 'ruled') if stats_ else '') + f'<div class="c-panels__row">{_panels_row(items)}</div>' + after,
                    cls='c-panels--roof', variant='roof')
 
 

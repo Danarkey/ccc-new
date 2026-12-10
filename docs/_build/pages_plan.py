@@ -65,15 +65,15 @@ def plan_page():
                      'Smooth, flexible event planning with an experienced team behind you, from small meetings to large-scale conference, exhibitions and concerts.',
                      'plenary-conference-screens', ['gala-dinner', 'food-canapes', 'exhibition-visitors'], None,
                      [('Start your enquiry', '@contact/sales-enquiry'), ('Explore spaces', '@plan/rooms-and-spaces', 'outline-light')],
-                     [('Events', '#event-types'), ('Venue', '#explore-the-venue'), ('Tailor your event', '#tailor-your-event'),
-                      ('Industries', '#key-industries'), ('Resources', '#planning-resources'), ('FAQs', '#plan-faqs')]),
+                     [], stats_=[('35', 'individual event spaces'), ('4&ndash;5,000', 'guests, from small meetings to large plenaries'),
+                                 ('3', 'levels with spacious, light-filled foyers')]),
         events_under_one_roof([
             dict(img='conference-speaker', label='Conferences and conventions', title='Conferences and conventions', text='Purpose-built for conferences and conventions in Tropical North Queensland.', href='@plan/conventions', cta='More info'),
             dict(img='exhibition-hall', label='Exhibitions', title='Exhibitions', text='A flexible, full-service venue for exhibitions and trade shows, including the Arena.', href='@plan/exhibitions', cta='More info'),
             dict(img='conference-panel', label='Meetings and seminars', title='Meetings and seminars', text='Multi-functional rooms in a range of sizes for meetings and sessions.', href='@plan/meetings', cta='More info'),
             dict(img='gala-table-portrait', label='Functions and gala dinners', title='Functions and gala dinners', text='Black-tie galas, corporate functions, awards nights and fundraisers.', href='@plan/gala-dinners', cta='More info'),
             dict(img='concert-stage', label='Concerts and entertainment', title='Concerts and entertainment', text='Concerts and sporting events, from intimate shows to large crowds.', href='@plan/concerts', cta='More info'),
-        ], label='01 &middot; Events', id='event-types', after=ready_card()),
+        ], label='01 &middot; Events', id='event-types', after=ready_card(), stats_=()),
         cards([
             dict(img='centre-3d-model', badge='3D model', title='Rooms and spaces', text='Capacity charts, floor plans and an interactive 3D model of the building.', link=('Explore rooms and spaces', '@plan/rooms-and-spaces')),
             dict(img='room-pre-function', badge='360°', title='VR tours', text='Walk through our flexible spaces online, from the dollhouse view to room level.', link=('Take the virtual tour', '@plan/virtual-tour')),
