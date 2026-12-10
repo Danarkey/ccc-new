@@ -65,8 +65,7 @@ def plan_page():
                      'Smooth, flexible event planning with an experienced team behind you, from small meetings to large-scale conference, exhibitions and concerts.',
                      'plenary-conference-screens', ['gala-dinner', 'food-canapes', 'exhibition-visitors'], None,
                      [('Start your enquiry', '@contact/sales-enquiry'), ('Explore spaces', '@plan/rooms-and-spaces', 'outline-light')],
-                     [], stats_=[('35', 'individual event spaces'), ('4&ndash;5,000', 'guests, from small meetings to large plenaries'),
-                                 ('3', 'levels with spacious, light-filled foyers')]),
+                     []),
         events_under_one_roof([
             dict(img='conference-speaker', label='Conferences and conventions', title='Conferences and conventions', text='Purpose-built for conferences and conventions in Tropical North Queensland.', href='@plan/conventions', cta='More info'),
             dict(img='exhibition-hall', label='Exhibitions', title='Exhibitions', text='A flexible, full-service venue for exhibitions and trade shows, including the Arena.', href='@plan/exhibitions', cta='More info'),
@@ -214,7 +213,9 @@ def spaces():
             for n, shapes in TOUR_AREAS.items() if n in by_name]
     return page('plan/rooms-and-spaces', 'Rooms and spaces', 'plan/rooms-and-spaces.html', 'plan', 'CCC_spaces_concept_v25', group='Plan', elementor='Page + Archive feel (Rooms CPT)', body=[
         hero('Find the right space<br><em>for your event.</em>', 'From a 2,500-delegate plenary to intimate boardrooms, all under one roof.', 'burii-terrace', 'Spaces',
-             [('Start your enquiry', '@contact/sales-enquiry'), ('Virtual tour', '@plan/virtual-tour')], full=True),
+             [('Start your enquiry', '@contact/sales-enquiry'), ('Virtual tour', '@plan/virtual-tour')], full=True,
+             glass=[('35', 'individual event spaces'), ('4&ndash;5,000', 'guests, from small meetings to large plenaries'),
+                    ('3', 'levels with spacious, light-filled foyers')]),
         building_tour(tour, 'centre-3d-model-clean', 'Take the tour<br>from above.', 'Scroll through the spaces and the model zooms to each one, with its photo and capacities.'),
         download_cards([('Capacity chart', 'Every space, every layout [PDF to add]', '#', 'PDF'), ('Floorplans', 'Ground, level 1 and terraces [PDF to add]', '#', 'PDF'),
                         ('Venue fact sheet', 'Specs, AV and access [PDF to add]', '#', 'PDF')], 'Floorplans and capacities.'),
@@ -358,7 +359,7 @@ def av():
     return page('plan/audio-visual', 'Audio visual, technology and IT', 'plan/audio-visual.html', 'plan', 'CCC_av_concept_v3', group='Plan', nav='Audio visual', body=[
         hero('AV built into<br><em>every room.</em>', 'An in-house AV and ICT team, integrated technology and support for hybrid and live-streamed events.', 'plenary-conference-screens',
              'Audio visual, technology &amp; IT', [('Talk to our AV team', '@contact'), ('Download spec sheet', '#')],
-             stats_=[('15 m', 'screen, three-projector blend'), ('4K', 'PTZ and webcast cameras'), ('3&times;', 'redundant internet'), ('In-house', 'AV and ICT team')]),
+             glass=[('15 m', 'screen, three-projector blend'), ('4K', 'PTZ and webcast cameras'), ('3&times;', 'redundant internet'), ('In-house', 'AV and ICT team')]),
         intro_split('State-of-the-art AV, integrated across every room.', ["The Centre's AV integration spans all rooms and spaces, giving planners the flexibility to meet even the most demanding requirements.",
                     'Our in-house technology team brings best practice, creativity and a passion for success to every event, so audiences are connected and inspired.'], 'h2 plain', label='In-house technology'),
         video('Cairns Convention Centre AV', 'plenary-conference-screens', 'Watch our AV in action', 'A look at the technology and the team behind it.',

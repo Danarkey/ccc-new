@@ -279,7 +279,7 @@
 (function () {
   'use strict';
   var D = document;
-  if (!D.querySelector('.c-hero-statement, .c-reasons, .c-split-reveal, .c-experience-bento, .c-compact-map')) return;
+  if (!D.querySelector('.c-hero-statement, .c-hero-layered__stats, .c-hero__glass, .c-reasons, .c-split-reveal, .c-experience-bento, .c-compact-map')) return;
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.webdriver;  // no motion in automated screenshots (canvas thumbnails)
   var mob = window.matchMedia('(max-width: 767px)');
   function $$(s, c) { return Array.prototype.slice.call((c || D).querySelectorAll(s)); }
@@ -300,12 +300,13 @@
   }
 
   // Count-ups (skips anything with [placeholders] and years)
-  function countUp(el) {
+  function countUp(el) {  // animates every number in the text, so ranges like 4–5,000 count up together
     var txt = el.textContent, m = txt.match(/[\d,]+/);
     if (!m || txt.indexOf('[') >= 0 || /^\d{4}/.test(m[0])) return;
-    var target = parseInt(m[0].replace(/,/g, ''), 10), pre = txt.slice(0, m.index), post = txt.slice(m.index + m[0].length), st = null;
-    function step(ts) { if (!st) st = ts; var k = clamp((ts - st) / 1500, 0, 1); k = 1 - Math.pow(1 - k, 3); el.textContent = pre + Math.round(target * k).toLocaleString('en-AU') + post; if (k < 1) requestAnimationFrame(step); }
-    el.textContent = pre + '0' + post; requestAnimationFrame(step);
+    var st = null;
+    function frame(k) { return txt.replace(/\d[\d,]*/g, function (n) { return Math.round(parseInt(n.replace(/,/g, ''), 10) * k).toLocaleString('en-AU'); }); }
+    function step(ts) { if (!st) st = ts; var k = clamp((ts - st) / 1500, 0, 1); k = 1 - Math.pow(1 - k, 3); el.textContent = k < 1 ? frame(k) : txt; if (k < 1) requestAnimationFrame(step); }
+    el.textContent = frame(0); requestAnimationFrame(step);
   }
   if (!RM && 'IntersectionObserver' in window) {
     var co = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); co.unobserve(e.target); } }); }, { threshold: 0.6 });

@@ -47,7 +47,7 @@ def funding():
     return page('plan/event-funding', 'Event funding support', 'plan/event-funding.html', 'plan', 'CCC_funding_concept_v2', group='Plan', body=[
         hero('Funding to help bring<br><em>your event to Cairns.</em>', "Bid support from Business Events Cairns &amp; Great Barrier Reef, plus State and Federal programs. We'll help you find the fit.",
              'esplanade-sculptures-sunset', 'Event funding support', [('Check your eligibility', '#check'), ('Talk to our team', '@contact')],
-             stats_=[('Up to $50K', 'bid support per event'), ('Year-round', 'eligibility, incl. peak season'), ('3 levels', 'local, State and Federal'), ('1 team', 'to guide you')]),
+             glass=[('Up to $50K', 'bid support per event'), ('Year-round', 'eligibility, incl. peak season'), ('3 levels', 'local, State and Federal'), ('1 team', 'to guide you')]),
         intro_split("Funding can be the difference when you're bidding for a conference.",
                     ['The Business Events Cairns &amp; Great Barrier Reef Bid Support Program now offers up to $50,000 per event, with eligibility extended to year-round bookings, including peak season. [Confirm current terms.]',
                      'State and Federal programs from Tourism and Events Queensland and Tourism Australia may also support eligible events. Our team can help you check what applies.'], 'h2 plain', label='Why it matters'),

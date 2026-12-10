@@ -2386,9 +2386,6 @@ main > .c-hero--full { padding-bottom: 0; }
 /* Plan hero: stats as glass tiles at the bottom (Why Cairns treatment) */
 .c-hero-layered__stats { position: absolute; left: 0; right: 0; bottom: 50px; z-index: 3; }
 .c-hero-layered__stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.c-hero-layered__float--1 { top: 150px; }
-.c-hero-layered__float--2 { top: 390px; }
-.c-hero-layered__float--3 { top: 420px; height: 220px; }
 
 /* All heroes: same height as the Why Cairns hero */
 .c-hero--full .c-hero__card, .c-hero--full.c-hero--tall .c-hero__card { min-height: 920px; }
@@ -2409,3 +2406,23 @@ main > .c-hero--full { padding-bottom: 0; }
 .c-ready-card { background: var(--e-global-color-primary); }
 .c-ready-card::before, .c-ready-card::after { content: none; }
 @media (max-width: 767px) { .c-ready-card { padding: 30px 24px; } }
+
+/* Rooms and spaces hero: counting glass stat tiles at the bottom */
+.c-hero--glass .c-hero__glass { position: absolute; left: 0; right: 0; bottom: 50px; z-index: 3; }
+.c-hero--glass .c-hero__content { padding-bottom: 200px; }
+@media (max-width: 767px) {
+  .c-hero--glass .c-hero__card { flex-direction: column; justify-content: flex-end; align-items: stretch; }
+  .c-hero--glass .c-hero__content { padding-bottom: 24px; }
+  .c-hero--glass .c-hero__glass { position: relative; bottom: auto; z-index: 3; padding-bottom: 32px; }
+  .c-hero--glass .c-hero-layered__stats-grid { grid-template-columns: 1fr; gap: 10px; }
+  .c-hero--glass .c-hero-statement__stat { padding: 14px 16px; }
+  .c-hero--glass .c-hero-statement__stat b { font-size: 32px; }
+  .c-hero--glass .c-hero-statement__stat span { font-size: 13.5px; }
+}
+.c-hero__glass .c-hero-statement__stat { color: #fff; }
+.c-hero__glass .c-hero-statement__stat span { color: #fff; }
+@media (max-width: 767px) { .c-hero-layered__copy:last-of-type, .c-hero-layered > .c-hero-layered__copy { padding-bottom: 48px; } .c-hero-layered__stats + * , .c-hero-layered__copy + .c-hero-layered__stats { margin-top: 0; } }
+.c-hero__glass .c-hero-layered__stats-grid { grid-template-columns: repeat(var(--cols, 3), 1fr); }
+@media (max-width: 767px) { .c-hero__glass .c-hero-layered__stats-grid[style*="--cols:4"] { grid-template-columns: 1fr 1fr; } }
+.c-hero__glass .c-hero-layered__stats-grid[style*="--cols:4"] .c-hero-statement__stat b { font-size: 42px; white-space: nowrap; }
+@media (max-width: 767px) { .c-hero__glass .c-hero-layered__stats-grid[style*="--cols:4"] .c-hero-statement__stat b { font-size: 26px; } }

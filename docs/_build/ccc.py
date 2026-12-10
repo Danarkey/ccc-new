@@ -288,19 +288,23 @@ def footer():
 # --------------------------------------------------------------------------
 # Heroes
 # --------------------------------------------------------------------------
-def hero(title, intro=None, img_=None, label=None, btns=None, stats_=None, tall=False, alt=None, full=True):
-    """full: edge-to-edge photo with the copy aligned to the page container."""
+def hero(title, intro=None, img_=None, label=None, btns=None, stats_=None, tall=False, alt=None, full=True, glass=None):
+    """full: edge-to-edge photo with the copy aligned to the page container.
+    glass: [(number, label)] shown as counting glass tiles at the bottom of the hero (Why Cairns treatment)."""
     stats_html = ''
     if stats_:
         stats_html = '<div class="c-hero__stats">' + _stats_inner(stats_, 'bar') + '</div>'
-    cls = ('c-hero--full ' if full else '') + ('c-hero--stats ' if stats_ else '') + ('c-hero--tall' if tall else '')
+    cls = ('c-hero--full ' if full else '') + ('c-hero--stats ' if stats_ else '') + ('c-hero--glass ' if glass else '') + ('c-hero--tall' if tall else '')
     content = (f'<div class="c-hero__content"><h1 class="c-hero__title">{t(title)}</h1>'
                f'{("<p class=" + chr(34) + "c-hero__intro" + chr(34) + ">" + t(intro) + "</p>") if intro else ""}'
                f'{buttons(btns)}</div>')
     if full:
         content = f'<div class="l-container">{content}</div>'
+    glass_html = ((f'<div class="c-hero__glass"><div class="l-container"><div class="c-hero-layered__stats-grid" style="--cols:{len(glass)}">'
+                   + ''.join(f'<div class="c-hero-statement__stat"><b data-count>{t(n)}</b><span>{t(l)}</span></div>' for n, l in glass)
+                   + '</div></div></div>') if glass else '')
     inner = (f'<div class="c-hero__card">{img(img_, alt, "c-hero__bg", eager=True) if img_ else ""}'
-             f'{content}</div>{stats_html}')
+             f'{content}{glass_html}</div>{stats_html}')
     return section('hero', inner, cls=cls.strip(), variant='stats' if stats_ else None, container=not full)
 
 def hero_home(eyebrow, title, img_, btns):
@@ -1072,7 +1076,7 @@ def hero_layered(title, accent, intro, img_, floaties, label, btns, jumps, stats
              f'<p class="c-hero-layered__intro">{t(intro)}</p>{buttons(btns)}</div>'
              + (f'<nav class="c-hero-layered__jump" aria-label="On this page"><div class="l-container">{pills}</div></nav>' if jumps else '')
              + (f'<div class="c-hero-layered__stats"><div class="l-container"><div class="c-hero-layered__stats-grid">'
-                + ''.join(f'<div class="c-hero-statement__stat"><b>{t(n)}</b><span>{t(l)}</span></div>' for n, l in stats_)
+                + ''.join(f'<div class="c-hero-statement__stat"><b data-count>{t(n)}</b><span>{t(l)}</span></div>' for n, l in stats_)
                 + '</div></div></div>' if stats_ else ''))
     return section('hero-layered', inner, container=False)
 
