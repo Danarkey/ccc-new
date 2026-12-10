@@ -62,4 +62,5 @@ ccc.ALT.update({
  'csr-tree-planting': 'Delegate kneeling to plant a rainforest seedling at a Reforest planting site',
  'csr-turtle-feeding': 'Carer feeding a young hawksbill turtle in a rehabilitation tank',
  'arena-concert-crowd': 'Packed Arena crowd watching a concert under blue and red stage lights',
+ 'reef-hotel-casino': 'Glass dome of The Reef Hotel Casino framed by tropical trees against a blue sky',
 })

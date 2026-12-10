@@ -102,7 +102,7 @@ WHY_PLACES = [  # (name, category, label x %, label y %, place x %, place y %, p
             ('Restaurants and bars', 'Dine &amp; drink', 76.8, 45.3, 74.4, 46.7, 'drinks-cocktails', '[0] min walk', 'Bars and restaurants around the waterfront.'),
             ('Reef trips', 'Reef &amp; marina', 79.1, 57.3, 76.0, 52.0, 'reef-turtle', '[0] min walk', 'Daily departures to the Great Barrier Reef from the Reef Fleet Terminal.'),
             ('Hotel precinct (waterfront)', 'Stay', 70.8, 40.0, 68.8, 42.2, 'ph', '~5 min walk', 'Waterfront hotels near the marina. [Hotels to confirm]'),
-            ('The Reef Hotel Casino', 'Stay', 54.1, 49.1, 53.8, 45.6, 'ph', '~5 min walk', 'Hotel and casino in the heart of the city.', 9.8),
+            ('The Reef Hotel Casino', 'Stay', 54.1, 49.1, 53.8, 45.6, 'reef-hotel-casino', '~5 min walk', 'Hotel and casino in the heart of the city.', 9.8),
             ('Hotel precinct (city)', 'Stay', 38.5, 65.8, 37.5, 62.0, 'ph', '~5 min walk', 'City hotels a short walk from the Centre. [Hotels to confirm]'),
             ('Cairns Art Gallery', 'Explore', 56.3, 37.3, 51.9, 41.0, 'ph', '[0] min walk', 'Regional gallery on the Esplanade precinct. [to confirm]'),
             ('Night Markets', 'Dine &amp; drink', 46.5, 39.6, 45.0, 40.5, 'ph', '[0] min walk', 'Evening food court and market stalls.'),
