@@ -2369,3 +2369,16 @@ main > .c-hero--full { padding-bottom: 0; }
 /* homepage hero: same height as the Why Cairns hero */
 .c-hero-home { min-height: 920px; }
 @media (max-width: 767px) { .c-hero-home { min-height: 840px; } }
+
+/* footer: social icons on their own row above the legal line */
+.c-footer__gov { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+.c-footer__connect { margin-top: 44px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.c-footer__connect .c-footer__label { margin: 0; }
+.c-footer__connect + .c-footer__legal { margin-top: 24px; }
+
+/* Acknowledgement of Country: simple compact band */
+.c-ack--band { background: #0077C8; padding: 22px 0; }
+.c-ack--band .c-ack__body { max-width: 880px; padding: 0; }
+.c-ack--band h2 { font-size: 12.5px; letter-spacing: .14em; color: #fff; margin-bottom: 6px; }
+.c-ack--band p { font-size: 14.5px; font-weight: 400; line-height: 1.55; max-width: none; margin: 0; }
+@media (max-width: 767px) { .c-ack--band { padding: 20px 0; } .c-ack--band p { font-size: 14px; } }

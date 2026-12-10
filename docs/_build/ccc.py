@@ -264,8 +264,7 @@ def footer():
         ('aipc-gold', 'AIPC Quality Standards Gold'), ('hidden-disabilities-sunflower', 'Hidden Disabilities Sunflower'),
         ('accessibility', 'Accessible venue'), ('quality-tourism', 'Quality Tourism Accredited Business'),
         ('australian-tourism-awards', 'Australian Tourism Awards 2025 Silver')])
-    ack = ('<section class="c-ack c-ack--photo" data-component="ack">'
-           f'<img class="c-ack__photo" src="{{{{root}}}}assets/img/photos/ack-dancers-group.jpg" alt="First Nations dance group performing at an event at the Centre" width="2000" height="1229" loading="lazy" decoding="async">'
+    ack = ('<section class="c-ack c-ack--band" data-component="ack">'
            '<div class="l-container"><div class="c-ack__body"><h2>Acknowledgement of Country</h2>'
            '<p>We acknowledge the Gimuy Walubara Yidinji people as the Traditional Custodians of the land on which the Cairns Convention Centre stands. '
            'We pay our respects to Elders past and present, and to future leaders. We extend that respect to all First Nations peoples who visit our Centre.</p></div></div></section>')
@@ -275,12 +274,13 @@ def footer():
             '<address>Cairns Convention Centre<br>Cnr Wharf &amp; Sheridan Streets<br>Cairns QLD 4870<br><a class="c-footer__phone" href="tel:+61740424200">' + ICONS['phone'] + '(07) 4042 4200</a></address>'
             f'<div class="c-footer__label">Newsletter</div>{btn("Subscribe", "@news-media/newsletters", "primary", arrow=False, size="sm")}'
             f'<div class="c-footer__gov"><span class="c-footer__gov-logos">{logos1}</span><p>Cairns Convention Centre is a Queensland Government initiative proudly managed by Legends Global.</p></div>'
-            '<div class="c-footer__label">Connect with us</div><div class="c-footer__social">'
-            + ''.join(f'<a href="#" aria-label="{n}">{SOCIAL_ICONS[n]}</a>' for n in ('Facebook', 'Instagram', 'LinkedIn', 'YouTube')) + '</div></div>'
+            '</div>'
             + col([('Plan', 'plan'), ('Visit', 'visit'), ('About', 'about'), ("What's On", 'whats-on'), ('Careers', 'about/careers')])
             + '<div>' + col([('News &amp; Media', 'news-media'), ('Accessibility', 'visit/accessibility'), ('Car Parking', 'visit/car-park'), ('Taipans', '#taipans'), ('Contact', 'contact')])
             + f'<div class="c-footer__badges">{logos2}</div></div>'
-            + '</div><div class="c-footer__legal"><span>&copy; 2026 Cairns Convention Centre. All rights reserved. Managed by Legends Global.</span>'
+            + '</div><div class="c-footer__connect"><div class="c-footer__label">Connect with us</div><div class="c-footer__social">'
+            + ''.join(f'<a href="#" aria-label="{n}">{SOCIAL_ICONS[n]}</a>' for n in ('Facebook', 'Instagram', 'LinkedIn', 'YouTube')) + '</div></div>'
+            + '<div class="c-footer__legal"><span>&copy; 2026 Cairns Convention Centre. All rights reserved. Managed by Legends Global.</span>'
             '<ul><li><a href="#">Privacy policy</a></li><li><a href="#">Sitemap</a></li></ul></div>'
             '</div></footer>')
     return ack + foot
