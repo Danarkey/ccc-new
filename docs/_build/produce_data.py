@@ -111,7 +111,7 @@ PLACES = [
     ('Koah', 434, 520, '', [_it('microgreens'), _it('sunflower-sprouts'), _it('mandarins'), _it('grapefruit'), _it('lemons')]),
     ('Mareeba', 390, 572, 'On the Atherton Tablelands at the meeting of the Barron River, Granite Creek and Emerald Creek. The name comes from an Aboriginal word meaning &ldquo;meeting of the waters&rdquo;.',
      [_it('oranges'), _it('lettuce'), _it('pineapples'), _it('limes'), _it('zucchini'), _it('wombok'), _it('tomatoes'), _it('strawberries'), _it('coffee'), _it('bok-choy'), _it('watermelon'), _it('eggs'), _it('poultry')]),
-    ('Walkamin', 408, 600, '',  # nudged slightly east of the live map's 393,605 so it doesn't sit on Mareeba and Tolga
+    ('Walkamin', 425, 598, '',  # nudged east of the live map's 393,605 so it doesn't sit on Mareeba and Tolga
  [_it('beef'), _it('spirits')]),
     ('Tolga', 390, 628, 'A rural town 45 km south-west of Cairns, thought to be named for its rich red volcanic soil.',
      [_it(k) for k in ('chillies', 'onions', 'cabbage', 'potatoes', 'pumpkin', 'sweet-potatoes', 'broccoli', 'cauliflower', 'davidson-plum')]),
@@ -120,7 +120,8 @@ PLACES = [
     ('Dimbulah', 245, 655, '', [_it('avocado'), _it('mango'), _it('limes'), _it('tomatoes'), _it('cherry-tomato')]),
     ('Atherton', 415, 705, 'Once a timber-getters&rsquo; camp, now a thriving township, home to the restored Hou Wang Temple.',
      [_it(k) for k in ('chillies', 'onions', 'cabbage', 'potatoes', 'pumpkin', 'sweet-potatoes', 'broccoli', 'cauliflower', 'davidson-plum')]),
-    ('Malanda', 466, 745, 'Rolling hills, waterfalls and cooler temperatures. The name Malanda is synonymous with milk and cheese across North Queensland.',
+    ('Malanda', 476, 738,  # nudged slightly from the live map's 466,745
+     'Rolling hills, waterfalls and cooler temperatures. The name Malanda is synonymous with milk and cheese across North Queensland.',
      [_it('cheese'), _it('tea'), _it('chocolate-gallo'), _it('yoghurt'), _it('milk')]),
     ('Atherton Tablelands', 427, 751, 'Rich volcanic soils across the Tablelands supply much of our fruit, meat and dairy.',
      [_it(k) for k in ('pawpaw', 'poultry', 'table-grapes', 'nuts', 'ice-cream', 'mango', 'avocado', 'pork', 'beef', 'tea')]),
@@ -136,3 +137,27 @@ PLACES = [
      [('Chocolate', 'pantry', 'Charley&rsquo;s Chocolate Factory is an innovative tree-to-bar chocolate maker.'),
       ('Frozen bananas', 'fruit', 'Feel Good Bananas are whole organic bananas, flash frozen and coated in single-origin organic chocolate.')]),
 ]
+
+# Roads traced from the live map
+ROADS = [
+    'M548,610L554,609L559,612L571,625L591,639L608,660L612,674L613,701L611,719L603,745L604,754L609,761L629,779L646,804L660,823L658,847L667,878L666,896L654,927L618,996L617,1017L608,1046L606,1057L610,1078L620,1103',
+    'M392,569L388,626L393,636L413,659L416,673L412,685L394,723L389,730L377,739L374,747L376,753L381,760L414,781L422,790L425,798L428,816L434,830L433,838L368,862L347,865L314,867L303,881L292,885L280,885L251,879L239,879L234,882L231,891L227,895L212,898L204,902L184,932L166,970L159,976L148,980L144,985L124,1082L118,1092',
+    'M413,779L415,770L426,760L430,752L419,712L419,706L423,695L438,700L445,705L455,717L464,733L466,741L465,759L463,771L456,788L458,796L462,800L480,799L497,811L505,820L505,826L502,831L506,835L514,837L535,839L557,849L569,850L580,845L605,829L629,818L640,804L645,802',
+    'M411,690L422,695',
+    'M391,562L409,561L413,555L425,557L433,554L458,506L471,494L478,483L504,498L515,500L511,489L495,460L482,447L464,435L454,425L404,350L386,335L373,320',
+    'M373,320L375,325L372,334L373,343L352,364L345,377L342,388L341,409L347,438L344,459L346,465L351,472L366,482L382,511L388,528L385,545L392,568',
+    'M390,561L352,572L349,576L349,591L345,599L332,612L320,620L308,623L264,628L241,637L214,650L205,658L201,666L189,703L182,712L173,720L148,730L110,738L95,737L42,725L30,717',
+    'M303,-112L302,-107L288,-91L288,-67L285,-59L282,-57L270,-60L262,-54L223,-49L211,-50L200,-54L196,-50L196,-38L194,-30L187,-20L163,-8L152,10L134,11L123,20L116,39L115,72L113,81L101,102L91,124L60,221L58,232L68,273L84,287L94,302L162,315L197,330L246,343L264,354L269,362L275,378L292,386L305,405L316,409L340,411',
+    'M514,500L512,512L513,520L530,538L535,548L536,566L541,581L542,595L547,610L542,621L536,627L530,628L521,627L513,631L509,639L507,657L503,665L478,681L468,692L459,692L443,685L434,684L428,685L423,692',
+    'M365,221L379,244L374,255L376,279L368,289L369,291L373,295L372,298L363,309L373,320',
+    'M426,797L431,799L452,798L458,797',
+]
+
+# Simple food icons (24 x 24, drawn with a 2px rounded stroke)
+ICONS = {
+    'fruit': '<path d="M12 7.5c-3.2-2.2-7.5-.3-7.5 4.2C4.5 16.8 7.6 20.5 10 20.5c1 0 1.4-.5 2-.5s1 .5 2 .5c2.4 0 5.5-3.7 5.5-8.8 0-4.5-4.3-6.4-7.5-4.2z"/><path d="M12 7.5c0-2 .8-3.4 2.8-4.3"/><path d="M12.6 5.2c1.4-1.6 3.4-1.8 4.6-1.4-.4 1.6-2.2 2.6-4.6 1.4z"/>',
+    'veg': '<path d="M4 20c1.5-.5 9.6-6.6 11.2-9a3.2 3.2 0 0 0-4.5-4.4C8.3 8.4 3.6 18.5 4 20z"/><path d="M8.5 12.5l1.8 1.3M10.6 9.6l1.6 1.2"/><path d="M15.5 8.5l4-4M14.5 6.5l1-3.5M17.5 9.5l3.5-1"/>',
+    'sea': '<path d="M2.5 12c2.6-3.6 6.2-5 9.8-4.6 3.6.4 6 2.7 7.2 4.6-1.2 1.9-3.6 4.2-7.2 4.6-3.6.4-7.2-1-9.8-4.6z"/><path d="M19.5 12l2.5-3v6z"/><circle cx="7.6" cy="11" r="1" fill="currentColor" stroke="none"/><path d="M12 9.2c.9 1.6.9 3.9 0 5.6"/>',
+    'farm': '<path d="M12 3.5c-3.6 0-6.5 6-6.5 9.8a6.5 6.5 0 0 0 13 0c0-3.8-2.9-9.8-6.5-9.8z"/><path d="M9 14.5a3 3 0 0 0 3 3"/>',
+    'pantry': '<path d="M4.5 9.5h11v4.2a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M15.5 10.5h1.8a2.3 2.3 0 0 1 0 4.6h-1.8"/><path d="M8.5 3.5c-.9 1 .9 2 0 3.2M11.5 3.5c-.9 1 .9 2 0 3.2"/><path d="M3.5 21h13"/>',
+}

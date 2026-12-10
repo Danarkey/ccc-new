@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "09 Dec 2026 17:10",
+ "built": "09 Dec 2026 20:34",
  "sections": [
   [
    "home",
@@ -5062,8 +5062,8 @@ window.CCC_MANIFEST = {
   },
   "produce-atlas": {
    "name": "Local produce map",
-   "elementor": "Container: Heading + Text, then 2 columns: an HTML widget (illustrated SVG map with place pins) and a panel listing the produce for the selected place",
-   "notes": "An illustrated map of Tropical North Queensland. Select a place to see what grows, is caught or is made there, with a dashed line back to the Centre."
+   "elementor": "Container: Heading + Text, then 2 columns: an HTML widget (illustrated SVG map with food-icon pins) and a panel listing the produce for the selected place",
+   "notes": "An illustrated map of Tropical North Queensland with food-icon pins. Select a place to see what grows, is caught or is made there, with a dashed line back to the Centre."
   },
   "hero-layered": {
    "name": "Layered hero",
@@ -9064,7 +9064,7 @@ window.CCC_MANIFEST = {
    },
    "plan/local-produce-map": {
     "d": {
-     "h": 5239,
+     "h": 5287,
      "boxes": [
       {
        "cid": 1,
@@ -9094,66 +9094,66 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "produce-atlas",
        "y": 912,
-       "h": 915
+       "h": 963
       },
       {
        "cid": 6,
        "c": "season-chart",
-       "y": 1827,
+       "y": 1876,
        "h": 468
       },
       {
        "cid": 7,
        "c": "cards",
-       "y": 2295,
+       "y": 2343,
        "h": 516
       },
       {
        "cid": 8,
        "c": "split",
-       "y": 2811,
+       "y": 2859,
        "h": 404
       },
       {
        "cid": 9,
        "c": "cta-band",
-       "y": 3215,
+       "y": 3263,
        "h": 364
       },
       {
        "cid": 10,
        "c": "newsletter",
-       "y": 3579,
+       "y": 3627,
        "h": 175
       },
       {
        "cid": 11,
        "c": "enquiry",
-       "y": 3787,
+       "y": 3835,
        "h": 585
       },
       {
        "cid": 12,
        "c": "ack",
-       "y": 4372,
+       "y": 4420,
        "h": 162
       },
       {
        "cid": 13,
        "c": "partners",
-       "y": 4534,
+       "y": 4582,
        "h": 112
       },
       {
        "cid": 14,
        "c": "footer",
-       "y": 4647,
+       "y": 4695,
        "h": 593
       }
      ]
     },
     "x": {
-     "h": 5223,
+     "h": 5311,
      "boxes": [
       {
        "cid": 1,
@@ -9183,66 +9183,66 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "produce-atlas",
        "y": 902,
-       "h": 926
+       "h": 1014
       },
       {
        "cid": 6,
        "c": "season-chart",
-       "y": 1828,
+       "y": 1916,
        "h": 468
       },
       {
        "cid": 7,
        "c": "cards",
-       "y": 2296,
+       "y": 2384,
        "h": 498
       },
       {
        "cid": 8,
        "c": "split",
-       "y": 2794,
+       "y": 2882,
        "h": 404
       },
       {
        "cid": 9,
        "c": "cta-band",
-       "y": 3198,
+       "y": 3286,
        "h": 364
       },
       {
        "cid": 10,
        "c": "newsletter",
-       "y": 3562,
+       "y": 3650,
        "h": 175
       },
       {
        "cid": 11,
        "c": "enquiry",
-       "y": 3770,
+       "y": 3858,
        "h": 585
       },
       {
        "cid": 12,
        "c": "ack",
-       "y": 4355,
+       "y": 4443,
        "h": 162
       },
       {
        "cid": 13,
        "c": "partners",
-       "y": 4517,
+       "y": 4606,
        "h": 112
       },
       {
        "cid": 14,
        "c": "footer",
-       "y": 4630,
+       "y": 4718,
        "h": 593
       }
      ]
     },
     "t": {
-     "h": 5072,
+     "h": 5184,
      "boxes": [
       {
        "cid": 1,
@@ -9272,66 +9272,66 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "produce-atlas",
        "y": 869,
-       "h": 910
+       "h": 1022
       },
       {
        "cid": 6,
        "c": "season-chart",
-       "y": 1779,
+       "y": 1891,
        "h": 454
       },
       {
        "cid": 7,
        "c": "cards",
-       "y": 2232,
+       "y": 2344,
        "h": 475
       },
       {
        "cid": 8,
        "c": "split",
-       "y": 2708,
+       "y": 2820,
        "h": 396
       },
       {
        "cid": 9,
        "c": "cta-band",
-       "y": 3104,
+       "y": 3216,
        "h": 356
       },
       {
        "cid": 10,
        "c": "newsletter",
-       "y": 3460,
+       "y": 3572,
        "h": 167
       },
       {
        "cid": 11,
        "c": "enquiry",
-       "y": 3660,
+       "y": 3772,
        "h": 545
       },
       {
        "cid": 12,
        "c": "ack",
-       "y": 4205,
+       "y": 4317,
        "h": 162
       },
       {
        "cid": 13,
        "c": "partners",
-       "y": 4367,
+       "y": 4479,
        "h": 112
       },
       {
        "cid": 14,
        "c": "footer",
-       "y": 4479,
+       "y": 4591,
        "h": 593
       }
      ]
     },
     "m": {
-     "h": 8378,
+     "h": 8460,
      "boxes": [
       {
        "cid": 1,
@@ -9361,60 +9361,60 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "produce-atlas",
        "y": 1021,
-       "h": 1606
+       "h": 1689
       },
       {
        "cid": 6,
        "c": "season-chart",
-       "y": 2627,
+       "y": 2710,
        "h": 460
       },
       {
        "cid": 7,
        "c": "cards",
-       "y": 3087,
+       "y": 3169,
        "h": 1156
       },
       {
        "cid": 8,
        "c": "split",
-       "y": 4243,
+       "y": 4325,
        "h": 609
       },
       {
        "cid": 9,
        "c": "cta-band",
-       "y": 4851,
+       "y": 4934,
        "h": 648
       },
       {
        "cid": 10,
        "c": "newsletter",
-       "y": 5500,
+       "y": 5583,
        "h": 225
       },
       {
        "cid": 11,
        "c": "enquiry",
-       "y": 5797,
+       "y": 5879,
        "h": 790
       },
       {
        "cid": 12,
        "c": "ack",
-       "y": 6587,
+       "y": 6669,
        "h": 232
       },
       {
        "cid": 13,
        "c": "partners",
-       "y": 6818,
+       "y": 6901,
        "h": 256
       },
       {
        "cid": 14,
        "c": "footer",
-       "y": 7075,
+       "y": 7157,
        "h": 1303
       }
      ]

@@ -907,27 +907,46 @@ def tour_embed(title, intro, src, notes=(), btns=None, frame_title='Virtual tour
              + (f'<div class="c-tour-embed__notes">{ns}' + (f'<div class="c-tour-embed__cta">{buttons(btns, ("primary", "outline"))}</div>' if btns else '') + '</div>' if ns or btns else ''))
     return section('tour-embed', inner, id=id)
 
-COMPONENTS['produce-atlas'] = ('Local produce map', 'Container: Heading + Text, then 2 columns: an HTML widget (illustrated SVG map with place pins) and a panel listing the produce for the selected place', 'An illustrated map of Tropical North Queensland. Select a place to see what grows, is caught or is made there, with a dashed line back to the Centre.')
+COMPONENTS['produce-atlas'] = ('Local produce map', 'Container: Heading + Text, then 2 columns: an HTML widget (illustrated SVG map with food-icon pins) and a panel listing the produce for the selected place', 'An illustrated map of Tropical North Queensland with food-icon pins. Select a place to see what grows, is caught or is made there, with a dashed line back to the Centre.')
+def _pa_icon(cat, cls=''):
+    from produce_data import ICONS
+    return (f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" '
+            f'stroke-linecap="round" stroke-linejoin="round">{ICONS[cat]}</svg>')
+
 def produce_atlas(title, intro, label=None, id='the-map'):
-    from produce_data import LAND, ISLAND, CATS, PLACES, MAP_W, MAP_H, VIEW
+    from produce_data import LAND, ISLAND, ROADS, CATS, PLACES, VIEW
     vx, vy, vw, vh = VIEW
     hx, hy = PLACES[0][1], PLACES[0][2]
     pins, arts = '', ''
     for i, (name, x, y, about, items) in enumerate(PLACES):
         home = i == 0
-        pins += (f'<button type="button" class="c-produce-atlas__pin{" is-home" if home else ""}{" is-left" if (x - vx) / vw > .58 else ""}{" is-active" if home else ""}" data-i="{i}" data-x="{x}" data-y="{y}" '
-                 f'style="left:{(x - vx) / vw * 100:.2f}%;top:{(y - vy) / vh * 100:.2f}%" aria-label="{attr(name)}: {len(items)} local product{"s" if len(items) != 1 else ""}" aria-pressed="{"true" if home else "false"}">'
-                 f'<span class="c-produce-atlas__dot">{len(items)}</span><span class="c-produce-atlas__name">{t(name)}{" &middot; the Centre" if home else ""}</span></button>')
-        lis = ''.join(f'<li style="--c:{CATS[c][1]}"><b>{t(n)}</b><span class="c-produce-atlas__cat">{t(CATS[c][0])}</span><p>{t(tx)}</p></li>' for n, c, tx in items)
+        cats = [c for _, c, _ in items]
+        main = max(dict.fromkeys(cats), key=cats.count)  # most common type, first wins a tie
+        n = len(items)
+        pins += (f'<button type="button" class="c-produce-atlas__pin{" is-home" if home else ""}{" is-active" if home else ""}{" is-left" if (x - vx) / vw > .58 else ""}" '
+                 f'data-i="{i}" data-x="{x}" data-y="{y}" style="left:{(x - vx) / vw * 100:.2f}%;top:{(y - vy) / vh * 100:.2f}%;--c:{CATS[main][1]}" '
+                 f'aria-label="{attr(name)}: {n} local product{"s" if n != 1 else ""}" aria-pressed="{"true" if home else "false"}">'
+                 f'<span class="c-produce-atlas__dot">{_pa_icon(main)}<b>{n}</b></span><span class="c-produce-atlas__name">{t(name)}{" &middot; the Centre" if home else ""}</span></button>')
+        lis = ''.join(f'<li style="--c:{CATS[c][1]}"><span class="c-produce-atlas__icon">{_pa_icon(c)}</span><div><b>{t(nm)}</b><span class="c-produce-atlas__cat">{t(CATS[c][0])}</span><p>{t(tx)}</p></div></li>'
+                      for nm, c, tx in items)
         arts += (f'<article class="c-produce-atlas__place" data-i="{i}"{"" if home else " hidden"}>'
-                 f'<p class="c-produce-atlas__kicker">{"Home of the Centre" if home else f"{len(items)} local product" + ("s" if len(items) != 1 else "")}</p>'
+                 f'<p class="c-produce-atlas__kicker">{"Home of the Centre" if home else f"{n} local product" + ("s" if n != 1 else "")}</p>'
                  f'<h3>{t(name)}</h3>{f"<p class=c-produce-atlas__about>{t(about)}</p>" if about else ""}<ul>{lis}</ul></article>')
-    legend = ''.join(f'<li><i style="background:{c}"></i>{t(l)}</li>' for l, c in CATS.values())
+    legend = ''.join(f'<li style="--c:{c}"><span class="c-produce-atlas__icon">{_pa_icon(k)}</span>{t(l)}</li>' for k, (l, c) in CATS.items())
+    tree = lambda x, y, s=1: (f'<g class="c-produce-atlas__tree" transform="translate({x} {y}) scale({s})"><circle cx="0" cy="-14" r="12"/><circle cx="-9" cy="-6" r="9"/>'
+                              f'<circle cx="9" cy="-6" r="9"/><rect x="-2" y="0" width="4" height="10" rx="2"/></g>')
+    wave = lambda x, y: f'<path class="c-produce-atlas__wave" d="M{x},{y} q8,-8 16,0 t16,0 t16,0"/>'
+    fish = lambda x, y, f=1: (f'<g class="c-produce-atlas__fish" transform="translate({x} {y}) scale({f} 1)"><path d="M-14,0 C-6,-10 8,-10 14,0 C8,10 -6,10 -14,0 Z"/>'
+                              f'<path d="M14,0 L24,-8 L24,8 Z"/><circle cx="-6" cy="-2" r="2" class="c-produce-atlas__eye"/></g>')
+    deco = (''.join(tree(x, y, sc) for x, y, sc in ((150, 330, 1.1), (250, 470, .9), (140, 640, 1), (300, 780, .9), (220, 970, 1.1), (520, 960, .9), (95, 820, .8), (230, 230, .8)))
+            + ''.join(wave(x, y) for x, y in ((600, 170), (700, 300), (560, 360), (740, 560), (690, 700), (760, 860), (730, 980)))
+            + fish(640, 250) + fish(720, 640, -1) + fish(700, 790))
     svg = (f'<svg viewBox="{vx} {vy} {vw} {vh}" aria-hidden="true" focusable="false" preserveAspectRatio="none">'
-           f'<defs><pattern id="pa-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff" opacity=".55"/></pattern></defs>'
-           f'<rect width="{MAP_W}" height="{MAP_H}" class="c-produce-atlas__sea"/><rect width="{MAP_W}" height="{MAP_H}" fill="url(#pa-dots)"/>'
+           f'<rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" class="c-produce-atlas__sea"/>'
            f'<path d="{LAND}" class="c-produce-atlas__land"/><path d="{ISLAND}" class="c-produce-atlas__land"/>'
-           f'<text x="690" y="440" class="c-produce-atlas__sea-label">Coral Sea</text>'
+           + ''.join(f'<path d="{d}" class="c-produce-atlas__road"/>' for d in ROADS)
+           + deco
+           + f'<text x="690" y="470" class="c-produce-atlas__sea-label">Coral Sea</text>'
            f'<text x="100" y="905" class="c-produce-atlas__region-label">Atherton Tablelands</text>'
            f'<line class="c-produce-atlas__route" x1="{hx}" y1="{hy}" x2="{hx}" y2="{hy}"/></svg>')
     inner = (head(title, intro, label=label)
