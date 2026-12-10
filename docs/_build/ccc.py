@@ -265,7 +265,7 @@ def footer():
         ('accessibility', 'Accessible venue'), ('quality-tourism', 'Quality Tourism Accredited Business'),
         ('australian-tourism-awards', 'Australian Tourism Awards 2025 Silver')])
     ack = ('<section class="c-ack c-ack--photo" data-component="ack">'
-           f'<img class="c-ack__photo" src="{{{{root}}}}assets/img/photos/ack-dancer.jpg" alt="First Nations dancer performing at an event at the Centre" width="1125" height="2000" loading="lazy" decoding="async">'
+           f'<img class="c-ack__photo" src="{{{{root}}}}assets/img/photos/ack-dancers-group.jpg" alt="First Nations dance group performing at an event at the Centre" width="2000" height="1229" loading="lazy" decoding="async">'
            '<div class="l-container"><div class="c-ack__body"><h2>Acknowledgement of Country</h2>'
            '<p>We acknowledge the Gimuy Walubara Yidinji people as the Traditional Custodians of the land on which the Cairns Convention Centre stands. '
            'We pay our respects to Elders past and present, and to future leaders. We extend that respect to all First Nations peoples who visit our Centre.</p></div></div></section>')
