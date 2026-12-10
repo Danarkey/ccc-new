@@ -224,7 +224,6 @@ def spaces():
                   'room-pre-function', None, ('Launch the VR tour', '@plan/virtual-tour')),
         tall_cards(PLAN_TAILOR, 'Tailor your event', 'Explore the options that bring your event to life.', id='tailor-your-event'),
         resource_tiles(PLAN_RESOURCES, 'Planning resources', 'Support, guides and information to help you plan your event.', id='planning-resources'),
-        note('Concept only: room names, capacities, layouts, photos and copy are placeholders to be confirmed. Trinity Room description from venue copy.'),
         enquiry(),
     ])
 
