@@ -258,8 +258,8 @@ SOCIAL_ICONS = {
 
 def footer():
     brand = '{{root}}assets/img/brand/'
-    logos1 = (f'<img src="{brand}qld-government.png" alt="Queensland Government" width="37" height="46">'
-              f'<img class="is-wide" src="{brand}legends-global.png" alt="Legends Global" width="60" height="21">')
+    logos1 = (f'<img src="{brand}qld-government-white.png" alt="Queensland Government" width="192" height="240">'
+              f'<img class="is-wide" src="{brand}legends-global-white.png" alt="Legends Global" width="856" height="248">')
     logos2 = ''.join(f'<img src="{brand}{f}.png" alt="{a}" height="54">' for f, a in [
         ('aipc-gold', 'AIPC Quality Standards Gold'), ('hidden-disabilities-sunflower', 'Hidden Disabilities Sunflower'),
         ('accessibility', 'Accessible venue'), ('quality-tourism', 'Quality Tourism Accredited Business'),
