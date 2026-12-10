@@ -2354,8 +2354,6 @@ main > .c-hero--full { padding-bottom: 0; }
 .c-footer__gov-logos img { height: 52px; width: auto; }
 .c-footer__gov-logos img.is-wide { height: 26px; }
 
-/* homepage hero accent word: pale aqua tint (20% of #00AEC7) */
-.c-hero-home__accent { color: #CCEFF4; }
 /* Acknowledgement banner: blue #0077C8 fade, group photo, lighter text */
 .c-ack--photo { background: #0077C8; }
 .c-ack__photo { object-position: 60% 35%; }
@@ -2368,3 +2366,6 @@ main > .c-hero--full { padding-bottom: 0; }
   .c-ack--photo p { font-size: 15px; }
 }
 @media (min-width: 768px) { .c-ack--photo p { max-width: 560px; } }
+/* homepage hero: same height as the Why Cairns hero */
+.c-hero-home { min-height: 920px; }
+@media (max-width: 767px) { .c-hero-home { min-height: 840px; } }
