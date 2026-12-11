@@ -120,7 +120,7 @@ def why_cairns():
                        [('2,500', 'delegate conference capacity'), ('30', 'years of business events'), ('2', 'World Heritage sites'), ('2&times;', "AIPC World's Best Congress Centre")]),
         reasons([
             ('daintree-coast-aerial', 'A globally sought-after destination', 'An extraordinary setting where two UNESCO World Heritage-listed wonders meet: the Great Barrier Reef and the ancient Wet Tropics rainforest.', ''),
-            ('centre-facade-day', 'A World-class venue', 'An internationally recognised, award-winning convention centre delivering exceptional business events.', ''),
+            ('centre-facade-day', 'A world-class venue', 'An internationally recognised, award-winning convention centre delivering exceptional business events.', ''),
             ('airport-qantas-tail', 'More connected than ever', 'Expanding international air connectivity and direct domestic services make Cairns increasingly accessible to delegates from around the world.', ''),
             ('rainforest-dome-photographer', 'Experiences beyond the conference', 'Local culture, regional dining and unforgettable natural encounters that enrich every event.', ''),
         ], 'Why choose Cairns.'),
