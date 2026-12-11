@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "11 Dec 2026 16:05",
+ "built": "11 Dec 2026 16:11",
  "sections": [
   [
    "home",
@@ -786,7 +786,7 @@ window.CCC_MANIFEST = {
      "id": "sustainable-food-service"
     },
     {
-     "c": "parallax-band",
+     "c": "video",
      "v": "",
      "cid": 8,
      "id": ""
@@ -7748,7 +7748,7 @@ window.CCC_MANIFEST = {
    },
    "plan/menus": {
     "d": {
-     "h": 7984,
+     "h": 8083,
      "boxes": [
       {
        "cid": 1,
@@ -7794,56 +7794,56 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 8,
-       "c": "parallax-band",
+       "c": "video",
        "y": 3648,
-       "h": 640
+       "h": 739
       },
       {
        "cid": 9,
        "c": "drift-gallery",
-       "y": 4288,
+       "y": 4387,
        "h": 828
       },
       {
        "cid": 10,
        "c": "burii-band",
-       "y": 5117,
+       "y": 5216,
        "h": 844
       },
       {
        "cid": 11,
        "c": "faq",
-       "y": 5961,
+       "y": 6060,
        "h": 505
       },
       {
        "cid": 12,
        "c": "tip-band",
-       "y": 6466,
+       "y": 6565,
        "h": 180
       },
       {
        "cid": 13,
        "c": "enquiry",
-       "y": 6679,
+       "y": 6778,
        "h": 552
       },
       {
        "cid": 14,
        "c": "ack",
-       "y": 7231,
+       "y": 7330,
        "h": 110
       },
       {
        "cid": 15,
        "c": "footer",
-       "y": 7341,
+       "y": 7440,
        "h": 643
       }
      ]
     },
     "x": {
-     "h": 7988,
+     "h": 7978,
      "boxes": [
       {
        "cid": 1,
@@ -7889,56 +7889,56 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 8,
-       "c": "parallax-band",
+       "c": "video",
        "y": 3626,
-       "h": 640
+       "h": 630
       },
       {
        "cid": 9,
        "c": "drift-gallery",
-       "y": 4266,
+       "y": 4256,
        "h": 816
       },
       {
        "cid": 10,
        "c": "burii-band",
-       "y": 5082,
+       "y": 5072,
        "h": 844
       },
       {
        "cid": 11,
        "c": "faq",
-       "y": 5926,
+       "y": 5916,
        "h": 505
       },
       {
        "cid": 12,
        "c": "tip-band",
-       "y": 6432,
+       "y": 6421,
        "h": 180
       },
       {
        "cid": 13,
        "c": "enquiry",
-       "y": 6644,
+       "y": 6634,
        "h": 552
       },
       {
        "cid": 14,
        "c": "ack",
-       "y": 7196,
+       "y": 7186,
        "h": 110
       },
       {
        "cid": 15,
        "c": "footer",
-       "y": 7306,
+       "y": 7296,
        "h": 682
       }
      ]
     },
     "t": {
-     "h": 7805,
+     "h": 7761,
      "boxes": [
       {
        "cid": 1,
@@ -7984,56 +7984,56 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 8,
-       "c": "parallax-band",
+       "c": "video",
        "y": 3513,
-       "h": 640
+       "h": 596
       },
       {
        "cid": 9,
        "c": "drift-gallery",
-       "y": 4153,
+       "y": 4109,
        "h": 797
       },
       {
        "cid": 10,
        "c": "burii-band",
-       "y": 4950,
+       "y": 4906,
        "h": 836
       },
       {
        "cid": 11,
        "c": "faq",
-       "y": 5786,
+       "y": 5742,
        "h": 492
       },
       {
        "cid": 12,
        "c": "tip-band",
-       "y": 6277,
+       "y": 6233,
        "h": 172
       },
       {
        "cid": 13,
        "c": "enquiry",
-       "y": 6482,
+       "y": 6438,
        "h": 512
       },
       {
        "cid": 14,
        "c": "ack",
-       "y": 6994,
+       "y": 6950,
        "h": 110
       },
       {
        "cid": 15,
        "c": "footer",
-       "y": 7103,
+       "y": 7059,
        "h": 702
       }
      ]
     },
     "m": {
-     "h": 9744,
+     "h": 9609,
      "boxes": [
       {
        "cid": 1,
@@ -8079,50 +8079,50 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 8,
-       "c": "parallax-band",
+       "c": "video",
        "y": 4960,
-       "h": 375
+       "h": 241
       },
       {
        "cid": 9,
        "c": "drift-gallery",
-       "y": 5335,
+       "y": 5201,
        "h": 600
       },
       {
        "cid": 10,
        "c": "burii-band",
-       "y": 5935,
+       "y": 5801,
        "h": 636
       },
       {
        "cid": 11,
        "c": "faq",
-       "y": 6571,
+       "y": 6437,
        "h": 541
       },
       {
        "cid": 12,
        "c": "tip-band",
-       "y": 7112,
+       "y": 6978,
        "h": 249
       },
       {
        "cid": 13,
        "c": "enquiry",
-       "y": 7414,
+       "y": 7280,
        "h": 737
       },
       {
        "cid": 14,
        "c": "ack",
-       "y": 8151,
+       "y": 8017,
        "h": 169
       },
       {
        "cid": 15,
        "c": "footer",
-       "y": 8320,
+       "y": 8186,
        "h": 1424
       }
      ]

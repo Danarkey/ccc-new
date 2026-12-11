@@ -472,7 +472,12 @@ def _stats_inner(items, variant='tiles', cols=None):
 def stats(items, variant='tiles', cols=None, title=None, intro=None, id=None):
     return section('stats', head(title, intro, id=id) + _stats_inner(items, variant, cols), variant=variant)
 
-def video(vtitle, poster, title=None, intro=None, caption=None, chapters=None, length='2:30', id=None, link_=None):
+def video(vtitle, poster, title=None, intro=None, caption=None, chapters=None, length='2:30', id=None, link_=None, youtube=None):
+    if youtube:
+        # Real YouTube video: photo cover + play button; site.js swaps in the privacy-enhanced player on click
+        frame = (f'<div class="c-video__frame c-video__frame--yt" data-yt="{attr(youtube)}" data-yt-title="{attr(vtitle)}">{img(poster)}<span class="c-video__title">{t(vtitle)}</span>'
+                 f'<button class="c-video__play" type="button" aria-label="Play video: {attr(vtitle)}">{icon("play")}</button></div>')
+        return section('video', head(title, intro, link_, id=id) + frame)
     ch = ''
     if chapters:
         ch = '<div class="c-pills">' + ''.join(f'<button class="c-pill{" is-active" if i == 0 else ""}" type="button">{t(a)} <small>{b}</small></button>' for i, (a, b) in enumerate(chapters)) + '</div>'

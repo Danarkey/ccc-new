@@ -876,3 +876,20 @@
     sec.querySelectorAll('.c-produce-atlas__step').forEach(function (b) { b.addEventListener('click', function () { set(cur + (+b.dataset.step), false); }); });
   });
 })();
+
+/* YouTube videos: load the player only when the visitor presses play (youtube-nocookie, no tracking until then). */
+(function () {
+  document.querySelectorAll('.c-video__frame--yt').forEach(function (f) {
+    var b = f.querySelector('.c-video__play');
+    if (!b) return;
+    b.addEventListener('click', function () {
+      var i = document.createElement('iframe');
+      i.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(f.getAttribute('data-yt')) + '?autoplay=1&rel=0';
+      i.title = f.getAttribute('data-yt-title') || 'Video';
+      i.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      i.referrerPolicy = 'strict-origin-when-cross-origin';
+      i.allowFullscreen = true;
+      f.innerHTML = ''; f.appendChild(i); f.classList.add('is-playing');
+    });
+  });
+})();
