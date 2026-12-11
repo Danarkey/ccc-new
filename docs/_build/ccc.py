@@ -1630,7 +1630,7 @@ def provenance(title, text, btn_, img_, caption, tiles, label=None, id=None):
     tl = ''.join(f'<div class="c-provenance__tile"><b>{t(a)}</b>{t(b)}</div>' for a, b in tiles)
     inner = (f'<div class="c-provenance__grid"><div>{pill_label(label) if label else ""}<h2>{t(title)}</h2>{"".join(f'<p class="c-provenance__lead">{t(x)}</p>' for x in (text if isinstance(text, list) else [text]))}'
              f'{btn(btn_[0], btn_[1]) if btn_ else ""}</div><figure class="c-provenance__photo">{img(img_)}{f"<figcaption>{t(caption)}</figcaption>" if caption else ""}</figure></div>'
-             f'<div class="c-provenance__tiles">{tl}</div>')
+             + (f'<div class="c-provenance__tiles">{tl}</div>' if tl else ''))
     return section('provenance', inner, id=id)
 
 def chef_statement(words, text, quote, img_, label=None, id=None):
