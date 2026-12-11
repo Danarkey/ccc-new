@@ -1615,8 +1615,12 @@ def hero_immersive(title, intro, img_, label=None, cue='Scroll'):
     return section('hero-immersive', inner, container=False)
 
 def intro_points(title, text, points, label=None, id=None):
-    """points: [(title, text)]."""
-    pts = ''.join(f'<div><b>{t(a)}</b>{t(b)}</div>' for a, b in points)
+    """points: [(title, text)] or [(title, text, icon)]; icon is an ICONS key, or 'pa:<cat>' for a produce-map food icon."""
+    def ic(k):
+        if not k: return ''
+        svg = _pa_icon(k[3:]) if k.startswith('pa:') else ICONS[k]
+        return f'<span class="c-intro-points__icon">{svg}</span>'
+    pts = ''.join(f'<div>{ic(p[2] if len(p) > 2 else None)}<b>{t(p[0])}</b>{t(p[1])}</div>' for p in points)
     inner = (f'<div class="c-intro-points__top"><div>{pill_label(label) if label else ""}<h2>{t(title)}</h2></div><p class="c-intro-points__lead">{t(text)}</p></div>'
              f'<div class="c-intro-points__grid">{pts}</div>')
     return section('intro-points', inner, id=id)
