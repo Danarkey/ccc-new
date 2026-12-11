@@ -1611,7 +1611,7 @@ COMPONENTS.update({
 def hero_immersive(title, intro, img_, label=None, cue='Scroll'):
     inner = (f'<div class="c-hero-immersive__bg">{img(img_, None, eager=True)}</div><div class="c-hero-immersive__shade"></div>'
              f'<div class="l-container c-hero-immersive__copy">{(chr(60) + "span class=" + chr(34) + "c-hero-immersive__label" + chr(34) + ">" + t(label) + "</span>") if label else ""}<h1>{t(title)}</h1><p>{t(intro)}</p></div>'
-             f'<span class="c-hero-immersive__cue" aria-hidden="true"><i></i>{t(cue)}</span>')
+             + (f'<span class="c-hero-immersive__cue" aria-hidden="true"><i></i>{t(cue)}</span>' if cue else ''))
     return section('hero-immersive', inner, container=False)
 
 def intro_points(title, text, points, label=None, id=None):

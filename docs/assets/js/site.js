@@ -820,9 +820,11 @@
   var mob = window.matchMedia('(max-width: 767px)');
   function $$(s) { return Array.prototype.slice.call(D.querySelectorAll(s)); }
   D.documentElement.classList.add('has-motion');
+  // Hero: a gentle settle on load (photo eases in, copy rises in turn); CSS keyframes, so it runs once and never depends on scroll
+  if (!navigator.webdriver && D.querySelector('.c-hero-immersive')) D.documentElement.classList.add('hero-load');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: 0.15 });
-    $$('.c-hero-immersive__copy > *, .c-intro-points__top > *, .c-intro-points__grid > div, .c-provenance__grid > *, .c-provenance__tile, .c-chef-statement__grid > *, .c-drift-gallery__head > *').forEach(function (el) {
+    $$('.c-intro-points__top > *, .c-intro-points__grid > div, .c-provenance__grid > *, .c-provenance__tile, .c-chef-statement__grid > *, .c-drift-gallery__head > *').forEach(function (el) {
       if (el.classList.contains('u-reveal')) return;
       var i = Array.prototype.indexOf.call(el.parentNode.children, el); el.classList.add('u-reveal'); el.style.transitionDelay = Math.min(i, 4) * 120 + 'ms'; io.observe(el);
     });

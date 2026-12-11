@@ -2431,3 +2431,13 @@ main > .c-hero--full { padding-bottom: 0; }
 /* Intro points: optional icon above each title */
 .c-intro-points__icon { width: 52px; height: 52px; border-radius: 14px; background: var(--e-global-color-teal-tint); color: var(--e-global-color-primary); display: grid; place-items: center; margin-bottom: 14px; }
 .c-intro-points__icon svg { width: 26px; height: 26px; }
+.c-chef-statement__photo img[src*="chef-david-hart-bok-choy"] { object-position: 68% 40%; }
+
+/* Menus hero: subtle settle on load (class added by site.js block 13; skipped for reduced motion and thumbnails) */
+@keyframes chi-settle { from { transform: scale(1.1); } to { transform: scale(1); } }
+@keyframes chi-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.hero-load .c-hero-immersive__bg img { animation: chi-settle 2.6s cubic-bezier(.2,.7,.2,1) both; }
+.hero-load .c-hero-immersive__copy > * { animation: chi-rise 1s cubic-bezier(.2,.7,.2,1) both; }
+.hero-load .c-hero-immersive__copy > :nth-child(2) { animation-delay: .15s; }
+.hero-load .c-hero-immersive__copy > :nth-child(3) { animation-delay: .3s; }
+@media (prefers-reduced-motion: reduce) { .hero-load .c-hero-immersive__bg img, .hero-load .c-hero-immersive__copy > * { animation: none; } }

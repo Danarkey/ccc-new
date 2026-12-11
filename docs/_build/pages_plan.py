@@ -305,16 +305,16 @@ def vr_tour():
 
 def menus():
     menu_items = [  # (name, photo, menu PDF)
-        ('Breakfast', 'menu-breakfast-tart', 'https://www.cairnsconvention.com.au/wp-content/uploads/2026/10/2627-CCC-Breakfast.pdf'),
+        ('Breakfast', 'menu-breakfast-bruschetta', 'https://www.cairnsconvention.com.au/wp-content/uploads/2026/10/2627-CCC-Breakfast.pdf'),
         ('Morning &amp; Afternoon Tea', 'food-opera-cake', 'https://www.cairnsconvention.com.au/wp-content/uploads/2026/07/2627-CCC-Breaks-1.pdf'),
         ('Lunch', 'food-salad', 'https://www.cairnsconvention.com.au/wp-content/uploads/2026/07/2627-CCC-Lunch-1.pdf'),
         ('Canap&eacute;s', 'menu-canape-tartlets', 'https://www.cairnsconvention.com.au/wp-content/uploads/2026/07/2627-CCC-Canapes.pdf'),
         ('Plated Menu', 'menu-barramundi', 'https://www.cairnsconvention.com.au/wp-content/uploads/2026/07/2627-CCC-Plated.pdf'),
-        ('Beverages', 'menu-pork-belly-wine', 'https://www.cairnsconvention.com.au/wp-content/uploads/2026/07/2627-CCC-Beverage.pdf'),
+        ('Beverages', 'menu-beverages-mocktails', 'https://www.cairnsconvention.com.au/wp-content/uploads/2026/07/2627-CCC-Beverage.pdf'),
     ]
     return page('plan/menus', 'Food and beverage', 'plan/menus.html', 'plan', 'CCC_menus_concept_v11', group='Plan', nav='Menus', body=[
         hero_immersive('From the Tablelands<br><em>to your table&#46;</em>', "Simple, fresh and local, cooked by the Centre's own culinary team under Executive Chef David Hart.",
-                       'menu-hero-spread'),
+                       'menu-hero-spread', cue=None),
         intro_points('Taste of Tropical North Queensland',
                      'Inspired by our surroundings and the passionate producers of Tropical North Queensland, our menus showcase the best of our region, from rainforest to reef. We champion fresh, local ingredients and proudly serve Australian seafood, supporting local fisheries.',
                      [('Local first', 'Local suppliers prioritised wherever possible.', 'pin'),
@@ -325,7 +325,7 @@ def menus():
                'Find your menu', 'Hover over a photo to open the menu.', id='our-menus',
                after=btn('Download full menu', 'https://www.cairnsconvention.com.au/wp-content/uploads/2026/10/2627-CCC-Menu-V4.pdf', 'primary', extra=' target="_blank" rel="noopener"')),
         chef_statement(['Simple.', 'Fresh.', 'Local.'], 'With a passion for using only the best seasonal produce and a food philosophy of simple, fresh and local, Executive Chef, David Hart, has developed a menu where every guest will find something they love and taste flavour combinations they have never experienced before.',
-                       None, 'chef-david-hart', id='executive-chef'),
+                       None, 'chef-david-hart-bok-choy', id='executive-chef'),
         provenance('Short supply lines, long on flavour',
                    ['At the Cairns Convention Centre, we source from local suppliers wherever possible, helping both established and emerging businesses grow and showcase their products.',
                     'All seasonal fruit and vegetables come directly from Tablelands farmers, delivering fresh produce while reducing food miles and supporting sustainable agriculture.',
@@ -348,7 +348,7 @@ def menus():
                    id='burii'),
         faq([('Can you cater for dietary and allergen requirements?', '[Answer to confirm: dietary process, allergen information, how far ahead to advise.]'),
              ('Is there a minimum number for catering?', '[Answer to confirm.]'), ('Can we customise a menu?', '[Answer to confirm.]'), ('How far ahead do we need to order?', '[Answer to confirm.]')],
-            'Food &amp; beverage FAQs', id='faqs'),
+            'FAQs', id='faqs'),
         tip_band("Let's build your menu", 'Tell us about your event and the team will help you shape a menu that fits.', [('Enquire now', '@contact/sales-enquiry')]),
         note('Concept only: menu lines, the chef quote, farm caption and photos are placeholders to be confirmed.'),
         enquiry(),

@@ -63,5 +63,8 @@ ccc.ALT.update({
  'csr-turtle-feeding': 'Carer feeding a young hawksbill turtle in a rehabilitation tank',
  'arena-concert-crowd': 'Packed Arena crowd watching a concert under blue and red stage lights',
  'produce-map-preview': 'Local produce map of the Cairns region with pins for farms, fisheries and producers',
+ 'menu-breakfast-bruschetta': 'Tomato bruschetta with microgreens on a speckled aqua plate',
+ 'menu-beverages-mocktails': 'Four colourful mocktails garnished with mint, citrus and edible flowers',
+ 'chef-david-hart-bok-choy': 'Executive Chef David Hart smiling in a greenhouse, holding freshly picked bok choy',
  'reef-hotel-casino': 'Glass dome of The Reef Hotel Casino framed by tropical trees against a blue sky',
 })
