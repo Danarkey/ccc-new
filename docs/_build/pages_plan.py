@@ -212,16 +212,17 @@ def spaces():
                  cap=by_name[n]['cap'], rows=by_name[n]['caps'], text=by_name[n]['text'], href=by_name[n].get('href', '#'))
             for n, shapes in TOUR_AREAS.items() if n in by_name]
     return page('plan/rooms-and-spaces', 'Rooms and spaces', 'plan/rooms-and-spaces.html', 'plan', 'CCC_spaces_concept_v25', group='Plan', elementor='Page + Archive feel (Rooms CPT)', body=[
-        hero('Find the right space<br><em>for your event.</em>', 'From a 2,500-delegate plenary to intimate boardrooms, all under one roof.', 'burii-terrace', 'Spaces',
+        hero('Find the right space<br><em>for your event&#46;</em>',  # &#46; keeps this full stop aqua (the build moves a plain '.' outside the highlight)
+             'From a 2,500-delegate plenary to intimate boardrooms, all under one roof.', 'burii-terrace', 'Spaces',
              [('Start your enquiry', '@contact/sales-enquiry'), ('Virtual tour', '@plan/virtual-tour')], full=True,
-             glass=[('35', 'individual event spaces'), ('4&ndash;5,000', 'guests, from small meetings to large plenaries'),
+             glass=[('35', 'individual event spaces'), ('Up to 2,500', 'delegates'), ('5,000', 'seat arena'),
                     ('3', 'levels with spacious, light-filled foyers')]),
         building_tour(tour, 'centre-3d-model-clean', 'Take the tour<br>from above.', 'Scroll through the spaces and the model zooms to each one, with its photo and capacities.'),
         download_cards([('Capacity chart', 'Every space, every layout [PDF to add]', '#', 'PDF'), ('Floorplans', 'Ground, level 1 and terraces [PDF to add]', '#', 'PDF'),
                         ('Venue fact sheet', 'Specs, AV and access [PDF to add]', '#', 'PDF')], 'Floorplans and capacities.'),
         space_finder(FINDER_ROOMS, 'How many guests?'),
-        space_rail(ROOMS, 'All our spaces.'),
-        vr_portal('Step inside<br>before you visit.', 'Walk the Plenary, Arena and Trinity Room in 360&deg; and share the view with your committee. [Link to the existing VR tour to confirm.]',
+        space_rail(ROOMS, 'All rooms &amp; spaces.'),
+        vr_portal('Step inside<br>before you visit.', 'Walk the Plenary, Arena and Trinity Room in 360&deg; and share the view with your committee.',
                   'room-pre-function', None, ('Launch the VR tour', '@plan/virtual-tour')),
         tall_cards(PLAN_TAILOR, 'Tailor your event', 'Explore the options that bring your event to life.', id='tailor-your-event'),
         resource_tiles(PLAN_RESOURCES, 'Planning resources', 'Support, guides and information to help you plan your event.', id='planning-resources'),

@@ -625,7 +625,7 @@ def enquiry(links=None, title='Bring your<br>event to Cairns.', text="Tell us ab
     inner = (f'{img(bg, "", "c-enquiry__bg")}'
              f'<div class="l-container"><div class="c-enquiry__grid"><div><h2 class="c-enquiry__title">{title}</h2>'
              f'<p class="c-enquiry__text">{t(text)}</p>{ll}</div>{form}</div>'
-             f'<p class="c-note" data-note>Illustrative layout: form fields and copy are placeholders until the enquiry flow is confirmed.</p></div>')
+             '</div>')
     return section('enquiry', inner, container=False)
 
 def form(fields_html, aside_html='', title=None, intro=None, steps_=None, submit='Send enquiry', id=None, aside_first=False):
