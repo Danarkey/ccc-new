@@ -2426,3 +2426,4 @@ main > .c-hero--full { padding-bottom: 0; }
 @media (max-width: 767px) { .c-hero__glass .c-hero-layered__stats-grid[style*="--cols:4"] { grid-template-columns: 1fr 1fr; } }
 .c-hero__glass .c-hero-layered__stats-grid[style*="--cols:4"] .c-hero-statement__stat b { font-size: 42px; white-space: nowrap; }
 @media (max-width: 767px) { .c-hero__glass .c-hero-layered__stats-grid[style*="--cols:4"] .c-hero-statement__stat b { font-size: 26px; } }
+@media (max-width: 767px) { .c-hero__glass .c-hero-layered__stats-grid[style*="--cols:3"] { grid-template-columns: 1fr; } }

@@ -215,8 +215,7 @@ def spaces():
         hero('Find the right space<br><em>for your event&#46;</em>',  # &#46; keeps this full stop aqua (the build moves a plain '.' outside the highlight)
              'From a 2,500-delegate plenary to intimate boardrooms, all under one roof.', 'burii-terrace', 'Spaces',
              [('Start your enquiry', '@contact/sales-enquiry'), ('Virtual tour', '@plan/virtual-tour')], full=True,
-             glass=[('35', 'individual event spaces'), ('Up to 2,500', 'delegates'), ('5,000', 'seat arena'),
-                    ('3', 'levels with spacious, light-filled foyers')]),
+             glass=[('35', 'individual event spaces'), ('2,500', 'delegate conference capacity'), ('5,000', 'seat arena')]),
         building_tour(tour, 'centre-3d-model-clean', 'Take the tour<br>from above.', 'Scroll through the spaces and the model zooms to each one, with its photo and capacities.'),
         download_cards([('Capacity chart', 'Every space, every layout [PDF to add]', '#', 'PDF'), ('Floorplans', 'Ground, level 1 and terraces [PDF to add]', '#', 'PDF'),
                         ('Venue fact sheet', 'Specs, AV and access [PDF to add]', '#', 'PDF')], 'Floorplans and capacities.'),
@@ -314,7 +313,7 @@ def menus():
         ('Beverages', 'menu-pork-belly-wine', 'https://www.cairnsconvention.com.au/wp-content/uploads/2026/07/2627-CCC-Beverage.pdf'),
     ]
     return page('plan/menus', 'Food and beverage', 'plan/menus.html', 'plan', 'CCC_menus_concept_v11', group='Plan', nav='Menus', body=[
-        hero_immersive('From the Tablelands<br><em>to your table.</em>', "Simple, fresh and local, cooked by the Centre's own culinary team under Executive Chef David Hart.",
+        hero_immersive('From the Tablelands<br><em>to your table&#46;</em>', "Simple, fresh and local, cooked by the Centre's own culinary team under Executive Chef David Hart.",
                        'menu-hero-spread'),
         intro_points('Taste of Tropical North Queensland',
                      'Inspired by our surroundings and the passionate producers of Tropical North Queensland, our menus showcase the best of our region, from rainforest to reef. We champion fresh, local ingredients and proudly serve Australian seafood, supporting local fisheries.',
@@ -332,8 +331,7 @@ def menus():
                     'All seasonal fruit and vegetables come directly from Tablelands farmers, delivering fresh produce while reducing food miles and supporting sustainable agriculture.',
                     'Our coastal location means premium, line-caught seafood, sourced from suppliers who align with the <a href="https://www.dpi.qld.gov.au/business-priorities/fisheries/strategy" target="_blank" rel="noopener">Queensland Sustainable Fisheries Strategy</a> and responsible fisheries management.',
                     'By prioritising sustainability and local sourcing, we reduce our environmental footprint and deliver fresh, high-quality, ethically sourced produce to our guests.'],
-                   ('Explore the local produce map', '@plan/local-produce-map'), 'chef-growing-rows',
-                   'Executive Chef David Hart in the growing rows [confirm farm name and location]',
+                   ('Explore the local produce map', '@plan/local-produce-map'), 'produce-map-preview', None,
                    [('Seasonal by design', 'Menus follow what is growing, so they move through the year.'),
                     ('Responsible seafood', 'Line-caught and aligned with the Queensland Sustainable Fisheries Strategy.'),
                     ('Part of a bigger story', "See how this sits inside the Centre's wider sustainability work. [link to Sustainability]")],
