@@ -46,7 +46,7 @@ COMPONENTS = {
   'whats-on-home': ("What's On (homepage)", 'Container: calendar (plugin) + Loop Grid (4 upcoming) + Button', 'Category filters, calendar and event tiles at equal height, a Subscribe button (links to Newsletters) under the calendar and a View all events link under the tiles.'),
   'enquiry':       ('Enquiry block', 'Saved section: full-width Container (background image + overlay, 2 columns) + Form widget (Pro)', '"Bring your event to Cairns." on a darkened Esplanade Lagoon photo , three quick links + "Start your enquiry" form card: Event type (required select) and an Enquire now button.'),
   'form':          ('Full form', 'Form widget (Pro), multi-step', 'Contact and sales enquiry pages.'),
-  'faq':           ('Accordion / FAQ', 'Accordion widget (uses <details>, FAQ schema on)', 'First item open.'),
+  'faq':           ('Accordion / FAQ', 'Accordion widget (uses <details>, FAQ schema on)', 'All items start closed.'),
   'quote':         ('Quote', 'Testimonial widget or Blockquote', 'Client quote with attribution.'),
   'table':         ('Table', 'TablePress shortcode or HTML widget', 'Capacity charts and the AV matrix.'),
   'gallery':       ('Gallery', 'Gallery widget (Pro) with lightbox', 'One large image + four small.'),
@@ -500,7 +500,7 @@ def quote(text, cite=None, link_=None, tint=False, big=False):
     return section('quote', inner, cls=' '.join(x for x in ('c-quote--tint' if tint else '', 'c-quote--big' if big else '') if x))
 
 def faq(items, title='Frequently asked questions', intro=None, id=None, white=False, label=None, lines=True):
-    rows = ''.join(f'<details{" open" if i == 0 else ""}><summary>{t(q)}</summary><div class="c-faq__answer"><p>{t(a)}</p></div></details>' for i, (q, a) in enumerate(items))
+    rows = ''.join(f'<details><summary>{t(q)}</summary><div class="c-faq__answer"><p>{t(a)}</p></div></details>' for i, (q, a) in enumerate(items))
     return section('faq', head(title, intro, label=label, id=id) + f'<div class="c-faq__list">{rows}</div>', cls=' '.join(x for x in ('c-faq--white' if white else '', 'c-faq--lines' if lines else '') if x))
 
 def _cell(v):
@@ -1266,7 +1266,7 @@ def planner_support(cards_, quote_, faqs, title, label=None, faq_title='FAQs', i
     import json, re as _re
     cs = ''.join(f'<div class="c-support__card"><h3>{t(a)}</h3><div class="c-support__meta">{t(m)}</div><p>{t(x)}</p>{link(*l)}</div>' for a, m, x, l in cards_)
     q = f'<figure class="c-support__quote"><blockquote>&ldquo;{t(quote_[0])}&rdquo;</blockquote><figcaption>{t(quote_[1])}</figcaption></figure>' if quote_ else ''
-    rows = ''.join(f'<details{" open" if i == 0 else ""}><summary>{t(a)}</summary><p>{t(b)}</p></details>' for i, (a, b) in enumerate(faqs))
+    rows = ''.join(f'<details><summary>{t(a)}</summary><p>{t(b)}</p></details>' for i, (a, b) in enumerate(faqs))
     plain = lambda s: _re.sub(r'<[^>]+>', '', s).replace('&amp;', '&').replace('&rsquo;', "'")
     # structured data only for confirmed answers (anything still in [brackets] is left out)
     qa = [{'@type': 'Question', 'name': plain(a), 'acceptedAnswer': {'@type': 'Answer', 'text': plain(b)}} for a, b in faqs if '[' not in b]

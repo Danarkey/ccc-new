@@ -347,7 +347,6 @@ def menus():
              ('Is there a minimum number for catering?', '[Answer to confirm.]'), ('Can we customise a menu?', '[Answer to confirm.]'), ('How far ahead do we need to order?', '[Answer to confirm.]')],
             'FAQs', id='faqs'),
         tip_band("Let's build your menu", 'Tell us about your event and the team will help you shape a menu that fits.', [('Enquire now', '@contact/sales-enquiry')]),
-        note('Concept only: menu lines, the chef quote, farm caption and photos are placeholders to be confirmed.'),
         enquiry(),
     ])
 
