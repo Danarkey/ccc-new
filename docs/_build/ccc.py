@@ -266,8 +266,8 @@ def footer():
         ('australian-tourism-awards', 'Australian Tourism Awards 2025 Silver')])
     ack = ('<section class="c-ack c-ack--band" data-component="ack">'
            '<div class="l-container"><div class="c-ack__body"><h2>Acknowledgement of Country</h2>'
-           '<p>We acknowledge the Gimuy Walubara Yidinji people as the Traditional Custodians of the land on which the Cairns Convention Centre stands. '
-           'We pay our respects to Elders past and present, and to future leaders. We extend that respect to all First Nations peoples who visit our Centre.</p></div></div></section>')
+           '<p>We acknowledge the Gimuy Walubarra Yidinji and Yirrganydji peoples as the Traditional Custodians of the land on which the Cairns Convention Centre stands. '
+           'We pay our respects to Elders past and present, and to the future leaders of these communities. We extend that respect to all First Nations peoples who visit our Centre.</p></div></div></section>')
     col = lambda ids: '<ul class="c-footer__links">' + ''.join(f'<li><a href="@{i}">{l}</a></li>' for l, i in ids) + '</ul>'
     foot = ('<footer class="c-footer" data-component="footer"><div class="l-container"><div class="c-footer__grid">'
             f'<div><a class="c-footer__logo" href="@home"><img src="{brand}ccc-logo-white-on-navy.png" alt="Cairns Convention Centre" width="490" height="224"></a>'
