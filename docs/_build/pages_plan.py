@@ -337,7 +337,7 @@ def menus():
         video('Cairns Convention Centre Menu', 'kitchen-plating', youtube='YDi0f_WFSjE'),
         drift_gallery(['menu-pork-share', 'menu-prawn-plate', 'menu-dessert-peach', 'menu-chicken-plate', 'menu-tuna', 'menu-terrine'],
                       ['menu-chicken-roast', 'menu-canape-square', 'food-salad', 'menu-canape-tartlets', 'food-opera-cake', 'menu-barramundi'],
-                      'Made to be shared'),
+                      None),
         burii_band('Burii: On The Fire',
                    'Burii, meaning on the fire, is a First Nations menu inspired by Country, culture and connection, respectfully shared through the stories and knowledge of Gimuy Walubara Yidinji Elder, Professor Henrietta Marrie.',
                    'burii-fire-table', ['burii-clam', 'burii-quail-top', 'burii-dessert'],

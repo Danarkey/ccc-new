@@ -1648,6 +1648,7 @@ def chef_statement(words, text, quote, img_, label=None, id=None):
 
 def drift_gallery(row_a, row_b, title, label=None, id=None):
     ra = ''.join(img(p, '') for p in row_a); rb = ''.join(img(p, '') for p in row_b)
-    inner = (f'<div class="l-container c-drift-gallery__head">{pill_label(label) if label else ""}<h2>{t(title)}</h2></div>'
+    head = f'<div class="l-container c-drift-gallery__head">{pill_label(label) if label else ""}<h2>{t(title)}</h2></div>' if title else ''
+    inner = (f'{head}'
              f'<div class="c-drift-gallery__row c-drift-gallery__row--a">{ra}</div><div class="c-drift-gallery__row c-drift-gallery__row--b">{rb}</div>')
     return section('drift-gallery', inner, container=False, id=id)

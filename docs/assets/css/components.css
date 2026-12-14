@@ -2459,3 +2459,7 @@ main > .c-hero--full { padding-bottom: 0; }
   .c-chef-statement__photo { max-width: none; aspect-ratio: 16 / 10; }
   .c-chef-statement__lead { font-size: 17px; }
 }
+
+/* Burii banner: space between the text and the buttons */
+.c-burii-band__copy > .c-btn-row { margin-top: 32px; }
+@media (max-width: 767px) { .c-burii-band__copy > .c-btn-row { margin-top: 24px; } }
