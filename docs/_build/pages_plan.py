@@ -324,7 +324,7 @@ def menus():
         panels([dict(href=h, img=i, label=n, title=n, cta='View menu') for n, i, h in menu_items],
                'Find your menu', 'Hover over a photo to open the menu.', id='our-menus',
                after=btn('Download full menu', 'https://www.cairnsconvention.com.au/wp-content/uploads/2026/10/2627-CCC-Menu-V4.pdf', 'primary', extra=' target="_blank" rel="noopener"')),
-        chef_statement(['Simple.', 'Fresh.', 'Local.'], 'With a passion for using only the best seasonal produce and a food philosophy of simple, fresh and local, Executive Chef, David Hart, has developed a menu where every guest will find something they love and taste flavour combinations they have never experienced before.',
+        chef_statement(['Simple.', 'Fresh.', 'Local.'], 'With a passion for using only the best seasonal produce and a food philosophy of simple, fresh and local, Executive Chef David Hart has developed a menu where every guest will find something they love and taste flavour combinations they have never experienced before.',
                        None, 'chef-david-hart-bok-choy', id='executive-chef'),
         provenance('Locally sourced',
                    ['At the Cairns Convention Centre, we source from local suppliers wherever possible, helping both established and emerging businesses grow and showcase their products.',
