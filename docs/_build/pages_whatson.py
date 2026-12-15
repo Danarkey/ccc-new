@@ -29,7 +29,7 @@ def whats_on():
         events(EVENTS, [('All', 'all'), ('Conventions &amp; conferences', 'conferences'), ('Exhibitions', 'exhibitions'), ('Kids &amp; family', 'family'), ('Live events', 'live'), ('NBL', 'nbl')],
                more=None, cal_html=calendar('December 2026', 0, 31, events=(20, 31), status='2 events in December', prev_days=(30,))),
         alert('Buy tickets only from authorised sellers', "Ticket buttons link to the official seller for each event. To avoid fraud, don't buy from unofficial sites."),
-        cta_band('Never miss an event', 'Get new shows, on-sale dates and conference news in your inbox.', 'arena-bull-riders-fire', None, extra_html=nl, id='never-miss'),
+        cta_band('Never miss an event', 'Get new shows, on-sale dates and conference news in your inbox.', 'arena-bull-riders-fire', None, btns=[('Sign up for updates', '@news-media/newsletters')], id='never-miss'),
     ])
 
 def event_show():
