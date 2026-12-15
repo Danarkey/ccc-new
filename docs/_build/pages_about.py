@@ -149,7 +149,7 @@ def reconciliation():
         split('First Nations dining experience', 'Burii means on the fire. Created with Professor Henrietta Marrie, the menu draws on native Australian ingredients and seasonal knowledge, with Supply Nation suppliers.',
               'food-oyster', 'Burii', bullets=['Rainforest, sea and savannah flavours', 'Developed on Country with certified suppliers'], btns=[('Explore Burii', '@about/burii', 'link')], reverse=True, tone='flat', id='burii'),
         cta_band('First Nations experiences', 'Explore Indigenous-owned and operated tours, art and cultural experiences across rainforest, reef and coastal Country.', 'first-nations-culture', None,
-                 [('Explore experiences', '@visit/things-to-do')], id='experiences'),
+                 [('Explore experiences', 'https://businesseventscairns.org.au/planning-resources/attractions-experiences/indigenous/')], id='experiences'),
         docs([dict(title='Innovate Reconciliation Action Plan', meta='Online flipbook', action='Read'), dict(title='Our brochure', meta='Online flipbook', action='Read')], cols=2),
         note('Concept only: copy follows the current page; copy and approvals to be confirmed with Professor Marrie. Timeline entries in brackets are to be confirmed.'),
     ])

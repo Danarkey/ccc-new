@@ -164,7 +164,7 @@ def why_cairns():
         'Everything&rsquo;s a short walk away.', 'Click a place on the map to zoom in and see how far it is from the Centre.',
         alt='Aerial map of central Cairns showing the Convention Centre, Esplanade, marina, hotels and attractions'),
         parallax_band('Over 8,000 hotel rooms.', 'From waterfront resorts to city hotels, with many a short walk from the Centre.',
-                      'hotel-crystalbrook-render', btn_=('Discover accommodation', '@visit/accommodation'), id='accommodation'),
+                      'hotel-crystalbrook-render', btn_=('Discover accommodation', 'https://businesseventscairns.org.au/planning-resources/accommodation/'), id='accommodation'),
         cuisine_feature('food-tuna-mango', 'Local, tropical cuisine.', ('Discover our menu', '@plan/menus'), ['food-mango-dome', 'food-barramundi'],
                         chef=('chef-david-hart', 'David Hart', 'Executive Chef'), intro='Menus that give guests a taste of Tropical North Queensland.', id='cuisine'),
         blue_tile('Build local expertise into your event.', 'Tap into Cairns&rsquo; diverse industries, leading researchers and local expertise to enrich your programme. From specialist speakers and technical tours to knowledge exchange and industry collaboration, create meaningful connections that deliver real value for your delegates.',

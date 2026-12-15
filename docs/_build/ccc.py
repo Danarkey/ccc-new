@@ -506,7 +506,7 @@ def tour_banner(title, text=None, img_='trinity-lounge', label='360° tour', btn
     pl = f'<span class="c-video__play" aria-hidden="true">{icon("play")}</span>' if play else ''
     inner = (head(title_above, intro_above, id=id) +
              f'<div class="c-tour-banner__box">{img(img_)}{pl}<div class="c-tour-banner__content"><div>{pill_label(label, "light")}<h2>{t(title)}</h2>'
-             f'{("<p>" + t(text) + "</p>") if text else ""}</div>{btn(btn_[0], btn_[1], "primary")}</div></div>')
+             f'{("<p>" + t(text) + "</p>") if text else ""}</div>{btn(btn_[0], btn_[1], "primary") if btn_ else ""}</div></div>')
     return section('tour-banner', inner, cls='c-tour-banner--compact' if compact else '')
 
 def quote(text, cite=None, link_=None, tint=False, big=False):
@@ -1232,7 +1232,7 @@ def split_reveal(left, right, title, text, stats_, btn_, label=None, id=None):
                      for side, (im, cap) in (('l', left), ('r', right)))
     st = ''.join(f'<div><b data-count>{t(n)}</b><span>{t(s)}</span></div>' for n, s in stats_)
     card = (f'<div class="c-split-reveal__card">{pill_label(label, "light")}<h2>{t(title)}</h2><p>{t(text)}</p>'
-            f'<div class="c-split-reveal__stats">{st}</div>{btn(btn_[0], btn_[1], "light")}</div>')
+            f'<div class="c-split-reveal__stats">{st}</div>{btn(btn_[0], btn_[1], "light") if btn_ else ""}</div>')
     return section('split-reveal', halves + card, container=False, id=id)
 
 def experience_bento(items, title, intro=None, also_label=None, also_items=None, link_=None, label=None, id=None):
