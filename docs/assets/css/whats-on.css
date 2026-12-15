@@ -1,3 +1,9 @@
 /* What's On listing: event artwork is supplied as 420x235 tiles with text on them, so show it whole */
 .c-events [data-view-panel="cards"] .c-event-card__poster { aspect-ratio: 420 / 235; background: #fff; }
 .c-events [data-view-panel="cards"] .c-event-card__poster img { object-fit: contain; }
+
+/* No date badges over the artwork: the date sits above the button instead, in the badge's type treatment */
+.c-events .c-event-card__poster .c-date-badge { display: none; }
+.c-events .c-event-card__venue { font-size: 18px; font-weight: 750; color: var(--e-global-color-primary); letter-spacing: -0.01em; line-height: 1.2; }
+/* Three events per row on desktop */
+@media (min-width: 1025px) { .c-events__grid.l-grid--4 { --cols: 3; } }
