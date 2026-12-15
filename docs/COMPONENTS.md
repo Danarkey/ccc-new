@@ -30,7 +30,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 23 | What's On (homepage) | `.c-whats-on-home` | Container: calendar (plugin) + Loop Grid (4 upcoming) + Button | 2 | Category filters, calendar and event tiles at equal height, a Subscribe button (links to Newsletters) under the calendar and a View all events link under the tiles. |
 | 24 | Enquiry block | `.c-enquiry` | Saved section: full-width Container (background image + overlay, 2 columns) + Form widget (Pro) | 21 | "Bring your event to Cairns." on a darkened Esplanade Lagoon photo , three quick links + "Start your enquiry" form card: Event type (required select) and an Enquire now button. |
 | 25 | Full form | `.c-form` | Form widget (Pro), multi-step | 4 | Contact and sales enquiry pages. |
-| 26 | Accordion / FAQ | `.c-faq` | Accordion widget (uses <details>, FAQ schema on) | 11 | All items start closed. |
+| 26 | Accordion / FAQ | `.c-faq` | Accordion widget (uses <details>, FAQ schema on) | 12 | All items start closed. |
 | 27 | Quote | `.c-quote` | Testimonial widget or Blockquote | 4 | Client quote with attribution. |
 | 28 | Table | `.c-table` | TablePress shortcode or HTML widget | 4 | Capacity charts and the AV matrix. |
 | 29 | Gallery | `.c-gallery` | Gallery widget (Pro) with lightbox | 4 | One large image + four small. |

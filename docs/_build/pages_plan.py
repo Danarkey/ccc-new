@@ -352,7 +352,15 @@ def av():
     import os
     raw = open(os.path.join(os.path.dirname(__file__), 'raw', 'audio-visual.html'), encoding='utf-8').read()
     return page('plan/audio-visual', 'Audio visual, technology and IT', 'plan/audio-visual.html', 'plan', 'CCC_av_experiential_concept', group='Plan', nav='Audio visual',
-                css=['audio-visual.css'], js=['audio-visual.js'], body=[raw])
+                css=['audio-visual.css'], js=['audio-visual.js'], body=[raw.replace('<!--FAQ-->', av_faq())])
+
+def av_faq():
+    """The AV page FAQs, in the site's standard FAQ accordion."""
+    return faq([('Is AV included in room hire?', "[Answer to confirm: what's standard and what's an add-on.]"),
+                ('Can we bring our own AV supplier?', '[Answer to confirm.]'),
+                ('Can you run a hybrid or live-streamed event?', '[Answer to confirm.]'),
+                ('How early should we brief the AV team?', '[Answer to confirm.]'),
+                ('What are the rigging load limits?', '[Answer to confirm.]')], 'FAQs')
 
 def pages():
     out = [plan_page(), why_cairns(), spaces(), room_page(TRINITY), room_page(PLENARY), vr_tour(), menus(), av()]
