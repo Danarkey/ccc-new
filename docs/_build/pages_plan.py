@@ -347,39 +347,12 @@ def menus():
     ])
 
 def av():
-    return page('plan/audio-visual', 'Audio visual, technology and IT', 'plan/audio-visual.html', 'plan', 'CCC_av_concept_v3', group='Plan', nav='Audio visual', body=[
-        hero('AV built into<br><em>every room.</em>', 'An in-house AV and ICT team, integrated technology and support for hybrid and live-streamed events.', 'plenary-conference-screens',
-             'Audio visual, technology &amp; IT', [('Talk to our AV team', '@contact'), ('Download fact sheet', '#')]),
-        intro_split('Exceptional events. Seamless technology.', ['Bring your vision to life with cutting-edge technology and the expertise of our dedicated in-house audiovisual production team. From immersive plenary sessions and dynamic presentations to spectacular gala dinners, we deliver seamless technical experiences that engage audiences and elevate your event.',
-                    'Advanced audiovisual systems, high-speed Wi-Fi and sophisticated network infrastructure ensure your event stays connected, whether your delegates are in the room or joining from across the globe.'], 'h2 plain',
-                    media=video_frame('Cairns Convention Centre AV', 'av-control-desk', youtube='bPsvuxNKlWM')),
-        section_head('Our technology', 'The Cairns Convention Centre features exceptional AV integration across all its rooms and spaces, offering remarkable flexibility to meet even the most demanding requirements.', id='our-technology'),
-        split('All rooms', None, 'meeting-presenter', bullets=['PTZ cameras fitted across all the meeting spaces, with pan, tilt and zoom control.',
-              'High-resolution laser projectors in every room, including smaller meeting rooms, for a bright, crisp image that shows the finest detail.'], tone='flat', h='h3'),
-        split('Screens', None, 'plenary-conference-screens', bullets=['A large-format 15 metre screen with a three-projector blend, so multiple content can be shown at once on a huge surface.',
-              'Large-format LED walls can be configured to meet your needs.'], tone='flat band', reverse=True, h='h3'),
-        split('Digital lecterns', None, 'conference-speaker', bullets=['An integrated digital lectern with a built-in preview monitor, microphone and seamless laptop connection to the in-room projector.',
-              'Presenter-friendly controls, including a remote slide advancer for smooth, confident presentations.'], tone='flat', h='h3'),
-        split('Meyer audio system', None, 'auditorium-stage', bullets=['Meyer Sound in the Auditorium and Trinity Room, with high-end, detailed room coverage.',
-              'Multiple digital audio networks, including Dante for consoles and AVB for the Meyer Sound GALAXY processors.',
-              '&ldquo;Immersive Ready&rdquo;, with Spacemap Go immersive mixing included with each GALAXY system.'], tone='flat band', reverse=True, h='h3'),
-        split('RGB lighting', None, 'gala-banquet-lights', bullets=['Throughout the Auditorium, Arena, Plenary and Trinity levels, including the Terrace.',
-              'Spaces can be washed in your exact brand colours.'], tone='flat', h='h3'),
-        split('Hybrid meetings', None, 'av-control-desk', bullets=['Seamless hybrid meetings that combine in-room and virtual audiences, with live speaker integration and webcasting to delegates worldwide.',
-              'Reliable, broadcast-quality infrastructure, with 4K cameras, triple-redundancy internet and experienced onsite AV and ICT teams.'], tone='flat band', reverse=True, h='h3'),
-        cards([dict(img='centre-3d-model', badge='3D model', title='Rooms and spaces', text='Capacity charts, floor plans and an interactive 3D model of the building.', link=('Explore rooms and spaces', '@plan/rooms-and-spaces')),
-               dict(img='ph:Photo: planning your event', badge='Plan', title='Plan your event', text='Event types, planning resources and support to help bring your event to Cairns.', link=('Plan your event', '@plan'))], 2),
-        cards([dict(variant='plain', title='Rigging', text='Exhibition, conference and concert rigging is a specialist field, and doing it well takes experts you can trust to keep everyone safe. We provide all primary (top point) rigging, including banner hanging, and most secondary rigging services.'),
-               dict(variant='plain', title='Speaker preparation', text='A stress-free space for presenters. Speakers can rehearse in private, with our professionals on hand to make last-minute changes, calm nerves and offer support and expertise.')], 2, 'Our services'),
-        drift_gallery(['gala-dinner', 'arena-concert-crowd', 'plenary-cabaret', 'concert-stage', 'plenary-1-theatre', 'gala-table-portrait'],
-                      ['auditorium-audience', 'show-dancers', 'trinity-room', 'plenary-2-theatre', 'gala-banquet-lights', 'auditorium-stage'], 'Audio visual gallery'),
-        cards([dict(variant='soft', label='Download', title='AV fact sheet [PDF]', text='Room-by-room equipment and technical details.', link=('Download', '#', 'down')),
-               dict(variant='soft', label='For organisers', title='Event planner resources', text='Spec sheets, floorplans, capacity charts and bid support.', link=('Planner resources', '@plan/planner-resources'))], 2, 'Downloads'),
-        faq([('Is AV included in room hire?', "[Answer to confirm: what's standard and what's an add-on.]"), ('Can we bring our own AV supplier?', '[Answer to confirm.]'),
-             ('Can you run a hybrid or live-streamed event?', '[Answer to confirm.]'), ('How early should we brief the AV team?', '[Answer to confirm.]')], 'FAQs'),
-        tip_band('Contact our team', "Tell us about your event and we'll recommend the right set-up. (07) 4042 4200", [('Contact the team', '@contact')]),
-        enquiry(),
-    ])
+    """Experiential AV page: the five channels (screen, camera, sound, light, stream), then services, FAQs and contact.
+    The page body is hand-built HTML in _build/raw/audio-visual.html, with its own CSS and JS; header and footer are the site's."""
+    import os
+    raw = open(os.path.join(os.path.dirname(__file__), 'raw', 'audio-visual.html'), encoding='utf-8').read()
+    return page('plan/audio-visual', 'Audio visual, technology and IT', 'plan/audio-visual.html', 'plan', 'CCC_av_experiential_concept', group='Plan', nav='Audio visual',
+                css=['audio-visual.css'], js=['audio-visual.js'], body=[raw])
 
 def pages():
     out = [plan_page(), why_cairns(), spaces(), room_page(TRINITY), room_page(PLENARY), vr_tour(), menus(), av()]

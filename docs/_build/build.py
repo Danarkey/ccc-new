@@ -48,7 +48,7 @@ def render(p, by_id):
     bc = ccc.breadcrumb(crumbs) if crumbs else ''
     # Breadcrumb over a photo hero: white, laid over the top of the hero, hero runs up to the nav
     first = body.lstrip()
-    if bc and (first.startswith('<section class="c-hero-layered') or first.startswith('<section class="c-hero-immersive') or first.startswith('<section class="c-hero c-hero--full') or first.startswith('<div class="cx">\n<section class="shero"')):
+    if bc and (first.startswith('<section class="c-hero-layered') or first.startswith('<section class="c-hero-immersive') or first.startswith('<section class="c-hero c-hero--full') or first.startswith(('<div class="cx">\n<section class="shero"', '<div class="sx">\n<section class="ah"'))):
         bc = bc.replace('class="c-breadcrumb"', 'class="c-breadcrumb c-breadcrumb--overlay c-breadcrumb--overlay-full"', 1)
     elif bc and first.startswith('<section class="c-hero'):
         bc = bc.replace('class="c-breadcrumb"', 'class="c-breadcrumb c-breadcrumb--overlay"', 1)
@@ -139,25 +139,27 @@ def heading_stops(html):
     return add_stops(html)
 
 def add_stops(html):
-    """Page and hero headings (h1, h2) always end in a full stop, for consistency. Card titles (h3 and below) are left as written.
-    Skipped: the footer Acknowledgement of Country label, and hero titles with no aqua highlight (event, case study and room names).
-    In a hero, the stop goes inside the closing aqua highlight; elsewhere it sits after it, in the heading colour."""
+    """Full stops on headings:
+    - Hero headings (h1) always end in a full stop, inside the closing aqua highlight. Hero titles with no highlight
+      (event, case study and room names) are left as written.
+    - Every other heading (h2 to h6) has no closing full stop, unless it is a stylistic run of short sentences,
+      e.g. 'Exceptional events. Seamless technology.' Question and exclamation marks are kept."""
     import re
-    def plain(s): return re.sub(r'<[^>]+>', '', s).replace('&#46;', '.').strip()
+    def plain(s): return re.sub(r'<[^>]+>', ' ', s).replace('&#46;', '.').replace('&nbsp;', ' ')
     def h1(m):
         open_, inner = m.group(1), m.group(2)
-        txt = plain(inner)
+        txt = plain(inner).strip()
         if not txt or re.search(r'[.?!:]$', txt) or not re.search(r'</(em|span)>\s*$', inner): return m.group(0)
         return open_ + re.sub(r'(</(?:em|span)>)\s*$', r'.\1', inner) + '</h1>'
-    def h2(m):
-        open_, inner = m.group(1), m.group(2)
-        txt = plain(inner)
-        if not txt or re.search(r'[.?!:]$', txt) or txt == 'Acknowledgement of Country': return m.group(0)
-        return open_ + inner.rstrip() + '.</h2>'
+    def other(m):
+        open_, inner, close = m.group(1), m.group(3), m.group(4)
+        txt = re.sub(r'\s+', ' ', plain(inner)).strip()
+        if not re.search(r'[^.]\.$', txt): return m.group(0)            # no single closing full stop
+        if re.search(r'[.?!] \S', txt[:-1]): return m.group(0)          # stylistic: more than one sentence
+        new = re.sub(r'(?:\.|&#46;)((?:\s*</[a-z]+>)*\s*)$', r'\1', inner, count=1)
+        return open_ + new + close
     html = re.sub(r'(<h1[^>]*>)(.*?)</h1>', h1, html, flags=re.S)
-    # The FAQ heading inside the planner/event support block is an h3 but works as a section heading
-    html = re.sub(r'(<div class="c-support__faq"><h3>)([^<]*?)(?<![.?!:])</h3>', r'\1\2.</h3>', html)
-    return re.sub(r'(<h2[^>]*>)(.*?)</h2>', h2, html, flags=re.S)
+    return re.sub(r'(<h([2-6])[^>]*>)(.*?)(</h\2>)', other, html, flags=re.S)
 
 def write_component_map(manifest, used):
     """COMPONENTS.md: the Elementor mapping for every component, with where it is used."""
