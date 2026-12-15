@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "15 Dec 2026 12:18",
+ "built": "15 Dec 2026 12:33",
  "sections": [
   [
    "home",
@@ -15329,7 +15329,7 @@ window.CCC_MANIFEST = {
    },
    "about": {
     "d": {
-     "h": 9267,
+     "h": 9053,
      "boxes": [
       {
        "cid": 1,
@@ -15359,54 +15359,54 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "about-journey",
        "y": 4680,
-       "h": 713
+       "h": 668
       },
       {
        "cid": 6,
        "c": "about-journey",
-       "y": 5393,
+       "y": 5348,
        "h": 692
       },
       {
        "cid": 7,
        "c": "about-journey",
-       "y": 6085,
-       "h": 696
+       "y": 6040,
+       "h": 663
       },
       {
        "cid": 8,
        "c": "about-journey",
-       "y": 6781,
-       "h": 498
+       "y": 6703,
+       "h": 405
       },
       {
        "cid": 9,
        "c": "about-journey",
-       "y": 7278,
-       "h": 951
+       "y": 7109,
+       "h": 906
       },
       {
        "cid": 10,
        "c": "about-journey",
-       "y": 8229,
+       "y": 8015,
        "h": 263
       },
       {
        "cid": 11,
        "c": "ack",
-       "y": 8492,
+       "y": 8278,
        "h": 132
       },
       {
        "cid": 12,
        "c": "footer",
-       "y": 8624,
+       "y": 8410,
        "h": 643
       }
      ]
     },
     "x": {
-     "h": 9343,
+     "h": 9129,
      "boxes": [
       {
        "cid": 1,
@@ -15436,54 +15436,54 @@ window.CCC_MANIFEST = {
        "cid": 5,
        "c": "about-journey",
        "y": 4670,
-       "h": 713
+       "h": 668
       },
       {
        "cid": 6,
        "c": "about-journey",
-       "y": 5383,
+       "y": 5338,
        "h": 692
       },
       {
        "cid": 7,
        "c": "about-journey",
-       "y": 6075,
-       "h": 696
+       "y": 6030,
+       "h": 663
       },
       {
        "cid": 8,
        "c": "about-journey",
-       "y": 6771,
-       "h": 545
+       "y": 6693,
+       "h": 452
       },
       {
        "cid": 9,
        "c": "about-journey",
-       "y": 7315,
-       "h": 951
+       "y": 7146,
+       "h": 906
       },
       {
        "cid": 10,
        "c": "about-journey",
-       "y": 8266,
+       "y": 8052,
        "h": 263
       },
       {
        "cid": 11,
        "c": "ack",
-       "y": 8529,
+       "y": 8315,
        "h": 132
       },
       {
        "cid": 12,
        "c": "footer",
-       "y": 8661,
+       "y": 8447,
        "h": 682
       }
      ]
     },
     "t": {
-     "h": 10856,
+     "h": 10521,
      "boxes": [
       {
        "cid": 1,
@@ -15507,60 +15507,60 @@ window.CCC_MANIFEST = {
        "cid": 4,
        "c": "about-journey",
        "y": 3885,
-       "h": 1239
+       "h": 1208
       },
       {
        "cid": 5,
        "c": "about-journey",
-       "y": 5124,
-       "h": 1105
+       "y": 5093,
+       "h": 1060
       },
       {
        "cid": 6,
        "c": "about-journey",
-       "y": 6228,
-       "h": 963
+       "y": 6153,
+       "h": 873
       },
       {
        "cid": 7,
        "c": "about-journey",
-       "y": 7191,
-       "h": 696
+       "y": 7026,
+       "h": 663
       },
       {
        "cid": 8,
        "c": "about-journey",
-       "y": 7887,
-       "h": 604
+       "y": 7689,
+       "h": 511
       },
       {
        "cid": 9,
        "c": "about-journey",
-       "y": 8491,
-       "h": 1269
+       "y": 8201,
+       "h": 1224
       },
       {
        "cid": 10,
        "c": "about-journey",
-       "y": 9760,
+       "y": 9425,
        "h": 263
       },
       {
        "cid": 11,
        "c": "ack",
-       "y": 10022,
+       "y": 9687,
        "h": 132
       },
       {
        "cid": 12,
        "c": "footer",
-       "y": 10155,
+       "y": 9820,
        "h": 702
       }
      ]
     },
     "m": {
-     "h": 11826,
+     "h": 11396,
      "boxes": [
       {
        "cid": 1,
@@ -15584,54 +15584,54 @@ window.CCC_MANIFEST = {
        "cid": 4,
        "c": "about-journey",
        "y": 3525,
-       "h": 1086
+       "h": 1055
       },
       {
        "cid": 5,
        "c": "about-journey",
-       "y": 4610,
-       "h": 1091
+       "y": 4580,
+       "h": 1046
       },
       {
        "cid": 6,
        "c": "about-journey",
-       "y": 5701,
-       "h": 957
+       "y": 5626,
+       "h": 771
       },
       {
        "cid": 7,
        "c": "about-journey",
-       "y": 6657,
-       "h": 606
+       "y": 6397,
+       "h": 573
       },
       {
        "cid": 8,
        "c": "about-journey",
-       "y": 7263,
-       "h": 862
+       "y": 6970,
+       "h": 769
       },
       {
        "cid": 9,
        "c": "about-journey",
-       "y": 8125,
-       "h": 1663
+       "y": 7739,
+       "h": 1618
       },
       {
        "cid": 10,
        "c": "about-journey",
-       "y": 9788,
+       "y": 9357,
        "h": 424
       },
       {
        "cid": 11,
        "c": "ack",
-       "y": 10212,
+       "y": 9781,
        "h": 191
       },
       {
        "cid": 12,
        "c": "footer",
-       "y": 10402,
+       "y": 9972,
        "h": 1424
       }
      ]
