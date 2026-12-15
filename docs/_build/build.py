@@ -48,7 +48,7 @@ def render(p, by_id):
     bc = ccc.breadcrumb(crumbs) if crumbs else ''
     # Breadcrumb over a photo hero: white, laid over the top of the hero, hero runs up to the nav
     first = body.lstrip()
-    if bc and (first.startswith('<section class="c-hero-layered') or first.startswith('<section class="c-hero-immersive') or first.startswith('<section class="c-hero c-hero--full') or first.startswith(('<div class="cx">\n<section class="shero"', '<div class="sx">\n<section class="ah"'))):
+    if bc and (first.startswith('<section class="c-hero-layered') or first.startswith('<section class="c-hero-immersive') or first.startswith('<section class="c-hero c-hero--full') or first.startswith(('<div class="cx">\n<section class="shero"', '<div class="sx">\n<section class="ah"', '<div class="sx">\n<section class="fz"'))):
         bc = bc.replace('class="c-breadcrumb"', 'class="c-breadcrumb c-breadcrumb--overlay c-breadcrumb--overlay-full"', 1)
     elif bc and first.startswith('<section class="c-hero'):
         bc = bc.replace('class="c-breadcrumb"', 'class="c-breadcrumb c-breadcrumb--overlay"', 1)
@@ -135,7 +135,7 @@ def heading_stops(html):
     fix = lambda m: re.sub(r'([.!?])(</(?:em|span)>)', lambda s: s.group(2) + s.group(1), m.group(0))
     fix_h1 = lambda m: re.sub(r'([!?])(</(?:em|span)>)', lambda s: s.group(2) + s.group(1), m.group(0))
     html = re.sub(r'<h1[^>]*>.*?</h1>', fix_h1, html, flags=re.S)
-    html = re.sub(r'<h[2-6][^>]*>.*?</h[2-6]>', fix, html, flags=re.S)
+    html = re.sub(r'<h[2-6][^>]*>.*?</h[2-6]>', lambda m: fix_h1(m) if 'keep-stop' in m.group(0)[:40] else fix(m), html, flags=re.S)
     return add_stops(html)
 
 def add_stops(html):
@@ -154,6 +154,7 @@ def add_stops(html):
     def other(m):
         open_, inner, close = m.group(1), m.group(3), m.group(4)
         txt = re.sub(r'\s+', ' ', plain(inner)).strip()
+        if 'keep-stop' in open_: return m.group(0)                    # hero-like frames keep their stop
         if not re.search(r'[^.]\.$', txt): return m.group(0)            # no single closing full stop
         if re.search(r'[.?!] \S', txt[:-1]): return m.group(0)          # stylistic: more than one sentence
         new = re.sub(r'(?:\.|&#46;)((?:\s*</[a-z]+>)*\s*)$', r'\1', inner, count=1)

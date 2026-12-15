@@ -4,26 +4,13 @@ def crumbs(title, id):
     return [('Home', 'home'), ('About', 'about'), (title, id)]
 
 def about_us():
-    return page('about', 'About us', 'about/index.html', 'about', 'CCC_about_us_concept_v1', nav='About', group='About', elementor='Page (section parent)', crumbs=[('Home', 'home'), ('About', 'about')], body=[
-        hero('An international,<br><em>purpose-built venue.</em>', 'Set between the Great Barrier Reef and the Wet Tropics Rainforest, in the heart of Cairns.', 'cairns-esplanade-aerial', 'About us',
-             [('Download our brochure', '#'), ('Contact the team', '@contact')]),
-        stats([('2,500', 'delegate conferences'), ('7 km', 'from Cairns Airport'), ('EarthCheck', 'certified'), ('Qld Govt', 'owned, managed by Legends Global')], 'panel'),
-        prose(['The Cairns Convention Centre is an international purpose-built venue, designed to host conferences of up to 2,500 delegates. It sits between two UNESCO World Heritage Sites: the Great Barrier Reef and the Wet Tropics Rainforest.',
-               'The Centre is owned by the Queensland Government and managed by Legends Global. Our team of industry professionals covers event management, audio visual, food and beverage, IT and administration. [Copy to confirm.]'],
-              'Our story', aside=[('Opened', '1996'), ('Capacity', 'Up to 2,500 delegates'), ('Location', 'About 7 km from the airport'), ('Owner', 'Queensland Government'), ('Manager', 'Legends Global')], aside_title='Key facts'),
-        timeline([('1996', 'The Centre opens', 'Opens in Cairns.'), ('2004', "World's Best", "AIPC APEX Award for World's Best Congress Centre."), ('2014', "World's Best again", "Named World's Best Congress Centre a second time."),
-                  ('2021', 'Expansion complete', 'A major expansion and refurbishment.'), ('2026', '30 years', 'Innovate RAP 2026 to 2028 launched.', True)], 'Our journey', horizontal=True),
-        split('Part of a global network', 'Legends Global provides venue management, hospitality and sales services across more than 450 venues, hosting 20,000 events and 165 million guests a year.',
-              'ph:Photo: team', 'Legends Global', bullets=['Over 450 venues', '20,000 events a year', '165 million guests a year'], btns=[('Visit Legends Global', '#', 'link')], tone='tint'),
-        cards([dict(img='ph:Photo: client event', badge='Testimonials', title='Testimonials', text='What associations, governments and companies say about hosting with us.', link=('Read testimonials', '@about/testimonials')),
-               dict(img='rainforest-fig-tree', badge='Sustainability', title='Sustainability', text='Designed for energy efficiency and a lighter footprint.', link=('Our commitment', '@about/sustainability')),
-               dict(img='ph:Photo: turtle', badge='Community', title='Community engagement', text='Partnerships supporting reef, turtle and rainforest conservation.', link=('Our community work', '@about/community')),
-               dict(img='ph:Reconciliation artwork', badge='First Nations', title='Reconciliation journey', text='Our reconciliation commitments and First Nations partnerships.', link=('Learn more', '@about/reconciliation')),
-               dict(img='ph:Photo: awards', badge='Awards', title='Awards and accreditations', text='Recognised by industry and clients since 1996.', link=('Our awards', '@about/awards')),
-               dict(img='ph:Photo: team', badge='Careers', title='Careers', text='Join a team that delivers major events.', link=('Careers', '@about/careers'))],
-              3, 'More about the Centre', 'Choose a topic to get started.', variant='tall'),
-        cta_band('Take the Centre with you', 'Download our brochure for an overview of our spaces and services.', 'ph:Brochure cover', 'Our brochure', [('View the brochure', '#'), ('Explore rooms and spaces', '@plan/rooms-and-spaces', 'link-light')]),
-    ])
+    """Experiential About us page: a scroll fly-in from the region to inside the Centre, then facts, team, community,
+    reconciliation, ownership and more about the Centre. The page body is hand-built HTML in _build/raw/about.html,
+    with its own CSS and JS; header and footer are the site's."""
+    import os
+    raw = open(os.path.join(os.path.dirname(__file__), 'raw', 'about.html'), encoding='utf-8').read()
+    return page('about', 'About us', 'about/index.html', 'about', 'CCC_about_experiential_concept', nav='About', group='About', elementor='Page (section parent)',
+                crumbs=[('Home', 'home'), ('About', 'about')], css=['about.css'], js=['about.js'], body=[raw])
 
 def clients():
     return page('about/testimonials', 'Testimonials', 'about/testimonials.html', 'about', 'CCC_clients_concept_v1', group='About', nav='Testimonials', crumbs=crumbs('Testimonials', 'about/testimonials'), body=[

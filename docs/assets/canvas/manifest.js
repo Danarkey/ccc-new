@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "15 Dec 2026 12:00",
+ "built": "15 Dec 2026 12:18",
  "sections": [
   [
    "home",
@@ -2814,7 +2814,7 @@ window.CCC_MANIFEST = {
    "path": "about/index.html",
    "section": "about",
    "group": "About",
-   "mockup": "CCC_about_us_concept_v1",
+   "mockup": "CCC_about_experiential_concept",
    "template": "",
    "elementor": "Page (section parent)",
    "status": "Built",
@@ -2832,57 +2832,63 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "hero",
-     "v": "",
+     "c": "about-journey",
+     "v": "fly-in",
      "cid": 3,
      "id": ""
     },
     {
-     "c": "stats",
-     "v": "panel",
+     "c": "about-journey",
+     "v": "facts",
      "cid": 4,
      "id": ""
     },
     {
-     "c": "prose",
-     "v": "",
+     "c": "about-journey",
+     "v": "team",
      "cid": 5,
      "id": ""
     },
     {
-     "c": "timeline",
-     "v": "horizontal",
+     "c": "about-journey",
+     "v": "community",
      "cid": 6,
      "id": ""
     },
     {
-     "c": "split",
-     "v": "tint",
+     "c": "about-journey",
+     "v": "reconciliation",
      "cid": 7,
      "id": ""
     },
     {
-     "c": "cards",
-     "v": "tall",
+     "c": "about-journey",
+     "v": "ownership",
      "cid": 8,
      "id": ""
     },
     {
-     "c": "cta-band",
-     "v": "",
+     "c": "about-journey",
+     "v": "more",
      "cid": 9,
+     "id": ""
+    },
+    {
+     "c": "about-journey",
+     "v": "brochure",
+     "cid": 10,
      "id": ""
     },
     {
      "c": "ack",
      "v": "",
-     "cid": 10,
+     "cid": 11,
      "id": ""
     },
     {
      "c": "footer",
      "v": "",
-     "cid": 11,
+     "cid": 12,
      "id": ""
     }
    ]
@@ -4728,6 +4734,11 @@ window.CCC_MANIFEST = {
    "name": "AV channel section",
    "elementor": "Custom HTML section (Elementor HTML widget or custom container) with its own CSS and JS",
    "notes": "One section of the experiential AV page: hero, the five channels (screen, camera, sound, light, stream), services, FAQs or contact. Scroll-driven motion; respects reduced motion."
+  },
+  "about-journey": {
+   "name": "About us section",
+   "elementor": "Custom HTML section (Elementor HTML widget or custom container) with its own CSS and JS",
+   "notes": "One section of the experiential About us page: fly-in hero, facts, team, community, reconciliation, ownership, more about the Centre or brochure. Scroll-driven motion; respects reduced motion."
   },
   "tour-embed": {
    "name": "360 tour embed",
@@ -15318,7 +15329,7 @@ window.CCC_MANIFEST = {
    },
    "about": {
     "d": {
-     "h": 4499,
+     "h": 9267,
      "boxes": [
       {
        "cid": 1,
@@ -15334,62 +15345,68 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 3,
-       "c": "hero",
+       "c": "about-journey",
        "y": 140,
-       "h": 920
+       "h": 3780
       },
       {
        "cid": 4,
-       "c": "stats",
-       "y": 1060,
-       "h": 140
+       "c": "about-journey",
+       "y": 3920,
+       "h": 760
       },
       {
        "cid": 5,
-       "c": "prose",
-       "y": 1200,
-       "h": 470
+       "c": "about-journey",
+       "y": 4680,
+       "h": 713
       },
       {
        "cid": 6,
-       "c": "timeline",
-       "y": 1670,
-       "h": 281
+       "c": "about-journey",
+       "y": 5393,
+       "h": 692
       },
       {
        "cid": 7,
-       "c": "split",
-       "y": 1952,
-       "h": 478
+       "c": "about-journey",
+       "y": 6085,
+       "h": 696
       },
       {
        "cid": 8,
-       "c": "cards",
-       "y": 2430,
-       "h": 930
+       "c": "about-journey",
+       "y": 6781,
+       "h": 498
       },
       {
        "cid": 9,
-       "c": "cta-band",
-       "y": 3360,
-       "h": 364
+       "c": "about-journey",
+       "y": 7278,
+       "h": 951
       },
       {
        "cid": 10,
-       "c": "ack",
-       "y": 3724,
-       "h": 132
+       "c": "about-journey",
+       "y": 8229,
+       "h": 263
       },
       {
        "cid": 11,
+       "c": "ack",
+       "y": 8492,
+       "h": 132
+      },
+      {
+       "cid": 12,
        "c": "footer",
-       "y": 3856,
+       "y": 8624,
        "h": 643
       }
      ]
     },
     "x": {
-     "h": 4462,
+     "h": 9343,
      "boxes": [
       {
        "cid": 1,
@@ -15405,62 +15422,68 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 3,
-       "c": "hero",
+       "c": "about-journey",
        "y": 130,
-       "h": 920
+       "h": 3780
       },
       {
        "cid": 4,
-       "c": "stats",
-       "y": 1050,
-       "h": 140
+       "c": "about-journey",
+       "y": 3910,
+       "h": 760
       },
       {
        "cid": 5,
-       "c": "prose",
-       "y": 1190,
-       "h": 470
+       "c": "about-journey",
+       "y": 4670,
+       "h": 713
       },
       {
        "cid": 6,
-       "c": "timeline",
-       "y": 1660,
-       "h": 281
+       "c": "about-journey",
+       "y": 5383,
+       "h": 692
       },
       {
        "cid": 7,
-       "c": "split",
-       "y": 1942,
-       "h": 478
+       "c": "about-journey",
+       "y": 6075,
+       "h": 696
       },
       {
        "cid": 8,
-       "c": "cards",
-       "y": 2420,
-       "h": 853
+       "c": "about-journey",
+       "y": 6771,
+       "h": 545
       },
       {
        "cid": 9,
-       "c": "cta-band",
-       "y": 3273,
-       "h": 375
+       "c": "about-journey",
+       "y": 7315,
+       "h": 951
       },
       {
        "cid": 10,
-       "c": "ack",
-       "y": 3648,
-       "h": 132
+       "c": "about-journey",
+       "y": 8266,
+       "h": 263
       },
       {
        "cid": 11,
+       "c": "ack",
+       "y": 8529,
+       "h": 132
+      },
+      {
+       "cid": 12,
        "c": "footer",
-       "y": 3780,
+       "y": 8661,
        "h": 682
       }
      ]
     },
     "t": {
-     "h": 4584,
+     "h": 10856,
      "boxes": [
       {
        "cid": 1,
@@ -15476,62 +15499,68 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 3,
-       "c": "hero",
+       "c": "about-journey",
        "y": 105,
-       "h": 920
+       "h": 3780
       },
       {
        "cid": 4,
-       "c": "stats",
-       "y": 1025,
-       "h": 152
+       "c": "about-journey",
+       "y": 3885,
+       "h": 1239
       },
       {
        "cid": 5,
-       "c": "prose",
-       "y": 1177,
-       "h": 634
+       "c": "about-journey",
+       "y": 5124,
+       "h": 1105
       },
       {
        "cid": 6,
-       "c": "timeline",
-       "y": 1812,
-       "h": 290
+       "c": "about-journey",
+       "y": 6228,
+       "h": 963
       },
       {
        "cid": 7,
-       "c": "split",
-       "y": 2102,
-       "h": 465
+       "c": "about-journey",
+       "y": 7191,
+       "h": 696
       },
       {
        "cid": 8,
-       "c": "cards",
-       "y": 2567,
-       "h": 821
+       "c": "about-journey",
+       "y": 7887,
+       "h": 604
       },
       {
        "cid": 9,
-       "c": "cta-band",
-       "y": 3388,
-       "h": 362
+       "c": "about-journey",
+       "y": 8491,
+       "h": 1269
       },
       {
        "cid": 10,
-       "c": "ack",
-       "y": 3750,
-       "h": 132
+       "c": "about-journey",
+       "y": 9760,
+       "h": 263
       },
       {
        "cid": 11,
+       "c": "ack",
+       "y": 10022,
+       "h": 132
+      },
+      {
+       "cid": 12,
        "c": "footer",
-       "y": 3882,
+       "y": 10155,
        "h": 702
       }
      ]
     },
     "m": {
-     "h": 7738,
+     "h": 11826,
      "boxes": [
       {
        "cid": 1,
@@ -15547,56 +15576,62 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 3,
-       "c": "hero",
+       "c": "about-journey",
        "y": 105,
-       "h": 840
+       "h": 3420
       },
       {
        "cid": 4,
-       "c": "stats",
-       "y": 945,
-       "h": 223
+       "c": "about-journey",
+       "y": 3525,
+       "h": 1086
       },
       {
        "cid": 5,
-       "c": "prose",
-       "y": 1167,
-       "h": 742
+       "c": "about-journey",
+       "y": 4610,
+       "h": 1091
       },
       {
        "cid": 6,
-       "c": "timeline",
-       "y": 1909,
-       "h": 635
+       "c": "about-journey",
+       "y": 5701,
+       "h": 957
       },
       {
        "cid": 7,
-       "c": "split",
-       "y": 2544,
-       "h": 672
+       "c": "about-journey",
+       "y": 6657,
+       "h": 606
       },
       {
        "cid": 8,
-       "c": "cards",
-       "y": 3216,
-       "h": 2259
+       "c": "about-journey",
+       "y": 7263,
+       "h": 862
       },
       {
        "cid": 9,
-       "c": "cta-band",
-       "y": 5475,
-       "h": 648
+       "c": "about-journey",
+       "y": 8125,
+       "h": 1663
       },
       {
        "cid": 10,
-       "c": "ack",
-       "y": 6123,
-       "h": 191
+       "c": "about-journey",
+       "y": 9788,
+       "h": 424
       },
       {
        "cid": 11,
+       "c": "ack",
+       "y": 10212,
+       "h": 191
+      },
+      {
+       "cid": 12,
        "c": "footer",
-       "y": 6314,
+       "y": 10402,
        "h": 1424
       }
      ]

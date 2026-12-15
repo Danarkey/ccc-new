@@ -916,6 +916,8 @@ COMPONENTS['sustainability-journey'] = ('Sustainability journey chapter', 'Custo
                                          'One chapter of the experiential sustainability page: hero, sun, rain, food, waste or legacy. Scroll-driven motion; respects reduced motion.')
 COMPONENTS['av-channels'] = ('AV channel section', 'Custom HTML section (Elementor HTML widget or custom container) with its own CSS and JS',
                               'One section of the experiential AV page: hero, the five channels (screen, camera, sound, light, stream), services, FAQs or contact. Scroll-driven motion; respects reduced motion.')
+COMPONENTS['about-journey'] = ('About us section', 'Custom HTML section (Elementor HTML widget or custom container) with its own CSS and JS',
+                                'One section of the experiential About us page: fly-in hero, facts, team, community, reconciliation, ownership, more about the Centre or brochure. Scroll-driven motion; respects reduced motion.')
 COMPONENTS['tour-embed'] = ('360 tour embed', 'Container: Heading + Text, then an HTML widget (iframe, rounded frame), then 2 columns of Heading + Text + Button',
                              'The venue\'s live 360-degree tour embedded in a rounded frame, with two short planning notes underneath.')
 
