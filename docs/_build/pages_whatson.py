@@ -1,14 +1,19 @@
 from ccc import *
 
-EVENTS = [
-    dict(img='ph:Image to confirm', badge=('5', 'Dec'), tags=['NBL'], title='Cairns Taipans v SE Melbourne Phoenix', date='5 Dec 2026', cats='nbl'),
-    dict(img='ph:Image to confirm', badge=('9', 'Dec'), tags=['NBL'], title='Ignite Cup: Cairns Taipans v Adelaide 36ers', date='9 Dec 2026', cats='nbl'),
-    dict(img='poster-toddler-rave', badge=('13', 'Mar'), tags=['Kids &amp; family', 'New'], title='Lenny Pearce: Toddler Rave', date='13 Mar 2027', cats='family live', detail='@whats-on/event-show'),
-    dict(img='plenary-conference-screens', badge=('19&ndash;21', 'Mar'), tags=['Conference'], title='2027 ASA Cairns Sonography Summit', date='19&ndash;21 Mar 2027', cta='More details', cats='conferences', detail='@whats-on/event-conference'),
-    dict(img='ph:Image to confirm', badge=('25&ndash;27', 'May'), tags=['Live event'], title='Cairns Crocodiles 2027', date='25&ndash;27 May 2027', cats='live'),
-    dict(img='ph:Image to confirm', badge=('22&ndash;24', 'Jun'), tags=['Conference'], title='Communicable Diseases &amp; Immunisation Conference 2027', date='22&ndash;24 Jun 2027', cta='More details', cats='conferences', detail='@whats-on/event-conference'),
-    dict(img='poster-ten-tenors', badge=('26', 'Jun'), tags=['Live event', 'New'], featured=True, title='The TEN Tenors: Great Southern Land', date='26 Jun 2027', cats='live', detail='@whats-on/event-show'),
-    dict(img='ph:Image to confirm', badge=('27&ndash;30', 'Oct'), tags=['Conference'], title='Rural Medicine Australia 2027', date='27&ndash;30 Oct 2027', cta='More details', cats='conferences', detail='@whats-on/event-conference'),
+EVENTS = [  # From the live What's On listing (cairnsconvention.com.au/whats-on), December 2026
+    dict(img='event-nbl-perth', badge=('20', 'Dec'), tags=['NBL'], title='Cairns Taipans v Perth Wildcats', date='20 Dec 2026', cats='nbl', href='https://tickets.taipans.com/event/cairns-taipans-v-perth-wildcats-ohqgge'),
+    dict(img='event-nbl-nz', badge=('31', 'Dec'), tags=['NBL'], title='Cairns Taipans v New Zealand Breakers', date='31 Dec 2026', cats='nbl', href='https://tickets.taipans.com/event/cairns-taipans-v-new-zealand-breakers-ryee89'),
+    dict(img='event-nbl-tas', badge=('9', 'Jan'), tags=['NBL'], title='Cairns Taipans v Tasmania JackJumpers', date='9 Jan 2027', cats='nbl', href='https://tickets.taipans.com/event/cairns-taipans-v-tasmania-jackjumpers-3ea8jq'),
+    dict(img='event-nbl-sydney', badge=('27', 'Jan'), tags=['NBL'], title='Ignite Cup: Cairns Taipans v Sydney Kings', date='27 Jan 2027', cats='nbl', href='https://tickets.taipans.com/event/ignite-cup-cairns-taipans-v-sydney-kings-qpz6yp'),
+    dict(img='event-nbl-sem', badge=('31', 'Jan'), tags=['NBL'], title='Cairns Taipans v SE Melbourne Phoenix', date='31 Jan 2027', cats='nbl', href='https://tickets.taipans.com/event/cairns-taipans-v-se-melbourne-phoenix-7ei1zo'),
+    dict(img='event-nbl-adelaide', badge=('12', 'Feb'), tags=['NBL'], title='Cairns Taipans v Adelaide 36ers', date='12 Feb 2027', cats='nbl', href='https://tickets.taipans.com/event/cairns-taipans-v-adelaide-36ers-vji7b0'),
+    dict(img='event-toddler', badge=('13', 'Mar'), tags=['Kids &amp; family', 'New'], title='Lenny Pearce: Toddler Rave', date='13 Mar 2027', cats='family', href='https://premier.ticketek.com.au/shows/show.aspx?sh=TOTPARTY27'),
+    dict(img='event-asa', badge=('19&ndash;21', 'Mar'), tags=['Conference'], title='2027 ASA Cairns Sonography Summit', date='19&ndash;21 Mar 2027', cta='More details', cats='conferences', href='https://asa-summit-2027.eventsairsite.com/registration'),
+    dict(img='event-ajf', badge=('10&ndash;11', 'Apr'), tags=['Exhibition'], title='2027 Australian Jewellery Fair', date='10&ndash;11 Apr 2027', cta='More details', cats='exhibitions', href='https://expertiseevents.eventsair.com/ajf27/rego/Site/Register'),
+    dict(img='event-crocs', badge=('25&ndash;27', 'May'), tags=['Conference'], title='Cairns Crocodiles 2027', date='25&ndash;27 May 2027', cats='conferences', href='https://cairnscrocodiles.jomablue.com/reg/store/cairns_crocs_2027'),
+    dict(img='event-cdic', badge=('22&ndash;24', 'Jun'), tags=['Conference'], title='Communicable Diseases &amp; Immunisation Conference 2027', date='22&ndash;24 Jun 2027', cta='More details', cats='conferences', href='http://www.cdic2027.com/', detail='@whats-on/event-conference'),
+    dict(img='event-tenors', badge=('26', 'Jun'), tags=['Live event', 'New'], featured=True, title='The TEN Tenors', date='26 Jun 2027', cats='live', href='https://premier.ticketek.com.au/shows/show.aspx?sh=TENORTEN27', detail='@whats-on/event-show'),
+    dict(img='event-rma', badge=('27&ndash;30', 'Oct'), tags=['Conference'], title='Rural Medicine Australia 2027', date='27&ndash;30 Oct 2027', cta='More details', cats='conferences', href='https://rma.acrrm.org.au/rma27/'),
 ]
 
 def whats_on():
@@ -17,10 +22,10 @@ def whats_on():
           '<label class="c-choice" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.3)"><input type="checkbox" checked> Business event updates</label></div>'
           '<form class="c-newsletter__form" data-demo style="margin-top:10px"><label class="u-sr" for="wo2-email">Email address</label><input id="wo2-email" type="email" placeholder="Email address">'
           '<button class="c-btn c-btn--primary" type="submit">Sign me up</button></form>')
-    return page('whats-on', "What's On", 'whats-on/index.html', 'whats-on', 'CCC_whats_on_concept_v2', group="What's On", nav="What's On listing", elementor='Archive template (Events CPT) + Loop Grid', body=[
+    return page('whats-on', "What's On", 'whats-on/index.html', 'whats-on', 'CCC_whats_on_concept_v2', group="What's On", nav="What's On listing", css=['whats-on.css'], elementor='Archive template (Events CPT) + Loop Grid', body=[
         hero("What's on at<br><em>the Convention Centre.</em>", 'Live shows, family events, NBL, and national and international conferences and exhibitions.', 'arena-concert-crowd', "What's on", [('Get event updates', '#never-miss')]),
-        events(EVENTS, [('All', 'all'), ('Live events', 'live'), ('Kids &amp; family', 'family'), ('NBL', 'nbl'), ('Conventions &amp; conferences', 'conferences')],
-               cal_html=calendar('March 2027', 0, 31, events=(13, 19, 20, 21), status='4 events in March', prev_days=(28,))),
+        events(EVENTS, [('All', 'all'), ('Conventions &amp; conferences', 'conferences'), ('Exhibitions', 'exhibitions'), ('Kids &amp; family', 'family'), ('Live events', 'live'), ('NBL', 'nbl')],
+               cal_html=calendar('December 2026', 0, 31, events=(20, 31), status='2 events in December', prev_days=(30,))),
         alert('Buy tickets only from authorised sellers', "Ticket buttons link to the official seller for each event. To avoid fraud, don't buy from unofficial sites."),
         cta_band('Never miss an event', 'Get new shows, on-sale dates and conference news in your inbox.', 'plenary-conference-screens', 'Newsletter', extra_html=nl, id='never-miss'),
     ])

@@ -68,3 +68,20 @@ ccc.ALT.update({
  'chef-david-hart-bok-choy': 'Executive Chef David Hart smiling in a greenhouse, holding freshly picked bok choy',
  'reef-hotel-casino': 'Glass dome of The Reef Hotel Casino framed by tropical trees against a blue sky',
 })
+
+# What's On event artwork, from the current live listing
+ccc.ALT.update({
+ 'event-nbl-perth': 'Cairns Taipans v Perth Wildcats game artwork',
+ 'event-nbl-nz': 'Cairns Taipans v New Zealand Breakers game artwork',
+ 'event-nbl-tas': 'Cairns Taipans v Tasmania JackJumpers game artwork',
+ 'event-nbl-sydney': 'Ignite Cup: Cairns Taipans v Sydney Kings game artwork',
+ 'event-nbl-sem': 'Cairns Taipans v South East Melbourne Phoenix game artwork',
+ 'event-nbl-adelaide': 'Cairns Taipans v Adelaide 36ers game artwork',
+ 'event-toddler': 'Lenny Pearce Toddler Rave event artwork',
+ 'event-asa': '2027 ASA Cairns Sonography Summit event artwork',
+ 'event-ajf': '2027 Australian Jewellery Fair event artwork',
+ 'event-crocs': 'Cairns Crocodiles 2027 event artwork',
+ 'event-cdic': 'Communicable Diseases and Immunisation Conference 2027 event artwork',
+ 'event-tenors': 'The TEN Tenors event artwork',
+ 'event-rma': 'Rural Medicine Australia 2027 event artwork',
+})
