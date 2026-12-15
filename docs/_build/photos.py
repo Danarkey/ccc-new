@@ -85,3 +85,4 @@ ccc.ALT.update({
  'event-tenors': 'The TEN Tenors event artwork',
  'event-rma': 'Rural Medicine Australia 2027 event artwork',
 })
+ccc.ALT.update({'arena-boxing-night': 'Boxing ring in the Arena under bright lights, with flame jets and a full crowd'})

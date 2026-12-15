@@ -627,7 +627,11 @@ def events(items, filters, cal_html='', title='Upcoming events', id='event-list'
     toolbar = f'<div class="c-toolbar"><div class="c-toolbar__filters c-pills" data-filter="{id}-grid">{pills}</div>{srch}</div>'
     head_ = f'<div class="c-section-head" style="align-items:center"><div><h2>{t(title)} <small class="c-count">{len(items)} events</small></h2></div>{views}</div>'
     grid = f'<div data-view-panel="cards"><div class="l-grid l-grid--4 c-events__grid" id="{id}-grid">' + ''.join(event_card(e) for e in items) + '</div>'
-    grid += f'<div style="text-align:center;margin-top:28px">{btn(more, "#", "outline", arrow=False, size="lg")}</div></div>'
+    if more:
+        grid += f'<div style="text-align:center;margin-top:28px">{btn(more, "#", "outline", arrow=False, size="lg")}</div>'
+    else:  # scroll to load: whats-on.js reveals more cards as this marker scrolls into view
+        grid += f'<div class="c-events__more" data-load-more="{id}-grid" aria-live="polite"></div>'
+    grid += '</div>'
     cal = f'<div data-view-panel="calendar" hidden>{cal_html}</div>'
     return section('events', toolbar + head_ + f'<div class="c-events" id="{id}" data-view="grid">{grid}{cal}</div>')
 

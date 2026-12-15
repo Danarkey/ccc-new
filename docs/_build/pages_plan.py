@@ -63,7 +63,7 @@ def plan_page():
     return page('plan', 'Plan your event', 'plan/index.html', 'plan', 'CCC_plan_concept_v7', nav='Plan', group='Plan', elementor='Page (section parent)', body=[
         hero_layered('Exceptional events', 'begin in Cairns.',
                      'Smooth, flexible event planning with an experienced team behind you, from small meetings to large-scale conference, exhibitions and concerts.',
-                     'plenary-conference-screens', ['gala-dinner', 'food-canapes', 'exhibition-visitors'], None,
+                     'arena-boxing-night', ['gala-dinner', 'food-canapes', 'exhibition-visitors'], None,
                      [('Start your enquiry', '@contact/sales-enquiry'), ('Explore spaces', '@plan/rooms-and-spaces', 'outline-light')],
                      []),
         events_under_one_roof([

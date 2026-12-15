@@ -17,17 +17,19 @@ EVENTS = [  # From the live What's On listing (cairnsconvention.com.au/whats-on)
 ]
 
 def whats_on():
-    nl = ('<div class="c-choice-grid" style="grid-template-columns:auto auto;justify-content:start;margin:14px 0 4px">'
-          '<label class="c-choice" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.3)"><input type="checkbox" checked> What\'s On updates</label>'
-          '<label class="c-choice" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.3)"><input type="checkbox" checked> Business event updates</label></div>'
-          '<form class="c-newsletter__form" data-demo style="margin-top:10px"><label class="u-sr" for="wo2-email">Email address</label><input id="wo2-email" type="email" placeholder="Email address">'
-          '<button class="c-btn c-btn--primary" type="submit">Sign me up</button></form>')
-    return page('whats-on', "What's On", 'whats-on/index.html', 'whats-on', 'CCC_whats_on_concept_v2', group="What's On", nav="What's On listing", css=['whats-on.css'], elementor='Archive template (Events CPT) + Loop Grid', body=[
+    # What's On updates sign-up: the same form as the What's On card on the Newsletters page
+    nl = ('<form class="c-form-card c-wo-signup" data-demo><h3>What&rsquo;s On updates</h3><p class="c-form-card__sub">New shows, on-sale dates and family events at the Centre.</p>'
+          + field('Name', req=True, fid='wo-name') + field('Email', 'email', req=True, fid='wo-email') + field('Post code', req=True, fid='wo-pc')
+          + '<fieldset class="c-field" style="border:0;padding:0"><legend>I&rsquo;m interested in:</legend>'
+          + field('Live events and performances', 'check', fid='wo-a') + field('Christmas, Gala Dinners &amp; Special Venue Packages', 'check', fid='wo-b')
+          + field('Careers &amp; Opportunities', 'check', fid='wo-c') + '</fieldset>'
+          + f'<button class="c-btn c-btn--primary" type="submit">Sign me up{A}</button></form>')
+    return page('whats-on', "What's On", 'whats-on/index.html', 'whats-on', 'CCC_whats_on_concept_v2', group="What's On", nav="What's On listing", css=['whats-on.css'], js=['whats-on.js'], elementor='Archive template (Events CPT) + Loop Grid', body=[
         hero("What's on at<br><em>the Convention Centre.</em>", 'Live shows, family events, NBL, and national and international conferences and exhibitions.', 'arena-concert-crowd', "What's on", [('Get event updates', '#never-miss')]),
         events(EVENTS, [('All', 'all'), ('Conventions &amp; conferences', 'conferences'), ('Exhibitions', 'exhibitions'), ('Kids &amp; family', 'family'), ('Live events', 'live'), ('NBL', 'nbl')],
-               cal_html=calendar('December 2026', 0, 31, events=(20, 31), status='2 events in December', prev_days=(30,))),
+               more=None, cal_html=calendar('December 2026', 0, 31, events=(20, 31), status='2 events in December', prev_days=(30,))),
         alert('Buy tickets only from authorised sellers', "Ticket buttons link to the official seller for each event. To avoid fraud, don't buy from unofficial sites."),
-        cta_band('Never miss an event', 'Get new shows, on-sale dates and conference news in your inbox.', 'plenary-conference-screens', 'Newsletter', extra_html=nl, id='never-miss'),
+        cta_band('Never miss an event', 'Get new shows, on-sale dates and conference news in your inbox.', 'plenary-conference-screens', None, extra_html=nl, id='never-miss'),
     ])
 
 def event_show():

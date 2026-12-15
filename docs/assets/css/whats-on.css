@@ -4,6 +4,10 @@
 
 /* No date badges over the artwork: the date sits above the button instead, in the badge's type treatment */
 .c-events .c-event-card__poster .c-date-badge { display: none; }
-.c-events .c-event-card__venue { font-size: 18px; font-weight: 750; color: var(--e-global-color-primary); letter-spacing: -0.01em; line-height: 1.2; }
+.c-events .c-event-card__venue { font-size: 18px; font-weight: 750; color: #00A1DE; letter-spacing: -0.01em; line-height: 1.2; }
 /* Three events per row on desktop */
 @media (min-width: 1025px) { .c-events__grid.l-grid--4 { --cols: 3; } }
+
+/* Scroll to load (whats-on.js) */
+.c-event-card.is-later { display: none; }
+.c-events__more { text-align: center; margin-top: 28px; min-height: 1px; font-size: 14px; color: var(--e-global-color-muted); }
