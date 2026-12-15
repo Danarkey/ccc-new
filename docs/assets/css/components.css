@@ -2481,3 +2481,17 @@ main > .c-hero--full { padding-bottom: 0; }
 .page-plan-audio-visual #our-technology { margin-bottom: 8px; }
 .page-plan-audio-visual .c-section-head:has(#our-technology) { padding-bottom: 0; margin-bottom: 0; }
 .page-plan-audio-visual div.c-section-head:has(#our-technology) { margin-bottom: 40px; }
+
+/* Mobile hero titles scale with the screen so long words (and their full stop) fit */
+@media (max-width: 767px) { .c-hero--full .c-hero__title { font-size: min(52px, 12.6vw); } }
+
+/* AV page: technology rows with arrow bullets; every second row on the light blue section tint */
+.page-plan-audio-visual .c-split .c-bullets li { padding-left: 30px; font-size: 16px; }
+.page-plan-audio-visual .c-split .c-bullets li::before { top: .3em; left: 0; width: 18px; height: 14px; border-radius: 0; background: var(--e-global-color-secondary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 9h19M14 2l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 9h19M14 2l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+.c-split--band { background: var(--e-global-color-card-tint); padding-top: 56px; padding-bottom: 56px; }
+.c-split--band + .c-split, .c-split + .c-split--band { margin-top: 0; }
+.page-plan-audio-visual .c-split--flat:not(.c-split--band) { padding-top: 56px; padding-bottom: 56px; }
+.page-plan-audio-visual .c-section-head + .c-split--flat { padding-top: 0; }
+@media (max-width: 767px) { .c-split--band, .page-plan-audio-visual .c-split--flat:not(.c-split--band) { padding-top: 40px; padding-bottom: 40px; } }

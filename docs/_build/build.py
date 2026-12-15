@@ -134,7 +134,27 @@ def heading_stops(html):
     fix = lambda m: re.sub(r'([.!?])(</(?:em|span)>)', lambda s: s.group(2) + s.group(1), m.group(0))
     fix_h1 = lambda m: re.sub(r'([!?])(</(?:em|span)>)', lambda s: s.group(2) + s.group(1), m.group(0))
     html = re.sub(r'<h1[^>]*>.*?</h1>', fix_h1, html, flags=re.S)
-    return re.sub(r'<h[2-6][^>]*>.*?</h[2-6]>', fix, html, flags=re.S)
+    html = re.sub(r'<h[2-6][^>]*>.*?</h[2-6]>', fix, html, flags=re.S)
+    return add_stops(html)
+
+def add_stops(html):
+    """Page and hero headings (h1, h2) always end in a full stop, for consistency. Card titles (h3 and below) are left as written.
+    Skipped: the footer Acknowledgement of Country label, and hero titles with no aqua highlight (event, case study and room names).
+    In a hero, the stop goes inside the closing aqua highlight; elsewhere it sits after it, in the heading colour."""
+    import re
+    def plain(s): return re.sub(r'<[^>]+>', '', s).replace('&#46;', '.').strip()
+    def h1(m):
+        open_, inner = m.group(1), m.group(2)
+        txt = plain(inner)
+        if not txt or re.search(r'[.?!:]$', txt) or not re.search(r'</(em|span)>\s*$', inner): return m.group(0)
+        return open_ + re.sub(r'(</(?:em|span)>)\s*$', r'.\1', inner) + '</h1>'
+    def h2(m):
+        open_, inner = m.group(1), m.group(2)
+        txt = plain(inner)
+        if not txt or re.search(r'[.?!:]$', txt) or txt == 'Acknowledgement of Country': return m.group(0)
+        return open_ + inner.rstrip() + '.</h2>'
+    html = re.sub(r'(<h1[^>]*>)(.*?)</h1>', h1, html, flags=re.S)
+    return re.sub(r'(<h2[^>]*>)(.*?)</h2>', h2, html, flags=re.S)
 
 def write_component_map(manifest, used):
     """COMPONENTS.md: the Elementor mapping for every component, with where it is used."""

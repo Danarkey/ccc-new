@@ -33,7 +33,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 26 | Accordion / FAQ | `.c-faq` | Accordion widget (uses <details>, FAQ schema on) | 12 | All items start closed. |
 | 27 | Quote | `.c-quote` | Testimonial widget or Blockquote | 4 | Client quote with attribution. |
 | 28 | Table | `.c-table` | TablePress shortcode or HTML widget | 4 | Capacity charts and the AV matrix. |
-| 29 | Gallery | `.c-gallery` | Gallery widget (Pro) with lightbox | 5 | One large image + four small. |
+| 29 | Gallery | `.c-gallery` | Gallery widget (Pro) with lightbox | 4 | One large image + four small. |
 | 30 | Image tiles | `.c-tiles` | Image Box widgets in a Grid container | 7 | Small linked image tiles (Jump to a space). |
 | 31 | Logo grid | `.c-logos` | Image Carousel or Gallery widget | 5 | Client and partner logos. |
 | 32 | List + feature card | `.c-list-feature` | Container (2 columns): Icon List + navy Container | 1 | Numbered list rows beside a case study card. |
@@ -88,7 +88,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 81 | Intro with three points | `.c-intro-points` | Container (2 columns: Heading / Text) + 3 columns with an orange top border, bold title and text | 1 | Confident intro line beside a lead paragraph, then three provenance points with orange top rules. |
 | 82 | Provenance (photo proof) | `.c-provenance` | Container (2 columns): Heading, Text, Button / Image with caption; 3 sand tiles below | 1 | Sourcing story beside a real photo of the chef in the growing rows (with caption), then three tiles. |
 | 83 | Chef statement | `.c-chef-statement` | Teal Container (2 columns): 4:5 portrait Image / eyebrow, very large Heading with one word in orange, Text and quote | 1 | Big typographic moment: "Simple. Fresh. Local." beside the Executive Chef portrait. |
-| 84 | Drifting gallery | `.c-drift-gallery` | Two image rows (Image Carousel or HTML widget) moved horizontally in opposite directions on scroll | 1 | Two rows of food photography that drift in opposite directions as you scroll. Swipeable on mobile, still with reduced motion. |
+| 84 | Drifting gallery | `.c-drift-gallery` | Two image rows (Image Carousel or HTML widget) moved horizontally in opposite directions on scroll | 2 | Two rows of food photography that drift in opposite directions as you scroll. Swipeable on mobile, still with reduced motion. |
 
 ## Templates (one layout, many entries)
 
