@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "14 Dec 2026 15:20",
+ "built": "15 Dec 2026 10:23",
  "sections": [
   [
    "home",
@@ -8033,7 +8033,7 @@ window.CCC_MANIFEST = {
      ]
     },
     "m": {
-     "h": 9124,
+     "h": 9224,
      "boxes": [
       {
        "cid": 1,
@@ -8069,60 +8069,60 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "chef-statement",
        "y": 2890,
-       "h": 567
+       "h": 667
       },
       {
        "cid": 7,
        "c": "provenance",
-       "y": 3457,
+       "y": 3557,
        "h": 1194
       },
       {
        "cid": 8,
        "c": "video",
-       "y": 4651,
+       "y": 4752,
        "h": 241
       },
       {
        "cid": 9,
        "c": "drift-gallery",
-       "y": 4892,
+       "y": 4992,
        "h": 504
       },
       {
        "cid": 10,
        "c": "burii-band",
-       "y": 5396,
+       "y": 5496,
        "h": 660
       },
       {
        "cid": 11,
        "c": "faq",
-       "y": 6056,
+       "y": 6157,
        "h": 467
       },
       {
        "cid": 12,
        "c": "tip-band",
-       "y": 6524,
+       "y": 6624,
        "h": 249
       },
       {
        "cid": 13,
        "c": "enquiry",
-       "y": 6772,
+       "y": 6873,
        "h": 737
       },
       {
        "cid": 14,
        "c": "ack",
-       "y": 7509,
+       "y": 7610,
        "h": 191
       },
       {
        "cid": 15,
        "c": "footer",
-       "y": 7700,
+       "y": 7801,
        "h": 1424
       }
      ]

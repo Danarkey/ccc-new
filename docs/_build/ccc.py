@@ -1638,11 +1638,13 @@ def provenance(title, text, btn_, img_, caption, tiles, label=None, id=None):
              + (f'<div class="c-provenance__tiles">{tl}</div>' if tl else ''))
     return section('provenance', inner, id=id)
 
-def chef_statement(words, text, quote, img_, label=None, id=None):
-    """words: e.g. ['Simple.', 'Fresh.', 'Local.']; the middle word shows in orange."""
+def chef_statement(words, text, quote, img_, label=None, id=None, title=None):
+    """words: e.g. ['Simple.', 'Fresh.', 'Local.']; the middle word shows in orange.
+    title: optional heading; the words then show as a sub-heading under it."""
     h = ' '.join(f'<span>{t(w)}</span>' if i == 1 else t(w) for i, w in enumerate(words))
+    head = f'<h2>{t(title)}</h2><p class="c-chef-statement__sub">{h}</p>' if title else f'<h2>{h}</h2>'
     inner = (f'<div class="c-chef-statement__grid"><div class="c-chef-statement__photo">{img(img_)}</div>'
-             f'<div>{pill_label(label) if label else ""}<h2>{h}</h2><p class="c-chef-statement__lead">{t(text)}</p>'
+             f'<div>{pill_label(label) if label else ""}{head}<p class="c-chef-statement__lead">{t(text)}</p>'
              f'{f"<blockquote>{t(quote)}</blockquote>" if quote else ""}</div></div>')
     return section('chef-statement', inner, id=id)
 
