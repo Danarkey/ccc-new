@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "15 Dec 2026 12:48",
+ "built": "15 Dec 2026 12:53",
  "sections": [
   [
    "home",
@@ -16163,7 +16163,7 @@ window.CCC_MANIFEST = {
    },
    "about/sustainability": {
     "d": {
-     "h": 6984,
+     "h": 8056,
      "boxes": [
       {
        "cid": 1,
@@ -16199,36 +16199,36 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "sustainability-journey",
        "y": 3084,
-       "h": 954
+       "h": 1029
       },
       {
        "cid": 7,
        "c": "sustainability-journey",
-       "y": 4038,
+       "y": 4113,
        "h": 740
       },
       {
        "cid": 8,
        "c": "sustainability-journey",
-       "y": 4778,
-       "h": 1430
+       "y": 4853,
+       "h": 2427
       },
       {
        "cid": 9,
        "c": "ack",
-       "y": 6208,
+       "y": 7280,
        "h": 132
       },
       {
        "cid": 10,
        "c": "footer",
-       "y": 6340,
+       "y": 7412,
        "h": 643
       }
      ]
     },
     "x": {
-     "h": 7209,
+     "h": 8206,
      "boxes": [
       {
        "cid": 1,
@@ -16276,24 +16276,24 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "sustainability-journey",
        "y": 4923,
-       "h": 1472
+       "h": 2469
       },
       {
        "cid": 9,
        "c": "ack",
-       "y": 6395,
+       "y": 7392,
        "h": 132
       },
       {
        "cid": 10,
        "c": "footer",
-       "y": 6527,
+       "y": 7524,
        "h": 682
       }
      ]
     },
     "t": {
-     "h": 7324,
+     "h": 8321,
      "boxes": [
       {
        "cid": 1,
@@ -16341,24 +16341,24 @@ window.CCC_MANIFEST = {
        "cid": 8,
        "c": "sustainability-journey",
        "y": 5018,
-       "h": 1472
+       "h": 2469
       },
       {
        "cid": 9,
        "c": "ack",
-       "y": 6490,
+       "y": 7487,
        "h": 132
       },
       {
        "cid": 10,
        "c": "footer",
-       "y": 6623,
+       "y": 7619,
        "h": 702
       }
      ]
     },
     "m": {
-     "h": 10293,
+     "h": 11691,
      "boxes": [
       {
        "cid": 1,
@@ -16394,30 +16394,30 @@ window.CCC_MANIFEST = {
        "cid": 6,
        "c": "sustainability-journey",
        "y": 3723,
-       "h": 1289
+       "h": 1326
       },
       {
        "cid": 7,
        "c": "sustainability-journey",
-       "y": 5012,
+       "y": 5050,
        "h": 1112
       },
       {
        "cid": 8,
        "c": "sustainability-journey",
-       "y": 6125,
-       "h": 2554
+       "y": 6162,
+       "h": 3914
       },
       {
        "cid": 9,
        "c": "ack",
-       "y": 8678,
+       "y": 10077,
        "h": 191
       },
       {
        "cid": 10,
        "c": "footer",
-       "y": 8869,
+       "y": 10268,
        "h": 1424
       }
      ]
