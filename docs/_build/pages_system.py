@@ -11,7 +11,6 @@ def not_found_page():
         hero("We can't find<br><em>that page.</em>", 'It may have moved. Try searching, or head to one of these popular pages.', 'esplanade-sculptures-sunset', '404'),
         search,
         cards(pop, 4, 'Popular pages'),
-        note('Concept only: 404 template. Search results, privacy policy and terms pages would use the standard page layout.'),
     ])
 
 def sg(key, n, example, extra_note=''):

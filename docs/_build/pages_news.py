@@ -18,7 +18,6 @@ def news():
                 + '<div class="c-pills" style="margin-top:10px"><a class="c-pill" href="@news-media/newsletters">Newsletters</a><a class="c-pill" href="@news-media/media-library">Media library</a></div>', label='Filter stories'),
         cards(POSTS[:5], 3, 'Latest', grid_id='news-grid', after='<div style="text-align:center;margin-top:28px">' + btn('Load more stories', '#', 'outline', arrow=False, size='lg') + '</div>'),
         newsletter(),
-        note('Concept only: posts and dates are from the current site; categories and filters are to be confirmed.'),
     ])
 
 def releases():
@@ -34,7 +33,6 @@ def releases():
                 [('All years', 'all'), ('2026', 'y2026'), ('2025', 'y2025'), ('2024', 'y2024')]) + '</div>', label='Filter by year'),
         cards(items, 3, 'Media releases', grid_id='release-grid', after='<div style="text-align:center;margin-top:28px">' + btn('Load more releases', '#', 'outline', arrow=False, size='lg') + '</div>'),
         MEDIA_TIP(),
-        note('Concept only: content is from the current site; items in brackets and photos are to be confirmed.'),
     ])
 
 CASES = [dict(img='ph:', badge='Case study', meta='6 May 2026', title='20th International Bat Research Conference at Cairns Convention Centre', text='How the Centre supported a global research conference.', link=('Read more', '@news-media/case-study'), cats='health'),
@@ -48,7 +46,6 @@ def case_studies():
                 [('All', 'all'), ('Health and science', 'health'), ('Aviation', 'aviation'), ('Government', 'government'), ('Association', 'association'), ('Corporate', 'corporate')]) + '</div>', label='Filter case studies'),
         cards(CASES, 3, 'Case studies', grid_id='case-grid'),
         cta_band('Your event could be next', 'Tell us about your event and we will help you shape it.', 'plenary-conference-screens', None, [('Start an enquiry', '@contact/sales-enquiry'), ('Explore rooms and spaces', '@plan/rooms-and-spaces', 'link-light')]),
-        note('Concept only: listing uses studies from the current site; ALGA and filters are to be confirmed.'),
     ])
 
 def case_study():
@@ -64,7 +61,6 @@ def case_study():
         gallery(['ph:Photo', 'ph:Photo', 'ph:Photo', 'ph:Photo', 'ph:Photo']),
         cards(CASES[1:] + [CASES[2]], 3, 'More case studies'),
         cta_band('Plan your next event', 'Tell us about your event and we will help you shape it.', 'ph:Photo', 'Host with us', [('Start an enquiry', '@contact/sales-enquiry'), ('Explore rooms and spaces', '@plan/rooms-and-spaces', 'link-light')]),
-        note('Concept only: template shown with the IBRC case study; all figures, copy and quotes are placeholders to confirm with the client.'),
     ])
 
 def blogs():
@@ -76,7 +72,6 @@ def blogs():
         cta_band('Inside the Changing Places facility', 'Why accessible facilities matter for delegates and guests. [Excerpt to confirm.]', 'ph:Photo', 'Featured blog', [('Read more', '#')],
                  extra_html='<p style="font-size:13.5px;opacity:.85">19 August 2026</p>'),
         cards(items, 3, 'All blogs'),
-        note('Concept only: content is from the current site; items in brackets and photos are to be confirmed.'),
     ])
 
 def newsletters():
@@ -91,7 +86,6 @@ def newsletters():
     return page('news-media/newsletters', 'Newsletters', 'news-media/newsletters.html', 'news-media', 'CCC_newsletters_concept_v1', group='News &amp; Media', body=[
         hero('Stay<br><em>in the loop.</em>', 'Choose the updates you want and we will send them straight to your inbox.', 'plenary-conference-screens', 'Newsletters', [('Choose your newsletter', '#choose')]),
         section('form', head('Choose your newsletter', id='choose') + grid),
-        note("Concept only: form fields match the current site's two newsletter forms."),
     ])
 
 def media_library():
@@ -106,7 +100,6 @@ def media_library():
         cards([dict(variant='plain', label='Usage', title='Usage terms', text='[Usage and credit terms to add, including artwork and photographer credits.]'),
                dict(variant='plain', label='Brand', title='Brand guidelines', text='[Logo files and guidelines to add.]', link=('Download', '#', 'down')),
                dict(variant='plain', label='Media', title='Media enquiries', text='[Media contact name, email and phone to add.]', link=('Contact', '@contact'))], 3, 'Using our assets'),
-        note('Concept only: content is from the current site; items in brackets and photos are to be confirmed.'),
     ])
 
 def pages():

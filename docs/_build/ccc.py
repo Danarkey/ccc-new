@@ -912,6 +912,8 @@ def vr_viewer(img_, room, rows, caption=None, levels=('L2', 'L1', 'G'), modes=('
              f'</div>{("<p class=" + chr(34) + "c-note" + chr(34) + " data-note>" + t(caption) + "</p>") if caption else ""}</div>')
     return section('vr-viewer', inner)
 
+COMPONENTS['sustainability-journey'] = ('Sustainability journey chapter', 'Custom HTML section (Elementor HTML widget or custom container) with its own CSS and JS',
+                                         'One chapter of the experiential sustainability page: hero, sun, rain, food, waste or legacy. Scroll-driven motion; respects reduced motion.')
 COMPONENTS['tour-embed'] = ('360 tour embed', 'Container: Heading + Text, then an HTML widget (iframe, rounded frame), then 2 columns of Heading + Text + Button',
                              'The venue\'s live 360-degree tour embedded in a rounded frame, with two short planning notes underneath.')
 

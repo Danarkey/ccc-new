@@ -87,7 +87,6 @@ def plan_page():
              ('How far is the airport from the Centre?', 'Cairns Airport is about 10 minutes from the city centre. [Add transfer options.]'),
              ('What accommodation is nearby?', '[Answer to confirm.]'), ('Is the venue accessible?', '[Answer to confirm. Link to the Accessibility page.]')],
             'FAQs', id='plan-faqs', lines=True),
-        note('Concept only: Plan page content is from the current site; items in brackets and photos are to be confirmed.'),
         NEWS(),
         enquiry(),
         chapter_bar([('Events', '#event-types'), ('Venue', '#explore-the-venue'), ('Tailor', '#tailor-your-event'),
@@ -176,7 +175,7 @@ def why_cairns():
                      'Cairns offers unique opportunities for delegates to engage meaningfully with the region. From sea turtle conservation to reef restoration and rainforest regeneration, enrich your event with experiences that deepen connections to the destination and leave a positive legacy for generations to come.',
                      [(im, ('Reforest' if a == 'Ecosystem regeneration' else a), b) for im, (a, b) in zip(('csr-turtle-feeding', 'csr-coral-nursery', 'csr-tree-planting'), GIVE_BACK_STOPS)],
                      btns=[('Learn more', '@about/community')], id='give-back'),
-        event_support('We&rsquo;re with you all the way.',
+        event_support('Event support. We&rsquo;re with you all the way.',
                       'From your first enquiry to your closing session, the Cairns Convention Centre is here to support your event, with a range of opportunities to help you attract delegates, fund your event and plan with confidence.',
                       [],
                       ('koala-joey', 'Watch an example of our destination video', '#'),
@@ -190,7 +189,6 @@ def why_cairns():
          ('What accommodation is nearby?', '[Answer to confirm.]'),
          ('Is the venue accessible?', '[Answer to confirm. Link to the Accessibility page.]')],
         None, id='planning-support'),
-        note('Concept only: headline, copy, statistics, quotes and photos are drafts or stand-ins to be confirmed.'),
         NEWS(),
         enquiry(),
     ])
@@ -245,7 +243,6 @@ def room_page(d):
                  [('Event enquiry', '@contact/sales-enquiry'), ('Explore all rooms and spaces', '@plan/rooms-and-spaces', 'link-light')]),
         NEWS(),
         gallery(d['gallery'], id='gallery'),
-        note('Concept only: room template; capacities and copy come from the current site, items in brackets are to be confirmed. The same layout serves every room and space.'),
         enquiry(),
     ])
 
@@ -298,7 +295,6 @@ def vr_tour():
         video('Cairns Convention Centre walkthrough', 'foyer-crocodile-art', 'Watch the walkthrough', 'A guided look around the Centre, from arrival to the Arena and Auditorium.',
               '[Placeholder: video embedded in the page. Player and chapters to be confirmed.]', [('Arrival &amp; foyer', '0:00'), ('Plenary Rooms', '0:35'), ('Arena', '1:05'), ('Auditorium', '1:25'), ('Trinity Room', '1:45')]),
         band('Prefer to see it in person?', "Book a site visit and we'll walk you through the spaces. [Copy to confirm.]", [('Book a site visit', '@contact/sales-enquiry')]),
-        note('Concept only: the 360&deg; tour is the venue&rsquo;s existing Metareal tour; video and other copy are placeholders to be confirmed.'),
         NEWS(),
         enquiry(),
     ])

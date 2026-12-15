@@ -16,7 +16,6 @@ def contact():
                dict(variant='soft', label='Access', title='Accessibility', text='Access information for every guest.', link=('Accessibility', '@visit/accessibility')),
                dict(variant='soft', label='Parking', title='Car park', text='Rates, hours and EV charging.', link=('Car park', '@visit/car-park'))], 3),
         newsletter(),
-        note('Concept only: content is from the current site; items in brackets and photos are to be confirmed.'),
     ])
 
 def sales_enquiry():
@@ -35,7 +34,6 @@ def sales_enquiry():
     return page('contact/sales-enquiry', 'Sales and event enquiry', 'contact/sales-enquiry.html', 'contact', 'CCC_sales_enquiry_concept_v1', group='Contact', body=[
         hero('Tell us<br><em>about your event.</em>', 'Our team is ready to help with your enquiry, call +61 7 4042 4200 or complete the form.', 'centre-facade-day', 'Sales and event enquiry'),
         form(f, aside, submit='Send enquiry'),
-        note('Concept only: fields follow the current site; privacy text, response time and layout are to be confirmed.'),
     ])
 
 def pages():

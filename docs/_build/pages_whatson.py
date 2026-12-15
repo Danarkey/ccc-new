@@ -23,7 +23,6 @@ def whats_on():
                cal_html=calendar('March 2027', 0, 31, events=(13, 19, 20, 21), status='4 events in March', prev_days=(28,))),
         alert('Buy tickets only from authorised sellers', "Ticket buttons link to the official seller for each event. To avoid fraud, don't buy from unofficial sites."),
         cta_band('Never miss an event', 'Get new shows, on-sale dates and conference news in your inbox.', 'plenary-conference-screens', 'Newsletter', extra_html=nl, id='never-miss'),
-        note('Concept only: events and dates are from the current site (Nov 2026); items in brackets and photos are to be confirmed.'),
     ])
 
 def event_show():
@@ -42,7 +41,6 @@ def event_show():
                dict(img='poster-toddler-rave', badge='Kids &amp; family', title='Lenny Pearce: Toddler Rave', meta='13 March 2027', link=('View event', '#')),
                dict(img='poster-big-little-show', badge='Live event', title='The Wiggles: The Big Little Show', meta='[Date to confirm]', link=('View event', '#'))], 3, 'You might also like'),
         newsletter(text='Event news and updates in your inbox.'),
-        note('Concept only: ticketed event page template; show details, prices and times are placeholders to confirm.'),
     ])
 
 def event_conference():
@@ -57,7 +55,6 @@ def event_conference():
                dict(img='rainforest-river-aerial', badge='Explore', title='Things to do', text='Extend your stay with the Reef and rainforest on your doorstep.', link=('See things to do', 'https://businesseventscairns.org.au/planning-resources/attractions-experiences/')),
                dict(img='car-park-driver', badge='Arrive', title='Getting here', text='Parking, drop-off zones and accessibility information.', link=('Visit information', '@visit'))],
               3, 'Plan your trip to Cairns', 'Help for delegates travelling to the conference.', id='plan-your-trip'),
-        note('Concept only: conference event page template; details are placeholders to confirm with the organiser.'),
     ])
 
 def pages():

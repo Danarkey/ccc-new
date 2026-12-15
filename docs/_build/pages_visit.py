@@ -9,7 +9,6 @@ def visit():
                dict(img='ph:Photo: car park', badge='Parking', title='Car park', text='Undercover parking beneath the Centre. Pay by app, with daily and monthly rates and EV charging.', link=('Car park information', '@visit/car-park'))],
               3, 'Everything for your visit', 'Choose a topic to get started.', variant='tall'),
         newsletter(text='Event news and visitor updates in your inbox.'),
-        note('Concept only: content is from the current site; photos are to be confirmed.'),
     ])
 
 def discover():
@@ -54,7 +53,6 @@ def discover():
         tip_band('Accessible for everyone', 'Planning your visit with access needs in mind? Find step-free routes, accessible parking, hearing support and more. [Copy to confirm.]',
                  [('Accessibility information', '@visit/accessibility')], checks=['Step-free access', 'Accessible parking', 'Hearing loop', 'Accessible toilets', 'Assistance animals', 'Quiet spaces'], icon_=icon('check')),
         cta_band("Never miss what's on in Cairns.", 'Shows, festivals and events, straight to your inbox.', 'show-dancers', "What's on", reverse=True, extra_html=form_html),
-        note('Concept only: headline, copy, statistics, season dates and photos are drafts or stand-ins to be confirmed.'),
     ])
 
 def accommodation():
@@ -73,7 +71,6 @@ def accommodation():
                  'ph:Photo', 'For delegates and planners', [('Visit BEC and GBR', '#'), ('Contact the team', '@contact', 'link-light')], id='booking-for-groups'),
         faq([('How far are hotels from the Centre?', 'Many hotels are under a 10 minute walk from the Convention Centre, and most amenities in Cairns are within walking distance.'),
              ('Can the Centre book rooms for my delegates?', '[Answer to confirm.]'), ('Are there accessible rooms?', '[Answer to confirm.]'), ('What about airport transfers?', '[Answer to confirm.]')], 'Accommodation FAQs', id='faqs'),
-        note('Concept only: content is from the current site; items in brackets and photos are to be confirmed.'),
     ])
 
 def things_to_do():
@@ -92,7 +89,6 @@ def things_to_do():
               3, 'Experience Cairns', 'Ideas to fill your free time.', id='experience-cairns', grid_id='todo-grid'),
         docs([dict(title='Delegate activity guide', meta='Business Events Cairns and GBR', action='Visit'), dict(type='WEB', title='Support services', meta='Tours, transport and more', action='Explore')],
              'More ideas for delegates', cols=2, id='more-ideas'),
-        note('Concept only: content is from the current site; items in brackets and photos are to be confirmed.'),
     ])
 
 def food_drink():
@@ -112,7 +108,6 @@ def food_drink():
               btns=[('See the menus', '@plan/menus', 'link')], id='dining-at-the-centre'),
         tip_band('Planning a group dinner?', 'Our sales and events team can suggest restaurants and help with group bookings. [Copy to confirm.]', [('Talk to our sales and events team', '@contact')]),
         newsletter(text='Event news and visitor updates in your inbox.'),
-        note('Concept only: content is from the current site; photos are to be confirmed.'),
     ])
 
 def accessibility():
@@ -156,7 +151,6 @@ def accessibility():
              ('Are assistance animals welcome?', 'Accredited assistance animals are welcome, with an identification badge or medallion.'), ('Is there a Changing Places facility?', 'Yes, on the Mezzanine Level next to the Plenary.'),
              ('How do I get a Sunflower lanyard?', '[Answer to confirm.]')], 'Accessibility FAQs', id='faqs'),
         tip_band('Need help planning your visit?', 'Call (07) 4042 4200 or email [accessibility contact to add]. Cnr Wharf &amp; Sheridan Street, Cairns.', [('Contact the team', '@contact')]),
-        note('Concept only: access details are from the current site; items in brackets, new sections and photos are to be confirmed.'),
     ])
 
 def car_park():
@@ -190,7 +184,6 @@ def car_park():
         faq([('Can I park overnight?', 'No. Overnight parking is not permitted and attracts a $30 per night penalty.'), ('Do I need to book?', '[Answer to confirm.]'),
              ('Is there accessible parking?', 'Yes. [Confirm number of accessible bays.]'), ('Can I use my EasyPark account here?', '[Answer to confirm.]')], 'Car park FAQs', id='faqs'),
         tip_band('Parking questions?', 'Email parking@cairnsconvention.com.au or call (07) 4042 4200.', [('Email parking', 'mailto:parking@cairnsconvention.com.au')]),
-        note('Concept only: details are from the current site; items in brackets and photos are to be confirmed.'),
     ])
 
 def pages():

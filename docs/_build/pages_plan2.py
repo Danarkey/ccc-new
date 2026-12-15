@@ -39,7 +39,6 @@ def produce_map():
               btns=[('Explore Burii', '@about/burii', 'link')], reverse=True, tone='flat', id='first-nations-ingredients'),
         cta_band('Explore our menu', 'See the full menu, built around local, seasonal produce.', 'ph:Photo', 'Our menus', [('Download the menu (PDF)', '#'), ('Plan an event', '@plan', 'link-light')]),
         newsletter(),
-        note('Concept only: the map uses the places and produce from the live produce map; distances, other counts, seasons and dishes are placeholders.'),
         enquiry(),
     ])
 
@@ -67,7 +66,6 @@ def funding():
              ('When should we apply?', '[Answer to confirm.]'), ('Can we combine programs?', '[Answer to confirm.]')], 'Funding FAQs'),
         GIVE_BACK(),
         tip_band('Talk to us early', 'Funding applications often start before the booking. (07) 4042 4200', [('Talk to our team', '@contact')]),
-        note("Concept only: program details are from the Centre's website and news; amounts, eligibility and wording are to be confirmed."),
         enquiry(),
     ])
 
@@ -99,7 +97,6 @@ def key_industries():
                dict(img='ph:', badge='Aviation', title='RotorTech 2028', text='[Upcoming event blurb to add]', link=('Event details', '@whats-on/event-conference'))],
               3, 'Industry events held in Cairns', 'A few of the conferences that have chosen Cairns. [Confirm which events are cleared to feature.]', after='<div style="margin-top:18px">' + link('See all case studies', '@news-media/case-studies') + '</div>'),
         tip_band('Planning an industry event?', 'Talk to our team about bringing your industry to Cairns.', [('Start your enquiry', '@contact/sales-enquiry')]),
-        note('Concept only: industry content is from the current site; items in brackets, photos and featured events are to be confirmed.'),
         enquiry(),
     ])
 
@@ -127,7 +124,6 @@ def key_industry():
         cta_band('Bring your life science event to Cairns', 'Talk to our team about the Centre, the destination and funding support.', 'ph:Photo', 'Host with us',
                  [('Start an enquiry', '@contact/sales-enquiry'), ('Download the fact sheet', '#', 'link-light')]),
         newsletter(),
-        note('Concept only: template shown with Life and marine science (copy from the current site); the same layout serves all seven industries. Items in brackets to be confirmed.'),
         enquiry(),
     ])
 
@@ -157,7 +153,6 @@ def planner_resources():
                dict(help=True, title="Can't find what you need?", text='Our events team can send the right document or talk you through it.', link=('Contact the team', '@contact'))],
               4, 'Sustainability &amp; impact', "Plan an event that's good for the planet and the community.", id='sustainability-impact'),
         GIVE_BACK(),
-        note('Concept only: documents listed are examples to confirm against what is available; items in brackets are to be confirmed.'),
         enquiry(),
     ])
 
@@ -177,7 +172,6 @@ def exhibitor_resources():
                  [('Find a supplier', '#'), ('Support services', '#', 'link-light')], id='services'),
         faq([('Can I drive vehicles or large items in?', 'Yes. Both the Arena and Auditorium have direct access from the loading dock, including for helicopters, vehicles, boats and prime movers. [Confirm sizes.]'),
              ('Is power and Wi-Fi available?', '[Answer to confirm.]'), ('Where can I park during bump-in?', '[Answer to confirm.]'), ('Who do I contact for my stand?', '[Answer to confirm.]')], 'Questions exhibitors ask'),
-        note('Concept only: content is from the current site; items in brackets and photos are to be confirmed.'),
         enquiry(),
     ])
 
@@ -193,7 +187,6 @@ def event_type(id, mockup, nav, title, intro, label, hero_img, stats_, lede, par
         split('More than a venue', more_text, 'esplanade-sunset-reflection', btns=[('Why Cairns', '@plan/why-cairns', 'link')], tone='flat'),
         faq(faqs, faq_title),
         other_ways(other_skip),
-        note('Concept only: capacities, case study details, copy and photos are placeholders to be confirmed.'),
         enquiry(),
     ])
 
@@ -265,7 +258,6 @@ def meetings():
         split('Find the right room', 'Compare capacities, floor plans and 360 degree tours for every space.', 'trinity-lounge', 'Rooms &amp; spaces',
               btns=[('Explore rooms and spaces', '@plan/rooms-and-spaces'), ('Event enquiry', '@contact/sales-enquiry', 'link')]),
         other_ways('meetings'),
-        note('Concept only: content is from the current site; items in brackets and photos are to be confirmed.'),
         enquiry(),
     ])
 
@@ -287,7 +279,6 @@ def gala():
         cta_band('Christmas function packages', 'Celebrate the season with packages for teams and groups. [Package details to confirm.]', 'gala-banquet-lights', 'Christmas',
                  [('Event enquiry', '@plan/christmas-functions')], id='christmas'),
         other_ways('gala'),
-        note('Concept only: content is from the current site; items in brackets and photos are to be confirmed.'),
         enquiry(),
     ])
 
@@ -316,7 +307,6 @@ def christmas():
         form(f, aside, steps_=None, submit='Send enquiry', id='enquire', aside_first=True).replace('data-component="form"', 'data-component="form" id="enquire"'),
         faq([('What is the minimum number of guests?', 'Christmas functions are for groups of 40 or more guests.'), ('Which room will we be in?', '[Answer to confirm.]'), ('Is there a dance floor?', 'No dance floor is included. [Confirm options.]'), ('Can I see the menus?', '[Link to menus to confirm.]')], 'Questions', id='questions'),
         cta_band('Planning a gala dinner or awards night?', 'Explore our spaces and menus for events beyond the Christmas season.', 'gala-dinner', 'Larger events', [('Functions and gala dinners', '@plan/gala-dinners'), ('Rooms and spaces', '@plan/rooms-and-spaces', 'link-light')]),
-        note('Concept only: package details follow the live page; prices, process and response times are placeholders to confirm. Seasonal page: can be hidden outside the Christmas period.'),
     ])
 
 def concerts():
@@ -337,7 +327,6 @@ def concerts():
                  [('Event enquiry', '@contact/sales-enquiry'), ('Technical specs [PDF]', '#', 'link-light')], id='for-promoters'),
         band("See what's on", 'Upcoming concerts and shows at the Centre.', [("View what's on", '@whats-on')]).replace('data-component="band"', 'data-component="band" id="upcoming"'),
         other_ways('concerts'),
-        note('Concept only: content is from the current site; items in brackets and photos are to be confirmed.'),
         enquiry(),
     ])
 

@@ -23,7 +23,6 @@ def about_us():
                dict(img='ph:Photo: team', badge='Careers', title='Careers', text='Join a team that delivers major events.', link=('Careers', '@about/careers'))],
               3, 'More about the Centre', 'Choose a topic to get started.', variant='tall'),
         cta_band('Take the Centre with you', 'Download our brochure for an overview of our spaces and services.', 'ph:Brochure cover', 'Our brochure', [('View the brochure', '#'), ('Explore rooms and spaces', '@plan/rooms-and-spaces', 'link-light')]),
-        note('Concept only: content is from the current site; items in brackets and photos are to be confirmed.'),
     ])
 
 def clients():
@@ -38,7 +37,6 @@ def clients():
                dict(img='ph:', badge='Case study', meta='[Date]', title='[Case study to add]', text='[Short summary to add.]', link=('Read more', '@news-media/case-studies'))],
               3, 'Client stories', 'See how events came to life in Cairns.', id='client-stories'),
         cta_band('Plan your next event', 'Tell us about your event and we will help you shape it.', 'gala-dinner', 'Host with us', [('Start your enquiry', '@contact/sales-enquiry'), ('Explore spaces', '@plan/rooms-and-spaces', 'link-light')]),
-        note('Concept only: client logos, figures and quotes are placeholders pending client approval.'),
     ])
 
 def expansion():
@@ -56,7 +54,6 @@ def expansion():
         split('Designed for the tropics', 'Major rooms face the Trinity Inlet through a large glass facade shaded by a sun-control screen, with blades angled by computer modelling.', 'ph:Photo: sun blade facade',
               bullets=['Chillagoe marble and Weipa timber', 'Carpet by Australian manufacturer Ontera', 'Upgraded technology in every room'], btns=[('Read about sustainability', '@about/sustainability', 'link')], tone='tint'),
         tour_banner('Explore the new spaces', 'Walk through the Centre online or contact our sales team to host an event.', 'room-pre-function', 'See it for yourself', ('Take a virtual tour', '@plan/virtual-tour')),
-        note('Concept only: content is from the current site; items in brackets and photos are to be confirmed.'),
         enquiry(),
     ])
 
@@ -69,30 +66,15 @@ def partners():
         hero('The organisations<br><em>we work with.</em>', 'From industry bodies to conservation groups, our partners help us deliver more for events and Cairns.', 'community-snorkel', 'Partners', [('Partner with us', '#partner-with-us')]),
         *[logos(names, g, cols=5) for g, names in groups],
         cta_band('Work with the Centre', 'Interested in partnering with the Cairns Convention Centre? Get in touch.', False, 'Partner with us', [('Contact the team', '@contact')], id='partner-with-us'),
-        note('Concept only: partner list is drawn from logos on the current site; logos, groupings and descriptions are to be confirmed.'),
     ])
 
 def sustainability():
-    return page('about/sustainability', 'Sustainability', 'about/sustainability.html', 'about', 'CCC_sustainability_concept_v1', group='About', body=[
-        hero('Designed for energy efficiency<br><em>and a lighter footprint.</em>', 'Between the Reef and the Rainforest, we apply strict environmental controls in everything we do.', 'rainforest-fig-tree', 'Sustainability',
-             [('Download the action plan', '#'), ('Local produce map', '@plan/local-produce-map')]),
-        stats([('130 m', 'external screen facade'), ('1,200', 'sun blades'), ('~200,000L', 'rainwater tank'), ('50%+', 'native plants in landscaping'), ('190+', 'eco-certified regional businesses')], 'panel'),
-        split('EarthCheck Bronze 2026', "Sustainability is built into the Centre's design, water systems, waste management, materials, food sourcing and support for local conservation.",
-              'ph:Photo: EarthCheck / facade', 'Certified', bullets=['EarthCheck Bronze Benchmark 2026', 'QTIC Sustainable Tourism framework'], tone='flat'),
-        cards([dict(img='ph:Photo: facade', badge='Design', title='Passive design', text='A 130 metre screen facade of 1,200 sun blades, angled by computer modelling.'),
-               dict(img='ph:Photo: rainwater', badge='Water', title='Water', text='Rainwater storage, low-flow fittings and electrolysed water instead of chemicals.'),
-               dict(img='ph:Photo: green facade', badge='Energy', title='Energy', text='Low-E glazing, a living green facade, efficient chillers and LED lighting.'),
-               dict(img='ph:Photo: recycling', badge='Waste', title='Waste and materials', text='Onsite recycling, compost and locally sourced materials.'),
-               dict(img='food-salad', badge='Food', title='Local food', text='Tablelands produce and line-caught seafood.', link=('Local produce map', '@plan/local-produce-map')),
-               dict(img='rainforest-fig-tree', badge='Biodiversity', title='Biodiversity', text='At least 50 percent native plants in our landscaping.')],
-              3, 'What we do', 'Practical initiatives across the building.'),
-        split('Sharon the green sea turtle', 'We sponsor Sharon, rehabilitated through the Cairns Turtle Rehabilitation Centre, with her rehabilitation funded for over two years.', 'reef-turtle', 'Conservation',
-              bullets=['Six of seven marine turtle species live on the Reef'], btns=[('Learn about Sharon', '#', 'link')], reverse=True, tone='tint'),
-        split('Plant trees with your delegates', 'Delegates can support tree planting on the Atherton Tablelands, including the endangered Mabi rainforest.', 'ph:Photo: Mabi rainforest', 'Reforest',
-              bullets=['Start at registration, continue at the event'], btns=[('Reforest program', '#', 'link')], tone='tint'),
-        docs([dict(title='Sustainability Action Plan 2025 to 26', meta='Our commitments and progress [PDF]'), dict(type='MAP', title='Local produce map', meta='Where our food comes from', action='View map', href='@plan/local-produce-map')], cols=2),
-        note('Concept only: content is from the current site; items in brackets and photos are to be confirmed.'),
-    ])
+    """Experiential sustainability page: five scroll chapters (sun, rain, food, waste, legacy).
+    The page body is hand-built HTML in _build/raw/sustainability.html, with its own CSS and JS; header and footer are the site's."""
+    import os
+    raw = open(os.path.join(os.path.dirname(__file__), 'raw', 'sustainability.html'), encoding='utf-8').read()
+    return page('about/sustainability', 'Sustainability', 'about/sustainability.html', 'about', 'CCC_sustainability_experiential_concept', group='About',
+                css=['sustainability.css'], js=['sustainability.js'], body=[raw])
 
 def community():
     return page('about/community', 'Community engagement', 'about/community.html', 'about', 'CCC_community_concept_v1', group='About', body=[
@@ -107,7 +89,6 @@ def community():
               3, 'Our partners', 'Organisations we work with for reef and rainforest.', id='our-partners'),
         cta_band('Add community impact to your event', 'Explore corporate social responsibility activities for delegates through Business Events Cairns and Great Barrier Reef.', 'reef-turtle', 'Make an impact',
                  [('Explore CSR activities', '#'), ('Contact the team', '@contact', 'link-light')], id='add-impact'),
-        note('Concept only: content is from the current site; items in brackets and photos are to be confirmed.'),
     ])
 
 def awards():
@@ -123,7 +104,6 @@ def awards():
         table(['Year', 'Award', 'Awarded by'], [list(y) for y in years], 'Awards by year', left=True),
         logos(['AIPC', 'HD Sunflower', 'QTIC Sustainable', 'ISO 9001', 'ISO 22000'], 'Accreditations'),
         tip_band('The stories behind the awards', 'Catch up on our latest wins in News and Media.', [('Read more', '@news-media/media-releases')]),
-        note('Concept only: content is from the current site; items in brackets and photos are to be confirmed.'),
     ])
 
 def reconciliation():
@@ -151,7 +131,6 @@ def reconciliation():
         cta_band('First Nations experiences', 'Explore Indigenous-owned and operated tours, art and cultural experiences across rainforest, reef and coastal Country.', 'first-nations-culture', None,
                  [('Explore experiences', 'https://businesseventscairns.org.au/planning-resources/attractions-experiences/indigenous/')], id='experiences'),
         docs([dict(title='Innovate Reconciliation Action Plan', meta='Online flipbook', action='Read'), dict(title='Our brochure', meta='Online flipbook', action='Read')], cols=2),
-        note('Concept only: copy follows the current page; copy and approvals to be confirmed with Professor Marrie. Timeline entries in brackets are to be confirmed.'),
     ])
 
 def careers():
@@ -165,7 +144,6 @@ def careers():
         split('Be part of major events', '[Short copy about the team, culture and what it is like to work at the Centre. Benefits to confirm.]', 'ph:Photo: team', 'Life at the Centre',
               bullets=['Supportive, inclusive workplace', 'Work on major events in a beautiful setting'], tone='tint'),
         tip_band('Hear about future roles', 'Subscribe and choose Careers and Opportunities.', [('Sign me up', '@news-media/newsletters')], id='future-roles'),
-        note('Concept only: the live page also says no positions are available, which conflicts with the listed roles; role summaries and benefits are to be confirmed.'),
     ])
 
 def burii():
@@ -181,7 +159,6 @@ def burii():
         cards([dict(variant='soft', label='Reconciliation', title='Innovate RAP 2026 to 2028', text="Read about the Centre's commitment to reconciliation across its operations and the delegate experience.", link=('Our reconciliation journey', '@about/reconciliation')),
                dict(variant='soft', label='Download', title='Burii menu', text='Corporate style menu [PDF]', link=('Download', '#', 'down'))], 2, id='reconciliation'),
         tip_band('Bring Burii to your event', 'Talk to our team about menus for your delegates.', [('Event enquiry', '@contact/sales-enquiry')]),
-        note('Concept only: all Burii and First Nations copy is to be confirmed with Professor Marrie and the Centre before publication.'),
     ])
 
 def pages():

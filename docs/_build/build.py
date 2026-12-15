@@ -48,7 +48,7 @@ def render(p, by_id):
     bc = ccc.breadcrumb(crumbs) if crumbs else ''
     # Breadcrumb over a photo hero: white, laid over the top of the hero, hero runs up to the nav
     first = body.lstrip()
-    if bc and (first.startswith('<section class="c-hero-layered') or first.startswith('<section class="c-hero-immersive') or first.startswith('<section class="c-hero c-hero--full')):
+    if bc and (first.startswith('<section class="c-hero-layered') or first.startswith('<section class="c-hero-immersive') or first.startswith('<section class="c-hero c-hero--full') or first.startswith('<div class="cx">\n<section class="shero"')):
         bc = bc.replace('class="c-breadcrumb"', 'class="c-breadcrumb c-breadcrumb--overlay c-breadcrumb--overlay-full"', 1)
     elif bc and first.startswith('<section class="c-hero'):
         bc = bc.replace('class="c-breadcrumb"', 'class="c-breadcrumb c-breadcrumb--overlay"', 1)
@@ -74,6 +74,7 @@ def render(p, by_id):
 </main>
 {ccc.footer() if not p.get('no_footer') else ''}
 <script src="{{{{root}}}}{ver('assets/js/site.js')}" defer></script>
+{''.join(f'<script src="{{{{root}}}}{ver('assets/js/' + j)}" defer></script>' for j in p.get('js', []))}
 </body>
 </html>
 '''
@@ -154,6 +155,8 @@ def add_stops(html):
         if not txt or re.search(r'[.?!:]$', txt) or txt == 'Acknowledgement of Country': return m.group(0)
         return open_ + inner.rstrip() + '.</h2>'
     html = re.sub(r'(<h1[^>]*>)(.*?)</h1>', h1, html, flags=re.S)
+    # The FAQ heading inside the planner/event support block is an h3 but works as a section heading
+    html = re.sub(r'(<div class="c-support__faq"><h3>)([^<]*?)(?<![.?!:])</h3>', r'\1\2.</h3>', html)
     return re.sub(r'(<h2[^>]*>)(.*?)</h2>', h2, html, flags=re.S)
 
 def write_component_map(manifest, used):
