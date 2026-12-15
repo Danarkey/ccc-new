@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "15 Dec 2026 15:49",
+ "built": "15 Dec 2026 16:01",
  "sections": [
   [
    "home",
@@ -2880,21 +2880,15 @@ window.CCC_MANIFEST = {
      "id": ""
     },
     {
-     "c": "about-journey",
-     "v": "brochure",
-     "cid": 10,
-     "id": ""
-    },
-    {
      "c": "ack",
      "v": "",
-     "cid": 11,
+     "cid": 10,
      "id": ""
     },
     {
      "c": "footer",
      "v": "",
-     "cid": 12,
+     "cid": 11,
      "id": ""
     }
    ]
@@ -15359,7 +15353,7 @@ window.CCC_MANIFEST = {
    },
    "about": {
     "d": {
-     "h": 9053,
+     "h": 8790,
      "boxes": [
       {
        "cid": 1,
@@ -15417,26 +15411,20 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 10,
-       "c": "about-journey",
-       "y": 8015,
-       "h": 263
-      },
-      {
-       "cid": 11,
        "c": "ack",
-       "y": 8278,
+       "y": 8015,
        "h": 132
       },
       {
-       "cid": 12,
+       "cid": 11,
        "c": "footer",
-       "y": 8410,
+       "y": 8147,
        "h": 643
       }
      ]
     },
     "x": {
-     "h": 9129,
+     "h": 8866,
      "boxes": [
       {
        "cid": 1,
@@ -15494,26 +15482,20 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 10,
-       "c": "about-journey",
-       "y": 8052,
-       "h": 263
-      },
-      {
-       "cid": 11,
        "c": "ack",
-       "y": 8315,
+       "y": 8052,
        "h": 132
       },
       {
-       "cid": 12,
+       "cid": 11,
        "c": "footer",
-       "y": 8447,
+       "y": 8184,
        "h": 682
       }
      ]
     },
     "t": {
-     "h": 10521,
+     "h": 10259,
      "boxes": [
       {
        "cid": 1,
@@ -15571,26 +15553,20 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 10,
-       "c": "about-journey",
-       "y": 9425,
-       "h": 263
-      },
-      {
-       "cid": 11,
        "c": "ack",
-       "y": 9687,
+       "y": 9425,
        "h": 132
       },
       {
-       "cid": 12,
+       "cid": 11,
        "c": "footer",
-       "y": 9820,
+       "y": 9557,
        "h": 702
       }
      ]
     },
     "m": {
-     "h": 11396,
+     "h": 10972,
      "boxes": [
       {
        "cid": 1,
@@ -15648,20 +15624,14 @@ window.CCC_MANIFEST = {
       },
       {
        "cid": 10,
-       "c": "about-journey",
-       "y": 9357,
-       "h": 424
-      },
-      {
-       "cid": 11,
        "c": "ack",
-       "y": 9781,
+       "y": 9357,
        "h": 191
       },
       {
-       "cid": 12,
+       "cid": 11,
        "c": "footer",
-       "y": 9972,
+       "y": 9548,
        "h": 1424
       }
      ]
