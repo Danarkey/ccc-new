@@ -353,10 +353,9 @@ def menus():
 def av():
     return page('plan/audio-visual', 'Audio visual, technology and IT', 'plan/audio-visual.html', 'plan', 'CCC_av_concept_v3', group='Plan', nav='Audio visual', body=[
         hero('AV built into<br><em>every room.</em>', 'An in-house AV and ICT team, integrated technology and support for hybrid and live-streamed events.', 'plenary-conference-screens',
-             'Audio visual, technology &amp; IT', [('Talk to our AV team', '@contact'), ('Download spec sheet', '#')],
-             glass=[('15 m', 'screen, three-projector blend'), ('4K', 'PTZ and webcast cameras'), ('3&times;', 'redundant internet'), ('In-house', 'AV and ICT team')]),
+             'Audio visual, technology &amp; IT', [('Talk to our AV team', '@contact'), ('Download fact sheet', '#')]),
         intro_split('State-of-the-art AV, integrated across every room.', ["The Centre's AV integration spans all rooms and spaces, giving planners the flexibility to meet even the most demanding requirements.",
-                    'Our in-house technology team brings best practice, creativity and a passion for success to every event, so audiences are connected and inspired.'], 'h2 plain', label='In-house technology'),
+                    'Our in-house technology team brings best practice, creativity and a passion for success to every event, so audiences are connected and inspired.'], 'h2 plain'),
         video('Cairns Convention Centre AV', 'plenary-conference-screens', 'Watch our AV in action', 'A look at the technology and the team behind it.',
               '[Placeholder: AV video embedded in the page. Video and length to be confirmed.]', length='1:30'),
         cards([dict(img='plenary-conference-screens', title='15 m screen', text='Three-projector blend that can show multiple content at once.'),
