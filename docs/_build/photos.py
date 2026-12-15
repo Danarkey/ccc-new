@@ -86,3 +86,4 @@ ccc.ALT.update({
  'event-rma': 'Rural Medicine Australia 2027 event artwork',
 })
 ccc.ALT.update({'arena-boxing-night': 'Boxing ring in the Arena under bright lights, with flame jets and a full crowd'})
+ccc.ALT.update({'arena-bull-riders-fire': 'Bull riders standing behind a line of flames in the Arena at a PBR event'})
