@@ -1,5 +1,5 @@
 window.CCC_MANIFEST = {
- "built": "15 Dec 2026 13:07",
+ "built": "15 Dec 2026 13:11",
  "sections": [
   [
    "home",
@@ -8127,7 +8127,7 @@ window.CCC_MANIFEST = {
    },
    "plan/audio-visual": {
     "d": {
-     "h": 7752,
+     "h": 7857,
      "boxes": [
       {
        "cid": 1,
@@ -8151,66 +8151,66 @@ window.CCC_MANIFEST = {
        "cid": 4,
        "c": "av-channels",
        "y": 1023,
-       "h": 1210
+       "h": 1314
       },
       {
        "cid": 5,
        "c": "av-channels",
-       "y": 2232,
+       "y": 2337,
        "h": 570
       },
       {
        "cid": 6,
        "c": "av-channels",
-       "y": 2802,
+       "y": 2907,
        "h": 590
       },
       {
        "cid": 7,
        "c": "av-channels",
-       "y": 3392,
+       "y": 3497,
        "h": 740
       },
       {
        "cid": 8,
        "c": "av-channels",
-       "y": 4132,
+       "y": 4237,
        "h": 1112
       },
       {
        "cid": 9,
        "c": "av-channels",
-       "y": 5244,
+       "y": 5348,
        "h": 1097
       },
       {
        "cid": 10,
        "c": "av-channels",
-       "y": 6341,
+       "y": 6445,
        "h": 370
       },
       {
        "cid": 11,
        "c": "av-channels",
-       "y": 6711,
+       "y": 6815,
        "h": 266
       },
       {
        "cid": 12,
        "c": "ack",
-       "y": 6977,
+       "y": 7081,
        "h": 132
       },
       {
        "cid": 13,
        "c": "footer",
-       "y": 7109,
+       "y": 7213,
        "h": 643
       }
      ]
     },
     "x": {
-     "h": 7809,
+     "h": 7914,
      "boxes": [
       {
        "cid": 1,
@@ -8234,66 +8234,66 @@ window.CCC_MANIFEST = {
        "cid": 4,
        "c": "av-channels",
        "y": 1013,
-       "h": 1210
+       "h": 1314
       },
       {
        "cid": 5,
        "c": "av-channels",
-       "y": 2222,
+       "y": 2327,
        "h": 570
       },
       {
        "cid": 6,
        "c": "av-channels",
-       "y": 2792,
+       "y": 2897,
        "h": 590
       },
       {
        "cid": 7,
        "c": "av-channels",
-       "y": 3382,
+       "y": 3487,
        "h": 740
       },
       {
        "cid": 8,
        "c": "av-channels",
-       "y": 4122,
+       "y": 4227,
        "h": 1112
       },
       {
        "cid": 9,
        "c": "av-channels",
-       "y": 5234,
+       "y": 5338,
        "h": 1097
       },
       {
        "cid": 10,
        "c": "av-channels",
-       "y": 6331,
+       "y": 6435,
        "h": 370
       },
       {
        "cid": 11,
        "c": "av-channels",
-       "y": 6701,
+       "y": 6805,
        "h": 294
       },
       {
        "cid": 12,
        "c": "ack",
-       "y": 6995,
+       "y": 7099,
        "h": 132
       },
       {
        "cid": 13,
        "c": "footer",
-       "y": 7127,
+       "y": 7231,
        "h": 682
       }
      ]
     },
     "t": {
-     "h": 9736,
+     "h": 9841,
      "boxes": [
       {
        "cid": 1,
@@ -8317,66 +8317,66 @@ window.CCC_MANIFEST = {
        "cid": 4,
        "c": "av-channels",
        "y": 987,
-       "h": 1346
+       "h": 1450
       },
       {
        "cid": 5,
        "c": "av-channels",
-       "y": 2333,
+       "y": 2438,
        "h": 900
       },
       {
        "cid": 6,
        "c": "av-channels",
-       "y": 3234,
+       "y": 3338,
        "h": 974
       },
       {
        "cid": 7,
        "c": "av-channels",
-       "y": 4208,
+       "y": 4312,
        "h": 1155
       },
       {
        "cid": 8,
        "c": "av-channels",
-       "y": 5363,
+       "y": 5467,
        "h": 1432
       },
       {
        "cid": 9,
        "c": "av-channels",
-       "y": 6795,
+       "y": 6900,
        "h": 1443
       },
       {
        "cid": 10,
        "c": "av-channels",
-       "y": 8238,
+       "y": 8343,
        "h": 370
       },
       {
        "cid": 11,
        "c": "av-channels",
-       "y": 8609,
+       "y": 8713,
        "h": 294
       },
       {
        "cid": 12,
        "c": "ack",
-       "y": 8902,
+       "y": 9007,
        "h": 132
       },
       {
        "cid": 13,
        "c": "footer",
-       "y": 9035,
+       "y": 9139,
        "h": 702
       }
      ]
     },
     "m": {
-     "h": 10676,
+     "h": 10797,
      "boxes": [
       {
        "cid": 1,
@@ -8400,60 +8400,60 @@ window.CCC_MANIFEST = {
        "cid": 4,
        "c": "av-channels",
        "y": 879,
-       "h": 1181
+       "h": 1303
       },
       {
        "cid": 5,
        "c": "av-channels",
-       "y": 2061,
+       "y": 2182,
        "h": 796
       },
       {
        "cid": 6,
        "c": "av-channels",
-       "y": 2857,
+       "y": 2978,
        "h": 897
       },
       {
        "cid": 7,
        "c": "av-channels",
-       "y": 3753,
+       "y": 3875,
        "h": 944
       },
       {
        "cid": 8,
        "c": "av-channels",
-       "y": 4697,
+       "y": 4819,
        "h": 1501
       },
       {
        "cid": 9,
        "c": "av-channels",
-       "y": 6198,
+       "y": 6319,
        "h": 1855
       },
       {
        "cid": 10,
        "c": "av-channels",
-       "y": 8053,
+       "y": 8175,
        "h": 581
       },
       {
        "cid": 11,
        "c": "av-channels",
-       "y": 8634,
+       "y": 8755,
        "h": 427
       },
       {
        "cid": 12,
        "c": "ack",
-       "y": 9061,
+       "y": 9183,
        "h": 191
       },
       {
        "cid": 13,
        "c": "footer",
-       "y": 9252,
+       "y": 9374,
        "h": 1424
       }
      ]
