@@ -2,7 +2,7 @@ from ccc import *
 
 def pages():
     return [page('home', 'Cairns Convention Centre', 'index.html', 'home', 'CCC_homepage_mockup_v26', crumbs=None, nav='Home', elementor='Page (Home)', body=[
-        hero_home(None, 'Where exceptional comes <span class="c-hero-home__accent">naturally</span>.', 'centre-exterior-dusk',
+        hero_home(None, 'Where exceptional comes <span class="c-hero-home__accent">naturally.</span>', 'centre-exterior-dusk',
                   [('Explore the venue', '@plan/rooms-and-spaces', 'primary'), ('Plan your event', '@plan', 'outline-light', True)]),
         intro_split('Passion is in our nature',
                     'A world-class convention centre in a tropical setting like no other. We bring people, ideas and industries together in Cairns, where the Great Barrier Reef meets the Wet Tropics Rainforest.'),
@@ -22,7 +22,7 @@ def pages():
             dict(img='community-snorkel', badge='Community &amp; CSR', meta='[Date]', title='Community engagement', link=('Learn more', '@about/community')),
             dict(img='burii-terrace', badge='Feature', meta='[Publication] &middot; [Date]', title='[Recent feature article headline]', link=('Read the article', '@news-media/featured-blogs')),
             dict(img='news-franchise-expo', badge='News', meta='[Date]', title='Cairns Convention Centre attends National Franchise Conference', link=('Read more', '@news-media/media-releases')),
-        ], dict(badge='Reconciliation', img='reef-connections', credit='<em>Reef Connections</em> by Elverina Johnson, a Gungganji Gurugulu and Gimuy Walubara Yidinji artist from Yarrabah', title='Innovate Reconciliation Action Plan 2026&ndash;28',
+        ], dict(badge='Reconciliation', img='reef-connections', title='Innovate Reconciliation Action Plan 2026&ndash;28',
                 link=('Read our RAP', '@about/reconciliation'))),
         enquiry(),
     ])]

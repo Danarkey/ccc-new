@@ -2,13 +2,9 @@ from ccc import *
 
 def visit():
     return page('visit', 'Plan your visit', 'visit/index.html', 'visit', 'CCC_visit_concept_v4', nav='Visit', group='Visit', elementor='Page (section parent)', body=[
-        hero('Plan your visit<br><em>to the Centre.</em>', 'Everything you need before you arrive: where to stay, what to do, and how to get here and around.', 'esplanade-sunset-reflection', 'Visit',
+        hero('Plan your visit<br><em>to the Centre.</em>', 'Everything you need before you arrive: getting here, parking, accessibility and the city around the Centre.', 'esplanade-sunset-reflection', 'Visit',
              [('Getting here', '@visit/car-park'), ("What's on", '@whats-on')]),
-        jump_pills([('Cairns', '@visit/discover-cairns'), ('Accommodation', '@visit/accommodation'), ('Things to do', '@visit/things-to-do'), ('Food &amp; Drink', '@visit/food-and-drink'), ('Accessibility', '@visit/accessibility'), ('Car park', '@visit/car-park')]),
         cards([dict(img='cairns-esplanade-aerial', badge='Destination', title='Discover Cairns', text='A walkable city set between two World Heritage areas, with the Lagoon, markets and gardens close by.', link=('Discover Cairns', '@visit/discover-cairns')),
-               dict(img='cairns-marina-aerial', badge='Stay', title='Accommodation', text='More than 8,000 hotel rooms from luxury to budget, many within a 10-minute walk of the Centre.', link=('Find accommodation', '@visit/accommodation')),
-               dict(img='rainforest-river-aerial', badge='Explore', title='Things to do', text='Over 150 tour operators with daily trips to the Reef, rainforest, islands and tablelands.', link=('See things to do', '@visit/things-to-do')),
-               dict(img='ph:Photo: waterfront dining', badge='Eat &amp; drink', title='Food &amp; Drink', text='Waterfront dining, tropical fruit markets and rooftop bars, all close to the Centre.', link=('Find food and drink', '@visit/food-and-drink')),
                dict(img='ph:Photo: accessible entry', badge='Access', title='Accessibility', text='Accessible entries and parking, lifts, Changing Places, hearing and vision support, and the Sunflower program.', link=('Accessibility information', '@visit/accessibility')),
                dict(img='ph:Photo: car park', badge='Parking', title='Car park', text='Undercover parking beneath the Centre. Pay by app, with daily and monthly rates and EV charging.', link=('Car park information', '@visit/car-park'))],
               3, 'Everything for your visit', 'Choose a topic to get started.', variant='tall'),

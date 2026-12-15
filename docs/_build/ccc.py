@@ -335,9 +335,24 @@ def jump_pills(items, active=0):
 def section_head(title, intro=None, link_=None, label=None, id=None):
     return section('section-head', head(title, intro, link_, label, id=id), id=None)
 
-def intro_split(title, body, variant='', label=None, h='h2'):
+def video_frame(vtitle, poster, length='2:30', youtube=None):
+    """Just the video player (no section/heading), for placing beside text."""
+    if youtube:
+        return (f'<div class="c-video__frame c-video__frame--yt" data-yt="{attr(youtube)}" data-yt-title="{attr(vtitle)}">{img(poster)}<span class="c-video__title">{t(vtitle)}</span>'
+                f'<button class="c-video__play" type="button" aria-label="Play video: {attr(vtitle)}">{icon("play")}</button></div>')
+    return (f'<div class="c-video__frame">{img(poster)}<span class="c-video__title">{t(vtitle)}</span>'
+            f'<button class="c-video__play" aria-label="Play video: {attr(vtitle)}">{icon("play")}</button>'
+            f'<div class="c-video__bar"><span>0:00 / {length}</span><span>Full screen</span></div></div>')
+
+def intro_split(title, body, variant='', label=None, h='h2', media=None):
+    """media: optional html (e.g. video_frame(...)) shown beside the heading and text."""
     paras = body if isinstance(body, list) else [body]
     lb = pill_label(label) if label else ''
+    if media:
+        inner = (f'<div class="c-intro-split__grid c-intro-split__grid--media"><div>{lb}<{h} class="c-intro-split__title">{t(title)}</{h}>'
+                 f'<div class="c-intro-split__body">{"".join("<p>" + t(p) + "</p>" for p in paras)}</div></div>'
+                 f'<div class="c-intro-split__media c-video">{media}</div></div>')
+        return section('intro-split', inner, cls=' '.join('c-intro-split--' + v for v in variant.split()) if variant else '')
     inner = (f'<div class="c-intro-split__grid"><div>{lb}<{h} class="c-intro-split__title">{t(title)}</{h}></div>'
              f'<div class="c-intro-split__body">{"".join("<p>" + t(p) + "</p>" for p in paras)}</div></div>')
     return section('intro-split', inner, cls=' '.join('c-intro-split--' + v for v in variant.split()) if variant else '')

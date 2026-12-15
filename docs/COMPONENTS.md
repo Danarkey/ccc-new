@@ -11,19 +11,19 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 4 | Page hero | `.c-hero` | Container (background image + gradient overlay) + Heading + Buttons. Save as template | 48 | Pill label, two-line H1, intro, orange primary + white outline button. Variant: stats bar overlapping the bottom. |
 | 5 | Page title | `.c-page-title` | Container + Heading + Text Editor | 1 | For pages that open with a tool or listing instead of a photo hero. |
 | 6 | Jump / tab pills | `.c-jump-pills` | Buttons in a flex container linking to Menu Anchors | 1 | Active pill is solid navy. Scrolls sideways on mobile. |
-| 7 | Section heading | `.c-section-head` | Heading + Text Editor (+ Button as text link) | 4 | H2, one-line intro, optional "View all" link on the right. |
+| 7 | Section heading | `.c-section-head` | Heading + Text Editor (+ Button as text link) | 5 | H2, one-line intro, optional "View all" link on the right. |
 | 8 | Intro split | `.c-intro-split` | Container (2 columns) + Heading + Text Editor, left border on column 2 | 7 | Large statement heading left, copy right. |
 | 9 | Rich text | `.c-prose` | Text Editor | 8 | Long-form copy. |
 | 10 | Photo cards grid | `.c-cards` | Loop Grid with a Loop Item template, or Image Box global widgets in a Grid container | 42 | Variants: default, feature, overlay, soft (tinted, no photo), plain, side, resource (PDF / ONLINE), help ("Can't find it?"). |
 | 11 | Document rows | `.c-docs` | Icon Box widgets in a Grid container, or Loop Grid on Resources CPT | 12 | PDF icon, title, meta, Download link. |
-| 12 | Split feature card | `.c-split` | Container (2 columns): Image + Heading/Text/Button | 21 | Image one side, copy the other. Variants: reverse, tint, flat, wide. |
-| 13 | Navy CTA band | `.c-cta-band` | Saved section / global widget: Container (2 columns, navy background) | 25 | Image left, navy panel right, pill label, heading, copy, orange button + text link. |
+| 12 | Split feature card | `.c-split` | Container (2 columns): Image + Heading/Text/Button | 22 | Image one side, copy the other. Variants: reverse, tint, flat, wide. |
+| 13 | Navy CTA band | `.c-cta-band` | Saved section / global widget: Container (2 columns, navy background) | 24 | Image left, navy panel right, pill label, heading, copy, orange button + text link. |
 | 14 | Full-width navy band | `.c-band` | Full-width Container + Heading + Button | 3 | Short call to action across the full page width. |
 | 15 | Teal tip band | `.c-tip-band` | Saved section: Container (teal tint, radius 26) | 16 | Heading and copy left, navy button right. |
 | 16 | Newsletter band | `.c-newsletter` | Saved section: Heading + Text + Button | 13 | "Stay up to date" band with a button to the Newsletters page. |
 | 17 | Numbered rows | `.c-steps` | Container rows: Heading (number) + Heading + Text Editor | 3 | 01 / 02 / 03 reasons or steps. |
 | 18 | Stat / fact tiles | `.c-stats` | Counter widgets in a Grid container | 20 | Variants: tiles, stacked, bar (overlaps the hero), navy. |
-| 19 | Video | `.c-video` | Video widget (YouTube / Vimeo / self-hosted) | 4 | Poster, play button, title, optional chapter pills. |
+| 19 | Video | `.c-video` | Video widget (YouTube / Vimeo / self-hosted) | 3 | Poster, play button, title, optional chapter pills. |
 | 20 | 360 tour banner | `.c-tour-banner` | Container (background image) + Heading + Button | 5 | Links to the VR tour. |
 | 21 | Event listing | `.c-events` | Loop Grid on the Events CPT + Taxonomy Filter; calendar needs a plugin (e.g. The Events Calendar) | 2 | Grid / List / Calendar toggle and category filters. |
 | 22 | Alert band | `.c-alert` | Icon Box widget in a bordered Container | 2 | Ticket-scam warning and other notices. |
@@ -32,7 +32,7 @@ The class goes in the Elementor container's *CSS Classes* field. See `components
 | 25 | Full form | `.c-form` | Form widget (Pro), multi-step | 4 | Contact and sales enquiry pages. |
 | 26 | Accordion / FAQ | `.c-faq` | Accordion widget (uses <details>, FAQ schema on) | 12 | All items start closed. |
 | 27 | Quote | `.c-quote` | Testimonial widget or Blockquote | 4 | Client quote with attribution. |
-| 28 | Table | `.c-table` | TablePress shortcode or HTML widget | 5 | Capacity charts and the AV matrix. |
+| 28 | Table | `.c-table` | TablePress shortcode or HTML widget | 4 | Capacity charts and the AV matrix. |
 | 29 | Gallery | `.c-gallery` | Gallery widget (Pro) with lightbox | 5 | One large image + four small. |
 | 30 | Image tiles | `.c-tiles` | Image Box widgets in a Grid container | 7 | Small linked image tiles (Jump to a space). |
 | 31 | Logo grid | `.c-logos` | Image Carousel or Gallery widget | 5 | Client and partner logos. |

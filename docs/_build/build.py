@@ -130,8 +130,11 @@ def parse_tokens():
 def heading_stops(html):
     """Headings match the homepage hero: a closing full stop (or ? / !) sits outside the aqua highlight, in the heading colour."""
     import re
+    # Hero headings (h1) are the exception: their closing full stop stays in the aqua highlight.
     fix = lambda m: re.sub(r'([.!?])(</(?:em|span)>)', lambda s: s.group(2) + s.group(1), m.group(0))
-    return re.sub(r'<h[1-6][^>]*>.*?</h[1-6]>', fix, html, flags=re.S)
+    fix_h1 = lambda m: re.sub(r'([!?])(</(?:em|span)>)', lambda s: s.group(2) + s.group(1), m.group(0))
+    html = re.sub(r'<h1[^>]*>.*?</h1>', fix_h1, html, flags=re.S)
+    return re.sub(r'<h[2-6][^>]*>.*?</h[2-6]>', fix, html, flags=re.S)
 
 def write_component_map(manifest, used):
     """COMPONENTS.md: the Elementor mapping for every component, with where it is used."""

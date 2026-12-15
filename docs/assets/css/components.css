@@ -2467,3 +2467,17 @@ main > .c-hero--full { padding-bottom: 0; }
 /* Chef statement: name as heading, philosophy as sub-heading */
 .c-chef-statement__sub { font-family: var(--e-global-typography-primary-font-family, inherit); font-weight: 700; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; color: var(--e-global-color-primary); margin: -6px 0 18px; }
 .c-chef-statement__sub span { color: var(--e-global-color-accent); }
+
+/* Intro split with a video beside the text (AV page) */
+.c-intro-split__grid--media { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; }
+.c-intro-split__grid--media .c-intro-split__title { margin-bottom: 20px; }
+.c-intro-split__grid--media .c-video__frame { aspect-ratio: 16 / 9; }
+@media (max-width: 1024px) { .c-intro-split__grid--media { gap: 40px; } }
+@media (max-width: 767px) { .c-intro-split__grid--media { grid-template-columns: 1fr; gap: 28px; } .c-intro-split__grid--media .c-intro-split__body { padding-left: 0; } }
+
+/* AV page: technology rows */
+.page-plan-audio-visual .c-split__body h3 { font-size: calc(var(--ccc-fs-h2) * 0.85); margin-bottom: 14px; }
+.page-plan-audio-visual .c-section-head + .c-split--flat { padding-top: 0; }
+.page-plan-audio-visual #our-technology { margin-bottom: 8px; }
+.page-plan-audio-visual .c-section-head:has(#our-technology) { padding-bottom: 0; margin-bottom: 0; }
+.page-plan-audio-visual div.c-section-head:has(#our-technology) { margin-bottom: 40px; }
