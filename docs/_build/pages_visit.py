@@ -22,7 +22,7 @@ def discover():
             dict(variant='overlay span2', img='ph:Photo to come', title='Luxury &amp; Wellness', text='Spas, retreats and fine dining', link=('Explore', '#')),
             dict(variant='overlay', img='ph:Photo to come', title='Wildlife', text='Cassowaries, crocodiles and more', link=('Explore', '#'))]
     form_html = ('<form class="c-newsletter__form" data-demo style="margin-top:18px"><label class="u-sr" for="dc-email">Email address</label><input id="dc-email" type="email" placeholder="Your email address">'
-                 '<button class="c-btn c-btn--primary" type="submit">Subscribe</button></form><p style="font-size:12.5px;margin-top:8px;opacity:.8">No spam. Unsubscribe any time.</p>')
+                 '<button class="c-btn c-btn--primary" type="submit">Subscribe</button></form>')
     return page('visit/discover-cairns', 'Discover Cairns', 'visit/discover-cairns.html', 'visit', 'CCC_about_cairns_concept_v13', group='Visit', body=[
         hero('A tropical city between<br><em>the Reef and the Rainforest.</em>', 'Your guide to where to go, when to come and what to see.', 'cairns-esplanade-aerial', 'About Cairns', tall=True),
         prose(['<span style="font-size:22px;line-height:1.45;color:var(--e-global-color-primary);font-weight:500">Cairns is the gateway to Tropical North Queensland: a relaxed, walkable city on the waterfront, with two World Heritage areas on its doorstep.</span>',
