@@ -87,3 +87,4 @@ ccc.ALT.update({
 })
 ccc.ALT.update({'arena-boxing-night': 'Boxing ring in the Arena under bright lights, with flame jets and a full crowd'})
 ccc.ALT.update({'arena-bull-riders-fire': 'Bull riders standing behind a line of flames in the Arena at a PBR event'})
+ccc.ALT.update({'city-terrace-evening': 'City Terrace set for an evening function, with festoon lights, cocktail tables and rainforest views'})

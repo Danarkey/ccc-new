@@ -30,7 +30,7 @@ ROOMS = [  # shared sample data for the room browser and space finder. Capacitie
   dict(name='Trinity Terrace', img='trinity-terrace', href='#', cap='Up to 1,180', text='Open-air space: 290 banquet or 1,180 cocktail. [Confirm]',
        specs=[('Area', '[000] sqm'), ('Covered', '[Part]'), ('Natural light', 'Yes'), ('Accessible', 'Yes')], caps=[('Banquet', '290'), ('Cocktail', '1,180')],
        banquet=290, theatre=0, cocktail=1180, classroom=0, boardroom=0),
-  dict(name='City Terrace', img='burii-terrace', href='#', cap='Up to [000]', text='[Terrace copy to come.]',
+  dict(name='City Terrace', img='city-terrace-evening', href='#', cap='Up to [000]', text='[Terrace copy to come.]',
        specs=[('Area', '[000] sqm'), ('Covered', '[Part]'), ('Natural light', 'Yes'), ('Accessible', 'Yes')], caps=[('Cocktail', '[000]')],
        banquet=0, theatre=0, cocktail=300, classroom=0, boardroom=0),
   dict(name='Porte Cochere', img='event-fireworks', href='#', cap='Up to [000]', text='[Covered arrival space for outdoor functions. Copy to come.]',
